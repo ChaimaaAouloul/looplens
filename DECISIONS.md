@@ -17,3 +17,5 @@
 - Read streams via getReader because the tested WebKit build lacks stream async iteration. Yield to input events during long reads. Playwright WebKit blocks local file navigation in offline mode, so its tests block HTTP and HTTPS explicitly.
 
 - Run lint, Node tests and build before provisioning CI browsers. A browser installation stalled for over seven minutes on a hosted runner. Bound each setup attempt to three minutes and retry once, keeping the ten-minute job limit.
+
+- Ship independent English and French site pages. Their language links work without JavaScript or browser storage. The French demo uses an explicit fragment so a standalone install opens in English by default.

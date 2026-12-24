@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide LoopLens — Analyser une session IA en local</title>
+<meta name="description" content="Trouvez votre journal de session, lisez les résultats de LoopLens et comparez deux sessions en ligne de commande.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="shell">
+  <a class="wordmark" href="fr.html"><span aria-hidden="true">∞</span> LoopLens</a>
+  <nav aria-label="Navigation principale">
+    <a href="fr.html">Accueil</a>
+    <a class="language" href="guide.html" lang="en" hreflang="en">English</a>
+    <a class="button secondary" href="../looplens.html#fr">Ouvrir la démo</a>
+  </nav>
+</header>
+<main class="shell guide" id="main">
+  <h1>Analyser une session en local</h1>
+  <nav class="guide-links" aria-label="Sur cette page">
+    <a href="#import">Importer un fichier</a>
+    <a href="#interpret">Lire les résultats</a>
+    <a href="#cli">Ligne de commande</a>
+  </nav>
+  <section id="import">
+    <h2>Importer un fichier</h2>
+    <ol>
+      <li>Ouvrez la démo ou <a href="https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html">téléchargez le fichier HTML autonome</a> et ouvrez-le dans votre navigateur. Vous pouvez commencer par la session d’exemple.</li>
+      <li>Recherchez un fichier de session JSONL dans <code>~/.claude/projects/</code> pour Claude Code ou <code>~/.codex/sessions/</code> pour Codex. Pour OpenAI Chat Completions ou Anthropic Messages, enregistrez un objet par ligne et conservez les messages utilisateur pour que LoopLens puisse délimiter les échanges.</li>
+      <li>Choisissez <strong>Ouvrir un JSONL</strong> ou déposez un fichier sur la page. La limite est de 256 Mio par fichier dans le navigateur. Un avertissement indique le nombre de lignes invalides ignorées.</li>
+    </ol>
+  </section>
+  <section id="interpret">
+    <h2>Lire les résultats</h2>
+    <p>Sélectionnez une boucle pour voir les outils et les arguments utilisés lors d’un passage. Le nombre de répétitions exclut le premier passage. <strong>Inclure les appels similaires</strong> regroupe aussi les appels dont seules certaines métadonnées diffèrent. Dépliez <strong>Arguments modifiés</strong> pour les comparer.</p>
+    <p>Choisissez <strong>Comparer un fichier</strong> pour ajouter une référence. L’écart correspond aux répétitions de la session actuelle moins celles de la référence. Consultez les deux totaux si les sessions sont de tailles différentes.</p>
+    <p><strong>Enregistrer le PNG</strong> exporte les totaux et la chronologie par type d’outil. Vérifiez le résultat avant de le partager. <strong>Effacer les données privées</strong> efface vos imports et revient à l’exemple synthétique.</p>
+  </section>
+  <section id="cli">
+    <h2>Exécuter LoopLens en ligne de commande</h2>
+    <p><a href="https://github.com/ChaimaaAouloul/looplens/archive/refs/heads/main.zip">Téléchargez l’archive du code source</a>, extrayez-la, puis lancez ces commandes depuis le dossier avec Node.js 22 ou une version ultérieure.</p>
+    <pre><code>node cli.js session.jsonl
+node cli.js --near --json session.jsonl baseline.jsonl
+node cli.js --json - &lt; session.jsonl</code></pre>
+    <p>Utilisez <code>--json</code> pour produire les totaux au format JSON et <code>--near</code> pour inclure les appels similaires. Un tiret seul lit le journal principal depuis l’entrée standard.</p>
+  </section>
+</main>
+<footer class="shell site-footer">
+  <a href="fr.html">Accueil LoopLens</a>
+  <a href="https://github.com/ChaimaaAouloul/looplens/issues">Signaler un problème</a>
+</footer>
+</body>
+</html>

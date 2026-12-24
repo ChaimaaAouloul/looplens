@@ -387,5 +387,6 @@ byId("demo").onclick = () => {
   importError = "";
   show(parseSession(sample()), true);
 };
+if (window.location.hash === "#fr") switchLanguage();
 show(parseSession(sample()), true);
 window.addEventListener("resize",redraw);

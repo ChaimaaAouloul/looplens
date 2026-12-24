@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoopLens — Repérez les boucles dans vos sessions IA</title>
+<meta name="description" content="Repérez les appels d’outils répétés dans vos sessions Claude Code et Codex avec LoopLens, un outil libre et gratuit qui fonctionne hors ligne.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="shell">
+  <a class="wordmark" href="fr.html"><span aria-hidden="true">∞</span> LoopLens</a>
+  <nav aria-label="Navigation principale">
+    <a class="nav-section" href="#features">Fonctionnalités</a>
+    <a class="nav-section" href="#how">Mode d’emploi</a>
+    <a class="nav-section" href="guide-fr.html">Guide</a>
+    <a class="nav-section" href="https://github.com/ChaimaaAouloul/looplens">GitHub</a>
+    <a class="language" href="index.html" lang="en" hreflang="en">English</a>
+    <a class="button secondary" href="../looplens.html#fr">Ouvrir la démo <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero shell">
+  <div class="hero-copy">
+    <p class="kicker"><span></span> ANALYSE DE SESSIONS OPEN SOURCE</p>
+    <h1>Repérez les boucles dans <em>vos sessions IA.</em></h1>
+    <p class="lede">Voyez quelles lectures, recherches et commandes votre agent répète. Ouvrez un journal Claude Code ou Codex pour examiner la séquence directement sur votre appareil.</p>
+    <div class="actions">
+      <a class="button primary" href="#demo">Essayer la démo <span aria-hidden="true">↓</span></a>
+      <a class="download" href="https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html">Télécharger pour un usage hors ligne <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <figure class="preview">
+    <img src="../docs/overview.png" alt="LoopLens met en évidence une séquence de lecture, de recherche et de test exécutée cinq fois" width="1180" height="1277" fetchpriority="high">
+    <figcaption><span>Session d’exemple</span><span>80 appels · 3 boucles · 19 répétitions</span></figcaption>
+  </figure>
+</section>
+<section class="section shell" id="features" aria-labelledby="features-title">
+  <div class="section-heading">
+    <p class="kicker">ANALYSE DE SESSION</p>
+    <h2 id="features-title">Voyez ce que l’agent répète.</h2>
+    <p>Examinez les appels d’une session pour comprendre quelles répétitions ont été utiles.</p>
+  </div>
+  <div class="cards">
+    <article><h3>Repérer les séquences répétées</h3><p>Sélectionnez une boucle pour afficher les outils et leurs arguments. Incluez les appels similaires pour examiner les changements de métadonnées entre essais.</p></article>
+    <article><h3>Comparer deux sessions</h3><p>Chargez une session de référence pour voir l’écart de répétitions. Utilisez la recherche ou un filtre de catégorie pour préciser votre sélection.</p></article>
+    <article><h3>Partager un résumé</h3><p>Enregistrez un PNG avec les totaux et la chronologie. L’image omet les commandes, les invites et les chemins de fichiers.</p></article>
+  </div>
+</section>
+<section class="section shell" id="demo" aria-labelledby="demo-title">
+  <div class="section-heading">
+    <p class="kicker">DÉMO INTERACTIVE</p>
+    <h2 id="demo-title">Suivez une boucle du début à la fin.</h2>
+    <p>Sélectionnez les appels 19–33 pour examiner une séquence de trois étapes exécutée cinq fois. Recherchez <code>router</code> pour trouver une autre boucle. Vous pouvez aussi importer votre propre fichier.</p>
+  </div>
+  <div class="demo-frame">
+    <div class="demo-bar"><span>LoopLens · exemple intégré</span><a href="../looplens.html#fr">Ouvrir en plein écran <span aria-hidden="true">↗</span></a></div>
+    <iframe src="../looplens.html#fr" title="Analyseur de session interactif LoopLens" loading="lazy" sandbox="allow-scripts allow-downloads"></iframe>
+  </div>
+</section>
+<section class="section shell" id="how" aria-labelledby="how-title">
+  <div class="section-heading">
+    <p class="kicker">DU JSONL À LA CHRONOLOGIE</p>
+    <h2 id="how-title">Examinez une session en trois étapes.</h2>
+  </div>
+  <ol class="cards steps">
+    <li><h3>Ouvrez un journal local</h3><p>Choisissez un fichier JSONL de Claude Code ou de Codex, ou essayez l’exemple intégré.</p></li>
+    <li><h3>Sélectionnez une boucle</h3><p>Lisez les appels d’un passage. Vérifiez si l’agent avait une raison de relancer la commande ou le test.</p></li>
+    <li><h3>Comparez ou exportez</h3><p>Chargez un second journal pour comparer les répétitions ou enregistrez un PNG pour partager vos résultats.</p></li>
+  </ol>
+  <p class="guide-link"><a href="guide-fr.html">Lire le guide de prise en main <span aria-hidden="true">→</span></a></p>
+</section>
+<section class="section shell" id="screenshots" aria-labelledby="screenshots-title">
+  <div class="section-heading">
+    <h2 id="screenshots-title">De la chronologie au détail d’un appel</h2>
+    <p>La chronologie situe les répétitions. Le panneau de détail montre les appels d’un passage de la boucle.</p>
+  </div>
+  <div class="screenshots">
+    <figure class="preview">
+      <a href="../docs/overview.png">
+        <img src="../docs/overview.png" alt="Capture d’écran en taille réelle sur ordinateur avec une boucle et les totaux par outil" width="1180" height="1277" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Thème sombre · Ordinateur</figcaption>
+    </figure>
+    <figure class="preview">
+      <a href="../docs/mobile.png">
+        <img src="../docs/mobile.png" alt="Capture d’écran mobile en taille réelle avec une boucle filtrée en français" width="390" height="1659" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Thème clair · Mobile</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section shell" id="faq" aria-labelledby="faq-title">
+  <div class="section-heading">
+    <h2 id="faq-title">Questions fréquentes</h2>
+  </div>
+  <div class="faq">
+    <details>
+      <summary>Où se trouve mon journal de session ?</summary>
+      <p>Recherchez un fichier JSONL dans <code>~/.claude/projects/</code> pour Claude Code ou <code>~/.codex/sessions/</code> pour Codex. LoopLens accepte aussi les exports OpenAI Chat Completions et Anthropic Messages avec un message par ligne.</p>
+    </details>
+    <details>
+      <summary>Puis-je utiliser LoopLens hors ligne ?</summary>
+      <p>Oui. Téléchargez le fichier HTML autonome et ouvrez-le dans un navigateur. LoopLens lit les fichiers en mémoire sur votre appareil sans compte ni clé API.</p>
+    </details>
+    <details>
+      <summary>Comment LoopLens définit-il une boucle ?</summary>
+      <p>LoopLens recherche des séquences adjacentes répétées de 12 appels maximum avec les mêmes outils et arguments. Un message utilisateur détecté ou une ligne invalide interrompt la séquence.</p>
+    </details>
+    <details>
+      <summary>Que change l’option « Inclure les appels similaires » ?</summary>
+      <p>Elle regroupe les appels qui diffèrent seulement par certaines métadonnées, comme les délais et les descriptions, ou les espaces en début et en fin de commande. Sélectionnez une boucle pour examiner les différences.</p>
+    </details>
+    <details>
+      <summary>Toutes les répétitions sont-elles inutiles ?</summary>
+      <p>Un appel répété peut correspondre à un test ou à un nouvel essai voulu. Les estimations portent sur les arguments répétés et la durée qui précède les appels répétés. Consultez le détail des appels pour les interpréter.</p>
+    </details>
+    <details>
+      <summary>Puis-je héberger LoopLens sur un site statique ?</summary>
+      <p>Oui. Le site et l’analyseur intégré fonctionnent avec des fichiers statiques. Publiez-les sur un serveur HTTP ou HTTPS, ou ouvrez l’analyseur depuis votre disque.</p>
+    </details>
+  </div>
+</section>
+</main>
+<footer class="shell site-footer">
+  <a href="guide-fr.html">Documentation</a>
+  <a href="#faq">Questions fréquentes</a>
+  <a href="https://github.com/ChaimaaAouloul/looplens">Code source sur GitHub</a>
+  <a href="https://github.com/ChaimaaAouloul/looplens/releases">Versions</a>
+</footer>
+</body>
+</html>
