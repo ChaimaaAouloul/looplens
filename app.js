@@ -94,8 +94,8 @@ function select(loop) {
   redraw();
 }
 
-function show(raw, demo) {
-  session = parseSession(raw);
+function show(result, demo) {
+  session = result;
   const {calls, loops, malformed} = session;
   byId("status").textContent = malformed ? "Skipped malformed lines: " + malformed : "";
   byId("name").textContent = (demo ? "Demo · " : "") + calls[0].source;
@@ -104,7 +104,7 @@ function show(raw, demo) {
   byId("repeats").textContent = loops.reduce((sum,l) => sum + l.length - l.width, 0);
   byId("list").replaceChildren();
   if (!loops.length) byId("list").textContent = "None";
-  for (const loop of loops) {
+  for (const loop of loops.slice(0, 100)) {
     const button = document.createElement("button");
     button.textContent = "Calls " + (loop.start + 1) + "–" + (loop.start + loop.length);
     const count = document.createElement("span");
@@ -113,6 +113,7 @@ function show(raw, demo) {
     button.onclick = () => select(loop);
     byId("list").append(button);
   }
+  byId("limited").textContent = loops.length > 100 ? "Showing the first 100 loops" : "";
   select(loops[0]);
 }
 
@@ -120,9 +121,11 @@ async function load(file) {
   if (!file) return;
   const current = ++request;
   try {
-    if (file.size > 32 * 1024 * 1024) throw new Error("Choose a file up to 32 MiB.");
-    const raw = await file.text();
-    if (current === request) show(raw, false);
+    if (file.size > 256 * 1024 * 1024) throw new Error("Choose a file up to 256 MiB.");
+    byId("status").textContent = "Reading session…";
+    const chunks = file.stream().pipeThrough(new TextDecoderStream());
+    const result = await parseChunks(chunks, () => current === request);
+    if (current === request && result) show(result, false);
   } catch (error) {
     if (current === request) byId("status").textContent = error.message + " Previous session still displayed.";
   }
@@ -175,7 +178,7 @@ window.ondrop = event => {
 };
 byId("demo").onclick = () => {
   request++;
-  show(sample(), true);
+  show(parseSession(sample()), true);
 };
-show(sample(), true);
+show(parseSession(sample()), true);
 window.addEventListener("resize",redraw);

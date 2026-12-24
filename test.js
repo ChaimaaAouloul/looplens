@@ -61,3 +61,16 @@ test("extreme nesting and non-event JSON are skipped without joining adjacent ca
   assert.equal(result.malformed, 4);
   assert.deepEqual(result.loops, []);
 });
+
+test("stream handles 100 MiB of generated tool outputs and split Unicode records", async () => {
+  const {parseChunks} = require("./analyze");
+  async function* chunks() {
+    const output = lines(codex({type:"function_call_output", output:"x".repeat(1024*1024)}));
+    for (let index = 0; index < 100; index++) yield output + "\n";
+    yield* lines(claude("a",{path:"雪"}),claude("b",{path:"雪"}));
+  }
+  const result = await parseChunks(chunks());
+  assert.equal(result.calls[0].label,"雪");
+  assert.equal(result.loops[0].count,2);
+  assert.equal(await parseChunks(chunks(), () => false),null);
+});

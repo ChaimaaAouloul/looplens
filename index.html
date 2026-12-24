@@ -64,11 +64,11 @@ body.drag main{outline:2px dashed var(--lime)}
 <div id="legend" class="legend"></div>
 </section>
 <div class="grid">
-<article><h2>Detected loops</h2><div id="list"></div></article>
+<article><h2>Detected loops</h2><small id="limited"></small><div id="list"></div></article>
 <article><h2 id="pattern">Repeated sequence</h2><p id="note"></p><div id="detail" class="mono"></div></article>
 </div>
 <details><summary>Where do I find my session?</summary>
-<p>Look under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. Select one .jsonl file up to 32 MiB. The details pane can show private commands. The PNG contains only aggregate counts and a color timeline.</p>
+<p>Look under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. Select one .jsonl file up to 256 MiB. The details pane can show private commands. The PNG contains only aggregate counts and a color timeline.</p>
 <p>LoopLens looks for consecutive blocks of 1–12 identical tool calls within a user turn. Repeated calls exclude the first copy. Polling and rerunning tests can be intentional.</p></details>
 </main>
 <script src="analyze.js"></script>

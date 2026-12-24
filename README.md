@@ -9,7 +9,7 @@ Did your coding agent just read the same file, run the same search and retry the
 ## Use your own session
 
 1. Find one JSONL file in `~/.claude/projects/` or `~/.codex/sessions/`.
-2. Drop it onto LoopLens. The limit is 32 MiB per file.
+2. Drop it onto LoopLens. The limit is 256 MiB per file.
 3. Select a loop to see one pass through the sequence. Check whether the agent was intentionally polling or repeating work.
 4. Use **Save summary PNG** to share counts and the tool category timeline. The details panel can contain private command text, paths or patch contents. The export omits those details.
 

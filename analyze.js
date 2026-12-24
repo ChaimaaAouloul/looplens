@@ -90,6 +90,19 @@ function parseSession(raw) {
   return parser.finish();
 }
 
+async function parseChunks(chunks, isCurrent = () => true) {
+  const parser = createParser();
+  let tail = "";
+  for await (const chunk of chunks) {
+    if (!isCurrent()) return null;
+    const lines = (tail + chunk).split("\n");
+    tail = lines.pop();
+    for (const line of lines) parser.line(line);
+  }
+  parser.line(tail);
+  return parser.finish();
+}
+
 // Scan left to right. At each position keep the pattern covering the most calls.
 function findLoops(calls) {
   const loops = [];
@@ -111,4 +124,4 @@ function findLoops(calls) {
   return loops;
 }
 
-if (typeof module !== "undefined") module.exports = { parseSession, findLoops };
+if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks };
