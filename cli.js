@@ -1,0 +1,41 @@
+#!/usr/bin/env node
+"use strict";
+const {createReadStream} = require("node:fs");
+const {parseChunks,findLoops,summarize} = require("./analyze");
+
+const usage = "Usage: node cli.js [--near] [--json] <session.jsonl | -> [baseline.jsonl]";
+async function inspect(path, near) {
+  const input = path === "-" ? process.stdin : createReadStream(path);
+  input.setEncoding("utf8");
+  const {calls,loops,malformed} = await parseChunks(input);
+  return {...summarize(calls,near ? findLoops(calls,true) : loops),malformed};
+}
+
+async function main(args) {
+  if (args.includes("--help")) return console.log(usage);
+  const paths = args.filter(arg => !["--near","--json"].includes(arg));
+  if (!paths.length || paths.length > 2 || paths.some(path => path.startsWith("--")) ||
+      paths.every(path => path === "-") && paths.length > 1) {
+    throw new Error(usage);
+  }
+  const result = {session:await inspect(paths[0],args.includes("--near"))};
+  if (paths[1]) {
+    result.baseline = await inspect(paths[1],args.includes("--near"));
+    result.repeatDelta = result.session.repeats - result.baseline.repeats;
+  }
+  if (args.includes("--json")) return console.log(JSON.stringify(result));
+  for (const key of ["session","baseline"]) {
+    const report = result[key];
+    if (!report) continue;
+    console.log(key + ": " + report.calls + " calls, " + report.loops + " loops, " +
+      report.repeats + " repeats, ~" + report.tokens + " argument tokens, " +
+      (report.seconds === null ? "time unavailable" : "~" + report.seconds + "s") +
+      ", " + report.malformed + " malformed lines");
+  }
+  if (result.baseline) console.log("Repeat delta: " + result.repeatDelta);
+}
+
+main(process.argv.slice(2)).catch(error => {
+  console.error(error.code || error.message);
+  process.exitCode = 1;
+});

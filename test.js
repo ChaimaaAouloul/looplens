@@ -90,3 +90,25 @@ test("estimates count repeated argument text and only complete monotonic interva
   assert.deepEqual(summarize(calls,loops),{calls:2,loops:1,repeats:1,tokens:3,seconds:4});
   assert.equal(summarize(calls.reverse(),loops).seconds,null);
 });
+
+test("CLI handles stdin, comparison, malformed input and private argument text", () => {
+  const {spawnSync} = require("node:child_process");
+  const run = (input,...args) => spawnSync(process.execPath,["cli.js",...args],{input,encoding:"utf8"});
+  const input = lines(claude(null,{path:"secret.txt"}),claude(null,{path:"secret.txt"}));
+  const json = run(input,"--json","-");
+  assert.equal(json.status,0);
+  assert.equal(JSON.parse(json.stdout).session.repeats,1);
+  assert.equal(json.stdout.includes("secret"),false);
+  assert.equal(run("{","-").status,1);
+  assert.equal(run(input,"-","-").status,1);
+  const fs = require("node:fs");
+  const dir = fs.mkdtempSync("fixture-");
+  try {
+    const path = dir + "/baseline.jsonl";
+    fs.writeFileSync(path,lines(claude(null,{})));
+    assert.equal(JSON.parse(run(input,"--json","-",path).stdout).repeatDelta,1);
+  } finally {
+    fs.rmSync(dir,{recursive:true});
+  }
+  assert.equal(run(input,"--help").status,0);
+});

@@ -28,3 +28,15 @@ A repeated call can produce a different result. Review the context before interp
 The most useful contribution is a small synthetic example that exposes something LoopLens misses. See [the contributor guide](CONTRIBUTING.md) for starter tasks, expected results and the test command.
 
 MIT licensed.
+
+## Command line
+
+Use Node 22+ directly from the checkout. The CLI streams JSONL from a file or standard input and prints aggregate metrics. An optional second file is the baseline. The repeat delta is current minus baseline.
+
+```sh
+node cli.js session.jsonl
+node cli.js --near --json session.jsonl baseline.jsonl
+node cli.js --json - < session.jsonl
+```
+
+Relaxed mode ignores top-level descriptions, timeout, timeout_ms, yield_time_ms and outer whitespace in command or cmd. It can group intentional variations. Estimated tokens cover repeated serialized arguments at four UTF-16 units per token, rounded up per call. Estimated seconds sum the time from each preceding call to a repeat. Missing or reversed timestamps make that estimate unavailable. Both measures can include useful work.
