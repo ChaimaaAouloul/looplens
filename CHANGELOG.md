@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 — 2026-12-24
+
+Download **looplens.html** and open it locally. Your session stays in the browser.
+
+- Inspect changes to retry metadata between near-matching passes. Expand **Changed arguments** in the selected loop.
+- Cancel an import or return to the demo with **Clear private data**. This drops the loaded sessions, baseline and search from the app.
+- Keep the current search and both files’ malformed-line warnings when changing language or matching mode.
+- Avoid repeatedly scanning large JSONL records split across input chunks.
+
+The browser suite checks Chromium, Firefox and WebKit. It now includes accessibility checks in both themes and a generated log larger than 32 MiB compared against the CLI.
+
 ## 0.1.1 — 2026-12-24
 
 Download **looplens.html** and open it in your browser. Choose **Open JSONL** to analyze your own session or explore the built-in demo.
