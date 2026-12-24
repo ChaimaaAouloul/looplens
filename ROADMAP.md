@@ -18,7 +18,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Ship a tested WebKit-compatible patch release.
 - [x] Verify parser behavior with generated reference cases and mixed input formats.
 - [x] Test keyboard focus and contrast with automated accessibility checks.
-- [ ] Preserve filters and warnings when switching language or matching mode.
+- [x] Preserve filters and warnings when switching language or matching mode.
 - [ ] Show variable arguments for near matches so users can inspect differences.
 - [ ] Give users a way to cancel imports and clear private data.
 - [ ] Check large generated inputs and output parity across CLI and app.

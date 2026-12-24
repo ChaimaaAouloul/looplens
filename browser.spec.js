@@ -180,3 +180,18 @@ test("demo has no automated accessibility violations in either theme", async ({p
     expect(failures,theme).toEqual([]);
   }
 });
+
+test("view changes keep both session warnings and the active query", async ({page}) => {
+  await open(page);
+  const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:"index"}}]});
+  await upload(page,["{",row,row].join("\n"));
+  await expect(page.locator("#total")).toHaveText("2");
+  await upload(page,["{","{",row].join("\n"),"#baseline");
+  await expect(page.locator("#status")).toContainText("baseline lines: 2");
+  await page.locator("#search").fill("index");
+  await page.locator("#near").check();
+  await page.locator("#language").click();
+  await expect(page.locator("#search")).toHaveValue("index");
+  await expect(page.locator("#status")).toContainText("ignorées : 1");
+  await expect(page.locator("#status")).toContainText("ignorées : 2");
+});

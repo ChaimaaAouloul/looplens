@@ -117,17 +117,33 @@ function select(loop) {
   redraw();
 }
 
+let importError = "";
+let reading = false;
+function updateStatus() {
+  const notices = [];
+  if (session.malformed) notices.push(translate("Skipped malformed lines: ") + session.malformed);
+  if (baseline?.malformed) notices.push(translate("Skipped baseline lines: ") + baseline.malformed);
+  if (reading) notices.push(translate("Reading session…"));
+  if (importError) notices.push(translate(importError) + translate(" Previous session still displayed."));
+  byId("status").textContent = notices.join(" · ");
+}
+
 function show(result, demo) {
+  const previous = result === session ? selected : null;
+  if (result !== session) {
+    byId("search").value = "";
+    byId("category").value = "";
+  }
   session = result;
   session.demo = demo;
-  const {calls, malformed} = session;
+  const {calls} = session;
   const loops = byId("near").checked ? findLoops(calls,true) : session.loops;
   const report = summarize(calls,loops);
   session.report = report;
   compare();
   byId("estimate").textContent = translate("Estimated repeat cost · ~") + report.tokens +
     translate(" argument tokens · ") + (report.seconds === null ? translate("time unavailable") : "~" + report.seconds + " s");
-  byId("status").textContent = malformed ? translate("Skipped malformed lines: ") + malformed : "";
+  updateStatus();
   byId("name").textContent = (demo ? translate("Demo · ") : "") + calls[0].source;
   byId("total").textContent = calls.length;
   byId("count").textContent = loops.length;
@@ -139,12 +155,11 @@ function show(result, demo) {
     item.textContent = translate(key) + " " + counts[key];
   });
   session.active = loops;
-  byId("search").value = "";
-  byId("category").value = "";
-  filterLoops();
+  filterLoops(previous);
+
 }
 
-function filterLoops() {
+function filterLoops(previous = null) {
   const query = byId("search").value.trim().toLowerCase();
   const category = byId("category").value;
   session.filtered = session.active.filter(loop => {
@@ -155,7 +170,9 @@ function filterLoops() {
     }
     return false;
   });
-  renderPage(0);
+  const index = previous ? session.filtered.findIndex(loop => loop.start === previous.start) : -1;
+  renderPage(index < 0 ? 0 : Math.floor(index / 100) * 100);
+  if (index >= 0) select(session.filtered[index]);
 }
 
 function renderPage(offset) {
@@ -205,21 +222,27 @@ async function* readFileChunks(file) {
 async function load(file, comparing = false) {
   if (!file) return;
   const current = ++request;
+  importError = "";
+  reading = true;
+  updateStatus();
   try {
-    if (file.size > 256 * 1024 * 1024) throw new Error(translate("Choose a file up to 256 MiB."));
-    byId("status").textContent = translate("Reading session…");
+    if (file.size > 256 * 1024 * 1024) throw new Error("Choose a file up to 256 MiB.");
     const chunks = readFileChunks(file);
     const result = await parseChunks(chunks, () => current === request);
     if (current !== request || !result) return;
     if (comparing) {
       baseline = result;
-      byId("status").textContent = result.malformed ? translate("Skipped baseline lines: ") + result.malformed : "";
       compare();
     } else {
       show(result, false);
     }
   } catch (error) {
-    if (current === request) byId("status").textContent = translate(error.message) + translate(" Previous session still displayed.");
+    if (current === request) importError = error.message;
+  } finally {
+    if (current === request) {
+      reading = false;
+      updateStatus();
+    }
   }
 }
 
@@ -256,20 +279,11 @@ for (const [kind,color] of Object.entries(colors)) {
   byId("legend").append(item);
 }
 byId("language").onclick = () => {
-  const search = byId("search").value;
-  const category = byId("category").value;
-  const offset = session.offset;
-  const previous = selected;
   switchLanguage();
   for (const option of byId("category").options) {
     if (option.value) option.textContent = translate(option.value);
   }
   show(session,session.demo);
-  byId("search").value = search;
-  byId("category").value = category;
-  filterLoops();
-  if (offset) renderPage(offset);
-  if (previous) select(session.visible.find(item => item.start === previous.start));
 };
 byId("theme").onclick = () => {
   const light = document.documentElement.classList.toggle("light");
@@ -296,8 +310,8 @@ byId("list").onkeydown = event => {
 };
 byId("previous").onclick = () => renderPage(session.offset - 100);
 byId("next").onclick = () => renderPage(session.offset + 100);
-byId("search").oninput = filterLoops;
-byId("category").onchange = filterLoops;
+byId("search").oninput = () => filterLoops();
+byId("category").onchange = () => filterLoops();
 byId("near").onchange = () => show(session, session.demo);
 byId("baseline").onchange = event => {
   load(event.target.files[0], true);
@@ -306,7 +320,9 @@ byId("baseline").onchange = event => {
 byId("clear").onclick = () => {
   request++;
   baseline = null;
-  byId("status").textContent = "";
+  reading = false;
+  importError = "";
+  updateStatus();
   compare();
 };
 byId("file").onchange = event => {
@@ -326,6 +342,8 @@ window.ondrop = event => {
 byId("demo").onclick = () => {
   request++;
   baseline = null;
+  reading = false;
+  importError = "";
   show(parseSession(sample()), true);
 };
 show(parseSession(sample()), true);
