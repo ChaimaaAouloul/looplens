@@ -24,3 +24,16 @@ The build creates a portable looplens.html with both scripts embedded. Edit the 
 4. Open a pull request explaining the behavior before and after, how you verified it and any limitations. Use the demo for screenshots.
 
 Keep file processing local. The browser app should continue to open directly from disk with no network or installation.
+
+## Browser checks
+
+For development checks, use Node 22 or newer and install the pinned dev dependencies. The app itself remains dependency-free.
+
+```sh
+npm ci
+npx playwright install chromium --only-shell
+npm run build
+npm run browser
+```
+
+The tests load the app from disk in offline Chromium, import synthetic sessions and decode actual PNG downloads.

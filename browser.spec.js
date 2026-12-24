@@ -1,0 +1,70 @@
+const { test, expect } = require("@playwright/test");
+const { pathToFileURL } = require("node:url");
+const { readFile } = require("node:fs/promises");
+
+async function open(page, file = "index.html") {
+  const network = [];
+  page.on("request", request => {
+    if (!request.url().startsWith("file:")) network.push(request.url());
+  });
+  await page.context().setOffline(true);
+  await page.goto(pathToFileURL(file).href);
+  await expect(page.locator("#total")).toHaveText("80");
+  return network;
+}
+
+async function upload(page, text, selector = "#file") {
+  await page.locator(selector).setInputFiles({
+    name: "synthetic.jsonl", mimeType: "application/json", buffer: Buffer.from(text)
+  });
+}
+
+async function exportImage(page) {
+  const ready = page.waitForEvent("download");
+  await page.locator("#save").click();
+  const download = await ready;
+  expect(download.suggestedFilename()).toBe("looplens.png");
+  return readFile(await download.path());
+}
+
+test("portable build downloads a real PNG offline without embedding arguments", async ({page}) => {
+  const requests = await open(page, "looplens.html");
+  const row = path => JSON.stringify({type:"assistant",message:{content:[
+    {type:"tool_use",name:"Read",input:{file_path:path}}
+  ]}});
+  const load = async path => {
+    await upload(page, [row(path),row(path)].join("\n"));
+    await expect(page.locator("#detail")).toContainText(path);
+    return exportImage(page);
+  };
+  const first = await load("private-α.ts");
+  const second = await load("<img src=example>");
+  expect(first.equals(second)).toBe(true);
+  const pixels = await page.evaluate(async data => {
+    const image = new Image();
+    image.src = "data:image/png;base64," + data;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image,0,0);
+    return [image.width,image.height,...ctx.getImageData(100,430,1,1).data];
+  },first.toString("base64"));
+  expect(pixels).toEqual([1200,630,146,186,250,255]);
+  expect(requests).toEqual([]);
+});
+
+test("bad imports preserve the demo and Codex recovery works", async ({page}) => {
+  await open(page);
+  await upload(page,"{");
+  await expect(page.locator("#status")).toContainText("No supported");
+  await expect(page.locator("#total")).toHaveText("80");
+  const call = JSON.stringify({type:"response_item",payload:{
+    type:"function_call",name:"exec_command",arguments:'{"cmd":"ls"}'
+  }});
+  await upload(page,["{",call,call].join("\n"));
+  await expect(page.locator("#name")).toHaveText("Codex");
+  await expect(page.locator("#status")).toContainText("1");
+  await expect(page.locator("#repeats")).toHaveText("1");
+});
