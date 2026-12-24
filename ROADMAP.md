@@ -22,4 +22,12 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show variable arguments for near matches so users can inspect differences.
 - [x] Give users a way to cancel imports and clear private data.
 - [x] Check large generated inputs and output parity across CLI and app.
-- [ ] Reconcile final test, commit and star counts.
+- [x] Reconcile test, commit and star counts for the 0.2.0 milestone.
+
+## Follow-up checks
+
+- [ ] Verify the release download and CLI continue to agree on generated data after future changes.
+- [ ] Review new reproducible reports in this repository. Keep starter tasks available for contributors.
+- [ ] Watch main for CI regressions, rerun the full local suite hourly and update the progress log every four hours.
+- [ ] Retry description and topic updates if GitHub grants repository Administration write access.
+- [ ] Record closing counts and outstanding issues at the end of the work window.

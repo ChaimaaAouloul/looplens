@@ -15,3 +15,13 @@ Suggested topics: claude-code, codex, ai-agents, developer-tools, offline-first,
 ### Release verification
 
 The downloaded v0.1.0 attachment matched the local build byte for byte. Offline Chromium and the CLI both reported 200,000 calls, one loop and 199,999 repeats from a generated 232,531,000-byte log. The Docker-free Chromium run on the development machine took about 1.5 seconds to import. The generated file was deleted.
+
+## 2026-12-24 21:00 — 0.2.0 checkpoint
+
+At 89837e8, main had 38 new commits, 39 total and 0 stars. Published v0.1.0, v0.1.1 and v0.2.0. The latest release includes near-match inspection, baseline comparison, filters, offline CLI, English and French, both themes and import cancellation. Five launch drafts are available under launch/.
+
+- Local checks passed for lint, 16 Node tests and 14 browser tests per engine in Chromium, Firefox and WebKit. This includes PNG downloads, large-file parity and accessibility scans. Main CI passed.
+- Verified the published HTML against the build and repeated the 232,531,000-byte synthetic test. Both clients found 199,999 repeats among 200,000 calls.
+- An older CI job stalled during browser installation. Setup now times out and retries once. Metadata remains blocked by repository permissions.
+- Known limitations include estimated token and time costs, a 12-call pattern limit and memory proportional to retained calls and the longest input line. Real private logs were excluded.
+- Next checks cover CI stability and new feedback from contributors. No launch draft has been posted.
