@@ -20,6 +20,6 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Test keyboard focus and contrast with automated accessibility checks.
 - [x] Preserve filters and warnings when switching language or matching mode.
 - [x] Show variable arguments for near matches so users can inspect differences.
-- [ ] Give users a way to cancel imports and clear private data.
+- [x] Give users a way to cancel imports and clear private data.
 - [ ] Check large generated inputs and output parity across CLI and app.
 - [ ] Reconcile final test, commit and star counts.

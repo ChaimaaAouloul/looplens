@@ -197,3 +197,34 @@ test("view changes keep both session warnings and the active query", async ({pag
   await expect(page.locator("#status")).toContainText("ignorées : 1");
   await expect(page.locator("#status")).toContainText("ignorées : 2");
 });
+
+test("clear private data drops imported calls, search and baseline", async ({page}) => {
+  await open(page);
+  const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:"personal.txt"}}]});
+  await upload(page,row + "\n" + row);
+  await expect(page.locator("#detail")).toContainText("personal.txt");
+  await page.locator("#search").fill("personal");
+  await upload(page,row,"#baseline");
+  await expect(page.locator("#comparison")).toContainText("Baseline");
+  await page.locator("#reset").click();
+  await expect(page.locator("#search")).toHaveValue("");
+  await expect(page.locator("#comparison")).toBeEmpty();
+  await expect(page.locator("body")).not.toContainText("personal.txt");
+  await expect(page.locator("#total")).toHaveText("80");
+});
+
+test("cancel an in-flight import without replacing the visible session", async ({page}) => {
+  await open(page);
+  await page.evaluate(() => {
+    const input = document.querySelector("#file");
+    const transfer = new DataTransfer();
+    transfer.items.add(new File(["{}"],"example.jsonl"));
+    input.files = transfer.files;
+    input.dispatchEvent(new Event("change"));
+    document.querySelector("#cancel").click();
+  });
+  await expect(page.locator("#cancel")).toBeHidden();
+  await expect(page.locator("#file")).toBeFocused();
+  await expect(page.locator("#total")).toHaveText("80");
+  await expect(page.locator("#status")).toBeEmpty();
+});

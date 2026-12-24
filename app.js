@@ -146,6 +146,8 @@ function select(loop) {
 let importError = "";
 let reading = false;
 function updateStatus() {
+  byId("cancel").hidden = !reading;
+  byId("reset").hidden = session.demo && !baseline;
   const notices = [];
   if (session.malformed) notices.push(translate("Skipped malformed lines: ") + session.malformed);
   if (baseline?.malformed) notices.push(translate("Skipped baseline lines: ") + baseline.malformed);
@@ -365,6 +367,19 @@ window.ondrop = event => {
   document.body.classList.remove("drag");
   load(event.dataTransfer.files[0]);
 };
+byId("cancel").onclick = () => {
+  request++;
+  reading = false;
+  importError = "";
+  updateStatus();
+  byId("file").focus();
+};
+
+byId("reset").onclick = () => {
+  byId("demo").click();
+  byId("demo").focus();
+};
+
 byId("demo").onclick = () => {
   request++;
   baseline = null;

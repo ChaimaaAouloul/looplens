@@ -72,6 +72,7 @@ input[type=checkbox]{accent-color:var(--lime)}
   .stats strong{font-size:20px}
   h1{margin-top:22px}
 }
+#cancel,#reset{margin-bottom:14px}
 </style>
 <main>
 <header><div class="brand"><span class="mark"></span>LoopLens</div><small>Offline session profiler</small>
@@ -81,7 +82,11 @@ input[type=checkbox]{accent-color:var(--lime)}
 <label class="open">Open JSONL ↑<input id="file" type="file" accept=".jsonl,.ndjson"></label></header>
 <h1>Did your agent get stuck?</h1>
 <p>Drop a Claude Code or Codex session here to find repeated tool calls. Everything runs in your browser.</p>
-<div id="status" class="mono" role="status"></div>
+<div class="row">
+  <div id="status" class="mono" role="status"></div>
+  <button id="cancel" hidden>Cancel import</button>
+  <button id="reset" class="push" hidden>Clear private data</button>
+</div>
 <section>
 <div class="row"><h2>Session overview</h2><small id="name"></small><button class="push" id="save">Save summary PNG ↓</button></div>
 <div class="stats">
