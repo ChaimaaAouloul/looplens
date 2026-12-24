@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const { pathToFileURL } = require("node:url");
-const { readFile } = require("node:fs/promises");
+const { readFile, copyFile } = require("node:fs/promises");
 
 async function open(page, file = "index.html") {
   const network = [];
@@ -32,8 +32,12 @@ async function exportImage(page) {
   return readFile(await download.path());
 }
 
-test("portable build downloads a real PNG offline without embedding arguments", async ({page}) => {
-  const requests = await open(page, "looplens.html");
+test("portable build downloads a real PNG offline without embedding arguments", async ({page}, testInfo) => {
+  // A downloaded release has no neighboring source scripts to fall back on.
+  const portable = testInfo.outputPath("LoopLens standalone.html");
+  await copyFile("looplens.html",portable);
+  const requests = await open(page, portable);
+  await expect(page.locator("script[src], link[rel=stylesheet]")).toHaveCount(0);
   const row = path => JSON.stringify({type:"assistant",message:{content:[
     {type:"tool_use",name:"Read",input:{file_path:path}}
   ]}});
@@ -243,7 +247,9 @@ test("large on-disk logs give the same counts in the browser and CLI", async ({p
     for (let i = 0; i < 34; i++) await appendFile(path,call + "\n" + output + "\n");
     const cli = JSON.parse(execFileSync(process.execPath,["cli.js","--json",path],{encoding:"utf8"}));
     expect(cli.session.repeats).toBe(33);
-    await open(page);
+    const portable = testInfo.outputPath("release.html");
+    await copyFile("looplens.html",portable);
+    await open(page,portable);
     await page.locator("#file").setInputFiles(path);
     await expect(page.locator("#total")).toHaveText(String(cli.session.calls),{timeout:15000});
     await expect(page.locator("#count")).toHaveText(String(cli.session.loops));
