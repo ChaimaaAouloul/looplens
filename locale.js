@@ -6,7 +6,7 @@ const french = {
   "Light theme":"Thème clair",
   "Load demo":"Charger la démo",
   "Open JSONL ↑":"Ouvrir un JSONL ↑",
-  "Did your agent get stuck?":"Votre agent tourne en rond ?",
+  "Did your agent get stuck?":"Votre agent tourne en rond ?",
   "Drop a Claude Code or Codex session here to find repeated tool calls. Everything runs in your browser.":"Déposez une session Claude Code ou Codex pour repérer les appels répétés. Tout se passe dans votre navigateur.",
   "Session overview":"Vue d’ensemble",
   "Save summary PNG ↓":"Enregistrer le PNG ↓",
