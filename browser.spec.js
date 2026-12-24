@@ -162,3 +162,21 @@ test("loop toolbar has one tab stop and follows vertical arrow keys", async ({pa
     await expect(page.locator('#list [tabindex="0"]')).toHaveCount(1);
   }
 });
+
+test("demo has no automated accessibility violations in either theme", async ({page}) => {
+  const {AxeBuilder} = require("@axe-core/playwright");
+  await open(page);
+  for (const theme of ["dark","light"]) {
+    if (theme === "light") {
+      await page.locator("#theme").click();
+      await page.locator("#language").click();
+      await page.setViewportSize({width:390,height:844});
+    }
+    const result = await new AxeBuilder({page}).analyze();
+    const failures = result.violations.map(rule => ({
+      rule:rule.id,
+      targets:rule.nodes.map(node => node.target)
+    }));
+    expect(failures,theme).toEqual([]);
+  }
+});
