@@ -36,3 +36,10 @@ npm run browser
 ```
 
 The tests load the app from disk in offline Chromium, import synthetic sessions and decode actual PNG downloads.
+
+GitHub Actions also runs the same browser suite in Firefox and WebKit. To reproduce these checks locally with Playwright system dependencies installed:
+
+```sh
+npx playwright install firefox webkit
+npx playwright test browser.spec.js --browser=firefox --browser=webkit
+```
