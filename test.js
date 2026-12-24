@@ -34,3 +34,30 @@ test("same tool with changed arguments is distinct", () => {
   assert.deepEqual(parseSession(lines(claude("a", {offset:1}), claude("b", {offset:2}))).loops, []);
   assert.equal(findLoops(Array(100000).fill({key:1}))[0].count, 100000);
 });
+
+test("Codex metadata and event_msg prompts separate sessions and turns", () => {
+  const meta = id => ({type:"session_meta", payload:{id}});
+  const run = id => codex({type:"function_call", call_id:id, name:"exec_command", arguments:'{"cmd":"pwd"}'});
+  const rows = lines(meta("a"), run("one"), {type:"event_msg", payload:{type:"user_message"}},
+    run("two"), meta("b"), run("one"), run("two"));
+  const result = parseSession("\uFEFF" + rows.replaceAll("\n", "\r\n"));
+  assert.equal(result.calls.length, 4);
+  assert.deepEqual(result.loops, [{start:2, width:1, count:2, length:2}]);
+});
+
+test("Claude sessions can reuse ids, with multiple calls per assistant message", () => {
+  const row = claude("a", {file_path:"é.ts"});
+  row.message.content.unshift({type:"text", text:"Synthetic example"});
+  row.message.content.push(...claude("b", {file_path:"é.ts"}).message.content);
+  const result = parseSession(lines({...row,sessionId:"1"}, {...row,sessionId:"2"}));
+  assert.deepEqual(result.loops.map(item => item.start), [0,2]);
+});
+
+test("extreme nesting and non-event JSON are skipped without joining adjacent calls", () => {
+  const nested = JSON.stringify(claude("deep", "placeholder"))
+    .replace('"placeholder"', "[".repeat(20000) + "]".repeat(20000));
+  const row = JSON.stringify(claude(null, {}));
+  const result = parseSession([row,nested,"null","[]","42",row].join("\n"));
+  assert.equal(result.malformed, 4);
+  assert.deepEqual(result.loops, []);
+});
