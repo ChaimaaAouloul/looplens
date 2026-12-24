@@ -4,21 +4,13 @@
 
 **Find the moment your AI coding agent started repeating itself.** Drop a session log into LoopLens to see which commands ran again, how often and what changed between sessions. Runs offline in your browser with no installation, telemetry or API keys.
 
-[Download LoopLens for offline use](https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html) · [Release notes](https://github.com/ChaimaaAouloul/looplens/releases/latest) · [Good first issues](https://github.com/ChaimaaAouloul/looplens/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
+[Download LoopLens for offline use](https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html) · [Preview the website](#preview-or-host-the-website) · [Release notes](https://github.com/ChaimaaAouloul/looplens/releases/latest) · [Good first issues](https://github.com/ChaimaaAouloul/looplens/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
 
 ![Selecting a loop, searching for router and switching to French and light mode](docs/demo.gif)
 
-## Quick start
+## Explore the built-in demo
 
 Open the downloaded **looplens.html** in a modern browser. Everything you need for the demo is in that one file.
-
-For the CLI or development, [download the source ZIP](https://github.com/ChaimaaAouloul/looplens/archive/refs/heads/main.zip), extract it and open **index.html**. Or use a local checkout.
-
-```sh
-git clone https://github.com/ChaimaaAouloul/looplens.git
-cd looplens
-node cli.js --help
-```
 
 The demo starts in English. Select **Calls 19–33** to inspect a three-step sequence that ran five times. Search for `router` to find a different loop. Choose **Français** or **Light theme** to change the view.
 
@@ -30,7 +22,7 @@ The demo starts in English. Select **Calls 19–33** to inspect a three-step seq
 
 </details>
 
-## Use your own session
+## Analyze a local session
 
 1. Find one JSONL file in `~/.claude/projects/` or `~/.codex/sessions/`.
 2. Drop it onto LoopLens. The limit is 256 MiB per file.
@@ -48,15 +40,9 @@ The detector looks for adjacent blocks of 1–12 calls. Starting at the leftmost
 
 A repeated call can produce a different result. Review the context before interpreting repeats as wasted work. For very long sessions the timeline samples one call per pixel. Category totals still include every call.
 
-## Build with us
+## Run LoopLens from the command line
 
-The most useful contribution is a small synthetic example that exposes something LoopLens misses. See [the contributor guide](CONTRIBUTING.md) for starter tasks, expected results and the test command.
-
-MIT licensed.
-
-## Command line
-
-Use Node 22+ directly from the checkout. The CLI streams JSONL from a file or standard input and prints aggregate metrics. An optional second file is the baseline. The repeat delta is current minus baseline.
+[Download the source ZIP](https://github.com/ChaimaaAouloul/looplens/archive/refs/heads/main.zip) or clone the repository. Run the CLI with Node 22+ from the project directory. It streams JSONL from a file or standard input and prints aggregate metrics. An optional second file is the baseline. The repeat delta is current minus baseline.
 
 ```sh
 node cli.js session.jsonl
@@ -83,3 +69,9 @@ Open **site-dist/index.html** locally to preview the English site, or upload the
 The generated directory contains the English and French pages, screenshots and the standalone interactive demo. The browser performs the file analysis locally.
 
 For a public deployment, set `LOOPLENS_SITE_URL` to the full site address, including its project path if any. The build adds canonical and social URLs for that address. It also uses the hosted preview images and absolute language alternates.
+
+## Contribute
+
+A small synthetic example can help reproduce something LoopLens misses. See the [contributor guide](CONTRIBUTING.md) for starter tasks and test commands, or [report an issue](https://github.com/ChaimaaAouloul/looplens/issues/new/choose).
+
+LoopLens is [MIT licensed](LICENSE).

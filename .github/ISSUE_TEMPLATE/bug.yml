@@ -1,5 +1,6 @@
 name: Report a bug
 description: Report a parsing, CLI, display or accessibility problem.
+title: "Unexpected behavior in "
 labels: ["bug"]
 body:
   - type: markdown
@@ -8,7 +9,8 @@ body:
   - type: input
     id: environment
     attributes:
-      label: LoopLens version, browser or Node version and OS
+      label: "LoopLens version and environment"
+      description: Include the release or commit, your operating system, and the browser or Node version.
     validations:
       required: true
   - type: textarea

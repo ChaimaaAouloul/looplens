@@ -36,7 +36,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Add search and social metadata and verify the preview asset.
 - [x] Build a portable static hosting directory and document free hosting setup.
 - [x] Test website navigation, localization, responsive layout and offline demo in CI.
-- [ ] Align homepage, README, release and issue titles with the first-run workflow.
+- [x] Align homepage, README, release and issue titles with the first-run workflow.
 - [ ] Provide sample Claude Code and Codex files for first-time users.
 - [ ] Detect a documented additional agent export format.
 - [ ] Normalize Windows and POSIX display target labels without changing identity.

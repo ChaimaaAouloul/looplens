@@ -1,11 +1,13 @@
 name: Request an agent format
 description: Describe an additional local session format.
+title: "Support logs from "
 labels: ["enhancement"]
 body:
   - type: input
     id: agent
     attributes:
-      label: Agent and version
+      label: Agent, version and export command
+      description: Include how you generated the file and the export type selected.
     validations:
       required: true
   - type: input

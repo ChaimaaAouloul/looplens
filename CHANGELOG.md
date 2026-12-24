@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Website and demo
+
+- Explore the bilingual website, interactive sample, desktop and mobile screenshots, FAQ and first-run guide.
+- Build the complete static website with `npm run build:site`. The generated directory includes the offline analyzer.
+- Use the French site’s demo links to start the analyzer in French.
+
+### Verification
+
+- Chromium, Firefox and WebKit check localized navigation, accessible markup and importing a file in the embedded demo without network requests.
+
 ## 0.2.0 — 2026-12-24
 
 Download **looplens.html** and open it locally. Your session stays in the browser.
