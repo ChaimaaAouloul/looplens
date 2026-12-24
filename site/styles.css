@@ -72,3 +72,11 @@ figcaption { justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; bor
 .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .faq p { max-width: 65ch; margin: 0 0 16px; color: var(--muted); }
 .faq code { overflow-wrap: anywhere; }
+.screenshots { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; }
+.screenshots a { display: block; }
+.screenshots a:focus-visible { outline-offset: -4px; }
+.screenshots img { height: clamp(230px, 42vw, 520px); object-fit: cover; object-position: top; }
+@media (max-width: 600px) {
+  .screenshots { grid-template-columns: minmax(0, 1fr); }
+  .screenshots img { height: 300px; }
+}
