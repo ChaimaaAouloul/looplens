@@ -228,3 +228,27 @@ test("cancel an in-flight import without replacing the visible session", async (
   await expect(page.locator("#total")).toHaveText("80");
   await expect(page.locator("#status")).toBeEmpty();
 });
+
+test("large on-disk logs give the same counts in the browser and CLI", async ({page}, testInfo) => {
+  const {appendFile,rm} = require("node:fs/promises");
+  const {execFileSync} = require("node:child_process");
+  const path = testInfo.outputPath("synthetic.jsonl");
+  const call = JSON.stringify({type:"response_item",payload:{
+    type:"function_call",name:"exec_command",arguments:JSON.stringify({cmd:"npm test"})
+  }});
+  const output = JSON.stringify({type:"response_item",payload:{
+    type:"function_call_output",output:"x".repeat(1024*1024)
+  }});
+  try {
+    for (let i = 0; i < 34; i++) await appendFile(path,call + "\n" + output + "\n");
+    const cli = JSON.parse(execFileSync(process.execPath,["cli.js","--json",path],{encoding:"utf8"}));
+    expect(cli.session.repeats).toBe(33);
+    await open(page);
+    await page.locator("#file").setInputFiles(path);
+    await expect(page.locator("#total")).toHaveText(String(cli.session.calls),{timeout:15000});
+    await expect(page.locator("#count")).toHaveText(String(cli.session.loops));
+    await expect(page.locator("#repeats")).toHaveText(String(cli.session.repeats));
+  } finally {
+    await rm(path,{force:true});
+  }
+});

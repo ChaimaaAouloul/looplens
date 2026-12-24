@@ -21,5 +21,5 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Preserve filters and warnings when switching language or matching mode.
 - [x] Show variable arguments for near matches so users can inspect differences.
 - [x] Give users a way to cancel imports and clear private data.
-- [ ] Check large generated inputs and output parity across CLI and app.
+- [x] Check large generated inputs and output parity across CLI and app.
 - [ ] Reconcile final test, commit and star counts.
