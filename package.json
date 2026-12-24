@@ -4,7 +4,9 @@
   "scripts": {
     "test": "node --test test.js",
     "build": "node build.mjs",
-    "browser": "playwright test browser.spec.js"
+    "browser": "playwright test browser.spec.js",
+    "lint": "eslint .",
+    "check": "npm run lint && npm test && npm run build && npm run browser"
   },
   "devDependencies": {
     "@eslint/js": "9.39.2",
