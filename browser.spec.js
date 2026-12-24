@@ -112,3 +112,13 @@ test("baseline comparison keeps current session and clears on request", async ({
   await page.locator("#clear").click();
   await expect(page.locator("#comparison")).toBeEmpty();
 });
+
+test("keyboard theme toggle keeps the selected loop on narrow screens", async ({page}) => {
+  await page.setViewportSize({width:320,height:700});
+  await open(page);
+  await page.locator("#list button").nth(1).click();
+  await page.locator("#theme").press("Space");
+  await expect(page.locator("html")).toHaveClass("light");
+  await expect(page.locator("#list button").nth(1)).toHaveAttribute("aria-pressed","true");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});

@@ -2,6 +2,8 @@
 const byId = id => document.getElementById(id);
 const canvas = document.querySelector("canvas");
 const colors = { Read:"#92bafa", Search:"#c2a3ff", Edit:"#ff996a", Run:"#67dfc3", Other:"#afb4bb" };
+const lightColors = { Read:"#245dae", Search:"#7841bd", Edit:"#ab4315", Run:"#007866", Other:"#465248" };
+let palette = colors;
 const lime = "#c1fa72";
 let session;
 let selected;
@@ -61,20 +63,20 @@ function sample() {
   return events.join("\n");
 }
 
-function plot(ctx, width, height, highlight) {
+function plot(ctx, width, height, highlight, shades = colors) {
   const calls = session.calls;
   const step = width / calls.length;
   if (highlight) {
-    ctx.fillStyle = "#c1fa7214";
+    ctx.fillStyle = shades === colors ? "#c1fa7214" : "#32630a1a";
     ctx.fillRect(selected.start * step, 0, selected.length * step, height);
-    ctx.fillStyle = lime;
+    ctx.fillStyle = shades === colors ? lime : "#32630a";
     ctx.fillRect(selected.start * step, height - 4, Math.max(2, selected.length * step), 3);
   }
   const groups = Object.keys(colors);
   calls.forEach((call, i) => {
     const kind = group(call.name);
     const size = (height - 18) * [0.46,0.65,0.98,0.8,0.35][groups.indexOf(kind)];
-    ctx.fillStyle = colors[kind];
+    ctx.fillStyle = shades[kind];
     ctx.fillRect(i * step, (height - size) / 2, Math.max(1,step * 0.76), size);
   });
 }
@@ -83,7 +85,7 @@ function redraw() {
   const scale = window.devicePixelRatio || 1;
   canvas.width = canvas.clientWidth * scale;
   canvas.height = canvas.clientHeight * scale;
-  plot(canvas.getContext("2d"), canvas.width, canvas.height, selected);
+  plot(canvas.getContext("2d"), canvas.width, canvas.height, selected, palette);
 }
 
 function select(loop) {
@@ -99,7 +101,7 @@ function select(loop) {
       const row = document.createElement("div");
       const name = document.createElement("b");
       name.textContent = call.name;
-      name.style.color = colors[group(call.name)];
+      name.style.color = palette[group(call.name)];
       const target = document.createElement("span");
       target.textContent = call.label.length > 500 ? call.label.slice(0,500) + "…" : call.label;
       row.append(name,target);
@@ -221,6 +223,14 @@ for (const [kind,color] of Object.entries(colors)) {
   item.textContent = kind;
   byId("legend").append(item);
 }
+byId("theme").onclick = () => {
+  const light = document.documentElement.classList.toggle("light");
+  byId("theme").setAttribute("aria-pressed", String(light));
+  palette = light ? lightColors : colors;
+  Array.from(byId("legend").children).forEach((item,i) =>
+    item.style.setProperty("--color", Object.values(palette)[i]));
+  select(selected);
+};
 byId("previous").onclick = () => renderPage(session.offset - 100);
 byId("next").onclick = () => renderPage(session.offset + 100);
 byId("search").oninput = filterLoops;

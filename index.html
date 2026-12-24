@@ -51,10 +51,32 @@ body.drag main{outline:2px dashed var(--lime)}
 #pages{margin-top:10px}
 .compare{margin-bottom:20px}
 .compare .open{background:transparent;border-color:var(--line);color:inherit}
+.light{color-scheme:light;--bg:#f1f4ef;--card:white;--line:#c8d0c6;--muted:#465248;--lime:#32630a;--orange:#a13d0c}
+.light body{color:#172115}
+.light header .open{color:white}
+.light #list button[aria-pressed=true]{background:#eef9e3}
+summary{color:inherit}
+:focus-visible,.open:focus-within{outline:3px solid var(--lime);outline-offset:3px}
+#list button:focus-visible{outline-offset:-4px}
+button:disabled{opacity:.55;cursor:default}
+button,.open,select,#search{min-height:44px}
+input[type=checkbox]{accent-color:var(--lime)}
+.stats div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:560px){
+  header{gap:8px;padding:14px 0}
+  header .brand{flex:1}
+  header button,header .open{padding:10px}
+  #demo,header .open{flex:1 0 40%;text-align:center}
+  .controls{flex-direction:column}
+  #detail div{grid-template-columns:1fr;gap:3px}
+  .stats strong{font-size:20px}
+  h1{margin-top:22px}
+}
 </style>
 <main>
 <header><div class="brand"><span class="mark"></span>LoopLens</div><small>Offline session profiler</small>
-<button class="push" id="demo">Load demo</button>
+<button class="push" id="theme" aria-pressed="false">Light theme</button>
+<button id="demo">Load demo</button>
 <label class="open">Open JSONL ↑<input id="file" type="file" accept=".jsonl,.ndjson"></label></header>
 <h1>Did your agent get stuck?</h1>
 <p>Drop a Claude Code or Codex session here to find repeated tool calls. Everything runs in your browser.</p>
