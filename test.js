@@ -142,3 +142,41 @@ test("rolling signatures keep all 12 positions including duplicate keys across w
   assert.deepEqual(loops,[{start:0,width:12,count:3,length:36}]);
   assert.deepEqual(findLoops(calls,true),loops);
 });
+
+test("generated streams agree with a full-history block comparison", () => {
+  // Reference uses complete block slices, independent of the rolling key window.
+  function reference(values) {
+    const loops = [];
+    let start = 0;
+    while (start < values.length) {
+      let best;
+      for (let width = 1; width <= 12; width++) {
+        const pattern = values.slice(start,start+width);
+        if (pattern.length !== width) break;
+        let count = 1;
+        while (pattern.every((value,i) => values[start + count*width + i] === value)) count++;
+        const length = width * count;
+        if (count > 1 && length > (best?.length ?? 0)) best = {start,width,count,length};
+      }
+      if (best) loops.push(best);
+      start += best?.length ?? 1;
+    }
+    return loops;
+  }
+
+  let state = 123;
+  function random(n) {
+    state = (Math.imul(state,1664525) + 1013904223) >>> 0;
+    return Math.floor(state / 4294967296 * n);
+  }
+  for (let trial = 0; trial < 100; trial++) {
+    const values = [];
+    for (let group = 0; group < 12; group++) {
+      const block = Array.from({length:1 + random(14)}, () => random(6));
+      const copies = 1 + random(4);
+      for (let j = 0; j < copies; j++) values.push(...block);
+    }
+    const result = parseSession(lines(...values.map(path => claude(null,{path}))));
+    assert.deepEqual(result.loops,reference(values),"trial " + trial);
+  }
+});

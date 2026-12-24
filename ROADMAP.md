@@ -15,7 +15,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Bound parser memory for huge tool arguments and handle line-level rollback.
 - [x] Improve responsiveness and input cancellation for high call counts.
 - [x] Cross-browser compatibility and keyboard navigation checks.
-- [ ] Ship a tested WebKit-compatible patch release.
-- [ ] Verify parser behavior with generated reference cases and mixed input formats.
+- [x] Ship a tested WebKit-compatible patch release.
+- [x] Verify parser behavior with generated reference cases and mixed input formats.
 - [ ] Test keyboard focus and contrast with automated accessibility checks.
 - [ ] Reconcile final test, commit and star counts.
