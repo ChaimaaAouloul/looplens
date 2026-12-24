@@ -68,3 +68,18 @@ test("bad imports preserve the demo and Codex recovery works", async ({page}) =>
   await expect(page.locator("#status")).toContainText("1");
   await expect(page.locator("#repeats")).toHaveText("1");
 });
+
+test("relaxed mode updates estimates and returns to exact matching",async ({page}) => {
+  await open(page);
+  const rows = [1,2].map(timeout => JSON.stringify({
+    role:"assistant",timestamp:"2026-01-01T00:00:0" + timeout + "Z",
+    content:[{type:"tool_use",name:"Bash",input:{command:"ls",timeout}}]
+  }));
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#count")).toHaveText("0");
+  await page.locator("#near").check();
+  await expect(page.locator("#estimate")).toContainText("~1 s");
+  await expect(page.locator("#count")).toHaveText("1");
+  await page.locator("#near").uncheck();
+  await expect(page.locator("#count")).toHaveText("0");
+});

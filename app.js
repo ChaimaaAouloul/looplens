@@ -74,7 +74,7 @@ function redraw() {
 function select(loop) {
   selected = loop;
   Array.from(byId("list").children).forEach((button,i) =>
-    button.setAttribute("aria-pressed", String(session.loops[i] === loop)));
+    button.setAttribute("aria-pressed", String(session.visible[i] === loop)));
   byId("detail").replaceChildren();
   byId("range").textContent = loop ? "Selected · calls " + (loop.start + 1) + "–" + (loop.start + loop.length) : "All calls";
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? " step × " : " steps × ") + loop.count + " passes · " +
@@ -96,15 +96,21 @@ function select(loop) {
 
 function show(result, demo) {
   session = result;
-  const {calls, loops, malformed} = session;
+  session.demo = demo;
+  const {calls, malformed} = session;
+  const loops = byId("near").checked ? findLoops(calls,true) : session.loops;
+  const report = summarize(calls,loops);
+  byId("estimate").textContent = "Estimated repeat cost · ~" + report.tokens +
+    " argument tokens · " + (report.seconds === null ? "time unavailable" : "~" + report.seconds + " s");
   byId("status").textContent = malformed ? "Skipped malformed lines: " + malformed : "";
   byId("name").textContent = (demo ? "Demo · " : "") + calls[0].source;
   byId("total").textContent = calls.length;
   byId("count").textContent = loops.length;
-  byId("repeats").textContent = loops.reduce((sum,l) => sum + l.length - l.width, 0);
+  byId("repeats").textContent = report.repeats;
   byId("list").replaceChildren();
   if (!loops.length) byId("list").textContent = "None";
-  for (const loop of loops.slice(0, 100)) {
+  session.visible = loops.slice(0, 100);
+  for (const loop of session.visible) {
     const button = document.createElement("button");
     button.textContent = "Calls " + (loop.start + 1) + "–" + (loop.start + loop.length);
     const count = document.createElement("span");
@@ -162,6 +168,7 @@ for (const [kind,color] of Object.entries(colors)) {
   item.textContent = kind;
   byId("legend").append(item);
 }
+byId("near").onchange = () => show(session, session.demo);
 byId("file").onchange = event => {
   load(event.target.files[0]);
   event.target.value = "";

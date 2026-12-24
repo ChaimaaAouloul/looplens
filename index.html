@@ -18,7 +18,7 @@ button,.open{border:1px solid #46494d;background:transparent;border-radius:9px;p
 .open{background:var(--lime);color:#161911;border-color:transparent}
 button:hover,.open:hover{border-color:var(--lime);background:#30352c;color:white}
 .open:focus-within{outline:2px solid white}
-input{position:absolute;width:1px;height:1px;opacity:0}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 h1{font-size:clamp(31px,5vw,54px);letter-spacing:-.052em;margin:36px 0 4px;line-height:1.15}
 p,small,.legend{color:var(--muted)}
 p{margin:5px 0 20px}
@@ -59,6 +59,7 @@ body.drag main{outline:2px dashed var(--lime)}
 <div><small>Loops</small><strong id="count"></strong></div>
 <div><small>Repeated calls</small><strong id="repeats"></strong></div>
 </div>
+<p class="row"><small id="estimate"></small><label class="push"><input type="checkbox" id="near"> Include near matches</label></p>
 <div class="row"><h2>Call timeline</h2><small class="push" id="range"></small></div>
 <canvas aria-label="Tool calls in order with the selected loop highlighted"></canvas>
 <div id="legend" class="legend"></div>
@@ -69,7 +70,7 @@ body.drag main{outline:2px dashed var(--lime)}
 </div>
 <details><summary>Where do I find my session?</summary>
 <p>Look under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. Select one .jsonl file up to 256 MiB. The details pane can show private commands. The PNG contains only aggregate counts and a color timeline.</p>
-<p>LoopLens looks for consecutive blocks of 1–12 identical tool calls within a user turn. Repeated calls exclude the first copy. Polling and rerunning tests can be intentional.</p></details>
+<p>LoopLens looks for consecutive blocks of 1–12 identical tool calls within a user turn. Repeated calls exclude the first copy. Polling and rerunning tests can be intentional.</p><p>Near matches ignore timeout controls, descriptions and surrounding command whitespace. Estimated repeat cost counts four characters per argument token and intervals before repeats, including waits.</p></details>
 </main>
 <script src="analyze.js"></script>
 <script src="app.js"></script>
