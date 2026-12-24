@@ -14,6 +14,7 @@
   <nav aria-label="Main navigation">
     <a class="nav-section" href="#features">Features</a>
     <a class="nav-section" href="#how">How it works</a>
+    <a class="nav-section" href="#faq">FAQ</a>
     <a href="https://github.com/ChaimaaAouloul/looplens">GitHub</a>
     <a class="button secondary" href="../looplens.html">Open the demo <span aria-hidden="true">↗</span></a>
   </nav>
@@ -67,6 +68,37 @@
     <li><h3>Select a highlighted loop</h3><p>Read one pass of the sequence. Check whether a retry or test run was intentional.</p></li>
     <li><h3>Compare or export</h3><p>Load a second log for context, or save an aggregate PNG to share your findings.</p></li>
   </ol>
+</section>
+<section class="section shell" id="faq" aria-labelledby="faq-title">
+  <div class="section-heading">
+    <h2 id="faq-title">Frequently asked questions</h2>
+  </div>
+  <div class="faq">
+    <details>
+      <summary>Where can I find my session log?</summary>
+      <p>Look for a JSONL file under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. LoopLens also accepts OpenAI Chat Completions and Anthropic Messages exports with one message per line.</p>
+    </details>
+    <details>
+      <summary>Can I use it offline?</summary>
+      <p>Yes. Download and open the standalone HTML file in a browser. LoopLens reads session files in memory on your device and needs no account or API key.</p>
+    </details>
+    <details>
+      <summary>What counts as a loop?</summary>
+      <p>LoopLens looks for adjacent repeated sequences of up to 12 calls with the same tools and arguments. A detected user prompt or malformed line breaks the sequence.</p>
+    </details>
+    <details>
+      <summary>What does “Include near matches” change?</summary>
+      <p>It groups calls that differ only in retry metadata such as timeouts and descriptions, or whitespace at the ends of commands. Select a loop to inspect those differences.</p>
+    </details>
+    <details>
+      <summary>Do all repeats represent wasted work?</summary>
+      <p>A repeated call may be an intentional retry or test. Token and time estimates describe repeated arguments and the time leading into repeated calls. Review the call details before drawing conclusions.</p>
+    </details>
+    <details>
+      <summary>Can I host LoopLens on a static site?</summary>
+      <p>Yes. The site and embedded analyzer run as static files. Serve them over HTTP or HTTPS for visitors, or open the analyzer directly from your disk.</p>
+    </details>
+  </div>
 </section>
 </main>
 </body>

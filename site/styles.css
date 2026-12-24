@@ -64,3 +64,11 @@ figcaption { justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; bor
 .demo-bar a { color: var(--accent); font-weight: 700; padding-block: 5px; }
 .demo-frame iframe { display: block; width: 100%; height: 840px; border: 0; }
 @media (max-width: 600px) { .demo-frame iframe { height: min(80vh, 730px); } }
+.faq { max-width: 50rem; }
+.faq details { border-top: 1px solid var(--line); padding: 0 2px; }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { padding: 16px 0; cursor: pointer; font-weight: 700; }
+.faq summary::marker { color: var(--accent); }
+.faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.faq p { max-width: 65ch; margin: 0 0 16px; color: var(--muted); }
+.faq code { overflow-wrap: anywhere; }
