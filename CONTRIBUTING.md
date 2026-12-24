@@ -31,16 +31,16 @@ For development checks, use Node 22 or newer and install the pinned dev dependen
 ```sh
 npm ci
 npx playwright install chromium --only-shell
-npm run build
+npm run build:site
 npm run browser
 ```
 
-The tests load the app from disk in offline Chromium, import synthetic sessions and decode actual PNG downloads.
+The tests load the app from disk in offline Chromium, import synthetic sessions and decode actual PNG downloads. They also serve the built site on a local project subpath to verify navigation, language switching and the embedded demo.
 
 GitHub Actions also runs the same browser suite in Firefox and WebKit. To reproduce these checks locally with Playwright system dependencies installed:
 
 ```sh
 npx playwright install firefox webkit
-npx playwright test browser.spec.js --browser=firefox
-npx playwright test browser.spec.js --browser=webkit
+npx playwright test --browser=firefox
+npx playwright test --browser=webkit
 ```

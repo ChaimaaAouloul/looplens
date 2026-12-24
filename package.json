@@ -5,9 +5,9 @@
     "test": "node --test test.js",
     "build": "node build.mjs",
     "build:site": "node build-site.mjs",
-    "browser": "playwright test browser.spec.js",
+    "browser": "playwright test",
     "lint": "eslint .",
-    "check": "npm run lint && npm test && npm run build && npm run browser"
+    "check": "npm run lint && npm test && npm run build:site && npm run browser"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",

@@ -17,7 +17,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      - run: npm run build
+      - run: npm run build:site
       - name: Install browser dependencies
         run: |
           for attempt in 1 2; do
@@ -28,5 +28,5 @@ jobs:
           done
           exit 1
       - run: npm run browser
-      - run: npx playwright test browser.spec.js --browser=firefox
-      - run: npx playwright test browser.spec.js --browser=webkit
+      - run: npx playwright test --browser=firefox
+      - run: npx playwright test --browser=webkit

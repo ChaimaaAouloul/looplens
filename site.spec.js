@@ -1,0 +1,98 @@
+const {test, expect} = require("@playwright/test");
+const {AxeBuilder} = require("@axe-core/playwright");
+const {readFile} = require("node:fs/promises");
+const {createServer} = require("node:http");
+const {extname} = require("node:path");
+const {once} = require("node:events");
+
+const contentTypes = {".html":"text/html; charset=utf-8", ".css":"text/css", ".png":"image/png"};
+const files = new Set([
+  "index.html", "fr.html", "guide.html", "guide-fr.html", "looplens.html",
+  "styles.css", "images/overview.png", "images/mobile.png",
+  "images/social.png", "images/social-fr.png"
+]);
+let site;
+let server;
+
+test.beforeAll(async () => {
+  server = createServer(async (request, response) => {
+    const path = request.url.replace(/^\/looplens\//, "");
+    const file = path || "index.html";
+    if (!files.has(file)) return response.writeHead(404).end();
+    try {
+      const content = await readFile(`site-dist/${file}`);
+      response.writeHead(200, {"Content-Type": contentTypes[extname(file)]}).end(content);
+    } catch {
+      response.writeHead(500).end();
+    }
+  }).listen(0, "127.0.0.1");
+  await once(server, "listening");
+  site = `http://127.0.0.1:${server.address().port}/looplens/`;
+});
+
+test.afterAll(async () => {
+  const closed = once(server, "close");
+  server.close();
+  await closed;
+});
+
+test("published navigation, screenshots and translated guide work under a subpath", async ({page}) => {
+  await page.setViewportSize({width: 320, height: 740});
+  await page.goto(site);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveTitle(/Find the loops/);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", {name: "Skip to content"})).toBeFocused();
+  const mobileScreenshot = page.locator("#screenshots img").nth(1);
+  await mobileScreenshot.scrollIntoViewIfNeeded();
+  await expect.poll(() => mobileScreenshot.evaluate(img => img.naturalWidth)).toBe(390);
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+
+  await page.getByRole("link", {name: "Français"}).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  const question = page.getByText("Puis-je utiliser LoopLens hors ligne ?", {exact: true});
+  await question.press("Enter");
+  await expect(page.getByText(/sans compte ni clé API/)).toBeVisible();
+  await page.getByRole("link", {name: "Lire le guide de prise en main"}).click();
+  await expect(page.getByRole("heading", {name: "Analyser une session en local"})).toBeVisible();
+  await page.getByRole("link", {name: "English"}).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", {name: "Run LoopLens from the command line"})).toBeVisible();
+});
+
+test("the hosted French demo can import and inspect a log without fetching anything", async ({page}) => {
+  await page.goto(site + "fr.html");
+  await page.getByRole("link", {name: "Essayer la démo"}).click();
+  const demo = page.frameLocator("iframe");
+  await expect(demo.locator("html")).toHaveAttribute("lang", "fr");
+  await demo.getByRole("button", {name: /Appels 19–33/}).click();
+  await expect(demo.locator("#detail")).toContainText("npm test -- session");
+
+  const requests = [];
+  await page.route(/^https?:/, route => {
+    requests.push(route.request().url());
+    return route.abort();
+  });
+  const line = JSON.stringify({
+    role: "assistant", content: [{type: "tool_use", name: "Read", input: {path: "synthetic.ts"}}]
+  });
+  await demo.locator("#file").setInputFiles({
+    name: "synthetic.jsonl", mimeType: "application/json", buffer: Buffer.from(line + "\n" + line)
+  });
+  await expect(demo.locator("#repeats")).toHaveText("1");
+  await expect(demo.locator("#detail")).toContainText("synthetic.ts");
+  expect(requests).toEqual([]);
+});
+
+test("locales expose share metadata and pass automated accessibility checks", async ({page}) => {
+  for (const language of ["en", "fr"]) {
+    await page.goto(site + (language === "en" ? "" : "fr.html"));
+    const image = language === "en" ? "social.png" : "social-fr.png";
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", new RegExp(`/${image.replace(".", "\\.")}$`));
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+    expect((await page.request.get(site + "images/" + image)).ok()).toBe(true);
+    const results = await new AxeBuilder({page}).exclude("iframe").analyze();
+    expect(results.violations.map(rule => ({id: rule.id, targets: rule.nodes.map(node => node.target)})), language)
+      .toEqual([]);
+  }
+});

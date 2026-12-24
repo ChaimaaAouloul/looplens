@@ -35,7 +35,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Translate landing navigation, sections and docs to French.
 - [x] Add search and social metadata and verify the preview asset.
 - [x] Build a portable static hosting directory and document free hosting setup.
-- [ ] Test website navigation, localization, responsive layout and offline demo in CI.
+- [x] Test website navigation, localization, responsive layout and offline demo in CI.
 - [ ] Align homepage, README, release and issue titles with the first-run workflow.
 - [ ] Provide sample Claude Code and Codex files for first-time users.
 - [ ] Detect a documented additional agent export format.
@@ -46,7 +46,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [ ] Add accessible import progress and cancellation feedback.
 - [ ] Improve comparison with repeat rates when file sizes differ.
 - [ ] Speed up filtering high-call-count sessions.
-- [ ] Verify offline demos and documentation under a project URL subpath.
+- [x] Verify offline demos and documentation under a project URL subpath.
 - [ ] Add regression coverage for cancellation at end-of-input and corrupt UTF-8.
 - [ ] Audit deep nesting and long tool fields for bounded display.
 - [ ] Add release asset checks that fail when the portable HTML drifts.
