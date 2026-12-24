@@ -1,0 +1,8 @@
+{"type":"user","sessionId":"synthetic-claude","timestamp":"2026-01-01T00:00:00Z","message":{"role":"user","content":"Inspect the example project’s configuration."}}
+{"type":"assistant","sessionId":"synthetic-claude","timestamp":"2026-01-01T00:00:02Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_read_01","name":"Read","input":{"file_path":"example/settings.ts"}}]}}
+{"type":"user","sessionId":"synthetic-claude","timestamp":"2026-01-01T00:00:03Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_read_01","content":"export const enabled = true;"}]}}
+{"type":"assistant","sessionId":"synthetic-claude","timestamp":"2026-01-01T00:00:04Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_search_02","name":"Grep","input":{"pattern":"enabled","path":"example/"}}]}}
+{"type":"assistant","sessionId":"synthetic-claude","timestamp":"2026-01-01T00:00:06Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_read_03","name":"Read","input":{"file_path":"example/settings.ts"}}]}}
+{"type":"assistant","sessionId":"synthetic-claude","timestamp":"2026-01-01T00:00:08Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_search_04","name":"Grep","input":{"pattern":"enabled","path":"example/"}}]}}
+{"type":"user","sessionId":"synthetic-claude","timestamp":"2026-01-01T00:00:09Z","message":{"role":"user","content":"Read the configuration one more time."}}
+{"type":"assistant","sessionId":"synthetic-claude","timestamp":"2026-01-01T00:00:10Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_read_05","name":"Read","input":{"file_path":"example/settings.ts"}}]}}

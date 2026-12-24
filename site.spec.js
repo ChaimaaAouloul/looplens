@@ -5,11 +5,13 @@ const {createServer} = require("node:http");
 const {extname} = require("node:path");
 const {once} = require("node:events");
 
-const contentTypes = {".html":"text/html; charset=utf-8", ".css":"text/css", ".png":"image/png"};
+const contentTypes = {
+  ".html":"text/html; charset=utf-8", ".css":"text/css", ".png":"image/png", ".jsonl":"application/x-ndjson"
+};
 const files = new Set([
   "index.html", "fr.html", "guide.html", "guide-fr.html", "looplens.html",
   "styles.css", "images/overview.png", "images/mobile.png",
-  "images/social.png", "images/social-fr.png"
+  "images/social.png", "images/social-fr.png", "examples/claude-code.jsonl", "examples/codex.jsonl"
 ]);
 let site;
 let server;
@@ -58,6 +60,9 @@ test("published navigation, screenshots and translated guide work under a subpat
   await page.getByRole("link", {name: "English"}).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", {name: "Run LoopLens from the command line"})).toBeVisible();
+  const pendingDownload = page.waitForEvent("download");
+  await page.getByRole("link", {name: "Claude Code sample"}).click();
+  expect((await pendingDownload).suggestedFilename()).toBe("claude-code.jsonl");
 });
 
 test("the hosted French demo can import and inspect a log without fetching anything", async ({page}) => {

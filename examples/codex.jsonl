@@ -1,0 +1,6 @@
+{"type":"session_meta","timestamp":"2026-01-01T00:00:00Z","payload":{"id":"synthetic-codex"}}
+{"type":"event_msg","timestamp":"2026-01-01T00:00:01Z","payload":{"type":"user_message","message":"Inspect the synthetic example."}}
+{"type":"response_item","timestamp":"2026-01-01T00:00:02Z","payload":{"type":"function_call","call_id":"call_01","name":"exec_command","arguments":"{\"cmd\":\"cat example/settings.ts\"}"}}
+{"type":"response_item","timestamp":"2026-01-01T00:00:03Z","payload":{"type":"function_call_output","call_id":"call_01","output":"export const enabled = true;"}}
+{"type":"response_item","timestamp":"2026-01-01T00:00:04Z","payload":{"type":"function_call","call_id":"call_02","name":"exec_command","arguments":"{\"cmd\":\"cat example/settings.ts\"}"}}
+{"type":"response_item","timestamp":"2026-01-01T00:00:06Z","payload":{"type":"function_call","call_id":"call_03","name":"exec_command","arguments":"{\"cmd\":\"cat example/settings.ts\"}"}}

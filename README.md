@@ -32,6 +32,8 @@ The demo starts in English. Select **Calls 19–33** to inspect a three-step seq
 
 The app reads files in memory and makes no network requests. No API keys or packages are needed.
 
+Try importing a synthetic [Claude Code log](examples/claude-code.jsonl) or [Codex log](examples/codex.jsonl). Each contains one loop with two repeated calls.
+
 ## What counts as a loop?
 
 For `Read A → Run test → Read A → Run test`, LoopLens counts one loop and two repeated calls. A change in the arguments breaks the match. Object key order is ignored. Detected user prompts and malformed lines break sequences.

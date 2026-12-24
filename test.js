@@ -14,6 +14,18 @@ test("Claude normalizes key order, ignores duplicate ids and respects prompts", 
   assert.deepEqual(result.loops, [{ start:0, width:1, count:2, length:2 }]);
 });
 
+test("the downloadable Claude Code and Codex samples match the guide", () => {
+  const {readFileSync} = require("node:fs");
+  const {summarize} = require("./analyze");
+  for (const [file, source, total] of [["claude-code", "Claude Code", 5], ["codex", "Codex", 3]]) {
+    const {calls, loops, malformed} = parseSession(readFileSync(`examples/${file}.jsonl`, "utf8"));
+    assert.equal(malformed, 0);
+    assert.ok(calls.every(call => call.source === source));
+    const result = summarize(calls, loops);
+    assert.deepEqual([result.calls, result.loops, result.repeats], [total, 1, 2]);
+  }
+});
+
 test("Codex detects complete cycles and preserves a partial tail", () => {
   const run = codex({ type:"function_call", name:"exec_command", arguments:'{"cmd":"test"}' });
   const patch = codex({ type:"custom_tool_call", name:"apply_patch", input:"patch" });
