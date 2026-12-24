@@ -28,7 +28,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Add the landing page hero with app and download entry points.
 - [x] Explain features and the inspection workflow on the landing page.
-- [ ] Embed the actual offline demo with a full-screen link and mobile layout.
+- [x] Embed the actual offline demo with a full-screen link and mobile layout.
 - [ ] Document input locations, privacy and estimates in a landing FAQ.
 - [ ] Add a first-run guide and CLI reference on the site.
 - [ ] Translate landing navigation, sections and docs to French.

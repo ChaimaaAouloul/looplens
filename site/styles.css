@@ -58,3 +58,9 @@ figcaption { justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; bor
   .cards { grid-template-columns: minmax(0, 1fr); }
   .nav-section { display: none; }
 }
+.demo-frame { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #101214; }
+.demo-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; padding: 10px 16px; background: #1b221d; border-bottom: 1px solid var(--line); font-size: .88rem; }
+.demo-bar > span { color: var(--muted); }
+.demo-bar a { color: var(--accent); font-weight: 700; padding-block: 5px; }
+.demo-frame iframe { display: block; width: 100%; height: 840px; border: 0; }
+@media (max-width: 600px) { .demo-frame iframe { height: min(80vh, 730px); } }

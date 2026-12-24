@@ -15,7 +15,7 @@
     <a class="nav-section" href="#features">Features</a>
     <a class="nav-section" href="#how">How it works</a>
     <a href="https://github.com/ChaimaaAouloul/looplens">GitHub</a>
-    <a class="button secondary" href="../index.html">Open the demo <span aria-hidden="true">↗</span></a>
+    <a class="button secondary" href="../looplens.html">Open the demo <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 <main id="main">
@@ -25,7 +25,7 @@
     <h1>Find the loop in your <em>AI session.</em></h1>
     <p class="lede">See when your coding agent reads, searches and reruns the same steps. Drop in a Claude Code or Codex log and inspect the pattern without uploading a thing.</p>
     <div class="actions">
-      <a class="button primary" href="../index.html">Try the live demo <span aria-hidden="true">↗</span></a>
+      <a class="button primary" href="#demo">Try the live demo <span aria-hidden="true">↓</span></a>
       <a class="download" href="https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html">Download for offline use <span aria-hidden="true">↓</span></a>
     </div>
   </div>
@@ -44,6 +44,17 @@
     <article><h3>Find repeated sequences</h3><p>Jump from a highlighted run to the exact tools and arguments. Include near matches to inspect changes to retry metadata.</p></article>
     <article><h3>Compare two sessions</h3><p>Load a baseline and see the change in repeat counts. Use a search or category filter to narrow down the loop list.</p></article>
     <article><h3>Share a private summary</h3><p>Save a PNG of aggregate counts and the timeline. Commands, prompts and file paths stay out of the image.</p></article>
+  </div>
+</section>
+<section class="section shell" id="demo" aria-labelledby="demo-title">
+  <div class="section-heading">
+    <p class="kicker">LIVE DEMO</p>
+    <h2 id="demo-title">Follow one loop from start to finish.</h2>
+    <p>Select calls 19–33 to inspect a three-step sequence that ran five times. Search for <code>router</code> to find another loop. You can also import your own file.</p>
+  </div>
+  <div class="demo-frame">
+    <div class="demo-bar"><span>LoopLens · built-in sample</span><a href="../looplens.html">Open full screen <span aria-hidden="true">↗</span></a></div>
+    <iframe src="../looplens.html" title="LoopLens interactive session profiler" loading="lazy" sandbox="allow-scripts allow-downloads"></iframe>
   </div>
 </section>
 <section class="section shell" id="how" aria-labelledby="how-title">
