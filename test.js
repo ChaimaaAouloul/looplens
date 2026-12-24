@@ -47,6 +47,28 @@ test("same tool with changed arguments is distinct", () => {
   assert.equal(findLoops(Array(100000).fill({key:1}))[0].count, 100000);
 });
 
+test("Gemini CLI stream events retain tool inputs, session IDs and prompt boundaries", () => {
+  const init = session_id => ({type:"init", session_id, model:"gemini-example"});
+  const message = (role, content) => ({type:"message", role, content});
+  const tool = (tool_id, second) => ({
+    type:"tool_use", tool_id, tool_name:"read_file", parameters:{file_path:"src/example.ts"},
+    timestamp:`2026-01-01T00:00:0${second}Z`
+  });
+  const first = tool("a", 1);
+  const {calls, loops, malformed} = parseSession(lines(
+    init("one"), message("user", "Read the example"), first, first,
+    {type:"tool_result", tool_id:"a", status:"success", output:"example"},
+    message("assistant", "Reading again"), tool("b", 2),
+    message("user", "Try again"), tool("c", 3), init("two"), tool("a", 4)
+  ));
+  assert.equal(malformed, 0);
+  assert.deepEqual(loops, [{start:0, width:1, count:2, length:2}]);
+  assert.equal(calls.length, 4);
+  assert.equal(calls[0].source, "Gemini CLI");
+  assert.equal(calls[0].label, "src/example.ts");
+  assert.equal(calls[1].timestamp - calls[0].timestamp, 1000);
+});
+
 test("Codex metadata and event_msg prompts separate sessions and turns", () => {
   const meta = id => ({type:"session_meta", payload:{id}});
   const run = id => codex({type:"function_call", call_id:id, name:"exec_command", arguments:'{"cmd":"pwd"}'});

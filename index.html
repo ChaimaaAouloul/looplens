@@ -81,7 +81,7 @@ input[type=checkbox]{accent-color:var(--lime)}
 <button id="demo">Load demo</button>
 <label class="open">Open JSONL ↑<input id="file" type="file" accept=".jsonl,.ndjson"></label></header>
 <h1>Did your agent get stuck?</h1>
-<p>Drop a Claude Code or Codex session here to find repeated tool calls. Everything runs in your browser.</p>
+<p>Drop a Claude Code, Codex or Gemini CLI session here to find repeated tool calls. Everything runs in your browser.</p>
 <div class="row">
   <div id="status" class="mono" role="status"></div>
   <button id="cancel" hidden>Cancel import</button>
@@ -114,6 +114,7 @@ input[type=checkbox]{accent-color:var(--lime)}
 </div>
 <details><summary>Where do I find my session?</summary>
 <p>Look under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. Select one .jsonl file up to 256 MiB. The details pane can show private commands. The PNG contains only aggregate counts and a color timeline.</p>
+<p>For Gemini CLI, export JSONL with <code>--output-format stream-json</code>.</p>
 <p>LoopLens looks for consecutive blocks of 1–12 identical tool calls within a user turn. Repeated calls exclude the first copy. Polling and rerunning tests can be intentional.</p><p>Near matches ignore timeout controls, descriptions and surrounding command whitespace. Estimated repeat cost counts four characters per argument token and intervals before repeats, including waits.</p></details>
 </main>
 <script src="analyze.js"></script>

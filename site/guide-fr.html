@@ -31,7 +31,7 @@
     <h2>Importer un fichier</h2>
     <ol>
       <li>Ouvrez la démo ou <a href="https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html">téléchargez le fichier HTML autonome</a> et ouvrez-le dans votre navigateur. Vous pouvez commencer par la session d’exemple.</li>
-      <li>Recherchez un fichier de session JSONL dans <code>~/.claude/projects/</code> pour Claude Code ou <code>~/.codex/sessions/</code> pour Codex. Pour OpenAI Chat Completions ou Anthropic Messages, enregistrez un objet par ligne et conservez les messages utilisateur pour que LoopLens puisse délimiter les échanges.</li>
+      <li>Recherchez un fichier de session JSONL dans <code>~/.claude/projects/</code> pour Claude Code ou <code>~/.codex/sessions/</code> pour Codex. Pour Gemini CLI, enregistrez la sortie de <a href="https://geminicli.com/docs/cli/headless/#streaming-json-output"><code>--output-format stream-json</code></a> dans un fichier JSONL. Pour OpenAI Chat Completions ou Anthropic Messages, enregistrez un objet par ligne et conservez les messages utilisateur pour que LoopLens puisse délimiter les échanges.</li>
       <li>Choisissez <strong>Ouvrir un JSONL</strong> ou déposez un fichier sur la page. La limite est de 256 Mio par fichier dans le navigateur. Un avertissement indique le nombre de lignes invalides ignorées.</li>
     </ol>
     <p>Pour essayer l’import avec des données fictives, téléchargez un <a href="../examples/claude-code.jsonl" download>exemple Claude Code</a> ou un <a href="../examples/codex.jsonl" download>exemple Codex</a>. Chacun contient une boucle et deux appels répétés.</p>

@@ -38,7 +38,7 @@ Try importing a synthetic [Claude Code log](examples/claude-code.jsonl) or [Code
 
 For `Read A → Run test → Read A → Run test`, LoopLens counts one loop and two repeated calls. A change in the arguments breaks the match. Object key order is ignored. Detected user prompts and malformed lines break sequences.
 
-The detector looks for adjacent blocks of 1–12 calls. Starting at the leftmost match, it selects the longest complete run, favors shorter patterns on ties and skips the matched span. It considers Claude Code assistant tool_use blocks and Codex response_item function_call and custom_tool_call events. Other events, including tool results, are excluded from the timeline. Calls with the same ID are counted once.
+The detector looks for adjacent blocks of 1–12 calls. Starting at the leftmost match, it selects the longest complete run, favors shorter patterns on ties and skips the matched span. Only tool calls appear in the timeline. Calls with the same ID are counted once per agent and session.
 
 A repeated call can produce a different result. Review the context before interpreting repeats as wasted work. For very long sessions the timeline samples one call per pixel. Category totals still include every call.
 
@@ -54,9 +54,14 @@ node cli.js --json - < session.jsonl
 
 Relaxed mode ignores top-level descriptions, timeout, timeout_ms, yield_time_ms and outer whitespace in command or cmd. It can group intentional variations. Estimated tokens cover repeated serialized arguments at four UTF-16 units per token, rounded up per call. Estimated seconds sum the time from each preceding call to a repeat. Missing or reversed timestamps make that estimate unavailable. Both measures can include useful work.
 
-### More input formats
+### Supported input formats
 
-You can also supply **OpenAI Chat Completions** messages with assistant `tool_calls` or **Anthropic Messages** with assistant `tool_use` content. Save one message object per JSONL line, including user messages to mark prompt boundaries. Use one conversation per file. Tool results do not interrupt a sequence.
+- **Claude Code** session JSONL from `~/.claude/projects/`, with assistant `tool_use` blocks.
+- **Codex** session JSONL from `~/.codex/sessions/`, with `response_item` function calls and custom tool calls.
+- **Gemini CLI** headless JSONL from [`--output-format stream-json`](https://geminicli.com/docs/cli/headless/#streaming-json-output).
+- **OpenAI Chat Completions** or **Anthropic Messages** with one message object per JSONL line. Keep user messages to mark prompt boundaries and use one conversation per file.
+
+Tool results can occur between calls in a repeated sequence.
 
 ## Preview or host the website
 

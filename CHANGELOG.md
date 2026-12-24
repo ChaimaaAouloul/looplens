@@ -8,6 +8,10 @@
 - Build the complete static website with `npm run build:site`. The generated directory includes the offline analyzer.
 - Use the French site’s demo links to start the analyzer in French.
 
+### Supported logs
+
+- Import Gemini CLI headless logs saved with `--output-format stream-json`.
+
 ### Verification
 
 - Chromium, Firefox and WebKit check localized navigation, accessible markup and importing a file in the embedded demo without network requests.

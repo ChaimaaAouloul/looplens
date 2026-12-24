@@ -38,7 +38,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Test website navigation, localization, responsive layout and offline demo in CI.
 - [x] Align homepage, README, release and issue titles with the first-run workflow.
 - [x] Provide sample Claude Code and Codex files for first-time users.
-- [ ] Detect a documented additional agent export format.
+- [x] Detect Gemini CLI calls in documented streaming JSON exports.
 - [ ] Normalize Windows and POSIX display target labels without changing identity.
 - [ ] Add a selected loop zoom view with keyboard navigation.
 - [ ] Display per-loop token and time estimates with availability status.

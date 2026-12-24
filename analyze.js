@@ -99,7 +99,9 @@ function createParser() {
       throw new TypeError("Expected a session event");
     }
     timestamp = typeof row.timestamp === "string" ? Date.parse(row.timestamp) : NaN;
-    const nextId = row.sessionId ?? (row.type === "session_meta" ? row.payload?.id : undefined);
+    const codexId = row.type === "session_meta" ? row.payload?.id : undefined;
+    const geminiId = row.type === "init" ? row.session_id : undefined;
+    const nextId = row.sessionId ?? codexId ?? geminiId;
     if (typeof nextId === "string" && sessionId !== nextId) {
       sessionId = nextId;
       turn++;
@@ -107,6 +109,9 @@ function createParser() {
     if (row.type === "event_msg" && row.payload?.type === "user_message") turn++;
     if (row.role === "user" && (!Array.isArray(row.content) ||
         row.content.some(block => block?.type !== "tool_result"))) turn++;
+    if (row.type === "tool_use" && typeof row.tool_id === "string") {
+      add("Gemini CLI", row.tool_id, row.tool_name, row.parameters);
+    }
     if (row.role === "assistant" && Array.isArray(row.tool_calls)) {
       for (const tool of row.tool_calls) {
         if (tool?.type === "function") {

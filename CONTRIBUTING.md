@@ -12,7 +12,7 @@ The build creates a portable looplens.html with both scripts embedded. Edit the 
 ## Pick a first contribution
 
 - **Small UI change — singular labels.** Show “1 call” and “1 loop” when the corresponding total is one. Check the demo and a two-call repeat.
-- **New format — Gemini CLI.** Start with a minimal synthetic session matching a documented Gemini CLI export. Link the format reference in the PR. Map tool invocations to the same fields as parseSession and test that a user prompt interrupts a repeat.
+- **New format — another agent log.** Start with a minimal synthetic session matching a documented export. Link the format reference in the PR. Map tool invocations to the same fields as `parseSession` and test that a user prompt interrupts a repeat.
 - **Visualization — zoom into a loop.** Let users display the selected sequence at full width and return to the full timeline. Check a session with 10,000 calls and a narrow viewport.
 
 ## Submit a change

@@ -31,7 +31,7 @@
     <h2>Import a file</h2>
     <ol>
       <li>Open the demo or <a href="https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html">download the standalone HTML</a> and open it in your browser. Explore the built-in sample first if you like.</li>
-      <li>Find a session JSONL file under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. For OpenAI Chat Completions or Anthropic Messages, save one message object per line and keep the user messages to mark prompt boundaries.</li>
+      <li>Find a session JSONL file under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. For Gemini CLI, save the output of <a href="https://geminicli.com/docs/cli/headless/#streaming-json-output"><code>--output-format stream-json</code></a> to a JSONL file. For OpenAI Chat Completions or Anthropic Messages, save one message object per line and keep the user messages to mark prompt boundaries.</li>
       <li>Choose <strong>Open JSONL</strong> or drop a file onto the page. The browser accepts up to 256 MiB per file. A warning counts any malformed lines the parser skipped.</li>
     </ol>
     <p>To try importing before using your own logs, download a synthetic <a href="../examples/claude-code.jsonl" download>Claude Code sample</a> or <a href="../examples/codex.jsonl" download>Codex sample</a>. Each has one loop and two repeated calls.</p>
