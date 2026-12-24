@@ -13,3 +13,5 @@
 - Pin CI to Ubuntu 24.04 because Playwright 1.56.1 rejects the 26.04 runner during browser installation.
 
 - Reuse signature keys in a rolling 12-call window because the detector only compares calls separated by at most 12 positions. Calls still retain display targets for searching.
+
+- Read streams via getReader because the tested WebKit build lacks stream async iteration. Yield to input events during long reads. Playwright WebKit blocks local file navigation in offline mode, so its tests block HTTP and HTTPS explicitly.

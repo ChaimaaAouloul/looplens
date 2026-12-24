@@ -7,7 +7,12 @@ async function open(page, file = "index.html") {
   page.on("request", request => {
     if (!request.url().startsWith("file:")) network.push(request.url());
   });
-  await page.context().setOffline(true);
+  // WebKit offline emulation also rejects file: navigations. Block HTTP explicitly there.
+  if (page.context().browser().browserType().name() === "webkit") {
+    await page.route(/^https?:/i, route => route.abort());
+  } else {
+    await page.context().setOffline(true);
+  }
   await page.goto(pathToFileURL(file).href);
   await expect(page.locator("#total")).toHaveText("80");
   return network;

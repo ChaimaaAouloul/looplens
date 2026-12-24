@@ -179,13 +179,33 @@ function renderPage(offset) {
   select(session.visible[0]);
 }
 
+// Use a reader because some browsers have streams without async iteration.
+async function* readFileChunks(file) {
+  const reader = file.stream().pipeThrough(new TextDecoderStream()).getReader();
+  let lastYield = performance.now();
+  try {
+    while (true) {
+      const {value,done} = await reader.read();
+      if (done) return;
+      yield value;
+      if (performance.now() - lastYield >= 32) {
+        await new Promise(resolve => setTimeout(resolve,0));
+        lastYield = performance.now();
+      }
+    }
+  } finally {
+    await reader.cancel();
+    reader.releaseLock();
+  }
+}
+
 async function load(file, comparing = false) {
   if (!file) return;
   const current = ++request;
   try {
     if (file.size > 256 * 1024 * 1024) throw new Error(translate("Choose a file up to 256 MiB."));
     byId("status").textContent = translate("Reading session…");
-    const chunks = file.stream().pipeThrough(new TextDecoderStream());
+    const chunks = readFileChunks(file);
     const result = await parseChunks(chunks, () => current === request);
     if (current !== request || !result) return;
     if (comparing) {
