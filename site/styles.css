@@ -76,6 +76,18 @@ figcaption { justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; bor
 .screenshots a { display: block; }
 .screenshots a:focus-visible { outline-offset: -4px; }
 .screenshots img { height: clamp(230px, 42vw, 520px); object-fit: cover; object-position: top; }
+.guide { max-width: 52rem; padding-block: clamp(32px, 7vw, 84px); }
+.guide h1 { font-size: clamp(2.5rem, 8vw, 4.7rem); }
+.guide h2 { line-height: 1.15; margin: 0 0 12px; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+.guide p, .guide li { color: var(--muted); overflow-wrap: anywhere; }
+.guide strong { color: var(--ink); }
+.guide section { padding-top: 32px; margin-top: 32px; border-top: 1px solid var(--line); }
+.guide li + li { margin-top: 8px; }
+.guide pre { background: #1b221d; border-radius: 8px; padding: 16px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.guide a, .guide-link a { color: var(--accent); text-decoration: underline; text-underline-offset: .23em; }
+.guide-links, .site-footer { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.guide-link { margin-block: 24px 0; }
+.site-footer { padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); }
 @media (max-width: 600px) {
   .screenshots { grid-template-columns: minmax(0, 1fr); }
   .screenshots img { height: 300px; }

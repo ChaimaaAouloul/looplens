@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoopLens guide — Analyze a local AI coding session</title>
+<meta name="description" content="Learn where to find a session log, how to read LoopLens results and how to compare two runs from the CLI.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell">
+  <a class="wordmark" href="index.html"><span aria-hidden="true">∞</span> LoopLens</a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a class="button secondary" href="../looplens.html">Open the demo</a>
+  </nav>
+</header>
+<main class="shell guide" id="main">
+  <h1>Analyze a local session</h1>
+  <nav class="guide-links" aria-label="On this page">
+    <a href="#import">Import a file</a>
+    <a href="#interpret">Read the results</a>
+    <a href="#cli">Command line</a>
+  </nav>
+  <section id="import">
+    <h2>Import a file</h2>
+    <ol>
+      <li>Open the demo or <a href="https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html">download the standalone HTML</a> and open it in your browser. Explore the built-in sample first if you like.</li>
+      <li>Find a session JSONL file under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. For OpenAI Chat Completions or Anthropic Messages, save one message object per line and keep the user messages to mark prompt boundaries.</li>
+      <li>Choose <strong>Open JSONL</strong> or drop a file onto the page. The browser accepts up to 256 MiB per file. A warning counts any malformed lines the parser skipped.</li>
+    </ol>
+  </section>
+  <section id="interpret">
+    <h2>Read the results</h2>
+    <p>Select a loop to see one pass through the tools and their arguments. The repeat count excludes the first pass. <strong>Include near matches</strong> also groups calls that differ in selected metadata. Expand <strong>Changed arguments</strong> to review those differences.</p>
+    <p>Use <strong>Compare file</strong> to add a baseline. The repeat delta is the current session’s repeat count minus the baseline’s. Check both totals when session lengths differ.</p>
+    <p><strong>Save summary PNG</strong> exports aggregate counts and the tool-category timeline. Review the result before sharing it. <strong>Clear private data</strong> returns to the synthetic sample and clears your imports.</p>
+  </section>
+  <section id="cli">
+    <h2>Run LoopLens from the command line</h2>
+    <p><a href="https://github.com/ChaimaaAouloul/looplens/archive/refs/heads/main.zip">Download the source ZIP</a>, extract it and run these commands from that directory with Node.js 22 or later.</p>
+    <pre><code>node cli.js session.jsonl
+node cli.js --near --json session.jsonl baseline.jsonl
+node cli.js --json - &lt; session.jsonl</code></pre>
+    <p>Use <code>--json</code> for aggregate output as JSON and <code>--near</code> to include near matches. A single hyphen reads the primary log from standard input.</p>
+  </section>
+</main>
+<footer class="shell site-footer">
+  <a href="index.html">LoopLens home</a>
+  <a href="https://github.com/ChaimaaAouloul/looplens/issues">Report an issue</a>
+</footer>
+</body>
+</html>
