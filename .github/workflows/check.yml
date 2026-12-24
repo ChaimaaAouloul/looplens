@@ -15,7 +15,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps --only-shell chromium firefox webkit
-      - run: npm run check
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Install browser dependencies
+        run: |
+          for attempt in 1 2; do
+            if timeout --kill-after=10s 180s npx playwright install --with-deps --only-shell chromium firefox webkit; then
+              exit 0
+            fi
+            echo "Browser setup attempt $attempt failed"
+          done
+          exit 1
+      - run: npm run browser
       - run: npx playwright test browser.spec.js --browser=firefox
       - run: npx playwright test browser.spec.js --browser=webkit

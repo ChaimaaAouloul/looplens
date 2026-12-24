@@ -15,3 +15,5 @@
 - Reuse signature keys in a rolling 12-call window because the detector only compares calls separated by at most 12 positions. Calls still retain display targets for searching.
 
 - Read streams via getReader because the tested WebKit build lacks stream async iteration. Yield to input events during long reads. Playwright WebKit blocks local file navigation in offline mode, so its tests block HTTP and HTTPS explicitly.
+
+- Run lint, Node tests and build before provisioning CI browsers. A browser installation stalled for over seven minutes on a hosted runner. Bound each setup attempt to three minutes and retry once, keeping the ten-minute job limit.
