@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 — 2026-12-24
+
+Download **looplens.html** and open it in your browser. Choose **Open JSONL** to analyze your own session or explore the built-in demo.
+
+- Fixed imports in WebKit browsers that lack async iteration on readable streams.
+- Restored tool identifiers after malformed multi-call events so valid retries are counted.
+- Reduced memory use for long sessions and bounded timeline drawing to available pixels.
+- Added Up, Down, Home and End keyboard navigation in the loop list.
+
 ## 0.1.0 — 2026-12-24
 
 First public release. Download the standalone HTML attachment from Releases and open it locally. The built-in session contains 80 synthetic calls.
