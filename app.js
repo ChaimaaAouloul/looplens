@@ -6,6 +6,21 @@ const lime = "#c1fa72";
 let session;
 let selected;
 let request = 0;
+let baseline;
+
+function compare() {
+  byId("clear").hidden = !baseline;
+  if (!baseline) {
+    byId("comparison").textContent = "";
+    return;
+  }
+  const loops = byId("near").checked ? findLoops(baseline.calls,true) : baseline.loops;
+  const previous = summarize(baseline.calls,loops);
+  const delta = session.report.repeats - previous.repeats;
+  byId("comparison").textContent = "Baseline · " + baseline.calls[0].source + " · " +
+    previous.calls + " calls · " + previous.repeats + " repeats · Change " +
+    (delta > 0 ? "+" : "") + delta;
+}
 
 function group(name) {
   if (/read|view/i.test(name)) return "Read";
@@ -100,6 +115,8 @@ function show(result, demo) {
   const {calls, malformed} = session;
   const loops = byId("near").checked ? findLoops(calls,true) : session.loops;
   const report = summarize(calls,loops);
+  session.report = report;
+  compare();
   byId("estimate").textContent = "Estimated repeat cost · ~" + report.tokens +
     " argument tokens · " + (report.seconds === null ? "time unavailable" : "~" + report.seconds + " s");
   byId("status").textContent = malformed ? "Skipped malformed lines: " + malformed : "";
@@ -151,7 +168,7 @@ function renderPage(offset) {
   select(session.visible[0]);
 }
 
-async function load(file) {
+async function load(file, comparing = false) {
   if (!file) return;
   const current = ++request;
   try {
@@ -159,7 +176,14 @@ async function load(file) {
     byId("status").textContent = "Reading session…";
     const chunks = file.stream().pipeThrough(new TextDecoderStream());
     const result = await parseChunks(chunks, () => current === request);
-    if (current === request && result) show(result, false);
+    if (current !== request || !result) return;
+    if (comparing) {
+      baseline = result;
+      byId("status").textContent = result.malformed ? "Skipped baseline lines: " + result.malformed : "";
+      compare();
+    } else {
+      show(result, false);
+    }
   } catch (error) {
     if (current === request) byId("status").textContent = error.message + " Previous session still displayed.";
   }
@@ -202,6 +226,16 @@ byId("next").onclick = () => renderPage(session.offset + 100);
 byId("search").oninput = filterLoops;
 byId("category").onchange = filterLoops;
 byId("near").onchange = () => show(session, session.demo);
+byId("baseline").onchange = event => {
+  load(event.target.files[0], true);
+  event.target.value = "";
+};
+byId("clear").onclick = () => {
+  request++;
+  baseline = null;
+  byId("status").textContent = "";
+  compare();
+};
 byId("file").onchange = event => {
   load(event.target.files[0]);
   event.target.value = "";
@@ -218,6 +252,7 @@ window.ondrop = event => {
 };
 byId("demo").onclick = () => {
   request++;
+  baseline = null;
   show(parseSession(sample()), true);
 };
 show(parseSession(sample()), true);

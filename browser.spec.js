@@ -101,3 +101,14 @@ test("filter, search and paginate without changing totals", async ({page}) => {
   await page.locator("#previous").click();
   await expect(page.locator("#list button")).toHaveCount(100);
 });
+
+test("baseline comparison keeps current session and clears on request", async ({page}) => {
+  await open(page);
+  await upload(page, JSON.stringify({role:"assistant", content:[
+    {type:"tool_use",name:"Read",input:{path:"a"}}
+  ]}), "#baseline");
+  await expect(page.locator("#comparison")).toContainText("Change +19");
+  await expect(page.locator("#total")).toHaveText("80");
+  await page.locator("#clear").click();
+  await expect(page.locator("#comparison")).toBeEmpty();
+});

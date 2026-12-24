@@ -49,6 +49,8 @@ body.drag main{outline:2px dashed var(--lime)}
 .controls>*{padding:10px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;min-width:0}
 #search{flex:1}
 #pages{margin-top:10px}
+.compare{margin-bottom:20px}
+.compare .open{background:transparent;border-color:var(--line);color:inherit}
 </style>
 <main>
 <header><div class="brand"><span class="mark"></span>LoopLens</div><small>Offline session profiler</small>
@@ -65,6 +67,11 @@ body.drag main{outline:2px dashed var(--lime)}
 <div><small>Repeated calls</small><strong id="repeats"></strong></div>
 </div>
 <p class="row"><small id="estimate"></small><label class="push"><input type="checkbox" id="near"> Include near matches</label></p>
+<div class="row compare">
+<label class="open">Compare file<input id="baseline" type="file" accept=".jsonl,.ndjson"></label>
+<small id="comparison" role="status"></small>
+<button id="clear" hidden>Clear comparison</button>
+</div>
 <div class="row"><h2>Call timeline</h2><small class="push" id="range"></small></div>
 <canvas aria-label="Tool calls in order with the selected loop highlighted"></canvas>
 <div id="legend" class="legend"></div>
