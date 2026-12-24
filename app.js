@@ -93,8 +93,11 @@ function redraw() {
 
 function select(loop) {
   selected = loop;
-  Array.from(byId("list").children).forEach((button,i) =>
-    button.setAttribute("aria-pressed", String(session.visible[i] === loop)));
+  Array.from(byId("list").children).forEach((button,i) => {
+    const current = session.visible[i] === loop;
+    button.setAttribute("aria-pressed", String(current));
+    button.tabIndex = current ? 0 : -1;
+  });
   byId("detail").replaceChildren();
   byId("range").textContent = loop ? translate("Selected · calls ") + (loop.start + 1) + "–" + (loop.start + loop.length) : translate("All calls");
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
@@ -275,6 +278,21 @@ byId("theme").onclick = () => {
   Array.from(byId("legend").children).forEach((item,i) =>
     item.style.setProperty("--color", Object.values(palette)[i]));
   select(selected);
+};
+byId("list").onkeydown = event => {
+  const current = session.visible.indexOf(selected);
+  const last = session.visible.length - 1;
+  const target = {
+    ArrowDown: Math.min(last,current + 1),
+    ArrowUp: Math.max(0,current - 1),
+    Home: 0,
+    End: last
+  };
+  if (!Object.hasOwn(target,event.key) || last < 0) return;
+  event.preventDefault();
+  const index = target[event.key];
+  select(session.visible[index]);
+  byId("list").children[index].focus();
 };
 byId("previous").onclick = () => renderPage(session.offset - 100);
 byId("next").onclick = () => renderPage(session.offset + 100);

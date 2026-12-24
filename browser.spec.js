@@ -150,3 +150,15 @@ test("French switch preserves filters, selection and raw tool data", async ({pag
   await page.locator("#language").click();
   await expect(page.locator("#demo")).toHaveText("Load demo");
 });
+
+test("loop toolbar has one tab stop and follows vertical arrow keys", async ({page}) => {
+  await open(page);
+  const items = page.getByRole("toolbar").getByRole("button");
+  await items.first().focus();
+  for (const [key,index] of [["ArrowDown",1],["End",2],["ArrowUp",1],["Home",0]]) {
+    await page.keyboard.press(key);
+    await expect(items.nth(index)).toBeFocused();
+    await expect(items.nth(index)).toHaveAttribute("aria-pressed","true");
+    await expect(page.locator('#list [tabindex="0"]')).toHaveCount(1);
+  }
+});

@@ -100,10 +100,10 @@ input[type=checkbox]{accent-color:var(--lime)}
 <div id="legend" class="legend"></div>
 </section>
 <div class="grid">
-<article><h2>Detected loops</h2><div class="controls">
+<article><h2 id="loop-title">Detected loops</h2><div class="controls">
 <input type="search" id="search" aria-label="Search tool or target" placeholder="Search tool or target">
 <select id="category" aria-label="Tool category"><option value="">All tools</option></select>
-</div><small id="limited" role="status"></small><div id="list"></div>
+</div><small id="limited" role="status"></small><div id="list" role="toolbar" aria-orientation="vertical" aria-labelledby="loop-title"></div>
 <div class="row" id="pages" hidden><button id="previous">Previous</button><button id="next">Next</button></div></article>
 <article><h2 id="pattern">Repeated sequence</h2><p id="note" role="status"></p><div id="detail" class="mono"></div></article>
 </div>
