@@ -84,6 +84,8 @@ test("relaxed mode updates estimates and returns to exact matching",async ({page
   await expect(page.locator("#count")).toHaveText("0");
   await page.locator("#near").check();
   await expect(page.locator("#estimate")).toContainText("~1 s");
+  await page.locator("#detail summary").click();
+  await expect(page.locator("#detail details")).toContainText('#2  {"timeout":2}');
   await expect(page.locator("#count")).toHaveText("1");
   await page.locator("#near").uncheck();
   await expect(page.locator("#count")).toHaveText("0");

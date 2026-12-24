@@ -91,6 +91,30 @@ function redraw() {
   plot(canvas.getContext("2d"), canvas.width, canvas.height, selected, palette);
 }
 
+function showChanges(target, loop, index) {
+  const original = session.calls[index];
+  const changes = [];
+  let count = 0;
+  for (let pass = 1; pass < loop.count; pass++) {
+    const current = session.calls[index + pass * loop.width];
+    if (current.key === original.key) continue;
+    count++;
+    if (changes.length < 20) changes.push([pass + 1,current.metadata]);
+  }
+  if (!count) return;
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = translate("Changed arguments · ") + count;
+  details.append(summary);
+  for (const [pass,value] of [[1,original.metadata],...changes]) {
+    const line = document.createElement("p");
+    line.textContent = "#" + pass + "  " + (value ?? "{}");
+    details.append(line);
+  }
+  if (count > changes.length) details.append(translate("First 20 changes shown"));
+  target.append(details);
+}
+
 function select(loop) {
   selected = loop;
   Array.from(byId("list").children).forEach((button,i) => {
@@ -103,13 +127,15 @@ function select(loop) {
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
     (loop.length - loop.width) + translate(" calls after the first pass") : translate("No consecutive patterns found.");
   if (loop) {
-    for (const call of session.calls.slice(loop.start, loop.start + loop.width)) {
+    for (let i = loop.start; i < loop.start + loop.width; i++) {
+      const call = session.calls[i];
       const row = document.createElement("div");
       const name = document.createElement("b");
       name.textContent = call.name;
       name.style.color = palette[group(call.name)];
       const target = document.createElement("span");
       target.textContent = call.label.length > 500 ? call.label.slice(0,500) + "…" : call.label;
+      if (byId("near").checked) showChanges(target,loop,i);
       row.append(name,target);
       byId("detail").append(row);
     }

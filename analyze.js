@@ -8,10 +8,27 @@ function canonical(value) {
   return value;
 }
 
+const retryFields = ["timeout", "timeout_ms", "yield_time_ms", "description"];
+
+function retryMetadata(args) {
+  if (!args || typeof args !== "object") return;
+  const values = {};
+  for (const field of retryFields) {
+    if (Object.hasOwn(args,field)) values[field] = args[field];
+  }
+  for (const field of ["cmd","command"]) {
+    const value = args[field];
+    if (typeof value === "string" && value !== value.trim()) {
+      values[field] = value;
+    }
+  }
+  if (Object.keys(values).length) return JSON.stringify(values).slice(0,500);
+}
+
 function relaxedArgs(args) {
   if (!args || typeof args !== "object" || Array.isArray(args)) return args;
   const copy = {...args};
-  for (const key of ["timeout", "timeout_ms", "yield_time_ms", "description"]) delete copy[key];
+  for (const key of retryFields) delete copy[key];
   for (const key of ["cmd", "command"]) {
     if (typeof copy[key] === "string") copy[key] = copy[key].trim();
   }
@@ -64,6 +81,7 @@ function createParser() {
       lineIds.push(identity);
     }
     calls.push({
+      metadata: retryMetadata(normalized),
       timestamp, approximate: relaxedKey(approximate),
       tokens: Math.ceil(argumentText.length / 4),
       source, name, turn, key: exactKey(signature),
