@@ -135,3 +135,10 @@ test("a rejected multi-call event does not consume identifiers from a retry", ()
   assert.equal(result.calls.length,2);
   assert.equal(result.loops[0].count,2);
 });
+
+test("rolling signatures keep all 12 positions including duplicate keys across wraps", () => {
+  const block = Array.from({length:12},(_,i) => claude(null,{path:i === 10 ? "0" : String(i)}));
+  const {calls,loops} = parseSession(lines(...block,...block,...block));
+  assert.deepEqual(loops,[{start:0,width:12,count:3,length:36}]);
+  assert.deepEqual(findLoops(calls,true),loops);
+});

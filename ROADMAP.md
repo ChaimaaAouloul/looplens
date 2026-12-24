@@ -12,7 +12,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Community — templates, first issues, changelog and tagged release. Metadata blocked on GitHub Administration permission.
 - [x] Launch — five local drafts for owner review.
 - [x] Validate downloaded release, CLI and offline behavior against generated large traces.
-- [ ] Bound parser memory for huge tool arguments and handle line-level rollback.
+- [x] Bound parser memory for huge tool arguments and handle line-level rollback.
 - [ ] Improve responsiveness and input cancellation for high call counts.
 - [ ] Cross-browser compatibility and keyboard navigation checks.
 - [ ] Reconcile final test, commit and star counts.

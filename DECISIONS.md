@@ -11,3 +11,5 @@
 - Approximate matches ignore top-level descriptions, timeout controls and surrounding command whitespace. Preserve paths, edits and flags. Keep exact matching as default.
 - Estimate repeated argument tokens as serialized UTF-16 length divided by four, rounded up per call. Estimate elapsed time from adjacent call timestamps leading into repeats. Return unavailable on missing or reversed intervals. These proxies include intentional retries and waiting.
 - Pin CI to Ubuntu 24.04 because Playwright 1.56.1 rejects the 26.04 runner during browser installation.
+
+- Reuse signature keys in a rolling 12-call window because the detector only compares calls separated by at most 12 positions. Calls still retain display targets for searching.

@@ -18,11 +18,31 @@ function relaxedArgs(args) {
   return copy;
 }
 
+const maxWidth = 12;
+
+// Every comparison is at most maxWidth calls apart. Reuse a numeric key
+// while a signature is in reach and release older argument strings.
+function rollingKeys() {
+  const recent = new Map();
+  const ring = new Array(maxWidth);
+  let position = 0;
+  let nextKey = 0;
+  return signature => {
+    const slot = position++ % maxWidth;
+    const key = recent.get(signature)?.key ?? nextKey++;
+    const old = ring[slot];
+    if (old && recent.get(old)?.slot === slot) recent.delete(old);
+    ring[slot] = signature;
+    recent.set(signature,{key,slot});
+    return key;
+  };
+}
+
 function createParser() {
   const calls = [];
   const seen = new Set();
-  const signatures = new Map();
-  const relaxed = new Map();
+  const exactKey = rollingKeys();
+  const relaxedKey = rollingKeys();
   let malformed = 0;
   let turn = 0;
   let sessionId = "";
@@ -38,17 +58,15 @@ function createParser() {
     const argumentText = JSON.stringify(normalized) ?? "";
     // Keep file paths and edit content exact. Relax retry metadata only.
     const approximate = JSON.stringify([turn, source, name, relaxedArgs(normalized)]);
-    if (!relaxed.has(approximate)) relaxed.set(approximate, relaxed.size);
-    if (!signatures.has(signature)) signatures.set(signature, signatures.size);
     const target = args?.file_path ?? args?.path ?? args?.command ?? args?.cmd ?? args?.pattern;
     if (id) {
       seen.add(identity);
       lineIds.push(identity);
     }
     calls.push({
-      timestamp, approximate: relaxed.get(approximate),
+      timestamp, approximate: relaxedKey(approximate),
       tokens: Math.ceil(argumentText.length / 4),
-      source, name, turn, key: signatures.get(signature),
+      source, name, turn, key: exactKey(signature),
       label: typeof target === "string" ? target : JSON.stringify(args) ?? ""
     });
   }
@@ -150,7 +168,7 @@ function findLoops(calls, near = false) {
   let start = 0;
   while (start < calls.length) {
     let best;
-    for (let width = 1; width <= 12 && start + 2 * width <= calls.length; width++) {
+    for (let width = 1; width <= maxWidth && start + 2 * width <= calls.length; width++) {
       let end = start + width;
       while (end < calls.length && calls[end][field] === calls[end - width][field]) end++;
       const count = Math.floor((end - start) / width);
