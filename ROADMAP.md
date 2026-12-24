@@ -33,7 +33,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show expandable desktop and mobile screenshots on the landing page.
 - [x] Add a first-run guide and CLI reference on the site.
 - [x] Translate landing navigation, sections and docs to French.
-- [ ] Add search and social metadata and verify the preview asset.
+- [x] Add search and social metadata and verify the preview asset.
 - [x] Build a portable static hosting directory and document free hosting setup.
 - [ ] Test website navigation, localization, responsive layout and offline demo in CI.
 - [ ] Align homepage, README, release and issue titles with the first-run workflow.

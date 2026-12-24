@@ -81,3 +81,5 @@ npm run build:site
 Open **site-dist/index.html** locally to preview the English site, or upload the contents of **site-dist/** to a static host such as GitHub Pages or Cloudflare Pages. Use **site-dist/** as the publish directory and **npm run build:site** as the build command if the host builds from the repository. All local links are relative, so the site works under a project path such as **/looplens/**.
 
 The generated directory contains the English and French pages, screenshots and the standalone interactive demo. The browser performs the file analysis locally.
+
+For a public deployment, set `LOOPLENS_SITE_URL` to the full site address, including its project path if any. The build adds canonical and social URLs for that address. It also uses the hosted preview images and absolute language alternates.
