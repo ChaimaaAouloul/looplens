@@ -1,0 +1,26 @@
+name: Report a bug
+description: Report a parsing, CLI, display or accessibility problem.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Please use invented data. Leave out real logs, command lines, screenshots containing private details and credentials.
+  - type: input
+    id: environment
+    attributes:
+      label: LoopLens version, browser or Node version and OS
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Start from the built-in demo or a few synthetic events.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

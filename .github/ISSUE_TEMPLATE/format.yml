@@ -1,0 +1,26 @@
+name: Request an agent format
+description: Describe an additional local session format.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+    validations:
+      required: true
+  - type: input
+    id: schema
+    attributes:
+      label: Public documentation URL
+  - type: textarea
+    id: sample
+    attributes:
+      label: Synthetic example
+      description: Invent a short exchange with one prompt, two calls and a result. Never paste real logs.
+      render: json
+  - type: textarea
+    id: expected
+    attributes:
+      label: Which events should count as calls, duplicates or prompt boundaries?
+    validations:
+      required: true
