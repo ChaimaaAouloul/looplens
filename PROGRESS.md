@@ -11,3 +11,7 @@ Verified the README badge, GIF and two screenshots in Chromium on GitHub. Starte
 Suggested description: Find repeated AI tool calls in Claude Code and Codex logs. Offline browser app and CLI with private session comparison.
 
 Suggested topics: claude-code, codex, ai-agents, developer-tools, offline-first, jsonl, visualization, cli.
+
+### Release verification
+
+The downloaded v0.1.0 attachment matched the local build byte for byte. Offline Chromium and the CLI both reported 200,000 calls, one loop and 199,999 repeats from a generated 232,531,000-byte log. The Docker-free Chromium run on the development machine took about 1.5 seconds to import. The generated file was deleted.

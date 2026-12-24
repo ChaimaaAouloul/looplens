@@ -125,3 +125,13 @@ test("OpenAI Chat and Anthropic message streams keep tool results inside the tur
   assert.equal(result.calls[0].label,"README.md");
   assert.equal(result.calls[3].source,"Anthropic Messages");
 });
+
+test("a rejected multi-call event does not consume identifiers from a retry", () => {
+  const event = claude("retry", {path:"a"});
+  event.message.content.push(...claude("bad","placeholder").message.content);
+  const malformed = JSON.stringify(event).replace('"placeholder"', "[".repeat(20000) + "]".repeat(20000));
+  const result = parseSession(malformed + "\n" + lines(claude("retry",{path:"a"}),claude("next",{path:"a"})));
+  assert.equal(result.malformed,1);
+  assert.equal(result.calls.length,2);
+  assert.equal(result.loops[0].count,2);
+});

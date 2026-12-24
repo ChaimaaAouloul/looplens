@@ -27,6 +27,7 @@ function createParser() {
   let turn = 0;
   let sessionId = "";
   let timestamp;
+  const lineIds = [];
 
   function add(source, id, name, args) {
     if (!name || typeof name !== "string") return;
@@ -40,7 +41,10 @@ function createParser() {
     if (!relaxed.has(approximate)) relaxed.set(approximate, relaxed.size);
     if (!signatures.has(signature)) signatures.set(signature, signatures.size);
     const target = args?.file_path ?? args?.path ?? args?.command ?? args?.cmd ?? args?.pattern;
-    if (id) seen.add(identity);
+    if (id) {
+      seen.add(identity);
+      lineIds.push(identity);
+    }
     calls.push({
       timestamp, approximate: relaxed.get(approximate),
       tokens: Math.ceil(argumentText.length / 4),
@@ -99,11 +103,15 @@ function createParser() {
     const trimmed = text.trim();
     if (!trimmed) return;
     const before = calls.length;
+    const previousSession = sessionId;
+    lineIds.length = 0;
     try {
       consume(JSON.parse(trimmed));
     } catch (error) {
       if (!(error instanceof SyntaxError || error instanceof RangeError || error instanceof TypeError)) throw error;
       calls.length = before;
+      sessionId = previousSession;
+      for (const id of lineIds) seen.delete(id);
       malformed++;
       turn++;
     }
