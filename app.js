@@ -19,8 +19,8 @@ function compare() {
   const loops = byId("near").checked ? findLoops(baseline.calls,true) : baseline.loops;
   const previous = summarize(baseline.calls,loops);
   const delta = session.report.repeats - previous.repeats;
-  byId("comparison").textContent = "Baseline · " + baseline.calls[0].source + " · " +
-    previous.calls + " calls · " + previous.repeats + " repeats · Change " +
+  byId("comparison").textContent = translate("Baseline · ") + baseline.calls[0].source + " · " +
+    previous.calls + translate(" calls · ") + previous.repeats + translate(" repeats · Change ") +
     (delta > 0 ? "+" : "") + delta;
 }
 
@@ -93,9 +93,9 @@ function select(loop) {
   Array.from(byId("list").children).forEach((button,i) =>
     button.setAttribute("aria-pressed", String(session.visible[i] === loop)));
   byId("detail").replaceChildren();
-  byId("range").textContent = loop ? "Selected · calls " + (loop.start + 1) + "–" + (loop.start + loop.length) : "All calls";
-  byId("note").textContent = loop ? loop.width + (loop.width === 1 ? " step × " : " steps × ") + loop.count + " passes · " +
-    (loop.length - loop.width) + " calls after the first pass" : "No consecutive patterns found.";
+  byId("range").textContent = loop ? translate("Selected · calls ") + (loop.start + 1) + "–" + (loop.start + loop.length) : translate("All calls");
+  byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
+    (loop.length - loop.width) + translate(" calls after the first pass") : translate("No consecutive patterns found.");
   if (loop) {
     for (const call of session.calls.slice(loop.start, loop.start + loop.width)) {
       const row = document.createElement("div");
@@ -119,10 +119,10 @@ function show(result, demo) {
   const report = summarize(calls,loops);
   session.report = report;
   compare();
-  byId("estimate").textContent = "Estimated repeat cost · ~" + report.tokens +
-    " argument tokens · " + (report.seconds === null ? "time unavailable" : "~" + report.seconds + " s");
-  byId("status").textContent = malformed ? "Skipped malformed lines: " + malformed : "";
-  byId("name").textContent = (demo ? "Demo · " : "") + calls[0].source;
+  byId("estimate").textContent = translate("Estimated repeat cost · ~") + report.tokens +
+    translate(" argument tokens · ") + (report.seconds === null ? translate("time unavailable") : "~" + report.seconds + " s");
+  byId("status").textContent = malformed ? translate("Skipped malformed lines: ") + malformed : "";
+  byId("name").textContent = (demo ? translate("Demo · ") : "") + calls[0].source;
   byId("total").textContent = calls.length;
   byId("count").textContent = loops.length;
   byId("repeats").textContent = report.repeats;
@@ -130,7 +130,7 @@ function show(result, demo) {
   for (const call of calls) counts[group(call.name)]++;
   Array.from(byId("legend").children).forEach((item,i) => {
     const key = Object.keys(colors)[i];
-    item.textContent = key + " " + counts[key];
+    item.textContent = translate(key) + " " + counts[key];
   });
   session.active = loops;
   byId("search").value = "";
@@ -156,11 +156,11 @@ function renderPage(offset) {
   const loops = session.filtered;
   session.offset = offset;
   byId("list").replaceChildren();
-  if (!loops.length) byId("list").textContent = "None";
+  if (!loops.length) byId("list").textContent = translate("None");
   session.visible = loops.slice(offset, offset + 100);
   for (const loop of session.visible) {
     const button = document.createElement("button");
-    button.textContent = "Calls " + (loop.start + 1) + "–" + (loop.start + loop.length);
+    button.textContent = translate("Calls ") + (loop.start + 1) + "–" + (loop.start + loop.length);
     const count = document.createElement("span");
     count.textContent = loop.count + "×";
     button.append(count);
@@ -180,20 +180,20 @@ async function load(file, comparing = false) {
   if (!file) return;
   const current = ++request;
   try {
-    if (file.size > 256 * 1024 * 1024) throw new Error("Choose a file up to 256 MiB.");
-    byId("status").textContent = "Reading session…";
+    if (file.size > 256 * 1024 * 1024) throw new Error(translate("Choose a file up to 256 MiB."));
+    byId("status").textContent = translate("Reading session…");
     const chunks = file.stream().pipeThrough(new TextDecoderStream());
     const result = await parseChunks(chunks, () => current === request);
     if (current !== request || !result) return;
     if (comparing) {
       baseline = result;
-      byId("status").textContent = result.malformed ? "Skipped baseline lines: " + result.malformed : "";
+      byId("status").textContent = result.malformed ? translate("Skipped baseline lines: ") + result.malformed : "";
       compare();
     } else {
       show(result, false);
     }
   } catch (error) {
-    if (current === request) byId("status").textContent = error.message + " Previous session still displayed.";
+    if (current === request) byId("status").textContent = translate(error.message) + translate(" Previous session still displayed.");
   }
 }
 
@@ -206,13 +206,13 @@ byId("save").onclick = () => {
   ctx.fillRect(0,0,1200,630);
   ctx.fillStyle = lime;
   ctx.font = "bold 46px sans-serif";
-  ctx.fillText("LoopLens   /   Agent session",60,85);
+  ctx.fillText(translate("LoopLens   /   Agent session"),60,85);
   ["total","count","repeats"].forEach((id,i) => {
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 72px sans-serif";
     ctx.fillText(byId(id).textContent,60 + i*360,212);
     ctx.font = "26px monospace";
-    ctx.fillText(["Tool calls","Loops","Repeated calls"][i],60 + i*360,255);
+    ctx.fillText([translate("Tool calls"),translate("Loops"),translate("Repeated calls")][i],60 + i*360,255);
   });
   ctx.translate(60,315);
   plot(ctx,1080,235,false);
@@ -229,6 +229,22 @@ for (const [kind,color] of Object.entries(colors)) {
   item.textContent = kind;
   byId("legend").append(item);
 }
+byId("language").onclick = () => {
+  const search = byId("search").value;
+  const category = byId("category").value;
+  const offset = session.offset;
+  const previous = selected;
+  switchLanguage();
+  for (const option of byId("category").options) {
+    if (option.value) option.textContent = translate(option.value);
+  }
+  show(session,session.demo);
+  byId("search").value = search;
+  byId("category").value = category;
+  filterLoops();
+  if (offset) renderPage(offset);
+  if (previous) select(session.visible.find(item => item.start === previous.start));
+};
 byId("theme").onclick = () => {
   const light = document.documentElement.classList.toggle("light");
   byId("theme").setAttribute("aria-pressed", String(light));

@@ -75,7 +75,8 @@ input[type=checkbox]{accent-color:var(--lime)}
 </style>
 <main>
 <header><div class="brand"><span class="mark"></span>LoopLens</div><small>Offline session profiler</small>
-<button class="push" id="theme" aria-pressed="false">Light theme</button>
+<button class="push" id="language" lang="fr">Français</button>
+<button id="theme" aria-pressed="false">Light theme</button>
 <button id="demo">Load demo</button>
 <label class="open">Open JSONL ↑<input id="file" type="file" accept=".jsonl,.ndjson"></label></header>
 <h1>Did your agent get stuck?</h1>
@@ -111,5 +112,6 @@ input[type=checkbox]{accent-color:var(--lime)}
 <p>LoopLens looks for consecutive blocks of 1–12 identical tool calls within a user turn. Repeated calls exclude the first copy. Polling and rerunning tests can be intentional.</p><p>Near matches ignore timeout controls, descriptions and surrounding command whitespace. Estimated repeat cost counts four characters per argument token and intervals before repeats, including waits.</p></details>
 </main>
 <script src="analyze.js"></script>
+<script src="locale.js"></script>
 <script src="app.js"></script>
 </html>

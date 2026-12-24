@@ -129,3 +129,19 @@ test("timeline exposes category counts and selection as accessible text", async 
   expect(counts.reduce((n,text) => n + Number(text.split(" ")[1]),0)).toBe(80);
   await expect(page.getByRole("img")).toHaveAccessibleDescription(/Read.*Selected/);
 });
+
+test("French switch preserves filters, selection and raw tool data", async ({page}) => {
+  await open(page,"looplens.html");
+  await expect(page.locator("html")).toHaveAttribute("lang","en");
+  await page.locator("#search").fill("status");
+  await page.locator("#language").click();
+  await expect(page.locator("html")).toHaveAttribute("lang","fr");
+  await expect(page.locator("#demo")).toHaveText("Charger la démo");
+  await expect(page.locator("#search")).toHaveValue("status");
+  await expect(page.locator("#detail")).toContainText("git status --short");
+  await expect(page.locator("#list button")).toContainText("Appels");
+  await upload(page,"{");
+  await expect(page.locator("#status")).toContainText("Aucun appel");
+  await page.locator("#language").click();
+  await expect(page.locator("#demo")).toHaveText("Load demo");
+});

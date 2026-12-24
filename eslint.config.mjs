@@ -8,9 +8,9 @@ export default [
     languageOptions: { globals: globals.node }
   },
   {
-    files: ["app.js", "browser.spec.js"],
+    files: ["app.js", "browser.spec.js", "locale.js"],
     languageOptions: {
-      globals: { ...globals.browser, parseSession: "readonly", parseChunks: "readonly", summarize: "readonly", findLoops: "readonly" }
+      globals: { ...globals.browser, translate: "readonly", switchLanguage: "readonly", parseSession: "readonly", parseChunks: "readonly", summarize: "readonly", findLoops: "readonly" }
     }
   }
 ];

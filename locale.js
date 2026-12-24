@@ -1,0 +1,78 @@
+"use strict";
+
+const french = {
+  "LoopLens · Agent session profiler":"LoopLens · Analyse de sessions d’agents",
+  "Offline session profiler":"Analyse de sessions hors ligne",
+  "Light theme":"Thème clair",
+  "Load demo":"Charger la démo",
+  "Open JSONL ↑":"Ouvrir un JSONL ↑",
+  "Did your agent get stuck?":"Votre agent tourne en rond ?",
+  "Drop a Claude Code or Codex session here to find repeated tool calls. Everything runs in your browser.":"Déposez une session Claude Code ou Codex pour repérer les appels répétés. Tout se passe dans votre navigateur.",
+  "Session overview":"Vue d’ensemble",
+  "Save summary PNG ↓":"Enregistrer le PNG ↓",
+  "Tool calls":"Appels d’outils",
+  "Loops":"Boucles",
+  "Repeated calls":"Appels répétés",
+  "Include near matches":"Inclure les appels similaires",
+  "Compare file":"Comparer un fichier",
+  "Clear comparison":"Effacer la comparaison",
+  "Call timeline":"Chronologie des appels",
+  "Tool calls in order with the selected loop highlighted":"Appels par ordre chronologique avec la boucle sélectionnée en évidence",
+  "Detected loops":"Boucles détectées",
+  "Search tool or target":"Rechercher un outil ou une cible",
+  "Tool category":"Type d’outil",
+  "All tools":"Tous les outils",
+  "Previous":"Précédent",
+  "Next":"Suivant",
+  "Repeated sequence":"Séquence répétée",
+  "Where do I find my session?":"Où trouver ma session ?",
+  "Look under":"Consultez",
+  "for Claude Code or":"pour Claude Code ou",
+  "for Codex. Select one .jsonl file up to 256 MiB. The details pane can show private commands. The PNG contains only aggregate counts and a color timeline.":"pour Codex. Choisissez un fichier .jsonl de 256 Mio maximum. Le détail peut afficher des commandes privées. Le PNG contient uniquement les totaux et une chronologie en couleur.",
+  "LoopLens looks for consecutive blocks of 1–12 identical tool calls within a user turn. Repeated calls exclude the first copy. Polling and rerunning tests can be intentional.":"LoopLens repère les séquences consécutives de 1 à 12 appels identiques entre deux messages de l’utilisateur. Le premier passage est exclu des répétitions. Certaines vérifications ou relances de tests sont intentionnelles.",
+  "Near matches ignore timeout controls, descriptions and surrounding command whitespace. Estimated repeat cost counts four characters per argument token and intervals before repeats, including waits.":"La comparaison approximative ignore les délais, les descriptions et les espaces autour des commandes. L’estimation utilise quatre caractères par jeton d’argument et les intervalles avant les répétitions, attentes comprises.",
+  "Read":"Lecture","Edit":"Édition","Run":"Exécution","Search":"Recherche","Other":"Autre",
+  "Baseline · ":"Référence · "," calls · ":" appels · "," repeats · Change ":" répétitions · Écart ",
+  "Selected · calls ":"Sélection · appels ","All calls":"Tous les appels",
+  " step × ":" étape × "," steps × ":" étapes × "," passes · ":" passages · ",
+  " calls after the first pass":" appels après le premier passage",
+  "No consecutive patterns found.":"Aucune séquence consécutive trouvée.",
+  "Estimated repeat cost · ~":"Coût estimé des répétitions · ~",
+  " argument tokens · ":" jetons d’arguments · ","time unavailable":"durée indisponible",
+  "Skipped malformed lines: ":"Lignes invalides ignorées : ","Demo · ":"Démo · ",
+  "None":"Aucune","Calls ":"Appels ","Reading session…":"Lecture de la session…",
+  "Skipped baseline lines: ":"Lignes de référence ignorées : ",
+  "Choose a file up to 256 MiB.":"Choisissez un fichier de 256 Mio maximum.",
+  "No supported tool calls found. Choose a supported session JSONL file.":"Aucun appel reconnu. Choisissez un fichier JSONL compatible.",
+  " Previous session still displayed.":" La session précédente reste affichée.",
+  "LoopLens   /   Agent session":"LoopLens   /   Session d’agent"
+};
+
+function translate(text) {
+  return document.documentElement.lang === "fr" ? french[text] ?? text : text;
+}
+
+// Capture only the original interface. Imported commands must never be translated.
+const labels = [];
+for (const element of document.querySelectorAll("main *,title")) {
+  for (const node of element.childNodes) {
+    if (node.nodeType !== Node.TEXT_NODE) continue;
+    const text = node.data.trim();
+    if (!Object.hasOwn(french,text)) continue;
+    const original = node.data;
+    labels.push(() => { node.data = original.replace(text,translate(text)); });
+  }
+  for (const attr of ["placeholder","aria-label"]) {
+    const text = element.getAttribute(attr);
+    if (text) labels.push(() => element.setAttribute(attr, translate(text)));
+  }
+}
+
+window.switchLanguage = function () {
+  const root = document.documentElement;
+  root.lang = root.lang === "en" ? "fr" : "en";
+  const button = document.getElementById("language");
+  button.textContent = root.lang === "en" ? "Français" : "English";
+  button.lang = root.lang === "en" ? "fr" : "en";
+  for (const update of labels) update();
+};
