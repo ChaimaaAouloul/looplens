@@ -12,6 +12,8 @@
 <header class="shell">
   <a class="wordmark" href="./"><span aria-hidden="true">∞</span> LoopLens</a>
   <nav aria-label="Main navigation">
+    <a class="nav-section" href="#features">Features</a>
+    <a class="nav-section" href="#how">How it works</a>
     <a href="https://github.com/ChaimaaAouloul/looplens">GitHub</a>
     <a class="button secondary" href="../index.html">Open the demo <span aria-hidden="true">↗</span></a>
   </nav>
@@ -31,6 +33,29 @@
     <img src="../docs/overview.png" alt="LoopLens highlighting a sequence of reading, searching and running tests that appeared five times" width="1180" height="1277">
     <figcaption><span>Sample session</span><span>80 calls · 3 loops · 19 repeats</span></figcaption>
   </figure>
+</section>
+<section class="section shell" id="features" aria-labelledby="features-title">
+  <div class="section-heading">
+    <p class="kicker">SESSION ANALYSIS</p>
+    <h2 id="features-title">See what the agent repeated.</h2>
+    <p>Trace the calls behind a long-running session, then decide which repeats were useful.</p>
+  </div>
+  <div class="cards">
+    <article><h3>Find repeated sequences</h3><p>Jump from a highlighted run to the exact tools and arguments. Include near matches to inspect changes to retry metadata.</p></article>
+    <article><h3>Compare two sessions</h3><p>Load a baseline and see the change in repeat counts. Use a search or category filter to narrow down the loop list.</p></article>
+    <article><h3>Share a private summary</h3><p>Save a PNG of aggregate counts and the timeline. Commands, prompts and file paths stay out of the image.</p></article>
+  </div>
+</section>
+<section class="section shell" id="how" aria-labelledby="how-title">
+  <div class="section-heading">
+    <p class="kicker">FROM JSONL TO TIMELINE</p>
+    <h2 id="how-title">Inspect a session in three steps.</h2>
+  </div>
+  <ol class="cards steps">
+    <li><h3>Open a local log</h3><p>Pick a Claude Code or Codex JSONL file, or start with the built-in sample.</p></li>
+    <li><h3>Select a highlighted loop</h3><p>Read one pass of the sequence. Check whether a retry or test run was intentional.</p></li>
+    <li><h3>Compare or export</h3><p>Load a second log for context, or save an aggregate PNG to share your findings.</p></li>
+  </ol>
 </section>
 </main>
 </body>

@@ -24,6 +24,33 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check large generated inputs and output parity across CLI and app.
 - [x] Reconcile test, commit and star counts for the 0.2.0 milestone.
 
+## Active website and product improvements
+
+- [x] Add the landing page hero with app and download entry points.
+- [x] Explain features and the inspection workflow on the landing page.
+- [ ] Embed the actual offline demo with a full-screen link and mobile layout.
+- [ ] Document input locations, privacy and estimates in a landing FAQ.
+- [ ] Add a first-run guide and CLI reference on the site.
+- [ ] Translate landing navigation, sections and docs to French.
+- [ ] Add search and social metadata and verify the preview asset.
+- [ ] Build a portable static hosting directory and document free hosting setup.
+- [ ] Test website navigation, localization, responsive layout and offline demo in CI.
+- [ ] Align homepage, README, release and issue titles with the first-run workflow.
+- [ ] Provide sample Claude Code and Codex files for first-time users.
+- [ ] Detect a documented additional agent export format.
+- [ ] Normalize Windows and POSIX display target labels without changing identity.
+- [ ] Add a selected loop zoom view with keyboard navigation.
+- [ ] Display per-loop token and time estimates with availability status.
+- [ ] Let users sort loop results by repeats, time or call position.
+- [ ] Add accessible import progress and cancellation feedback.
+- [ ] Improve comparison with repeat rates when file sizes differ.
+- [ ] Speed up filtering high-call-count sessions.
+- [ ] Verify offline demos and documentation under a project URL subpath.
+- [ ] Add regression coverage for cancellation at end-of-input and corrupt UTF-8.
+- [ ] Audit deep nesting and long tool fields for bounded display.
+- [ ] Add release asset checks that fail when the portable HTML drifts.
+- [ ] Check all internal documentation links before release.
+
 ## Follow-up checks
 
 - [ ] Verify the release download and CLI continue to agree on generated data after future changes.

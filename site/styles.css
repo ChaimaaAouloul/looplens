@@ -43,3 +43,18 @@ figcaption { justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; bor
   nav .button { padding-inline: 8px; }
   nav .button span { display: none; }
 }
+.section { border-top: 1px solid var(--line); padding-block: clamp(44px, 7vw, 84px); }
+.section-heading { max-width: 46rem; margin-bottom: 27px; }
+.section-heading h2 { margin: 0; font-size: clamp(2rem, 4.6vw, 3.45rem); line-height: 1.07; letter-spacing: -.055em; }
+.section-heading > p:not(.kicker), .cards p { color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; padding: 0; margin: 0; }
+.cards > * { background: #1b221d; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+.cards h3 { margin: 0 0 8px; font-size: 1.15rem; letter-spacing: -.02em; }
+.cards p { margin: 0; }
+.steps { list-style: none; counter-reset: step; }
+.steps > li { counter-increment: step; background: transparent; }
+.steps > li::before { content: counter(step); display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--line); color: var(--accent); border-radius: 50%; margin-bottom: 14px; font: .85rem "IBM Plex Mono", monospace; }
+@media (max-width: 760px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .nav-section { display: none; }
+}
