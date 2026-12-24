@@ -107,9 +107,32 @@ function show(result, demo) {
   byId("total").textContent = calls.length;
   byId("count").textContent = loops.length;
   byId("repeats").textContent = report.repeats;
+  session.active = loops;
+  byId("search").value = "";
+  byId("category").value = "";
+  filterLoops();
+}
+
+function filterLoops() {
+  const query = byId("search").value.trim().toLowerCase();
+  const category = byId("category").value;
+  session.filtered = session.active.filter(loop => {
+    for (let i = loop.start; i < loop.start + loop.length; i++) {
+      const call = session.calls[i];
+      if (category && group(call.name) !== category) continue;
+      if (!query || (call.name + " " + call.label).toLowerCase().includes(query)) return true;
+    }
+    return false;
+  });
+  renderPage(0);
+}
+
+function renderPage(offset) {
+  const loops = session.filtered;
+  session.offset = offset;
   byId("list").replaceChildren();
   if (!loops.length) byId("list").textContent = "None";
-  session.visible = loops.slice(0, 100);
+  session.visible = loops.slice(offset, offset + 100);
   for (const loop of session.visible) {
     const button = document.createElement("button");
     button.textContent = "Calls " + (loop.start + 1) + "–" + (loop.start + loop.length);
@@ -119,8 +142,13 @@ function show(result, demo) {
     button.onclick = () => select(loop);
     byId("list").append(button);
   }
-  byId("limited").textContent = loops.length > 100 ? "Showing the first 100 loops" : "";
-  select(loops[0]);
+  const end = offset + session.visible.length;
+  byId("pages").hidden = loops.length <= 100;
+  byId("previous").disabled = offset === 0;
+  byId("next").disabled = end === loops.length;
+  byId("limited").textContent = loops.length ? (offset + 1) + "–" + end + " / " + loops.length : "0";
+  byId("list").scrollTop = 0;
+  select(session.visible[0]);
 }
 
 async function load(file) {
@@ -163,11 +191,16 @@ byId("save").onclick = () => {
 };
 
 for (const [kind,color] of Object.entries(colors)) {
+  byId("category").add(new Option(kind,kind));
   const item = document.createElement("span");
   item.style.setProperty("--color",color);
   item.textContent = kind;
   byId("legend").append(item);
 }
+byId("previous").onclick = () => renderPage(session.offset - 100);
+byId("next").onclick = () => renderPage(session.offset + 100);
+byId("search").oninput = filterLoops;
+byId("category").onchange = filterLoops;
 byId("near").onchange = () => show(session, session.demo);
 byId("file").onchange = event => {
   load(event.target.files[0]);

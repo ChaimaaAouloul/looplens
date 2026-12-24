@@ -83,3 +83,21 @@ test("relaxed mode updates estimates and returns to exact matching",async ({page
   await page.locator("#near").uncheck();
   await expect(page.locator("#count")).toHaveText("0");
 });
+
+test("filter, search and paginate without changing totals", async ({page}) => {
+  await open(page);
+  await page.locator("#category").selectOption("Search");
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await page.locator("#search").fill("absent");
+  await expect(page.locator("#list button")).toHaveCount(0);
+  await expect(page.locator("#count")).toHaveText("3");
+  const rows = Array.from({length:202},(_,index) => JSON.stringify({
+    role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:String(Math.floor(index/2))}}]
+  }));
+  await upload(page,rows.join("\n"));
+  await page.locator("#next").click();
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await expect(page.locator("#detail")).toContainText("100");
+  await page.locator("#previous").click();
+  await expect(page.locator("#list button")).toHaveCount(100);
+});

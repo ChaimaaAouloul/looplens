@@ -44,6 +44,11 @@ details{margin:22px 0;color:var(--muted);overflow-wrap:anywhere}
 summary{cursor:pointer;color:white}
 body.drag main{outline:2px dashed var(--lime)}
 @media(max-width:700px){.grid{grid-template-columns:1fr}section,article{padding:16px}header small{display:none}.stats div{padding-left:7%}.stats small{font-size:11px}.legend{gap:10px}.row .push{margin:0}.stats div:first-child{padding:0}}
+[hidden]{display:none!important}
+.controls{display:flex;gap:8px;margin:14px 0}
+.controls>*{padding:10px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;min-width:0}
+#search{flex:1}
+#pages{margin-top:10px}
 </style>
 <main>
 <header><div class="brand"><span class="mark"></span>LoopLens</div><small>Offline session profiler</small>
@@ -65,7 +70,11 @@ body.drag main{outline:2px dashed var(--lime)}
 <div id="legend" class="legend"></div>
 </section>
 <div class="grid">
-<article><h2>Detected loops</h2><small id="limited"></small><div id="list"></div></article>
+<article><h2>Detected loops</h2><div class="controls">
+<input type="search" id="search" aria-label="Search tool or target" placeholder="Search tool or target">
+<select id="category" aria-label="Tool category"><option value="">All tools</option></select>
+</div><small id="limited" role="status"></small><div id="list"></div>
+<div class="row" id="pages" hidden><button id="previous">Previous</button><button id="next">Next</button></div></article>
 <article><h2 id="pattern">Repeated sequence</h2><p id="note"></p><div id="detail" class="mono"></div></article>
 </div>
 <details><summary>Where do I find my session?</summary>
