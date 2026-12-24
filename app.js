@@ -126,6 +126,12 @@ function show(result, demo) {
   byId("total").textContent = calls.length;
   byId("count").textContent = loops.length;
   byId("repeats").textContent = report.repeats;
+  const counts = Object.fromEntries(Object.keys(colors).map(key => [key,0]));
+  for (const call of calls) counts[group(call.name)]++;
+  Array.from(byId("legend").children).forEach((item,i) => {
+    const key = Object.keys(colors)[i];
+    item.textContent = key + " " + counts[key];
+  });
   session.active = loops;
   byId("search").value = "";
   byId("category").value = "";

@@ -122,3 +122,10 @@ test("keyboard theme toggle keeps the selected loop on narrow screens", async ({
   await expect(page.locator("#list button").nth(1)).toHaveAttribute("aria-pressed","true");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test("timeline exposes category counts and selection as accessible text", async ({page}) => {
+  await open(page);
+  const counts = await page.locator("#legend span").allTextContents();
+  expect(counts.reduce((n,text) => n + Number(text.split(" ")[1]),0)).toBe(80);
+  await expect(page.getByRole("img")).toHaveAccessibleDescription(/Read.*Selected/);
+});
