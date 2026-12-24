@@ -65,3 +65,23 @@ Relaxed mode ignores top-level descriptions, timeout, timeout_ms, yield_time_ms 
 ### More input formats
 
 You can also supply **OpenAI Chat Completions** messages with assistant `tool_calls` or **Anthropic Messages** with assistant `tool_use` content. Save one message object per JSONL line, including user messages to mark prompt boundaries. Use one conversation per file. Tool results do not interrupt a sequence.
+
+For example, save these lines as `openai-chat.jsonl` (using fictional paths):
+
+```jsonl
+{"role":"assistant","tool_calls":[{"id":"call_1","type":"function","function":{"name":"read","arguments":"{\"path\":\"src/example.js\"}"}}]}
+{"role":"tool","tool_call_id":"call_1","content":"ok"}
+{"role":"assistant","tool_calls":[{"id":"call_2","type":"function","function":{"name":"read","arguments":"{\"path\":\"src/example.js\"}"}}]}
+```
+
+Then run the CLI:
+
+```sh
+node cli.js openai-chat.jsonl
+```
+
+Expected output:
+
+```text
+session: 2 calls, 1 loops, 1 repeats, ~7 argument tokens, time unavailable, 0 malformed lines
+```
