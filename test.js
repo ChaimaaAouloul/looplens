@@ -180,3 +180,17 @@ test("generated streams agree with a full-history block comparison", () => {
     assert.deepEqual(result.loops,reference(values),"trial " + trial);
   }
 });
+
+test("a large single result spans chunks without dropping the next call", async () => {
+  const {parseChunks} = require("./analyze");
+  async function* chunks() {
+    yield '{"result":"';
+    for (let i = 0; i < 512; i++) yield "x".repeat(65536);
+    yield '"}\r';
+    yield "\n" + lines(claude("a",{}),claude("b",{}));
+  }
+  const result = await parseChunks(chunks());
+  assert.equal(result.malformed,0);
+  assert.equal(result.calls.length,2);
+  assert.equal(result.loops.length,1);
+});

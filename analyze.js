@@ -168,14 +168,27 @@ function parseSession(raw) {
 
 async function parseChunks(chunks, isCurrent = () => true) {
   const parser = createParser();
-  let tail = "";
+  const fragments = [];
   for await (const chunk of chunks) {
     if (!isCurrent()) return null;
-    const lines = (tail + chunk).split("\n");
-    tail = lines.pop();
-    for (const line of lines) parser.line(line);
+    let start = 0;
+    let end;
+    while ((end = chunk.indexOf("\n",start)) !== -1) {
+      const part = chunk.slice(start,end);
+      if (fragments.length) {
+        fragments.push(part);
+        parser.line(fragments.join(""));
+        fragments.length = 0;
+      } else {
+        parser.line(part);
+      }
+      start = end + 1;
+    }
+    // Scan each chunk only once, even if a tool result spans thousands of chunks.
+    if (start < chunk.length) fragments.push(chunk.slice(start));
   }
-  parser.line(tail);
+  if (!isCurrent()) return null;
+  if (fragments.length) parser.line(fragments.join(""));
   return parser.finish();
 }
 
