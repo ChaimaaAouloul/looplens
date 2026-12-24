@@ -69,3 +69,15 @@ Relaxed mode ignores top-level descriptions, timeout, timeout_ms, yield_time_ms 
 ### More input formats
 
 You can also supply **OpenAI Chat Completions** messages with assistant `tool_calls` or **Anthropic Messages** with assistant `tool_use` content. Save one message object per JSONL line, including user messages to mark prompt boundaries. Use one conversation per file. Tool results do not interrupt a sequence.
+
+## Preview or host the website
+
+Run the site build with Node.js 22 or later. It needs no dependencies.
+
+```sh
+npm run build:site
+```
+
+Open **site-dist/index.html** locally to preview the English site, or upload the contents of **site-dist/** to a static host such as GitHub Pages or Cloudflare Pages. Use **site-dist/** as the publish directory and **npm run build:site** as the build command if the host builds from the repository. All local links are relative, so the site works under a project path such as **/looplens/**.
+
+The generated directory contains the English and French pages, screenshots and the standalone interactive demo. The browser performs the file analysis locally.
