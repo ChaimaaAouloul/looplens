@@ -41,5 +41,6 @@ GitHub Actions also runs the same browser suite in Firefox and WebKit. To reprod
 
 ```sh
 npx playwright install firefox webkit
-npx playwright test browser.spec.js --browser=firefox --browser=webkit
+npx playwright test browser.spec.js --browser=firefox
+npx playwright test browser.spec.js --browser=webkit
 ```
