@@ -42,6 +42,7 @@ const french = {
   " calls after the first pass":" appels après le premier passage",
   "No consecutive patterns found.":"Aucune séquence consécutive trouvée.",
   "Estimated repeat cost · ~":"Coût estimé des répétitions · ~",
+  "This loop · ~":"Cette boucle · ~",
   " argument tokens · ":" jetons d’arguments · ","time unavailable":"durée indisponible",
   "Skipped malformed lines: ":"Lignes invalides ignorées : ","Demo · ":"Démo · ",
   "None":"Aucune","Calls ":"Appels ","Reading session…":"Lecture de la session…",

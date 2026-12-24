@@ -139,6 +139,11 @@ function select(loop) {
   byId("detail").replaceChildren();
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
     (loop.length - loop.width) + translate(" calls after the first pass") : translate("No consecutive patterns found.");
+  const cost = loop ? summarize(session.calls, [loop]) : null;
+  byId("loop-estimate").textContent = cost
+    ? translate("This loop · ~") + cost.tokens + translate(" argument tokens · ") +
+      (cost.seconds === null ? translate("time unavailable") : "~" + cost.seconds + " s")
+    : "";
   if (loop) {
     for (let i = loop.start; i < loop.start + loop.width; i++) {
       const call = session.calls[i];

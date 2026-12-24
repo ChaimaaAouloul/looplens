@@ -88,11 +88,27 @@ test("relaxed mode updates estimates and returns to exact matching",async ({page
   await expect(page.locator("#count")).toHaveText("0");
   await page.locator("#near").check();
   await expect(page.locator("#estimate")).toContainText("~1 s");
+  await expect(page.locator("#loop-estimate")).toContainText("~1 s");
+  await expect(page.locator("#loop-estimate")).toContainText("7 argument tokens");
   await page.locator("#detail summary").click();
   await expect(page.locator("#detail details")).toContainText('#2  {"timeout":2}');
   await expect(page.locator("#count")).toHaveText("1");
   await page.locator("#near").uncheck();
   await expect(page.locator("#count")).toHaveText("0");
+  await expect(page.locator("#loop-estimate")).toBeEmpty();
+});
+
+test("selected loop estimates update across loops and language changes", async ({page}) => {
+  await open(page);
+  const estimate = page.locator("#loop-estimate");
+  await expect(estimate).toContainText("time unavailable");
+  const first = await estimate.innerText();
+  await page.locator("#list button").nth(1).click();
+  await expect(estimate).toContainText("time unavailable");
+  expect(await estimate.innerText()).not.toBe(first);
+  await page.locator("#language").click();
+  await expect(estimate).toContainText("Cette boucle");
+  await expect(estimate).toContainText("durée indisponible");
 });
 
 test("filter, search and paginate without changing totals", async ({page}) => {
