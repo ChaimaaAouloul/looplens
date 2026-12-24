@@ -73,12 +73,15 @@ function plot(ctx, width, height, highlight, shades = colors) {
     ctx.fillRect(selected.start * step, height - 4, Math.max(2, selected.length * step), 3);
   }
   const groups = Object.keys(colors);
-  calls.forEach((call, i) => {
-    const kind = group(call.name);
+  // Sample one call per physical pixel when several calls share a column.
+  const columns = Math.min(calls.length,width);
+  for (let column = 0; column < columns; column++) {
+    const i = Math.floor(column * calls.length / columns);
+    const kind = group(calls[i].name);
     const size = (height - 18) * [0.46,0.65,0.98,0.8,0.35][groups.indexOf(kind)];
     ctx.fillStyle = shades[kind];
-    ctx.fillRect(i * step, (height - size) / 2, Math.max(1,step * 0.76), size);
-  });
+    ctx.fillRect(column * width / columns, (height - size) / 2, Math.max(1,step * 0.76), size);
+  }
 }
 
 function redraw() {

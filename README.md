@@ -42,7 +42,7 @@ For `Read A → Run test → Read A → Run test`, LoopLens counts one loop and 
 
 The detector looks for adjacent blocks of 1–12 calls. Starting at the leftmost match, it selects the longest complete run, favors shorter patterns on ties and skips the matched span. It considers Claude Code assistant tool_use blocks and Codex response_item function_call and custom_tool_call events. Other events, including tool results, are excluded from the timeline. Calls with the same ID are counted once.
 
-A repeated call can produce a different result. Review the context before interpreting repeats as wasted work. Very long sessions compress multiple calls into each pixel.
+A repeated call can produce a different result. Review the context before interpreting repeats as wasted work. For very long sessions the timeline samples one call per pixel. Category totals still include every call.
 
 ## Build with us
 
