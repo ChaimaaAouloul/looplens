@@ -180,6 +180,7 @@ function show(result, demo) {
     zoomed = false;
     byId("search").value = "";
     byId("category").value = "";
+    byId("sort").value = "position";
   }
   session = result;
   session.demo = demo;
@@ -221,6 +222,13 @@ function filterLoops(previous = null) {
     }
     return false;
   });
+  if (byId("sort").value === "repeats") {
+    session.filtered.sort((a,b) => (b.length - b.width) - (a.length - a.width) || a.start - b.start);
+  }
+  if (byId("sort").value === "time") {
+    session.filtered.sort((a,b) =>
+      (summarize(session.calls,[b]).seconds ?? -1) - (summarize(session.calls,[a]).seconds ?? -1) || a.start - b.start);
+  }
   const index = previous ? session.filtered.findIndex(loop => loop.start === previous.start) : -1;
   renderPage(index < 0 ? 0 : Math.floor(index / 100) * 100);
   if (index >= 0) select(session.filtered[index]);
@@ -367,6 +375,7 @@ byId("previous").onclick = () => renderPage(session.offset - 100);
 byId("next").onclick = () => renderPage(session.offset + 100);
 byId("search").oninput = () => filterLoops();
 byId("category").onchange = () => filterLoops();
+byId("sort").onchange = () => filterLoops(selected);
 byId("near").onchange = () => show(session, session.demo);
 byId("baseline").onchange = event => {
   load(event.target.files[0], true);

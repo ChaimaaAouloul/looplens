@@ -129,6 +129,28 @@ test("filter, search and paginate without changing totals", async ({page}) => {
   await expect(page.locator("#list button")).toHaveCount(100);
 });
 
+test("sort loops by repeated calls or measured time without changing the totals", async ({page}) => {
+  await open(page);
+  const rows = (label, time) => JSON.stringify({
+    role:"assistant",timestamp:`2026-01-01T00:00:${String(time).padStart(2,"0")}Z`,
+    content:[{type:"tool_use",name:"Bash",input:{command:label}}]
+  });
+  await upload(page, [
+    rows("slow",0),rows("slow",10),
+    rows("fast",11),rows("fast",12),rows("fast",13)
+  ].join("\n"));
+  const buttons = page.locator("#list button");
+  await expect(buttons.first()).toContainText("1–2");
+  await page.locator("#sort").selectOption("repeats");
+  await expect(buttons.first()).toContainText("3–5");
+  await page.locator("#sort").selectOption("time");
+  await expect(buttons.first()).toContainText("1–2");
+  await expect(page.locator("#repeats")).toHaveText("3");
+  await page.locator("#language").click();
+  await expect(page.locator("#sort")).toHaveValue("time");
+  await expect(buttons.first()).toContainText("Appels 1–2");
+});
+
 test("baseline comparison keeps current session and clears on request", async ({page}) => {
   await open(page);
   await upload(page, JSON.stringify({role:"assistant", content:[
