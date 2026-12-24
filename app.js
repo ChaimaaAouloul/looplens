@@ -189,12 +189,16 @@ function show(result, demo) {
 
 function filterLoops(previous = null) {
   const query = byId("search").value.trim().toLowerCase();
+  const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
   const category = byId("category").value;
   session.filtered = session.active.filter(loop => {
     for (let i = loop.start; i < loop.start + loop.length; i++) {
       const call = session.calls[i];
       if (category && group(call.name) !== category) continue;
-      if (!query || (call.name + " " + call.label).toLowerCase().includes(query)) return true;
+      if (!query) return true;
+      const text = (call.name + " " + call.label).toLowerCase();
+      if (text.includes(query) ||
+          (pathQuery && call.isPath && text.replaceAll("\\", "/").includes(pathQuery))) return true;
     }
     return false;
   });

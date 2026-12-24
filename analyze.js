@@ -75,7 +75,8 @@ function createParser() {
     const argumentText = JSON.stringify(normalized) ?? "";
     // Keep file paths and edit content exact. Relax retry metadata only.
     const approximate = JSON.stringify([turn, source, name, relaxedArgs(normalized)]);
-    const target = args?.file_path ?? args?.path ?? args?.command ?? args?.cmd ?? args?.pattern;
+    const path = args?.file_path ?? args?.path;
+    const target = path ?? args?.command ?? args?.cmd ?? args?.pattern;
     if (id) {
       seen.add(identity);
       lineIds.push(identity);
@@ -84,7 +85,7 @@ function createParser() {
       metadata: retryMetadata(normalized),
       timestamp, approximate: relaxedKey(approximate),
       tokens: Math.ceil(argumentText.length / 4),
-      source, name, turn, key: exactKey(signature),
+      source, name, turn, key: exactKey(signature), isPath: typeof path === "string",
       label: typeof target === "string" ? target : JSON.stringify(args) ?? ""
     });
   }

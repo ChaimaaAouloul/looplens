@@ -124,6 +124,23 @@ test("baseline comparison keeps current session and clears on request", async ({
   await expect(page.locator("#comparison")).toBeEmpty();
 });
 
+test("path search accepts either separator while keeping original paths and loop signatures", async ({page}) => {
+  await open(page);
+  const row = path => JSON.stringify({
+    role:"assistant", content:[{type:"tool_use",name:"Read",input:{file_path:path}}]
+  });
+  const posix = "example/config.ts";
+  const windows = "example\\config.ts";
+  await upload(page,[posix,posix,windows,windows].map(row).join("\n"));
+  await expect(page.locator("#count")).toHaveText("2");
+  for (const query of [posix,windows]) {
+    await page.locator("#search").fill(query);
+    await expect(page.locator("#list button")).toHaveCount(2);
+    await page.locator("#list button").nth(1).click();
+    await expect(page.locator("#detail")).toContainText(windows);
+  }
+});
+
 test("keyboard theme toggle keeps the selected loop on narrow screens", async ({page}) => {
   await page.setViewportSize({width:320,height:700});
   await open(page);
