@@ -40,7 +40,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Provide sample Claude Code and Codex files for first-time users.
 - [x] Detect Gemini CLI calls in documented streaming JSON exports.
 - [x] Match Windows and POSIX path separators in search while preserving original arguments.
-- [ ] Add a selected loop zoom view with keyboard navigation.
+- [x] Add a selected loop zoom view with keyboard navigation.
 - [ ] Display per-loop token and time estimates with availability status.
 - [ ] Let users sort loop results by repeats, time or call position.
 - [ ] Add accessible import progress and cancellation feedback.

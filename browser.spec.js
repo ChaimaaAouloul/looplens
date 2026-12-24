@@ -158,6 +158,25 @@ test("timeline exposes category counts and selection as accessible text", async 
   await expect(page.getByRole("img")).toHaveAccessibleDescription(/Read.*Selected/);
 });
 
+test("keyboard zoom follows loop selection and leaves the summary PNG unchanged", async ({page}) => {
+  await open(page);
+  const original = await exportImage(page);
+  const zoom = page.getByRole("button", {name:"Zoom to selected loop"});
+  const chart = page.getByRole("img");
+  await zoom.press("Space");
+  await expect(zoom).toHaveAttribute("aria-pressed", "true");
+  await expect(chart).toHaveAccessibleDescription(/Zoomed · calls 19–33/);
+  const loops = page.getByRole("toolbar").getByRole("button");
+  await loops.first().press("ArrowDown");
+  await expect(chart).toHaveAccessibleDescription(/Zoomed · calls 49–52/);
+  expect((await exportImage(page)).equals(original)).toBe(true);
+  await zoom.press("Space");
+  await expect(chart).toHaveAccessibleDescription(/Selected · calls 49–52/);
+  await page.locator("#search").fill("absent");
+  await expect(zoom).toBeDisabled();
+  await expect(chart).toHaveAccessibleDescription(/All calls/);
+});
+
 test("French switch preserves filters, selection and raw tool data", async ({page}) => {
   await open(page,"looplens.html");
   await expect(page.locator("html")).toHaveAttribute("lang","en");

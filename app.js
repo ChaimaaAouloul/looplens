@@ -7,6 +7,7 @@ let palette = colors;
 const lime = "#c1fa72";
 let session;
 let selected;
+let zoomed = false;
 let request = 0;
 let baseline;
 
@@ -63,20 +64,22 @@ function sample() {
   return events.join("\n");
 }
 
-function plot(ctx, width, height, highlight, shades = colors) {
+function plot(ctx, width, height, highlight, shades = colors, visible = null) {
   const calls = session.calls;
-  const step = width / calls.length;
+  const start = visible?.start ?? 0;
+  const length = visible?.length ?? calls.length;
+  const step = width / length;
   if (highlight) {
     ctx.fillStyle = shades === colors ? "#c1fa7214" : "#32630a1a";
-    ctx.fillRect(selected.start * step, 0, selected.length * step, height);
+    ctx.fillRect(highlight.start * step, 0, highlight.length * step, height);
     ctx.fillStyle = shades === colors ? lime : "#32630a";
-    ctx.fillRect(selected.start * step, height - 4, Math.max(2, selected.length * step), 3);
+    ctx.fillRect(highlight.start * step, height - 4, Math.max(2, highlight.length * step), 3);
   }
   const groups = Object.keys(colors);
   // Sample one call per physical pixel when several calls share a column.
-  const columns = Math.min(calls.length,width);
+  const columns = Math.min(length,width);
   for (let column = 0; column < columns; column++) {
-    const i = Math.floor(column * calls.length / columns);
+    const i = start + Math.floor(column * length / columns);
     const kind = group(calls[i].name);
     const size = (height - 18) * [0.46,0.65,0.98,0.8,0.35][groups.indexOf(kind)];
     ctx.fillStyle = shades[kind];
@@ -88,7 +91,18 @@ function redraw() {
   const scale = window.devicePixelRatio || 1;
   canvas.width = canvas.clientWidth * scale;
   canvas.height = canvas.clientHeight * scale;
-  plot(canvas.getContext("2d"), canvas.width, canvas.height, selected, palette);
+  plot(canvas.getContext("2d"), canvas.width, canvas.height, zoomed ? null : selected, palette, zoomed ? selected : null);
+}
+
+function updateTimeline() {
+  const button = byId("zoom");
+  if (!selected) zoomed = false;
+  button.disabled = !selected;
+  button.setAttribute("aria-pressed", String(zoomed));
+  byId("range").textContent = selected
+    ? translate(zoomed ? "Zoomed · calls " : "Selected · calls ") + (selected.start + 1) + "–" + (selected.start + selected.length)
+    : translate("All calls");
+  redraw();
 }
 
 function showChanges(target, loop, index) {
@@ -123,7 +137,6 @@ function select(loop) {
     button.tabIndex = current ? 0 : -1;
   });
   byId("detail").replaceChildren();
-  byId("range").textContent = loop ? translate("Selected · calls ") + (loop.start + 1) + "–" + (loop.start + loop.length) : translate("All calls");
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
     (loop.length - loop.width) + translate(" calls after the first pass") : translate("No consecutive patterns found.");
   if (loop) {
@@ -140,7 +153,7 @@ function select(loop) {
       byId("detail").append(row);
     }
   }
-  redraw();
+  updateTimeline();
 }
 
 let importError = "";
@@ -159,6 +172,7 @@ function updateStatus() {
 function show(result, demo) {
   const previous = result === session ? selected : null;
   if (result !== session) {
+    zoomed = false;
     byId("search").value = "";
     byId("category").value = "";
   }
@@ -324,6 +338,10 @@ byId("theme").onclick = () => {
   Array.from(byId("legend").children).forEach((item,i) =>
     item.style.setProperty("--color", Object.values(palette)[i]));
   select(selected);
+};
+byId("zoom").onclick = () => {
+  zoomed = !zoomed;
+  updateTimeline();
 };
 byId("list").onkeydown = event => {
   const current = session.visible.indexOf(selected);

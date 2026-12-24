@@ -12,6 +12,10 @@
 
 - Import Gemini CLI headless logs saved with `--output-format stream-json`.
 
+### Loop inspection
+
+- Zoom the timeline to the selected loop, then use the arrow keys in the loop list to inspect the next sequence.
+
 ### Verification
 
 - Chromium, Firefox and WebKit check localized navigation, accessible markup and importing a file in the embedded demo without network requests.
