@@ -1,17 +1,38 @@
-![LoopLens — Find the loops in Claude Code and Codex sessions](banner.png)
-
 # LoopLens
 
-Did your coding agent just read the same file, run the same search and retry the same test five times? Open a session log and see exactly where that happened.
+[![Checks](https://github.com/ChaimaaAouloul/looplens/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/ChaimaaAouloul/looplens/actions/workflows/check.yml)
 
-**Try it in 30 seconds.** Download the repository with **Code → Download ZIP**, extract it and open **index.html** in a modern browser. The built-in demo works offline. Select **Calls 19–33** to inspect the five passes of the same three actions.
+**Find the moment your AI coding agent started repeating itself.** Drop a session log into LoopLens to see which commands ran again, how often and what changed between sessions. Runs offline in your browser with no installation, telemetry or API keys.
+
+![Selecting a loop, searching for router and switching to French and light mode](docs/demo.gif)
+
+## Quick start
+
+[Download the source ZIP](https://github.com/ChaimaaAouloul/looplens/archive/refs/heads/main.zip), extract it and open **index.html**. Or use a local checkout.
+
+```sh
+git clone https://github.com/ChaimaaAouloul/looplens.git
+cd looplens
+node cli.js --help
+```
+
+The demo starts in English. Select **Calls 19–33** to inspect a three-step sequence that ran five times. Search for `router` to find a different loop. Choose **Français** or **Light theme** to change the view.
+
+<details>
+<summary>Desktop and mobile screenshots</summary>
+
+<img src="docs/overview.png" width="68%" alt="Dark desktop session with selected calls and tool counts">
+<img src="docs/mobile.png" width="23%" alt="French light theme with a filtered loop on mobile">
+
+</details>
 
 ## Use your own session
 
 1. Find one JSONL file in `~/.claude/projects/` or `~/.codex/sessions/`.
 2. Drop it onto LoopLens. The limit is 256 MiB per file.
 3. Select a loop to see one pass through the sequence. Check whether the agent was intentionally polling or repeating work.
-4. Use **Save summary PNG** to share counts and the tool category timeline. The details panel can contain private command text, paths or patch contents. The export omits those details.
+4. Turn on **Include near matches** to group calls with small metadata changes. **Compare file** adds a baseline and shows the difference in repeat counts. Filters affect the list only.
+5. Use **Save summary PNG** to share counts and the tool category timeline. The details panel can contain private command text, paths or patch contents. The export omits those details.
 
 The app reads files in memory and makes no network requests. No API keys or packages are needed.
 
