@@ -49,6 +49,11 @@ function createParser() {
     });
   }
 
+  function decodeArguments(value) {
+    if (typeof value !== "string") return value;
+    try { return JSON.parse(value); } catch { return value; }
+  }
+
   function consume(row) {
     if (!row || typeof row !== "object" || Array.isArray(row)) {
       throw new TypeError("Expected a session event");
@@ -60,6 +65,20 @@ function createParser() {
       turn++;
     }
     if (row.type === "event_msg" && row.payload?.type === "user_message") turn++;
+    if (row.role === "user" && (!Array.isArray(row.content) ||
+        row.content.some(block => block?.type !== "tool_result"))) turn++;
+    if (row.role === "assistant" && Array.isArray(row.tool_calls)) {
+      for (const tool of row.tool_calls) {
+        if (tool?.type === "function") {
+          add("OpenAI Chat", tool.id, tool.function?.name, decodeArguments(tool.function?.arguments));
+        }
+      }
+    }
+    if (row.role === "assistant" && Array.isArray(row.content)) {
+      for (const item of row.content) {
+        if (item?.type === "tool_use") add("Anthropic Messages", item.id, item.name, item.input);
+      }
+    }
     const content = row?.message?.content;
     const event = row?.payload;
     if (row?.type === "user" && (typeof content === "string" ||
@@ -72,11 +91,7 @@ function createParser() {
     if (row?.type !== "response_item") return;
     if (event?.type === "message" && event.role === "user") turn++;
     if (event?.type === "function_call") {
-      let args = event.arguments;
-      if (typeof args === "string") {
-        try { args = JSON.parse(args); } catch { /* Keep plain text arguments. */ }
-      }
-      add("Codex", event.call_id, event.name, args);
+      add("Codex", event.call_id, event.name, decodeArguments(event.arguments));
     }
     if (event?.type === "custom_tool_call") add("Codex", event.call_id, event.name, event.input);
   }
@@ -95,7 +110,7 @@ function createParser() {
   }
 
   function finish() {
-    if (!calls.length) throw new Error("No supported tool calls found. Choose a Claude Code or Codex session JSONL file.");
+    if (!calls.length) throw new Error("No supported tool calls found. Choose a supported session JSONL file.");
     return { calls, malformed, loops: findLoops(calls) };
   }
   return {line, finish};

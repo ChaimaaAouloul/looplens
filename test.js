@@ -112,3 +112,16 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   }
   assert.equal(run(input,"--help").status,0);
 });
+
+test("OpenAI Chat and Anthropic message streams keep tool results inside the turn", () => {
+  const openAI = id => ({role:"assistant", tool_calls:[
+    {type:"function",id,function:{name:"read",arguments:'{"path":"README.md"}'}}
+  ]});
+  const anthropic = id => ({role:"assistant",content:claude(id,{path:"README.md"}).message.content});
+  const result = parseSession(lines(openAI("a"), {role:"tool",content:"ok"},openAI("b"),
+    {role:"user",content:"Retry"},openAI("c"),anthropic("a"),
+    {role:"user",content:[{type:"tool_result"}]},anthropic("b")));
+  assert.deepEqual(result.loops.map(loop => loop.start), [0,3]);
+  assert.equal(result.calls[0].label,"README.md");
+  assert.equal(result.calls[3].source,"Anthropic Messages");
+});
