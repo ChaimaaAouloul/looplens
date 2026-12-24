@@ -7,3 +7,6 @@
 - Browser tooling is development-only. The runtime must work from disk without fetching assets.
 
 - Stream decoded JSONL and cap browser imports at 256 MiB. Memory still scales with retained tool arguments and the longest line. Limit rendered loop buttons to 100 until pagination is in place.
+
+- Approximate matches ignore top-level descriptions, timeout controls and surrounding command whitespace. Preserve paths, edits and flags. Keep exact matching as default.
+- Estimate repeated argument tokens as serialized UTF-16 length divided by four, rounded up per call. Estimate elapsed time from adjacent call timestamps leading into repeats. Return unavailable on missing or reversed intervals. These proxies include intentional retries and waiting.

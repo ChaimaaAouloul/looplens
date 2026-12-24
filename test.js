@@ -74,3 +74,19 @@ test("stream handles 100 MiB of generated tool outputs and split Unicode records
   assert.equal(result.loops[0].count,2);
   assert.equal(await parseChunks(chunks(), () => false),null);
 });
+
+test("relaxed matches preserve command content, file paths and user turns", () => {
+  const command = (cmd,timeout) => codex({type:"function_call", name:"exec_command", arguments:{cmd,timeout}});
+  const {calls,loops} = parseSession(lines(command(" ls ",1), command("ls",2),
+    command("ls a",1), claude("a",{path:"a"}), claude("b",{path:"b"})));
+  assert.equal(loops.length,0);
+  assert.deepEqual(findLoops(calls,true), [{start:0,width:1,count:2,length:2}]);
+});
+
+test("estimates count repeated argument text and only complete monotonic intervals", () => {
+  const {summarize} = require("./analyze");
+  const row = timestamp => ({...claude(null,{path:"a"}),timestamp});
+  const {calls,loops} = parseSession(lines(row("2025-01-01T00:00:00Z"),row("2025-01-01T00:00:04Z")));
+  assert.deepEqual(summarize(calls,loops),{calls:2,loops:1,repeats:1,tokens:3,seconds:4});
+  assert.equal(summarize(calls.reverse(),loops).seconds,null);
+});

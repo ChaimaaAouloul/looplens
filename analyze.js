@@ -8,10 +8,21 @@ function canonical(value) {
   return value;
 }
 
+function relaxedArgs(args) {
+  if (!args || typeof args !== "object" || Array.isArray(args)) return args;
+  const copy = {...args};
+  for (const key of ["timeout", "timeout_ms", "yield_time_ms", "description"]) delete copy[key];
+  for (const key of ["cmd", "command"]) {
+    if (typeof copy[key] === "string") copy[key] = copy[key].trim();
+  }
+  return copy;
+}
+
 function createParser() {
   const calls = [];
   const seen = new Set();
   const signatures = new Map();
+  const relaxed = new Map();
   let malformed = 0;
   let turn = 0;
   let sessionId = "";
@@ -21,12 +32,18 @@ function createParser() {
     if (!name || typeof name !== "string") return;
     const identity = JSON.stringify([sessionId, source, id]);
     if (id && seen.has(identity)) return;
-    const signature = JSON.stringify([turn, source, name, canonical(args)]);
+    const normalized = canonical(args);
+    const signature = JSON.stringify([turn, source, name, normalized]);
+    const argumentText = JSON.stringify(normalized) ?? "";
+    // Keep file paths and edit content exact. Relax retry metadata only.
+    const approximate = JSON.stringify([turn, source, name, relaxedArgs(normalized)]);
+    if (!relaxed.has(approximate)) relaxed.set(approximate, relaxed.size);
     if (!signatures.has(signature)) signatures.set(signature, signatures.size);
     const target = args?.file_path ?? args?.path ?? args?.command ?? args?.cmd ?? args?.pattern;
     if (id) seen.add(identity);
     calls.push({
-      timestamp,
+      timestamp, approximate: relaxed.get(approximate),
+      tokens: Math.ceil(argumentText.length / 4),
       source, name, turn, key: signatures.get(signature),
       label: typeof target === "string" ? target : JSON.stringify(args) ?? ""
     });
@@ -104,14 +121,15 @@ async function parseChunks(chunks, isCurrent = () => true) {
 }
 
 // Scan left to right. At each position keep the pattern covering the most calls.
-function findLoops(calls) {
+function findLoops(calls, near = false) {
+  const field = near ? "approximate" : "key";
   const loops = [];
   let start = 0;
   while (start < calls.length) {
     let best;
     for (let width = 1; width <= 12 && start + 2 * width <= calls.length; width++) {
       let end = start + width;
-      while (end < calls.length && calls[end].key === calls[end - width].key) end++;
+      while (end < calls.length && calls[end][field] === calls[end - width][field]) end++;
       const count = Math.floor((end - start) / width);
       const length = count * width;
       if (count >= 2 && (!best || length > best.length)) {
@@ -124,4 +142,27 @@ function findLoops(calls) {
   return loops;
 }
 
-if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks };
+function summarize(calls, loops) {
+  let repeats = 0;
+  let tokens = 0;
+  let milliseconds = 0;
+  let measured = 0;
+  for (const {start,width,length} of loops) {
+    const firstRepeat = start + width;
+    for (let i = firstRepeat; i < start + length; i++) {
+      repeats++;
+      tokens += calls[i].tokens;
+      const delta = calls[i].timestamp - calls[i-1].timestamp;
+      if (Number.isFinite(delta) && delta >= 0) {
+        milliseconds += delta;
+        measured++;
+      }
+    }
+  }
+  return {
+    calls: calls.length, loops: loops.length, repeats, tokens,
+    seconds: measured === repeats ? milliseconds / 1000 : null
+  };
+}
+
+if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, summarize };
