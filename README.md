@@ -4,11 +4,15 @@
 
 **Find the moment your AI coding agent started repeating itself.** Drop a session log into LoopLens to see which commands ran again, how often and what changed between sessions. Runs offline in your browser with no installation, telemetry or API keys.
 
+[Download LoopLens for offline use](https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html) · [Release notes](https://github.com/ChaimaaAouloul/looplens/releases/latest) · [Good first issues](https://github.com/ChaimaaAouloul/looplens/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
+
 ![Selecting a loop, searching for router and switching to French and light mode](docs/demo.gif)
 
 ## Quick start
 
-[Download the source ZIP](https://github.com/ChaimaaAouloul/looplens/archive/refs/heads/main.zip), extract it and open **index.html**. Or use a local checkout.
+Open the downloaded **looplens.html** in a modern browser. Everything you need for the demo is in that one file.
+
+For the CLI or development, [download the source ZIP](https://github.com/ChaimaaAouloul/looplens/archive/refs/heads/main.zip), extract it and open **index.html**. Or use a local checkout.
 
 ```sh
 git clone https://github.com/ChaimaaAouloul/looplens.git
