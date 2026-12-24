@@ -1,0 +1,181 @@
+"use strict";
+const byId = id => document.getElementById(id);
+const canvas = document.querySelector("canvas");
+const colors = { Read:"#92bafa", Search:"#c2a3ff", Edit:"#ff996a", Run:"#67dfc3", Other:"#afb4bb" };
+const lime = "#c1fa72";
+let session;
+let selected;
+let request = 0;
+
+function group(name) {
+  if (/read|view/i.test(name)) return "Read";
+  if (/grep|glob|search/i.test(name)) return "Search";
+  if (/edit|write|patch/i.test(name)) return "Edit";
+  if (/bash|exec|shell/i.test(name)) return "Run";
+  return "Other";
+}
+
+function sample() {
+  const events = [];
+  function add(name, target) {
+    const input = name === "Bash" ? { command:target } : { file_path:target };
+    const tool = { type:"tool_use", name, input, id:String(events.length) };
+    events.push(JSON.stringify({ type:"assistant", message:{ content:[tool] } }));
+  }
+  function work(n) {
+    const names = ["Glob","Read","Read","Edit","Bash","Grep","Read","Write","Bash"];
+    for (let i = 0; i < n; i++) {
+      const name = names[i % names.length];
+      add(name, name === "Bash" ? "npm run lint" : "src/module-" + events.length + ".ts");
+    }
+  }
+  work(18);
+  for (let i = 0; i < 5; i++) {
+    add("Read","src/auth/session.ts");
+    add("Grep","src/auth");
+    add("Bash","npm test -- session");
+  }
+  work(15);
+  for (let i = 0; i < 4; i++) add("Bash","git status --short");
+  work(13);
+  for (let i = 0; i < 3; i++) {
+    add("Read","src/router.ts");
+    add("Bash","npm run typecheck");
+  }
+  work(9);
+  return events.join("\n");
+}
+
+function plot(ctx, width, height, highlight) {
+  const calls = session.calls;
+  const step = width / calls.length;
+  if (highlight) {
+    ctx.fillStyle = "#c1fa7214";
+    ctx.fillRect(selected.start * step, 0, selected.length * step, height);
+    ctx.fillStyle = lime;
+    ctx.fillRect(selected.start * step, height - 4, Math.max(2, selected.length * step), 3);
+  }
+  const groups = Object.keys(colors);
+  calls.forEach((call, i) => {
+    const kind = group(call.name);
+    const size = (height - 18) * [0.46,0.65,0.98,0.8,0.35][groups.indexOf(kind)];
+    ctx.fillStyle = colors[kind];
+    ctx.fillRect(i * step, (height - size) / 2, Math.max(1,step * 0.76), size);
+  });
+}
+
+function redraw() {
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = canvas.clientWidth * scale;
+  canvas.height = canvas.clientHeight * scale;
+  plot(canvas.getContext("2d"), canvas.width, canvas.height, selected);
+}
+
+function select(loop) {
+  selected = loop;
+  Array.from(byId("list").children).forEach((button,i) =>
+    button.setAttribute("aria-pressed", String(session.loops[i] === loop)));
+  byId("detail").replaceChildren();
+  byId("range").textContent = loop ? "Selected · calls " + (loop.start + 1) + "–" + (loop.start + loop.length) : "All calls";
+  byId("note").textContent = loop ? loop.width + (loop.width === 1 ? " step × " : " steps × ") + loop.count + " passes · " +
+    (loop.length - loop.width) + " calls after the first pass" : "No consecutive patterns found.";
+  if (loop) {
+    for (const call of session.calls.slice(loop.start, loop.start + loop.width)) {
+      const row = document.createElement("div");
+      const name = document.createElement("b");
+      name.textContent = call.name;
+      name.style.color = colors[group(call.name)];
+      const target = document.createElement("span");
+      target.textContent = call.label.length > 500 ? call.label.slice(0,500) + "…" : call.label;
+      row.append(name,target);
+      byId("detail").append(row);
+    }
+  }
+  redraw();
+}
+
+function show(raw, demo) {
+  session = parseSession(raw);
+  const {calls, loops, malformed} = session;
+  byId("status").textContent = malformed ? "Skipped malformed lines: " + malformed : "";
+  byId("name").textContent = (demo ? "Demo · " : "") + calls[0].source;
+  byId("total").textContent = calls.length;
+  byId("count").textContent = loops.length;
+  byId("repeats").textContent = loops.reduce((sum,l) => sum + l.length - l.width, 0);
+  byId("list").replaceChildren();
+  if (!loops.length) byId("list").textContent = "None";
+  for (const loop of loops) {
+    const button = document.createElement("button");
+    button.textContent = "Calls " + (loop.start + 1) + "–" + (loop.start + loop.length);
+    const count = document.createElement("span");
+    count.textContent = loop.count + "×";
+    button.append(count);
+    button.onclick = () => select(loop);
+    byId("list").append(button);
+  }
+  select(loops[0]);
+}
+
+async function load(file) {
+  if (!file) return;
+  const current = ++request;
+  try {
+    if (file.size > 32 * 1024 * 1024) throw new Error("Choose a file up to 32 MiB.");
+    const raw = await file.text();
+    if (current === request) show(raw, false);
+  } catch (error) {
+    if (current === request) byId("status").textContent = error.message + " Previous session still displayed.";
+  }
+}
+
+byId("save").onclick = () => {
+  const image = document.createElement("canvas");
+  image.width = 1200;
+  image.height = 630;
+  const ctx = image.getContext("2d");
+  ctx.fillStyle = "#101214";
+  ctx.fillRect(0,0,1200,630);
+  ctx.fillStyle = lime;
+  ctx.font = "bold 46px sans-serif";
+  ctx.fillText("LoopLens   /   Agent session",60,85);
+  ["total","count","repeats"].forEach((id,i) => {
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 72px sans-serif";
+    ctx.fillText(byId(id).textContent,60 + i*360,212);
+    ctx.font = "26px monospace";
+    ctx.fillText(["Tool calls","Loops","Repeated calls"][i],60 + i*360,255);
+  });
+  ctx.translate(60,315);
+  plot(ctx,1080,235,false);
+  const link = document.createElement("a");
+  link.download = "looplens.png";
+  link.href = image.toDataURL();
+  link.click();
+};
+
+for (const [kind,color] of Object.entries(colors)) {
+  const item = document.createElement("span");
+  item.style.setProperty("--color",color);
+  item.textContent = kind;
+  byId("legend").append(item);
+}
+byId("file").onchange = event => {
+  load(event.target.files[0]);
+  event.target.value = "";
+};
+window.ondragover = event => {
+  event.preventDefault();
+  document.body.classList.add("drag");
+};
+window.ondragleave = () => document.body.classList.remove("drag");
+window.ondrop = event => {
+  event.preventDefault();
+  document.body.classList.remove("drag");
+  load(event.dataTransfer.files[0]);
+};
+byId("demo").onclick = () => {
+  request++;
+  show(sample(), true);
+};
+show(sample(), true);
+window.addEventListener("resize",redraw);

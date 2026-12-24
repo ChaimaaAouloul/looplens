@@ -1,0 +1,26 @@
+# Contributing to LoopLens
+
+Open index.html directly to run the app. Use Node.js 20 or newer for the checks. No install step is required.
+
+```sh
+node --test test.js
+node build.mjs
+```
+
+The build creates a portable looplens.html with both scripts embedded. Edit the source files and leave the generated file out of commits.
+
+## Pick a first contribution
+
+- **Small UI change — singular labels.** Show “1 call” and “1 loop” when the corresponding total is one. Check the demo and a two-call repeat.
+- **Accessibility — timeline alternative.** Add a text breakdown of tool categories and counts using the existing group function in app.js. Verify the counts sum to 80 for the demo and update on file changes.
+- **New format — Gemini CLI.** Start with a minimal synthetic session matching a documented Gemini CLI export. Link the format reference in the PR. Map tool invocations to the same fields as parseSession and test that a user prompt interrupts a repeat.
+- **Visualization — zoom into a loop.** Let users display the selected sequence at full width and return to the full timeline. Check a session with 10,000 calls and a narrow viewport.
+
+## Submit a change
+
+1. Fork the repository and create a branch for one change.
+2. Add a small regression case in test.js for parser or detector changes. Use invented events, commands and paths throughout. Real session logs may include private data.
+3. Run the checks. For UI changes, try both the demo and an empty file.
+4. Open a pull request explaining the behavior before and after, how you verified it and any limitations. Use the demo for screenshots.
+
+Keep file processing local. The browser app should continue to open directly from disk with no network or installation.

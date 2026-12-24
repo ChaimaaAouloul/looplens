@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LoopLens · Agent session profiler</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101214;--card:#191b1e;--line:#33363b;--muted:#afb4bb;--lime:#c1fa72;--orange:#ff996a}
+body{margin:0;background:var(--bg);color:#f5f6f3;font:15px/1.5 Inter,Arial,sans-serif}
+main{max-width:1120px;width:92%;margin:auto;padding-bottom:45px}
+header,.row,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding:23px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;font-weight:bold;letter-spacing:-1px;display:flex;align-items:center;gap:10px}
+.mark{width:33px;height:22px;background:radial-gradient(circle at 33% 50%,transparent 6px,var(--lime) 6px 10px,transparent 10px),radial-gradient(circle at 67% 50%,transparent 6px,var(--lime) 6px 10px,transparent 10px)}
+.push{margin-left:auto}
+button,.open{border:1px solid #46494d;background:transparent;border-radius:9px;padding:11px 17px;font:600 14px Inter,Arial,sans-serif;cursor:pointer;color:inherit}
+.open{background:var(--lime);color:#161911;border-color:transparent}
+button:hover,.open:hover{border-color:var(--lime);background:#30352c;color:white}
+.open:focus-within{outline:2px solid white}
+input{position:absolute;width:1px;height:1px;opacity:0}
+h1{font-size:clamp(31px,5vw,54px);letter-spacing:-.052em;margin:36px 0 4px;line-height:1.15}
+p,small,.legend{color:var(--muted)}
+p{margin:5px 0 20px}
+small,.mono,.legend{font:13px/1.5 'IBM Plex Mono',monospace}
+#status{color:var(--orange);overflow-wrap:anywhere}
+section,article{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:24px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 27px}
+.stats div{display:flex;flex-direction:column;gap:2px;padding-left:10%}
+.stats div+div{border-left:1px solid var(--line)}
+.stats strong{font-size:clamp(24px,4vw,44px);letter-spacing:-.04em}
+.stats div:last-child strong{color:var(--lime)}
+h2{font-size:19px;letter-spacing:-.03em;margin:0}
+canvas{width:100%;display:block;height:150px;margin:16px 0 0}
+.legend{gap:18px;margin:20px 0 0;font-size:12px}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;background:var(--color);margin-right:7px;border-radius:2px}
+.grid{display:grid;grid-template-columns:2fr 3fr;gap:16px;margin-top:16px}
+#list{max-height:350px;overflow:auto}
+#list button{display:flex;width:100%;justify-content:space-between;margin-top:10px;align-items:center;text-align:left;padding:15px}
+#list button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#242b20}
+#detail div{display:grid;grid-template-columns:90px 1fr;gap:12px;border-top:1px solid var(--line);padding:13px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+#detail{max-height:320px;overflow:auto}
+details{margin:22px 0;color:var(--muted);overflow-wrap:anywhere}
+summary{cursor:pointer;color:white}
+body.drag main{outline:2px dashed var(--lime)}
+@media(max-width:700px){.grid{grid-template-columns:1fr}section,article{padding:16px}header small{display:none}.stats div{padding-left:7%}.stats small{font-size:11px}.legend{gap:10px}.row .push{margin:0}.stats div:first-child{padding:0}}
+</style>
+<main>
+<header><div class="brand"><span class="mark"></span>LoopLens</div><small>Offline session profiler</small>
+<button class="push" id="demo">Load demo</button>
+<label class="open">Open JSONL ↑<input id="file" type="file" accept=".jsonl,.ndjson"></label></header>
+<h1>Did your agent get stuck?</h1>
+<p>Drop a Claude Code or Codex session here to find repeated tool calls. Everything runs in your browser.</p>
+<div id="status" class="mono" role="status"></div>
+<section>
+<div class="row"><h2>Session overview</h2><small id="name"></small><button class="push" id="save">Save summary PNG ↓</button></div>
+<div class="stats">
+<div><small>Tool calls</small><strong id="total"></strong></div>
+<div><small>Loops</small><strong id="count"></strong></div>
+<div><small>Repeated calls</small><strong id="repeats"></strong></div>
+</div>
+<div class="row"><h2>Call timeline</h2><small class="push" id="range"></small></div>
+<canvas aria-label="Tool calls in order with the selected loop highlighted"></canvas>
+<div id="legend" class="legend"></div>
+</section>
+<div class="grid">
+<article><h2>Detected loops</h2><div id="list"></div></article>
+<article><h2 id="pattern">Repeated sequence</h2><p id="note"></p><div id="detail" class="mono"></div></article>
+</div>
+<details><summary>Where do I find my session?</summary>
+<p>Look under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. Select one .jsonl file up to 32 MiB. The details pane can show private commands. The PNG contains only aggregate counts and a color timeline.</p>
+<p>LoopLens looks for consecutive blocks of 1–12 identical tool calls within a user turn. Repeated calls exclude the first copy. Polling and rerunning tests can be intentional.</p></details>
+</main>
+<script src="analyze.js"></script>
+<script src="app.js"></script>
+</html>
