@@ -330,6 +330,31 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Document the difference between call positions and source line numbers.
 - [x] Add a synthetic malformed-log tutorial that demonstrates recovery and strict status.
 
+## Import recovery, comparison and parser audit
+
+- [ ] Show the first malformed line numbers in the viewer’s import details for the session and baseline, with the full count when the list is truncated.
+- [ ] Distinguish a line outside the imported file from one excluded by active filters or outside any loop.
+- [ ] Keep the source-line lookup’s value and pending feedback synchronized when switching language or matching mode.
+- [ ] Restore the previous loop’s first retry position when switching away from near mode and back.
+- [ ] Preserve the viewer’s scroll position when changing locale with a loop selected on a later page.
+- [ ] Check whether export filenames and report totals stay correct after clearing a failed comparison.
+- [ ] Include baseline-relative percentage-point budgets in the CLI for comparing sessions of different lengths.
+- [ ] Document integer precision, negative deltas and exact threshold equality for percentage-point budgets.
+- [ ] Add a locally runnable CI budget example for logs piped from stdin and a file baseline.
+- [ ] Expose timing coverage across repeated intervals so a few bad timestamps can be distinguished from unavailable timestamps throughout a loop.
+- [ ] Add a synthetic log demonstrating timestamps that move backward and valid events that follow.
+- [ ] Include estimates of elapsed time in minutes and seconds when the selected loop spans more than a minute.
+- [ ] Review Realtime-style OpenAI Responses request envelopes for nested user input boundaries and test a documented envelope shape.
+- [ ] Validate Codex session metadata transitions when appending several independently captured rollouts.
+- [ ] Verify same tool IDs from different source formats never deduplicate in a mixed file.
+- [ ] Check argument normalization with deeply nested object keys that resemble inherited JavaScript properties.
+- [ ] Measure parse and initial render costs for many short rows versus a few very long rows with equivalent total input size.
+- [ ] Verify large-argument previews truncate before adding ellipses without retaining generated display strings across filters.
+- [ ] Check a 320-pixel light-theme session with long names and malformed baseline input using keyboard and automated accessibility tests.
+- [ ] Verify guide back links and release links with static hosting both at the domain root and at a project subpath.
+- [ ] Regenerate the README and landing screenshots with the source-line lookup visible on real synthetic results.
+- [ ] Add a maintainer checklist for verifying the release HTML and website archive against the tagged source.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
