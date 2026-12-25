@@ -1072,3 +1072,27 @@ test("streamed Codex patterns respect the 12-step boundary across interleaved ou
     assert.deepEqual(findLoops(result.calls,true),expected);
   }
 });
+
+test("line diagnostics agree across CRLF, trailing blanks and unterminated events", async () => {
+  const {parseChunks} = require("./analyze");
+  const row = lines(claude("a",{}));
+  for (const ending of ["","\n","\r\n","\n\n","\r\n  "]) {
+    const input = "\r\n" + row + "\r\n" + row + ending;
+    const extra = Number(ending.length > 0 && !["\n","\r\n"].includes(ending));
+    const parsed = parseSession(input);
+    assert.deepEqual(parsed.diagnostics,{lines:3+extra,blankLines:1+extra,duplicateCalls:1});
+    assert.deepEqual(await parseChunks([...input,""]),parsed);
+  }
+});
+
+test("discarded snapshots contribute neither duplicate counts nor new call IDs", () => {
+  const call = call_id => ({type:"function_call",name:"read",call_id,arguments:"{}"});
+  const snapshot = (...output) => ({object:"response",output});
+  const result = parseSession(lines(
+    snapshot(call("a")),snapshot(call("a"),call("b"),{...call("c"),arguments:"{"}),
+    snapshot(call("b"),call("c"),call("c"))
+  ));
+  assert.equal(result.calls.length,3);
+  assert.equal(result.malformed,1);
+  assert.deepEqual(result.diagnostics,{lines:3,blankLines:0,duplicateCalls:1});
+});

@@ -73,6 +73,8 @@ function createParser() {
   const relaxedKey = rollingKeys();
   let malformed = 0;
   let lineNumber = 0;
+  let blankLines = 0;
+  let duplicateCalls = 0;
   let firstMalformedLine = null;
   let turn = 0;
   let sessionId = "";
@@ -82,7 +84,10 @@ function createParser() {
   function add(source, id, name, args, scope = null) {
     if (!name || typeof name !== "string") return;
     const identity = id && JSON.stringify([sessionId, source, id]);
-    if (id && seen.has(identity)) return;
+    if (id && seen.has(identity)) {
+      duplicateCalls++;
+      return;
+    }
     const normalized = canonical(args);
     // Array serialization alone maps both missing inputs and JSON null to null.
     const prefix = [turn, source, scope, name, args !== undefined];
@@ -226,7 +231,11 @@ function createParser() {
   function line(text) {
     lineNumber++;
     const trimmed = text.trim();
-    if (!trimmed) return;
+    if (!trimmed) {
+      blankLines++;
+      return;
+    }
+    const previousDuplicates = duplicateCalls;
     const before = calls.length;
     const previousSession = sessionId;
     lineIds.length = 0;
@@ -235,6 +244,7 @@ function createParser() {
     } catch (error) {
       if (!(error instanceof SyntaxError || error instanceof RangeError || error instanceof TypeError)) throw error;
       calls.length = before;
+      duplicateCalls = previousDuplicates;
       sessionId = previousSession;
       for (const id of lineIds) seen.delete(id);
       firstMalformedLine ??= lineNumber;
@@ -245,14 +255,17 @@ function createParser() {
 
   function finish() {
     if (!calls.length) throw new Error("No supported tool calls found. Choose a supported session JSONL file.");
-    return { calls, malformed, firstMalformedLine, loops: findLoops(calls) };
+    const diagnostics = {lines:lineNumber, blankLines, duplicateCalls};
+    return { calls, malformed, firstMalformedLine, diagnostics, loops: findLoops(calls) };
   }
   return {line, finish};
 }
 
 function parseSession(raw) {
   const parser = createParser();
-  for (const line of raw.split("\n")) parser.line(line);
+  const rows = raw.split("\n");
+  if (rows.at(-1) === "") rows.pop();
+  for (const row of rows) parser.line(row);
   return parser.finish();
 }
 

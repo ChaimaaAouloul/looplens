@@ -44,3 +44,5 @@
 - Treat malformed completed local shell actions as malformed JSONL records, including in a Responses snapshot with several calls. Roll back every call and ID from that line so a corrected snapshot can be imported. Continue ignoring failed and in-progress actions.
 
 - Express the repeat-rate budget as an integer percentage from 0 to 100. Compare counts by cross multiplication before display rounding. Equality passes, and the budget applies only to the current session.
+
+- Count each newline-terminated JSONL line plus any final unterminated text. Whitespace-only rows count as blank. Count duplicate tool IDs only on successfully parsed lines, excluding the entire contents of malformed snapshots.

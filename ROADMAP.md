@@ -307,9 +307,9 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Input diagnostics and source navigation
 
-- [ ] Capture physical line count, blank lines and duplicate call IDs during JSONL parsing.
-- [ ] Roll back duplicate counts from discarded multi-call lines and verify replay recovery.
-- [ ] Verify final line counts for empty trailing fragments and CRLF streams.
+- [x] Capture physical line count, blank lines and duplicate call IDs during JSONL parsing.
+- [x] Roll back duplicate counts from discarded multi-call lines and verify replay recovery.
+- [x] Verify final line counts for empty trailing fragments and CRLF streams.
 - [ ] Include input diagnostics in detailed CLI and browser reports for both files.
 - [ ] Surface duplicate counts and input lines in a collapsible bilingual import summary.
 - [ ] Keep baseline diagnostics synchronized after aborted or failed replacements.
