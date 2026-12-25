@@ -59,15 +59,6 @@ function compare() {
     translate(" · Estimated change: ") + signed.format(tokenDelta) + translate(" argument tokens · ") + time;
 }
 
-function group(name) {
-  if (/(^|\.)local_shell$/i.test(name)) return "Run";
-  if (/read|view/i.test(name)) return "Read";
-  if (/grep|glob|search/i.test(name)) return "Search";
-  if (/edit|write|patch/i.test(name)) return "Edit";
-  if (/bash|exec|shell/i.test(name)) return "Run";
-  return "Other";
-}
-
 function sample() {
   const events = [];
   function add(name, target) {
@@ -117,7 +108,7 @@ function plot(ctx, width, height, highlight, shades = colors, visible = null, fo
   const columns = Math.min(length,width);
   for (let column = 0; column < columns; column++) {
     const i = start + Math.floor(column * length / columns);
-    const kind = group(calls[i].name);
+    const kind = toolCategory(calls[i].name);
     const size = (height - 18) * [0.46,0.65,0.98,0.8,0.35][groups.indexOf(kind)];
     ctx.fillStyle = forced ? "CanvasText" : shades[kind];
     ctx.fillRect(column * width / columns, (height - size) / 2, Math.max(1,step * 0.76), size);
@@ -222,7 +213,7 @@ function select(loop) {
       const row = document.createElement("div");
       const name = document.createElement("b");
       name.textContent = preview(call.name, 100);
-      name.style.color = "var(--tool-" + group(call.name) + ")";
+      name.style.color = "var(--tool-" + toolCategory(call.name) + ")";
       const target = document.createElement("span");
       target.textContent = preview(call.label, 500);
       if (byId("near").checked) showChanges(target,loop,i);
@@ -288,10 +279,7 @@ function show(result, demo) {
   byId("count").textContent = loops.length;
   byId("repeats").textContent = report.repeats;
   byId("rate").textContent = translate("Repeat rate · ") + formatRate(report);
-  if (!session.categoryCounts) {
-    session.categoryCounts = Object.fromEntries(Object.keys(colors).map(key => [key,0]));
-    for (const call of calls) session.categoryCounts[group(call.name)]++;
-  }
+  session.categoryCounts ??= categoryBreakdown(calls);
   Array.from(byId("legend").children).forEach((item,i) => {
     const key = Object.keys(colors)[i];
     item.textContent = translate(key) + " " + session.categoryCounts[key];
@@ -318,7 +306,7 @@ function filterLoops(previous = null) {
     const end = loop.start + (query && includeMetadata ? loop.length : loop.width);
     for (let i = loop.start; i < end; i++) {
       const call = session.calls[i];
-      if (category && group(call.name) !== category) continue;
+      if (category && toolCategory(call.name) !== category) continue;
       if (!query) return true;
       const text = (call.name + " " + call.label).toLowerCase().normalize();
       if (includeMetadata && call.metadata?.toLowerCase().normalize().includes(query)) return true;

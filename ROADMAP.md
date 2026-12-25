@@ -211,7 +211,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Allow CI to detect a repeat budget violation with a distinct CLI exit code.
 - [x] Add a comparison exit status when repeat count exceeds the baseline by a given threshold.
 - [x] Expose the percentage-point repeat-rate change in detailed reports.
-- [ ] Include an argument-free category breakdown in detailed reports.
+- [x] Include an argument-free category breakdown in detailed reports.
 - [ ] Include the approximate token share of all arguments that came from repeats.
 - [ ] Add one synthetic example showing a budget violation and how to inspect it offline.
 - [ ] Report mixed input sources in detailed reports without listing session identifiers.
@@ -223,7 +223,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [ ] Add synthetic nested Anthropic server-tool examples with proper result boundaries.
 - [ ] Verify exact matching treats Unicode JSON escapes and literal UTF-8 identically.
 - [ ] Make tool name detection handle shell tool names without relying on a generic substring.
-- [ ] Make tool category classification reusable by the CLI and viewer.
+- [x] Make tool category classification reusable by the CLI and viewer.
 - [ ] Export absolute byte counts and malformed counts in the benchmark without reading local logs.
 - [ ] Include category counts in the viewer’s accessible timeline description after zooming.
 - [ ] Add a first-run help link to the supported input formats from the viewer file chooser.

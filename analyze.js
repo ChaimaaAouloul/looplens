@@ -330,6 +330,21 @@ function summarize(calls, loops) {
   };
 }
 
+function toolCategory(name) {
+  if (/(^|\.)local_shell$/i.test(name)) return "Run";
+  if (/read|view/i.test(name)) return "Read";
+  if (/grep|glob|search/i.test(name)) return "Search";
+  if (/edit|write|patch/i.test(name)) return "Edit";
+  if (/bash|exec|shell/i.test(name)) return "Run";
+  return "Other";
+}
+
+function categoryBreakdown(calls) {
+  const totals = { Read:0, Search:0, Edit:0, Run:0, Other:0 };
+  for (const call of calls) totals[toolCategory(call.name)]++;
+  return totals;
+}
+
 function detailedReport(report, calls, loops, near) {
   const loopDetails = loops.map(loop => {
     const {repeats,tokens,seconds} = summarize(calls,[loop]);
@@ -339,7 +354,7 @@ function detailedReport(report, calls, loops, near) {
       width:loop.width, passes:loop.count, repeats, tokens, seconds
     };
   });
-  return {...report, matchingMode:near ? "near" : "exact", loopDetails};
+  return {...report, matchingMode:near ? "near" : "exact", categories:categoryBreakdown(calls), loopDetails};
 }
 
 function repeatRate(report) {
@@ -363,4 +378,4 @@ function compareReports(current, baseline) {
   return comparison;
 }
 
-if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, detailedReport, repeatRate, compareReports };
+if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, toolCategory, categoryBreakdown, detailedReport, repeatRate, compareReports };
