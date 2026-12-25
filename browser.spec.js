@@ -105,6 +105,7 @@ test("relaxed mode updates estimates and returns to exact matching",async ({page
   await upload(page,rows.join("\n"));
   await expect(page.locator("#count")).toHaveText("0");
   await page.locator("#near").check();
+  await expect(page.locator("#rate")).toHaveText("Repeat rate · 50%");
   await expect(page.locator("#estimate")).toContainText("~1 s");
   await expect(page.locator("#loop-estimate")).toContainText("~1 s");
   await expect(page.locator("#loop-estimate")).toContainText("7 argument tokens");
@@ -114,6 +115,7 @@ test("relaxed mode updates estimates and returns to exact matching",async ({page
   await page.locator("#near").uncheck();
   await expect(page.locator("#count")).toHaveText("0");
   await expect(page.locator("#loop-estimate")).toBeEmpty();
+  await expect(page.locator("#rate")).toHaveText("Repeat rate · 0%");
 });
 
 test("selected loop estimates update across loops and language changes", async ({page}) => {

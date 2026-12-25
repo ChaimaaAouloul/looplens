@@ -26,6 +26,11 @@ function activeLoops(data) {
   return data.nearLoops;
 }
 
+function formatRate(report) {
+  const percent = new Intl.NumberFormat(document.documentElement.lang, {style:"percent", maximumFractionDigits:1});
+  return percent.format(repeatRate(report));
+}
+
 function compare() {
   byId("clear").hidden = !baseline;
   if (!baseline) {
@@ -35,11 +40,10 @@ function compare() {
   const loops = activeLoops(baseline);
   const previous = summarize(baseline.calls,loops);
   const delta = session.report.repeats - previous.repeats;
-  const percent = new Intl.NumberFormat(document.documentElement.lang, {style:"percent", maximumFractionDigits:1});
   byId("comparison").textContent = translate("Baseline · ") + sourceLabel(baseline) + " · " +
     previous.calls + translate(" calls · ") + previous.repeats + translate(" repeats · Change ") +
     (delta > 0 ? "+" : "") + delta + translate(" · Repeat rate (current / baseline) ") +
-    percent.format(repeatRate(session.report)) + " / " + percent.format(repeatRate(previous));
+    formatRate(session.report) + " / " + formatRate(previous);
 }
 
 function group(name) {
@@ -242,6 +246,7 @@ function show(result, demo) {
   byId("total").textContent = calls.length;
   byId("count").textContent = loops.length;
   byId("repeats").textContent = report.repeats;
+  byId("rate").textContent = translate("Repeat rate · ") + formatRate(report);
   const counts = Object.fromEntries(Object.keys(colors).map(key => [key,0]));
   for (const call of calls) counts[group(call.name)]++;
   Array.from(byId("legend").children).forEach((item,i) => {

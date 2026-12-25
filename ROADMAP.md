@@ -98,7 +98,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Clarify the PNG contents in the app and guides.
 - [x] Add keyboard links to skip directly to results on mobile.
 - [x] Keep light-theme comparison controls legible when hovered.
-- [ ] Show repeat rate for a single session in the browser.
+- [x] Show repeat rate for a single session in the browser.
 - [ ] Compare estimated token usage for current and baseline repeats.
 - [ ] Compare elapsed intervals only when both sessions have valid timing.
 - [ ] Provide a JSON summary download matching CLI aggregate output.
