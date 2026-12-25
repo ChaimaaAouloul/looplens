@@ -109,6 +109,11 @@ function createParser() {
     return typeof value === "string" ? JSON.parse(value) : value;
   }
 
+  function customInput(value) {
+    if (typeof value !== "string") throw new TypeError("Expected custom tool text");
+    return value;
+  }
+
   function addResponseTool(item, source = "OpenAI Responses") {
     if (!item || (item.status && item.status !== "completed")) return;
     if (source === "OpenAI Responses" && item.type === "mcp_call") {
@@ -131,7 +136,7 @@ function createParser() {
     if (typeof item.name !== "string" || !item.name) return;
     const namespace = typeof item.namespace === "string" ? item.namespace : "";
     const name = namespace ? namespace + "." + item.name : item.name;
-    const args = item.type === "function_call" ? decodeArguments(item.arguments) : item.input;
+    const args = item.type === "function_call" ? decodeArguments(item.arguments) : customInput(item.input);
     add(source, item.call_id ?? item.id, name, args, [item.type, namespace]);
   }
 
@@ -145,7 +150,7 @@ function createParser() {
     for (const tool of message.tool_calls) {
       const id = branch && tool?.id ? [...branch,tool.id] : tool?.id;
       if (tool?.type === "custom") {
-        add("OpenAI Chat", id, tool.custom?.name, tool.custom?.input, "custom");
+        add("OpenAI Chat", id, tool.custom?.name, customInput(tool.custom?.input), "custom");
       } else if (tool?.type === "function") {
         add("OpenAI Chat", id, tool.function?.name, decodeArguments(tool.function?.arguments));
       }

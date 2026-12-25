@@ -921,3 +921,18 @@ test("invalid local shell commands roll back their line and allow corrected call
     assert.deepEqual(findLoops(parsed.calls,true),parsed.loops);
   }
 });
+
+test("custom tools require raw strings and accept empty text in all three formats", () => {
+  const item = input => ({type:"custom_tool_call",name:"patch",input});
+  for (const wrap of [
+    input => codex(item(input)),
+    input => ({object:"response",output:[item(input)]}),
+    input => ({role:"assistant",tool_calls:[{type:"custom",custom:{name:"patch",input}}]})
+  ]) {
+    const parsed = parseSession(lines(...["",undefined,null,{},42,"",""].map(wrap)));
+    assert.equal(parsed.malformed,4);
+    assert.equal(parsed.firstMalformedLine,2);
+    assert.deepEqual(parsed.loops,[{start:1,width:1,count:2,length:2}]);
+    assert.deepEqual(findLoops(parsed.calls,true),parsed.loops);
+  }
+});
