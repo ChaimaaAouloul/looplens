@@ -171,7 +171,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Test UTF-8 sequences split at every byte boundary in multilingual tool inputs.
 - [x] Compare streaming and in-memory summaries with randomized deterministic chunk boundaries.
 - [x] Skip wider pattern scans after a loop covers the entire remaining session.
-- [ ] Avoid serializing deduplication keys for anonymous calls.
+- [x] Avoid serializing deduplication keys for anonymous calls.
 - [x] Check detection against a simple reference implementation for overlapping patterns.
 - [ ] Include the matching mode in an optional detailed CLI export.
 - [ ] Offer detailed JSON downloads with the same loop locations in the viewer.

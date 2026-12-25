@@ -81,7 +81,7 @@ function createParser() {
 
   function add(source, id, name, args, scope = null) {
     if (!name || typeof name !== "string") return;
-    const identity = JSON.stringify([sessionId, source, id]);
+    const identity = id && JSON.stringify([sessionId, source, id]);
     if (id && seen.has(identity)) return;
     const normalized = canonical(args);
     // Array serialization alone maps both missing inputs and JSON null to null.
