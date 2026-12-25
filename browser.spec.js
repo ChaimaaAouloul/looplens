@@ -579,7 +579,10 @@ test("cancelling a comparison focuses the comparison file control", async ({page
   await expect(page.getByRole("progressbar",{name:"Octets de la session de référence lus"})).toBeVisible();
   await expect(page.locator("#status")).toHaveText("Lecture de la session de référence…");
   await page.locator("#cancel").click();
+  await expect(page.locator("#status")).toHaveText("Importation de la référence annulée.");
   await expect(page.locator("#baseline")).toBeFocused();
+  await page.locator("#language").click();
+  await expect(page.locator("#status")).toHaveText("Baseline import cancelled.");
   await expect(page.locator("#comparison")).toBeEmpty();
 });
 

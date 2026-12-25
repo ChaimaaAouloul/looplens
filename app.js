@@ -235,7 +235,7 @@ function select(loop) {
 
 let importError = null;
 let reading = null;
-let cancelled = false;
+let cancellation = "";
 function stopReading() {
   reading?.controller.abort();
   reading = null;
@@ -256,7 +256,7 @@ function updateStatus() {
   warn(session, "Skipped malformed lines: ");
   warn(baseline, "Skipped baseline lines: ");
   if (reading) notices.push(translate(reading.comparing ? "Reading baseline…" : "Reading session…"));
-  if (cancelled) notices.push(translate("Import cancelled."));
+  if (cancellation) notices.push(translate(cancellation));
   if (importError) {
     const message = translate(importError.message);
     notices.push(importError.comparing ? translate("Baseline import failed. ") + message :
@@ -424,7 +424,7 @@ async function load(file, comparing = false) {
   const {signal} = controller;
   reading = {controller,comparing};
   importError = null;
-  cancelled = false;
+  cancellation = "";
   byId("import-progress").max = file.size || 1;
   byId("import-progress").value = 0;
   updateStatus();
@@ -600,7 +600,7 @@ byId("baseline").onchange = event => {
 byId("clear").onclick = () => {
   if (reading?.comparing) stopReading();
   baseline = null;
-  cancelled = false;
+  if (cancellation === "Baseline import cancelled.") cancellation = "";
   if (importError?.comparing) importError = null;
   updateStatus();
   compare();
@@ -621,7 +621,7 @@ window.ondrop = event => {
   const files = event.dataTransfer.files;
   if (files.length > 1) {
     importError = {message:"Drop one session file at a time. Use Compare file to add a baseline.",comparing:false};
-    cancelled = false;
+    cancellation = "";
     updateStatus();
     return;
   }
@@ -630,7 +630,7 @@ window.ondrop = event => {
 byId("cancel").onclick = () => {
   const chooser = reading?.comparing ? "baseline" : "file";
   stopReading();
-  cancelled = true;
+  cancellation = chooser === "baseline" ? "Baseline import cancelled." : "Import cancelled.";
   importError = null;
   updateStatus();
   byId(chooser).focus();
@@ -644,7 +644,7 @@ byId("reset").onclick = () => {
 byId("demo").onclick = () => {
   stopReading();
   baseline = null;
-  cancelled = false;
+  cancellation = "";
   importError = null;
   show(parseSession(sample()), true);
 };
