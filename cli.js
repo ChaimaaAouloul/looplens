@@ -58,7 +58,7 @@ Examples
     !arg.startsWith("--max-repeats=") && !arg.startsWith("--max-repeat-increase="));
   if (paths.some(path => path.startsWith("--"))) throw new Error(usage);
   paths.push(...filenames);
-  if (!paths.length || paths.length > 2 ||
+  if (!paths.length || paths.length > 2 || paths.includes("") ||
       paths.every(path => path === "-") && paths.length > 1) {
     throw new Error(usage);
   }

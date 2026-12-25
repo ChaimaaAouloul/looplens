@@ -823,3 +823,14 @@ test("tool categories recognize action words without matching namespaces or unre
     ["executive_report","Other"], ["thread","Other"], ["search_readme","Search"], ["apply_patch","Edit"]
   ]) assert.equal(toolCategory(name),category,name);
 });
+
+test("empty filenames cannot silently disable baseline regression checks", () => {
+  const {spawnSync} = require("node:child_process");
+  const sample = "examples/codex.jsonl";
+  for (const paths of [["",sample],[sample,""],["--max-repeat-increase=0","--",sample,""]]) {
+    const run = spawnSync(process.execPath,["cli.js","--json",...paths],{encoding:"utf8"});
+    assert.equal(run.status,1);
+    assert.match(run.stderr,/Usage:/);
+    assert.equal(run.stdout,"");
+  }
+});

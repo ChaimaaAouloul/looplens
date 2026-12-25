@@ -244,7 +244,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [ ] Provide a reproducible current-versus-baseline budget example with synthetic inputs.
 - [ ] Test combined absolute and baseline budgets with the JSON detail option.
 - [ ] Check thresholds against near matches and standard input as the baseline.
-- [ ] Reject empty CLI paths instead of silently dropping the baseline.
+- [x] Reject empty CLI paths instead of silently dropping the baseline.
 - [ ] Support a strict CLI option to report malformed records with a distinct exit status.
 - [ ] Document precedence when both a budget and strict parsing fail.
 - [ ] Distinguish a zero repeat rate from unavailable timing in the viewer.
