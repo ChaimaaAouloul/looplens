@@ -511,6 +511,21 @@ function spansSourceLine(loop,line) {
   return first <= line && line <= last;
 }
 
+// Session-order loops do not overlap in call positions. Multiple loops
+// can end on the same line, so find the first possible end, including ties.
+function sourceLineIndex(loops,line) {
+  let low = 0;
+  let high = loops.length;
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    const loop = loops[mid];
+    const end = session.calls[loop.start + loop.length - 1].lineNumber;
+    if (end < line) low = mid + 1;
+    else high = mid;
+  }
+  return low < loops.length && spansSourceLine(loops[low],line) ? low : -1;
+}
+
 function locateSourceLine(navigate) {
   const input = byId("source-line");
   const feedback = byId("line-feedback");
@@ -525,13 +540,17 @@ function locateSourceLine(navigate) {
     return;
   }
   let match = -1;
-  session.filtered.forEach((loop,index) => {
-    if (match !== -1 && session.filtered[match].start < loop.start) return;
-    if (spansSourceLine(loop,line)) match = index;
-  });
+  if (byId("sort").value === "position") {
+    match = sourceLineIndex(session.filtered,line);
+  } else {
+    session.filtered.forEach((loop,index) => {
+      if (match !== -1 && session.filtered[match].start < loop.start) return;
+      if (spansSourceLine(loop,line)) match = index;
+    });
+  }
   if (match === -1) {
     const hidden = session.filtered.length < session.active.length &&
-      session.active.some(loop => spansSourceLine(loop,line));
+      sourceLineIndex(session.active,line) !== -1;
     feedback.textContent = translate(hidden
       ? "A loop spans that line. Change the filters to see it."
       : "No loop spans that line.");

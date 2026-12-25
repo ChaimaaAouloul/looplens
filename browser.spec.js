@@ -1657,3 +1657,26 @@ test("Escape in source lookup clears pending feedback and preserves search and f
   await expect(page.locator("#search")).toHaveValue("Read");
   await expect(page.locator("#list button")).toHaveCount(1);
 });
+
+test("ordered lookup reaches the last filtered loop and distinguishes gaps from hidden rows", async ({page}) => {
+  await open(page);
+  const rows = [];
+  for (let i = 0; i < 410; i++) {
+    const path = (i % 2 ? "odd" : "even") + i;
+    const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path}}]});
+    rows.push(row,row,"");
+  }
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("820");
+  await page.locator("#search").fill("odd");
+  const input = page.locator("#source-line");
+  for (const [value,expected] of [["1226","Change the filters"],["1227","No loop spans"]]) {
+    await input.fill(value);
+    await input.press("Enter");
+    await expect(page.locator("#line-feedback")).toContainText(expected);
+  }
+  await input.fill("1229");
+  await input.press("Enter");
+  await expect(page.locator("#list button").last()).toBeFocused();
+  await expect(page.locator("#detail")).toContainText("odd409");
+});
