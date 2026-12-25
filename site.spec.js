@@ -21,7 +21,7 @@ let server;
 
 test.beforeAll(async () => {
   server = createServer(async (request, response) => {
-    const path = request.url.replace(/^\/looplens\//, "");
+    const path = request.url.replace(/^\/(?:looplens\/)?/, "");
     const file = path || "index.html";
     if (!files.has(file)) return response.writeHead(404).end();
     try {
@@ -167,5 +167,23 @@ test("both format FAQs link directly to localized sample downloads", async ({pag
     await expect(page).toHaveURL(site + guide + "#examples");
     await expect(page.locator("#examples")).toBeInViewport();
   await expect(page.locator("#examples ~ p a[download]")).toHaveCount(9);
+  }
+});
+
+test("guide navigation and release downloads resolve at the domain root and project path", async ({page}) => {
+  const releases = "https://github.com/ChaimaaAouloul/looplens/releases";
+  const download = releases + "/latest/download/looplens.html";
+  for (const base of [new URL("/",site).href,site]) {
+    for (const [guide,home] of [["guide.html","index.html"],["guide-fr.html","fr.html"]]) {
+      await page.goto(base + guide);
+      await expect(page.locator('a[href*="/releases/"]')).toHaveAttribute("href",download);
+      const links = page.locator('a[href="' + home + '"]');
+      await expect(links).toHaveCount(3);
+      expect(await links.evaluateAll(items => items.map(item => item.href))).toEqual(Array(3).fill(base + home));
+      await links.last().click();
+      await expect(page).toHaveURL(base + home);
+      await expect(page.locator("a.download")).toHaveAttribute("href",download);
+      await expect(page.locator('a[href$="/releases"]')).toHaveAttribute("href",releases);
+    }
   }
 });
