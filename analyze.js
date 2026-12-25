@@ -371,6 +371,10 @@ function sessionSources(calls) {
   return Array.from(sources);
 }
 
+function loopSources(calls, loop) {
+  return sessionSources(calls.slice(loop.start, loop.start + loop.width));
+}
+
 function argumentTokenTotal(calls) {
   return calls.reduce((total,call) => total + call.tokens,0);
 }
@@ -417,4 +421,4 @@ function compareReports(current, baseline) {
   return comparison;
 }
 
-if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, toolCategory, categoryBreakdown, sessionSources, argumentTokenTotal, detailedReport, repeatRate, rateDeltaPoints, compareReports };
+if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, toolCategory, categoryBreakdown, sessionSources, loopSources, argumentTokenTotal, detailedReport, repeatRate, rateDeltaPoints, compareReports };

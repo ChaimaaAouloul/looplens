@@ -288,7 +288,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Sort by pattern width to find the most complex repeated sequences.
 - [x] Verify tie ordering and retained selection when switching between structural sorts.
 - [x] Explain passes, repeated calls and steps with a worked example in both guides.
-- [ ] Show a per-loop source format in mixed-session details.
+- [x] Show a per-loop source format in mixed-session details.
 - [ ] Show a per-loop source format in the detailed JSON export.
 - [ ] Verify detailed output never includes user-defined tool namespaces or server labels.
 - [ ] Count single-step and multi-step loops in detailed reports.

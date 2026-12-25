@@ -1168,3 +1168,14 @@ test("pass and width sorts keep selection and break ties in session order", asyn
   await expect(page.locator("#sort option:checked")).toHaveText("Plus d’étapes par passage");
   await expect(buttons.nth(2)).toHaveAttribute("aria-pressed","true");
 });
+
+test("mixed session details identify only the selected loop sources", async ({page}) => {
+  await open(page);
+  const read = {type:"assistant",message:{content:[{type:"tool_use",name:"Read",input:{}}]}};
+  const run = {type:"response_item",payload:{type:"function_call",name:"run",arguments:"{}"}};
+  await upload(page,[read,run,read,run,{role:"user",content:"again"},run,run].map(row => JSON.stringify(row)).join("\n"));
+  await expect(page.locator("#note")).toContainText("Lines 1–4 · Claude Code + Codex");
+  await page.locator("#list button").last().click();
+  await expect(page.locator("#note")).toContainText("Lines 6–7 · Codex");
+  await expect(page.locator("#note")).not.toContainText("Claude Code");
+});

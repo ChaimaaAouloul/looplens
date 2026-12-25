@@ -12,8 +12,8 @@ let zoomed = false;
 let baseline;
 
 function sourceLabel(data) {
-  data.sourceLabel ??= sessionSources(data.calls).join(" + ");
-  return data.sourceLabel;
+  data.sources ??= sessionSources(data.calls);
+  return data.sources.join(" + ");
 }
 
 function activeLoops(data) {
@@ -216,7 +216,12 @@ function select(loop) {
   const empty = session.active.length ? "No loops match these filters." : "No consecutive patterns found.";
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
     (loop.length - loop.width) + translate(" calls after the first pass") : translate(empty);
-  if (loop && !session.demo) byId("note").append(" · " + sourceLines(loop));
+  if (loop && !session.demo) {
+    byId("note").append(" · " + sourceLines(loop));
+    if (session.sources.length > 1) {
+      byId("note").append(" · " + loopSources(session.calls,loop).join(" + "));
+    }
+  }
   const cost = loop ? estimateLoop(loop) : null;
   byId("loop-estimate").textContent = cost
     ? translate("This loop · ~") + cost.tokens + translate(" argument tokens · ") +
