@@ -260,7 +260,7 @@ function select(loop) {
   detail.scrollTop = 0;
   const empty = session.active.length ? "No loops match these filters." : "No consecutive patterns found.";
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
-    (loop.length - loop.width) + translate(" calls after the first pass") : translate(empty);
+    (loop.length - loop.width) + translate(loop.length - loop.width === 1 ? " call after the first pass" : " calls after the first pass") : translate(empty);
   if (loop && byId("near").checked) {
     const changed = countChanges(loop);
     byId("note").append(translate(" · Exact repeats: ") + (loop.length - loop.width - changed) +

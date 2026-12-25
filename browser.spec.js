@@ -1867,3 +1867,16 @@ test("source lookup stays responsive after token filtering and a language switch
   await expect(page.locator("#next")).toBeDisabled();
   await expect(page.locator("#filtered-cost")).toContainText("Répétitions filtrées · 1200");
 });
+
+test("two identical calls use singular wording in English and French", async ({page}) => {
+  await open(page);
+  await expect(page.locator("#note")).toContainText("calls after the first pass");
+  const row = JSON.stringify({type:"assistant",message:{content:[
+    {type:"tool_use",name:"Read",input:{file_path:"invented.ts"}}
+  ]}});
+  await upload(page, [row,row].join("\n"));
+  await expect(page.locator("#note")).toContainText("1 call after the first pass");
+  await page.locator("#language").click();
+  await page.locator("#list button").first().click();
+  await expect(page.locator("#note")).toContainText("1 appel après le premier passage");
+});
