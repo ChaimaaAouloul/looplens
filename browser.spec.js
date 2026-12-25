@@ -1329,3 +1329,24 @@ test("source lookup selects the earliest matching loop when two share a line", a
   await page.getByRole("button",{name:"Find loop"}).click();
   await expect(selected).toHaveAttribute("aria-description","Lines 1–7");
 });
+
+test("French source line labels and retry disclosures fit at 320 pixels", async ({page}) => {
+  await page.setViewportSize({width:320,height:750});
+  await open(page);
+  await page.locator("#language").click();
+  await page.locator("#near").check();
+  const example = await readFile("examples/near-match.jsonl","utf8");
+  await upload(page,"\n".repeat(100000) + example);
+  await page.getByLabel("Ligne du fichier").fill("100003");
+  await page.getByRole("button",{name:"Trouver la boucle"}).click();
+  await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
+  await expect(page.locator("#detail .step-line")).toHaveText("Ligne 100001");
+  const summary = page.locator("#detail summary");
+  await summary.press("Enter");
+  await expect(page.locator("#detail details p").last()).toContainText("Ligne 100003");
+  await summary.press("Enter");
+  await expect(page.locator("#detail details")).not.toHaveAttribute("open","");
+  for (const selector of ["html","#detail","#line-lookup"]) {
+    expect(await page.locator(selector).evaluate(node => node.scrollWidth - node.clientWidth)).toBe(0);
+  }
+});

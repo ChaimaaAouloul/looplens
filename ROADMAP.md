@@ -326,7 +326,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Handle several loops on the same physical line and document the tie rule.
 - [x] Verify source lookup across pages and with user-selected sort order.
 - [x] Localize missing-line feedback and restore focus after a successful lookup.
-- [ ] Test long numeric line labels and disclosure controls at 320 pixels.
+- [x] Test long numeric line labels and disclosure controls at 320 pixels.
 - [ ] Document the difference between call positions and source line numbers.
 - [ ] Add a synthetic malformed-log tutorial that demonstrates recovery and strict status.
 

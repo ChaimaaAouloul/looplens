@@ -273,7 +273,7 @@ function select(loop) {
         const line = document.createElement("small");
         line.className = "step-line";
         line.textContent = translate("Line ") + call.lineNumber;
-        row.append(" · ",line);
+        row.append(line);
       }
       detail.append(row);
     }
