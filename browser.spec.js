@@ -672,6 +672,22 @@ test("light-theme comparison label keeps dark text on a light hover background",
   await expect(label).toHaveCSS("color","rgb(50, 99, 10)");
 });
 
+test("export controls wrap and stay reachable at 320 pixels in both languages", async ({page}) => {
+  await page.setViewportSize({width:320,height:700});
+  await open(page);
+  for (let index = 0; index < 2; index++) {
+    for (const selector of ["#save-json","#save","#baseline"]) {
+      const bounds = await page.locator(selector).evaluate(element =>
+        (element.id === "baseline" ? element.parentElement : element).getBoundingClientRect().toJSON());
+      expect(bounds.x,selector).toBeGreaterThanOrEqual(0);
+      expect(bounds.right,selector).toBeLessThanOrEqual(320);
+      expect(bounds.width,selector).toBeGreaterThan(44);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await page.locator("#language").click();
+  }
+});
+
 test("downloaded session and comparison JSON match CLI aggregates offline", async ({page}) => {
   const {execFileSync} = require("node:child_process");
   const requests = await open(page,"looplens.html");

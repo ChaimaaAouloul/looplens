@@ -127,7 +127,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Reuse session summaries when changing language or downloading JSON.
 - [x] Label comparison imports explicitly in progress announcements.
 - [x] Keep the selected loop's timeline accessible on high-contrast displays.
-- [ ] Verify the offline controls and export actions wrap at 320 pixels in both languages.
+- [x] Verify the offline controls and export actions wrap at 320 pixels in both languages.
 - [ ] Describe the comparison deltas, timing requirements and JSON export in both website guides.
 - [ ] Test ZIP entry paths, deterministic metadata and file contents in CI.
 
