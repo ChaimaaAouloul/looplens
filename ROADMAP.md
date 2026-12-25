@@ -418,7 +418,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Clarify in both guides which viewer reports omit tool names and arguments.
 - [x] Document how to preserve session boundaries when concatenating exported JSONL files.
 - [x] Use Copilot's recorded occurrence time for copied agent events when the original timestamp is available.
-- [ ] Verify replays in Copilot logs with repeated completion events and interleaved agents.
+- [x] Verify replays in Copilot logs with repeated completion events and interleaved agents.
 - [ ] Check Realtime duplicate detection when a malformed snapshot precedes a valid snapshot of the same partial capture.
 - [ ] Prevent a stale Realtime conversation binding from affecting an unrelated response ID.
 - [ ] Bound retained Realtime metadata once the capture identifies its conversation.

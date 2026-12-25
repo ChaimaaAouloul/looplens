@@ -1571,3 +1571,13 @@ test("Copilot timing prefers the original timestamp of forwarded events", () => 
   const {summarize} = require("./analyze");
   assert.equal(summarize(calls,loops).seconds,3);
 });
+
+test("interleaved Copilot agents can deliver completion replays without adding calls", () => {
+  const call = (agentId,id) => ({...copilot(id,{}),agentId});
+  const complete = {type:"tool.execution_complete",agentId:"one",data:{toolCallId:"a",success:true}};
+  const result = parseSession(lines(call("one","a"),complete,call("two","a"),
+    complete,call("two","b"),call("one","a"),call("one","b")));
+  assert.equal(result.calls.length,4);
+  assert.equal(result.diagnostics.duplicateCalls,1);
+  assert.deepEqual(result.loops,[{start:1,width:1,length:2,count:2}]);
+});
