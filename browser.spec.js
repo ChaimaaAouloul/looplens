@@ -601,3 +601,12 @@ test("the first keyboard action can skip to results on a narrow screen", async (
   await expect(page.locator("#search")).toBeFocused();
   await expect(page.locator("#loop-title")).toBeInViewport();
 });
+
+test("light-theme comparison label keeps dark text on a light hover background", async ({page}) => {
+  await open(page);
+  await page.locator("#theme").click();
+  const label = page.locator(".compare label");
+  await label.hover();
+  await expect(label).toHaveCSS("background-color","rgb(238, 249, 227)");
+  await expect(label).toHaveCSS("color","rgb(50, 99, 10)");
+});

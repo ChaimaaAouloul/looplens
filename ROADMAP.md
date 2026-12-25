@@ -97,7 +97,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Include OpenAI Responses in both website guides.
 - [x] Clarify the PNG contents in the app and guides.
 - [x] Add keyboard links to skip directly to results on mobile.
-- [ ] Keep light-theme comparison controls legible when hovered.
+- [x] Keep light-theme comparison controls legible when hovered.
 - [ ] Show repeat rate for a single session in the browser.
 - [ ] Compare estimated token usage for current and baseline repeats.
 - [ ] Compare elapsed intervals only when both sessions have valid timing.
