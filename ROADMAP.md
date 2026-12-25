@@ -190,7 +190,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Avoid allocating a filtered copy when all loops are shown in session order.
 - [x] Add a minimum repeat-count filter for long sessions.
 - [x] Keep the repeat threshold accessible at 320 px in both languages.
-- [ ] Explain threshold filtering and full-session exports in both guides.
+- [x] Explain threshold filtering and full-session exports in both guides.
 - [ ] Let keyboard users jump to the first and last result across pages.
 - [ ] Add cross-page shortcuts to localized keyboard help.
 - [ ] Include physical source lines in accessible loop button descriptions.
