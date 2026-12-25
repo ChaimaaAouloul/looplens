@@ -223,6 +223,10 @@ function preview(text, limit) {
   return text.slice(0, end) + "…";
 }
 
+function lineSpan(loop) {
+  return session.calls[loop.start + loop.length - 1].lineNumber - session.calls[loop.start].lineNumber + 1;
+}
+
 function sourceLines(loop) {
   const first = session.calls[loop.start].lineNumber;
   const last = session.calls[loop.start + loop.length - 1].lineNumber;
@@ -411,6 +415,9 @@ function filterLoops(previous = null) {
     }
     return false;
   });
+  if (sort === "span") {
+    session.filtered.sort((a,b) => lineSpan(b) - lineSpan(a) || a.start - b.start);
+  }
   if (sort === "passes") {
     session.filtered.sort((a,b) => b.count - a.count || a.start - b.start);
   }
@@ -446,6 +453,11 @@ function renderPage(offset, position = 0) {
     const count = document.createElement("span");
     count.textContent = loop.count + "×";
     button.append(count);
+    if (sort === "span") {
+      const range = document.createElement("small");
+      range.textContent = sourceLines(loop);
+      button.append(range);
+    }
     if (sort === "tokens" || sort === "time") {
       const {tokens,seconds} = estimateLoop(loop);
       const metric = document.createElement("small");
@@ -453,7 +465,7 @@ function renderPage(offset, position = 0) {
         formatDuration(seconds);
       button.append(metric);
     }
-    if (!session.demo) button.setAttribute("aria-description",sourceLines(loop));
+    if (!session.demo && sort !== "span") button.setAttribute("aria-description",sourceLines(loop));
     button.onclick = () => select(loop);
     byId("list").append(button);
   }

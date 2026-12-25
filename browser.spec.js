@@ -1567,3 +1567,18 @@ test("reversed and missing timestamp filters follow changes in matching mode", a
   await timing.selectOption("reversed");
   await expect(buttons).toHaveText([/Calls 1–2/]);
 });
+
+test("source span sort counts blank lines and breaks equal spans in session order", async ({page}) => {
+  await open(page);
+  const row = path => JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path}}]});
+  await upload(page,[row("a"),row("a"),row("b"),"","",row("b"),row("c"),row("c")].join("\n"));
+  await expect(page.locator("#total")).toHaveText("6");
+  await page.locator("#sort").selectOption("span");
+  const ranges = page.locator("#list button small");
+  await expect(ranges).toHaveText(["Lines 3–6","Lines 1–2","Lines 7–8"]);
+  await page.locator("#source-line").fill("4");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#list button").first()).toBeFocused();
+  await page.locator("#language").click();
+  await expect(ranges.first()).toHaveText("Lignes 3–6");
+});

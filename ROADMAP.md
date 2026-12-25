@@ -368,7 +368,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Provide source ranges for the individual steps of a loop’s first pass in detailed JSON.
 - [x] Add a filter for loops with unavailable time estimates.
 - [x] Add a filter for loops whose timing goes backwards and cover interaction with near matches.
-- [ ] Let readers sort loops by physical line span, breaking ties by occurrence.
+- [x] Let readers sort loops by physical line span, breaking ties by occurrence.
 - [ ] Add filterable repeat-token minimums to the viewer.
 - [ ] Show repeat and token totals for filtered results separately from the complete session.
 - [ ] Verify filtered totals and unfiltered downloads on paginated lists in both languages.

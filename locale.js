@@ -68,6 +68,7 @@ const french = {
   "Most passes":"Plus de passages",
   "Most steps per pass":"Plus d’étapes par passage",
   "Longest repeated time":"Durée répétée la plus longue",
+  "Most source lines":"Plus de lignes source",
   "Minimum repeated calls":"Minimum d’appels répétés",
   "Any repeat count":"Tous les nombres de répétitions",
   "2+ repeated calls":"2 appels répétés ou plus",
