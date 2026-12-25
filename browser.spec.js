@@ -640,6 +640,16 @@ test("long near-match runs compare every retry to the original metadata", async 
   await page.locator("#language").click();
   await expect(page.locator("#detail details p").last()).toBeVisible();
   await expect(summary).not.toContainText("Changed arguments");
+  const detail = page.locator("#detail");
+  const scroll = await detail.evaluate(node => {
+    node.scrollTop = node.scrollHeight;
+    return node.scrollTop;
+  });
+  expect(scroll).toBeGreaterThan(0);
+  await page.locator("#search").fill("example");
+  await page.locator("#sort").selectOption("time");
+  await expect(detail.locator("details")).toHaveAttribute("open","");
+  expect(await detail.evaluate(node => node.scrollTop)).toBe(scroll);
 });
 
 test("near-match search includes retry descriptions on subsequent passes", async ({page}) => {

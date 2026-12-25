@@ -184,13 +184,19 @@ function preview(text, limit) {
 }
 
 function select(loop) {
+  const detail = byId("detail");
+  const reuse = loop && loop === selected && detail.lang === document.documentElement.lang;
   selected = loop;
   Array.from(byId("list").children).forEach((button,i) => {
     const current = session.visible[i] === loop;
     button.setAttribute("aria-pressed", String(current));
     button.tabIndex = current ? 0 : -1;
   });
-  const detail = byId("detail");
+  if (reuse) {
+    updateTimeline();
+    return;
+  }
+  detail.lang = document.documentElement.lang;
   detail.replaceChildren();
   detail.tabIndex = loop ? 0 : -1;
   detail.scrollTop = 0;
