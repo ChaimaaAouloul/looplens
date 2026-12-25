@@ -383,6 +383,7 @@ function detailedReport(report, calls, loops, near) {
   const loopDetails = loops.map(loop => {
     const {repeats,tokens,seconds} = summarize(calls,[loop]);
     return {
+      sources:loopSources(calls,loop),
       firstCall:loop.start + 1, lastCall:loop.start + loop.length,
       firstLine:calls[loop.start].lineNumber, lastLine:calls[loop.start + loop.length - 1].lineNumber,
       width:loop.width, passes:loop.count, repeats, tokens, seconds

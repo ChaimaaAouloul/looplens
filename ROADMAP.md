@@ -289,8 +289,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify tie ordering and retained selection when switching between structural sorts.
 - [x] Explain passes, repeated calls and steps with a worked example in both guides.
 - [x] Show a per-loop source format in mixed-session details.
-- [ ] Show a per-loop source format in the detailed JSON export.
-- [ ] Verify detailed output never includes user-defined tool namespaces or server labels.
+- [x] Show a per-loop source format in the detailed JSON export.
+- [x] Verify detailed output never includes user-defined tool namespaces or server labels.
 - [ ] Count single-step and multi-step loops in detailed reports.
 - [ ] Report how many calls match exactly inside each near-mode loop.
 - [ ] Test a near loop whose later passes return to the first arguments.

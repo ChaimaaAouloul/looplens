@@ -288,7 +288,7 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   assert.deepEqual(JSON.parse(detailed).session.categories,{Read:2,Search:0,Edit:0,Run:0,Other:0});
   assert.equal(JSON.parse(run(input,"--near","--loops","-").stdout).session.matchingMode,"near");
   assert.deepEqual(JSON.parse(detailed).session.loopDetails,[{
-    firstCall:1,lastCall:2,firstLine:2,lastLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null
+    sources:["Claude Code"],firstCall:1,lastCall:2,firstLine:2,lastLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null
   }]);
   assert.equal(JSON.parse(json.stdout).session.firstMalformedLine,null);
   const broken = input + "\r\n\r\n{private\n{";
@@ -996,4 +996,19 @@ test("CLI percent budgets compare unrounded session rates and honor strict prece
     assert.equal(run(invalid,sample).status,1);
   }
   assert.equal(run(40,"--max-repeat-percent=40",sample).status,1);
+});
+
+test("detailed loop sources omit user-defined namespaces and MCP labels", () => {
+  const {execFileSync} = require("node:child_process");
+  const local = codex({type:"function_call",namespace:"private-fs",name:"private-tool",arguments:"{}"});
+  const remote = {object:"response",output:[{
+    type:"mcp_call",server_label:"private-server",name:"private-query",arguments:"{}"
+  }]};
+  const input = lines(local,remote,local,remote,{role:"user",content:"again"},remote,remote);
+  const output = execFileSync(process.execPath,["cli.js","--loops","-"],{input,encoding:"utf8"});
+  assert.equal(output.includes("private-"),false);
+  const {loopDetails} = JSON.parse(output).session;
+  assert.deepEqual(loopDetails.map(loop => loop.sources),[
+    ["Codex","OpenAI Responses"],["OpenAI Responses"]
+  ]);
 });
