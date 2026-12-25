@@ -37,6 +37,8 @@ test.beforeAll(async () => {
 test.afterAll(async () => {
   const closed = once(server, "close");
   server.close();
+  // Browsers can leave speculative connections open even after the last page closes.
+  server.closeAllConnections();
   await closed;
 });
 
