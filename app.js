@@ -367,6 +367,14 @@ byId("save").onclick = () => {
     ctx.font = "26px monospace";
     ctx.fillText([translate("Tool calls"),translate("Loops"),translate("Repeated calls")][i],60 + i*360,255);
   });
+  ctx.font = "22px sans-serif";
+  Object.entries(colors).forEach(([kind, color], i) => {
+    const x = 60 + i * 216;
+    ctx.fillStyle = color;
+    ctx.fillRect(x,570,18,18);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(translate(kind),x + 28,587,180);
+  });
   ctx.translate(60,315);
   plot(ctx,1080,235,false);
   const link = document.createElement("a");

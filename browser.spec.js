@@ -62,9 +62,14 @@ test("portable build downloads a real PNG offline without embedding arguments", 
     canvas.height = image.height;
     const ctx = canvas.getContext("2d");
     ctx.drawImage(image,0,0);
-    return [image.width,image.height,...ctx.getImageData(100,430,1,1).data];
+    const legend = Array.from({length:5}, (_,i) =>
+      Array.from(ctx.getImageData(69 + i * 216,579,1,1).data));
+    return [image.width,image.height,...ctx.getImageData(100,430,1,1).data,legend];
   },first.toString("base64"));
-  expect(pixels).toEqual([1200,630,146,186,250,255]);
+  expect(pixels).toEqual([1200,630,146,186,250,255,[
+    [146,186,250,255], [194,163,255,255], [255,153,106,255],
+    [103,223,195,255], [175,180,187,255]
+  ]]);
   expect(requests).toEqual([]);
 });
 

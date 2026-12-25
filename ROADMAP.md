@@ -62,7 +62,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Avoid losing focus when the next or previous page button becomes disabled.
 - [x] Announce filtered result counts without reading the entire list.
 - [x] Show the active matching mode on exported summaries.
-- [ ] Add a category key to the exported timeline in both languages.
+- [x] Add a category key to the exported timeline in both languages.
 - [x] Preserve full-session export scope when zoomed and test pixel parity.
 - [ ] Explain sorting, zoom and rate comparisons in both website guides.
 - [ ] Run axe against the guide pages and check small-screen code blocks.
