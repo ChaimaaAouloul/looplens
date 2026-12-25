@@ -76,6 +76,11 @@ node cli.js --json - &lt; session.jsonl</code></pre>
     <p>Avec <code>--max-repeat-percent</code>, choisissez un pourcentage entier de 0 à 100. L’exemple Claude Code respecte le seuil de 40 % avec deux répétitions en cinq appels. L’exemple Codex dépasse ce seuil avec deux répétitions en trois appels et renvoie le code 2.</p>
     <pre><code>node cli.js --max-repeat-percent=40 examples/claude-code.jsonl
 node cli.js --max-repeat-percent=40 examples/codex.jsonl</code></pre>
+    <p>Pour refuser une hausse du taux de répétition par rapport à la référence, utilisez <code>--max-rate-increase</code> avec un nombre entier de points de pourcentage entre 0 et 100. Codex compte deux répétitions sur trois appels (66⅔ %) et Claude Code deux sur cinq (40 %). Le seuil de 26 renvoie le code 2 et celui de 27 réussit. La CLI compare les fractions sans arrondir et accepte l’égalité.</p>
+    <pre><code>node cli.js --max-rate-increase=26 examples/codex.jsonl examples/claude-code.jsonl
+node cli.js --max-rate-increase=0 examples/claude-code.jsonl - &lt; examples/codex.jsonl</code></pre>
+    <p>La deuxième commande lit la référence sur l’entrée standard. La baisse du taux respecte le seuil de zéro. La commande suivante donne le même résultat en lisant la session courante sur l’entrée standard.</p>
+    <pre><code>node cli.js --max-rate-increase=0 - examples/codex.jsonl &lt; examples/claude-code.jsonl</code></pre>
     <table aria-labelledby="exit-codes">
       <thead><tr><th scope="col">Code</th><th scope="col">Signification</th></tr></thead>
       <tbody>

@@ -339,8 +339,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Preserve the viewer’s scroll position when changing locale with a loop selected on a later page.
 - [x] Check export filenames and report totals after clearing a failed comparison.
 - [x] Include baseline-relative percentage-point budgets in the CLI for comparing sessions of different lengths.
-- [ ] Document integer precision, negative deltas and exact threshold equality for percentage-point budgets.
-- [ ] Add a locally runnable CI budget example for logs piped from stdin and a file baseline.
+- [x] Document integer precision, negative deltas and exact threshold equality for percentage-point budgets.
+- [x] Add a locally runnable CI budget example for logs piped from stdin and a file baseline.
 - [ ] Expose timing coverage across repeated intervals so a few bad timestamps can be distinguished from unavailable timestamps throughout a loop.
 - [ ] Add a synthetic log demonstrating timestamps that move backward and valid events that follow.
 - [ ] Include estimates of elapsed time in minutes and seconds when the selected loop spans more than a minute.

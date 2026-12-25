@@ -1176,12 +1176,27 @@ test("baseline rate budget compares exact fractions before rounding displayed po
   const row = name => JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:name}}]});
   const make = (repeats,calls) =>
     Array.from({length:calls},(_,i) => row(i < repeats + 1 ? "same" : String(i))).join("\n");
-  const input = make(1,10001);
-  const almost = make(1,10000);
-  const low = spawnSync(process.execPath,["cli.js","--max-rate-increase=0","-","examples/claude-code.jsonl"],
-    {input,encoding:"utf8"});
-  assert.equal(low.status,0);
-  const equal = spawnSync(process.execPath,["cli.js","--max-rate-increase=0","-","-"],
-    {input:almost,encoding:"utf8"});
-  assert.equal(equal.status,1);
+  const fs = require("node:fs");
+  const {resolve} = require("node:path");
+  const directory = fs.mkdtempSync(resolve(__dirname,"rate-budget-"));
+  try {
+    const equality = spawnSync(process.execPath,["cli.js","--max-rate-increase=10","-",current],
+      {input:make(1,2),encoding:"utf8"});
+    assert.equal(equality.status,0);
+    const baselineFile = resolve(directory,"baseline.jsonl");
+    fs.writeFileSync(baselineFile,make(1,10001));
+    const exact = spawnSync(process.execPath,["cli.js","--max-rate-increase=0","-",baselineFile],
+      {input:make(1,10001),encoding:"utf8"});
+    assert.equal(exact.status,0);
+    const tinyIncrease = spawnSync(process.execPath,["cli.js","--max-rate-increase=0","-",baselineFile],
+      {input:make(1,10000),encoding:"utf8"});
+    assert.equal(tinyIncrease.status,2);
+    assert.ok(tinyIncrease.stdout.includes("Repeat rate change: 0 percentage points"));
+    const baselineFromStdin = spawnSync(process.execPath,
+      ["cli.js","--max-rate-increase=0",baselineFile,"-"],
+      {input:make(1,10001),encoding:"utf8"});
+    assert.equal(baselineFromStdin.status,0);
+  } finally {
+    fs.rmSync(directory,{recursive:true,force:true});
+  }
 });
