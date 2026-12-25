@@ -168,8 +168,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Keep failed MCP calls out of repeat estimates.
 - [x] Cover OpenAI Responses conversation changes using synthetic streams with repeated IDs.
 - [x] Recover after a corrupt multi-call row and retry its valid tool IDs.
-- [ ] Test UTF-8 sequences split at every byte boundary in multilingual tool inputs.
-- [ ] Compare streaming and in-memory summaries with randomized deterministic chunk boundaries.
+- [x] Test UTF-8 sequences split at every byte boundary in multilingual tool inputs.
+- [x] Compare streaming and in-memory summaries with randomized deterministic chunk boundaries.
 - [ ] Skip wider pattern scans after a loop covers the entire remaining session.
 - [ ] Avoid serializing deduplication keys for anonymous calls.
 - [ ] Check detection against a simple reference implementation for overlapping patterns.

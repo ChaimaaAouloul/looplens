@@ -666,3 +666,23 @@ test("a corrupt Responses completion rolls back its conversation and partial IDs
   assert.deepEqual(result.calls.map(call => call.lineNumber),[1,4,4,5]);
   assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
 });
+
+test("multilingual JSONL imports match whole-file parsing across byte boundaries", async () => {
+  const {decodeUtf8,parseChunks} = require("./analyze");
+  const input = {path:"résumé/雪/𐐀.txt"};
+  const log = ["\uFEFF",lines(claude("a",input)),"",lines(claude("b",input)),"{",lines(claude("c",input))].join("\r\n");
+  const expected = parseSession(log);
+  const bytes = Buffer.from(log);
+  let seed = 4321;
+  for (const limit of [1,3,7,16,37,73,128,256]) {
+    const chunks = [];
+    let start = 0;
+    while (start < bytes.length) {
+      seed = Math.imul(seed,16807) >>> 0;
+      const end = start + 1 + seed % limit;
+      chunks.push(bytes.subarray(start,end));
+      start = end;
+    }
+    assert.deepEqual(await parseChunks(decodeUtf8(chunks)),expected,"chunk limit " + limit);
+  }
+});
