@@ -1249,15 +1249,18 @@ test("failed or cancelled baseline replacements preserve the last successful dia
   await input.setInputFiles("examples/openai-responses.jsonl");
   await page.locator("#diagnostics summary").click();
   await expect(details).toContainText("Duplicate calls skipped: 3");
+  await expect(page.locator("#comparison")).toContainText(/Timed repeats .* 0 \/ 2/);
   await expect(page.locator("#session-input")).toBeEmpty();
   await upload(page,"{","#baseline");
   await expect(page.locator("#status")).toContainText("Baseline import failed");
   await expect(details).toContainText("Input lines: 4");
+  await expect(page.locator("#comparison")).toContainText(/Timed repeats .* 0 \/ 2/);
   await page.evaluate(() => {
     window.load({size:20,stream:() => new ReadableStream()},true);
   });
   await page.locator("#cancel").click();
   await expect(details).toContainText("Duplicate calls skipped: 3");
+  await expect(page.locator("#comparison")).toContainText(/Timed repeats .* 0 \/ 2/);
   await input.setInputFiles("examples/multi-step.jsonl");
   await expect(details).toContainText("Input lines: 8");
   await expect(details).toContainText("Duplicate calls skipped: 0");
