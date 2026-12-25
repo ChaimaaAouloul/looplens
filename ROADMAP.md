@@ -162,8 +162,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Isolate tool IDs reused by alternative Chat completion choices.
 - [x] Read legacy Chat function_call messages without requiring tool IDs.
 - [x] Treat legacy Chat completion finish reasons consistently with direct messages.
-- [ ] Recognize completed Codex local_shell_call actions.
-- [ ] Read completed OpenAI Responses local shell actions with structured command arrays.
+- [x] Recognize completed Codex local_shell_call actions.
+- [x] Read completed OpenAI Responses local shell actions with structured command arrays.
 - [ ] Support Responses MCP calls and distinguish servers with matching tool names.
 - [ ] Keep failed MCP calls out of repeat estimates.
 - [ ] Cover OpenAI Responses conversation changes using synthetic streams with repeated IDs.

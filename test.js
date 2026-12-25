@@ -616,3 +616,19 @@ test("legacy Chat function calls respect prompts, completion status and modern t
   assert.equal(result.calls.length,3);
   assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}]);
 });
+
+test("Codex and Responses shell loops preserve command boundaries and working directories", () => {
+  const action = {type:"exec",command:["cat","a b"],working_directory:"demo"};
+  const shell = (call_id,changes = {}) => ({type:"local_shell_call",status:"completed",call_id,action,...changes});
+  for (const wrap of [codex,item => ({object:"response",output:[item]})]) {
+    const result = parseSession(lines(...[
+      shell("a"),shell("a"),shell("b",{status:"in_progress"}),shell("b"),
+      shell("c",{action:{...action,command:["cat","a","b"]}}),
+      shell("d",{action:{...action,working_directory:"other"}}),
+      shell("e",{action:{...action,command:[]}}),shell("f",{status:"failed"})
+    ].map(wrap)));
+    assert.equal(result.calls.length,4);
+    assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}]);
+    assert.deepEqual(findLoops(result.calls,true),result.loops);
+  }
+});

@@ -110,8 +110,15 @@ function createParser() {
   }
 
   function addResponseTool(item, source = "OpenAI Responses") {
-    if (item?.type !== "function_call" && item?.type !== "custom_tool_call") return;
-    if (item.status && item.status !== "completed") return;
+    if (!item || (item.status && item.status !== "completed")) return;
+    if (item.type === "local_shell_call") {
+      const action = item.action;
+      if (action?.type !== "exec" || !Array.isArray(action.command) || !action.command.length ||
+          !action.command.every(arg => typeof arg === "string")) return;
+      add(source, item.call_id ?? item.id, "local_shell", action, item.type);
+      return;
+    }
+    if (item.type !== "function_call" && item.type !== "custom_tool_call") return;
     if (typeof item.name !== "string" || !item.name) return;
     const namespace = typeof item.namespace === "string" ? item.namespace : "";
     const name = namespace ? namespace + "." + item.name : item.name;
