@@ -1101,7 +1101,7 @@ test("the portable viewer and CLI count replayed Responses calls once", async ({
   await page.locator("#save-loops").click();
   const report = await readFile(await (await ready).path(),"utf8");
   expect(report).toBe(execFileSync(process.execPath,["cli.js","--loops",sample],{encoding:"utf8"}));
-  expect(JSON.parse(report).session.diagnostics).toEqual({lines:4,blankLines:0,duplicateCalls:3,timestampedCalls:0});
+  expect(JSON.parse(report).session.diagnostics).toEqual({lines:4,blankLines:0,duplicateCalls:3,timestampedCalls:0,malformedLines:[]});
   expect(JSON.parse(report).session.loopDetails).toEqual([
     expect.objectContaining({firstLine:1,lastLine:3,passes:3})
   ]);

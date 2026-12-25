@@ -1080,7 +1080,7 @@ test("line diagnostics agree across CRLF, trailing blanks and unterminated event
     const input = "\r\n" + row + "\r\n" + row + ending;
     const extra = Number(ending.length > 0 && !["\n","\r\n"].includes(ending));
     const parsed = parseSession(input);
-    assert.deepEqual(parsed.diagnostics,{lines:3+extra,blankLines:1+extra,duplicateCalls:1,timestampedCalls:0});
+    assert.deepEqual(parsed.diagnostics,{lines:3+extra,blankLines:1+extra,duplicateCalls:1,timestampedCalls:0,malformedLines:[]});
     assert.deepEqual(await parseChunks([...input,""]),parsed);
   }
 });
@@ -1094,7 +1094,7 @@ test("discarded snapshots contribute neither duplicate counts nor new call IDs",
   ));
   assert.equal(result.calls.length,3);
   assert.equal(result.malformed,1);
-  assert.deepEqual(result.diagnostics,{lines:3,blankLines:0,duplicateCalls:1,timestampedCalls:0});
+  assert.deepEqual(result.diagnostics,{lines:3,blankLines:0,duplicateCalls:1,timestampedCalls:0,malformedLines:[2]});
 });
 
 test("detailed comparisons separate line diagnostics for session and baseline", () => {
@@ -1103,8 +1103,8 @@ test("detailed comparisons separate line diagnostics for session and baseline", 
     "cli.js",flag,"examples/openai-responses.jsonl","-"
   ],{input:"\n" + lines(claude(null,{}))}));
   const details = run("--loops");
-  assert.deepEqual(details.session.diagnostics,{lines:4,blankLines:0,duplicateCalls:3,timestampedCalls:0});
-  assert.deepEqual(details.baseline.diagnostics,{lines:2,blankLines:1,duplicateCalls:0,timestampedCalls:0});
+  assert.deepEqual(details.session.diagnostics,{lines:4,blankLines:0,duplicateCalls:3,timestampedCalls:0,malformedLines:[]});
+  assert.deepEqual(details.baseline.diagnostics,{lines:2,blankLines:1,duplicateCalls:0,timestampedCalls:0,malformedLines:[]});
   const summary = run("--json");
   assert.equal(summary.session.diagnostics,undefined);
   assert.equal(summary.baseline.diagnostics,undefined);
@@ -1131,4 +1131,17 @@ test("duration diagnostics identify only issues affecting repeat intervals", () 
     assert.equal(report.seconds,issues.length ? null : times[1] - times[0]);
     assert.equal(summarize(calls,loops).timingIssues,undefined);
   }
+});
+
+test("strict reports retain only the first twenty malformed line numbers", () => {
+  const {spawnSync} = require("node:child_process");
+  const input = "\n{synthetic-private\n".repeat(10000) + lines(claude("a",{}));
+  const result = spawnSync(process.execPath,["cli.js","--loops","--strict","-"],{input,encoding:"utf8"});
+  assert.equal(result.status,3);
+  assert.equal(result.stdout.includes("synthetic-private"),false);
+  const {session} = JSON.parse(result.stdout);
+  assert.equal(session.malformed,10000);
+  assert.equal(session.firstMalformedLine,2);
+  assert.deepEqual(session.diagnostics.malformedLines,Array.from({length:20},(_,i) => 2*i+2));
+  assert.equal(session.diagnostics.lines,20001);
 });
