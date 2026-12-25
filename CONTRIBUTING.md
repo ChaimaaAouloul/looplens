@@ -7,7 +7,7 @@ node --test test.js
 node build.mjs
 ```
 
-The build creates a portable looplens.html with both scripts embedded. Edit the source files and leave the generated file out of commits.
+The build creates a portable looplens.html with all scripts embedded. Edit the source files and leave the generated file out of commits.
 
 ## Pick a first contribution
 
@@ -44,3 +44,13 @@ npx playwright install firefox webkit
 npx playwright test --browser=firefox
 npx playwright test --browser=webkit
 ```
+
+## Verify a release download
+
+From the matching tag, run the following command with the path to the downloaded file. It compares every byte against the source build in memory and exits with an error if the download differs.
+
+```sh
+node build.mjs --check path/to/looplens.html
+```
+
+After building the site, run `npm run check:assets` to verify both the standalone file and the embedded demo.

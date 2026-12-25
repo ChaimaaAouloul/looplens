@@ -5,9 +5,10 @@
     "test": "node --test test.js",
     "build": "node build.mjs",
     "build:site": "node build-site.mjs",
+    "check:assets": "node build.mjs --check looplens.html site-dist/looplens.html",
     "browser": "playwright test",
     "lint": "eslint .",
-    "check": "npm run lint && npm test && npm run build:site && npm run browser"
+    "check": "npm run lint && npm test && npm run build:site && npm run check:assets && npm run browser"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",

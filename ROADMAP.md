@@ -49,7 +49,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify offline demos and documentation under a project URL subpath.
 - [x] Add regression coverage for cancellation at end-of-input and corrupt UTF-8.
 - [x] Audit deep nesting and long tool fields for bounded display.
-- [ ] Add release asset checks that fail when the portable HTML drifts.
+- [x] Add release asset checks that fail when the portable HTML drifts.
 - [ ] Check all internal documentation links before release.
 
 ## Follow-up checks
