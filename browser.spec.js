@@ -1084,7 +1084,7 @@ test("the downloadable near-match sample exposes the changed timeout in French",
   await page.locator("#language").click();
   await page.getByLabel("Inclure les appels similaires").check();
   await expect(page.locator("#repeats")).toHaveText("1");
-  await page.getByText("Arguments modifiés",{exact:false}).click();
+  await page.locator("#detail").getByText("Arguments modifiés · 1",{exact:true}).click();
   await expect(page.locator("#detail details p")).toHaveText(['#1  {"timeout":1000}','#2  {"timeout":5000}']);
 });
 
@@ -1180,4 +1180,33 @@ test("mixed session details identify only the selected loop sources", async ({pa
   await page.locator("#list button").last().click();
   await expect(page.locator("#note")).toContainText("Lines 6–7 · Codex");
   await expect(page.locator("#note")).not.toContainText("Claude Code");
+});
+
+test("changed-only filter preserves exact retries in totals and clears outside near mode", async ({page}) => {
+  await open(page);
+  const row = (path,timeout) => JSON.stringify({
+    role:"assistant",content:[{type:"tool_use",name:"Read",input:{path,timeout}}]
+  });
+  await upload(page,[row("a",1),row("a",1),row("b",2),row("b",3)].join("\n"));
+  const filter = page.locator("#changes-only");
+  const near = page.locator("#near");
+  await expect(page.locator("#total")).toHaveText("4");
+  await expect(filter).toBeHidden();
+  await near.check();
+  await filter.check();
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await expect(page.locator("#note")).toContainText("Lines 3–4");
+  await expect(page.locator("#count")).toHaveText("2");
+  await page.locator("#language").click();
+  await expect(filter).toHaveAccessibleName("Arguments modifiés uniquement");
+  await expect(filter).toBeChecked();
+  await page.locator("#clear-filters").click();
+  await expect(filter).not.toBeChecked();
+  await expect(page.locator("#list button")).toHaveCount(2);
+  await filter.check();
+  await near.uncheck();
+  await expect(filter).toBeHidden();
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await near.check();
+  await expect(filter).not.toBeChecked();
 });

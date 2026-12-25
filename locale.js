@@ -22,6 +22,7 @@ const french = {
   "Loops":"Boucles",
   "Repeated calls":"Appels répétés",
   "Include near matches":"Inclure les appels similaires",
+  "Changed arguments only":"Arguments modifiés uniquement",
   " · Exact repeats: ":" · Répétitions identiques : ",
   " · Changed repeats: ":" · Répétitions modifiées : ",
   "Compare file":"Comparer un fichier",

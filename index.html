@@ -49,7 +49,7 @@ body.drag main{outline:2px dashed var(--lime)}
 [hidden]{display:none!important}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin:14px 0}
 .controls>*{padding:10px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;min-width:0}
-#search,#sort,#clear-filters{grid-column:1/-1}
+#search,#sort,#changes-filter,#clear-filters{grid-column:1/-1}
 #pages{margin-top:10px}
 .compare{margin-bottom:20px}
 .compare .open{background:transparent;border-color:var(--line);color:inherit}
@@ -126,6 +126,7 @@ input[type=checkbox]{accent-color:var(--lime)}
   <option value="multiple">Multiple steps</option>
 </select>
 <select id="sort" aria-label="Sort loops"><option value="position">Session order</option><option value="repeats">Most repeated calls</option><option value="passes">Most passes</option><option value="width">Most steps per pass</option><option value="tokens">Most argument tokens</option><option value="time">Longest repeated time</option></select>
+<label id="changes-filter" hidden><input type="checkbox" id="changes-only"> Changed arguments only</label>
 <button id="clear-filters" disabled>Clear filters</button>
 </div><small id="limited" role="status"></small><div id="list" role="toolbar" aria-orientation="vertical" aria-labelledby="loop-title" aria-describedby="loop-keys"></div>
 <details id="shortcuts"><summary>Keyboard shortcuts</summary>
