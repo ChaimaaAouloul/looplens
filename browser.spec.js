@@ -34,7 +34,7 @@ async function exportImage(page) {
 
 test("portable build downloads a real PNG offline without embedding arguments", async ({page}, testInfo) => {
   // A downloaded release has no neighboring source scripts to fall back on.
-  const portable = testInfo.outputPath("LoopLens standalone.html");
+  const portable = testInfo.outputPath("LoopLens hors ligne # démo.html");
   await copyFile("looplens.html",portable);
   const requests = await open(page, portable);
   await expect(page.locator("script[src], link[rel=stylesheet]")).toHaveCount(0);
