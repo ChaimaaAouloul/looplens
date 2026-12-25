@@ -1,18 +1,25 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 — 2026-12-25
 
 ### Find expensive loops in the original log
 
 - Sort by estimated repeated argument tokens and select a loop to see its JSONL line range.
 - Choose **Save loops JSON** or use `--loops` to export inclusive source lines, matching mode and estimates for both sessions. The report excludes filenames, tool names and arguments.
 - Read the repeat percentage directly in single-session CLI output.
+- Filter by minimum repeated calls, starting after the original pass. Token- and time-sorted lists show each loop’s estimate.
 
 ### Import more tool calls
 
 - Read OpenAI Chat completion envelopes, custom tools and legacy function calls. Alternative choices have independent call IDs and loop sequences.
 - Analyze local shell actions in Codex and OpenAI Responses logs. Responses MCP tools keep their server labels.
 - Skip malformed encoded arguments and numeric overflow without losing valid retries. File-read failures use localized messages that omit local paths.
+
+### Inspect and compare offline
+
+- Jump to the first or last filtered loop across pages with Ctrl+Home or Ctrl+End. Screen readers announce source lines for imported loops.
+- Keep expanded retry details when switching language or retaining a loop while filtering. Search finds canonically equivalent Unicode spellings while detection compares logged paths as written.
+- Distinguish baseline errors and cancellations in English and French. The website FAQs link directly to all five synthetic downloads.
 
 ## 0.4.0 — 2026-12-25
 
