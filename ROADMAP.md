@@ -204,7 +204,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Distinguish cancellations of a comparison from current-session cancellations.
 - [x] Test recovery after a read failure when selecting the same file again.
 - [x] Verify the French website guide links back to the French offline viewer.
-- [ ] Add a direct link to the hosted guide’s synthetic downloads from each FAQ.
+- [x] Add a direct link to the hosted guide’s synthetic downloads from each FAQ.
 
 ## Follow-up checks
 

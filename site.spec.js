@@ -156,3 +156,15 @@ test("an extracted static site opens directly from disk with no HTTP requests", 
   await expect(page.locator("#total")).toHaveText("80");
   expect(requests).toEqual([]);
 });
+
+test("both format FAQs link directly to localized sample downloads", async ({page}) => {
+  for (const [home,guide] of [["index.html","guide.html"],["fr.html","guide-fr.html"]]) {
+    await page.goto(site + home);
+    const link = page.locator('#faq a[href$="#examples"]');
+    await link.locator("xpath=ancestor::details/summary").click();
+    await link.click();
+    await expect(page).toHaveURL(site + guide + "#examples");
+    await expect(page.locator("#examples")).toBeInViewport();
+    await expect(page.locator("#examples ~ p a[download]")).toHaveCount(5);
+  }
+});
