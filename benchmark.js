@@ -21,11 +21,18 @@ function* longResult() {
 }
 
 async function measure(scenario, chunks) {
+  let bytes = 0;
+  function* counted() {
+    for (const chunk of chunks) {
+      bytes += chunk.byteLength;
+      yield chunk;
+    }
+  }
   const start = performance.now();
-  const {calls,loops,malformed} = await parseChunks(decodeUtf8(chunks));
+  const {calls,loops,malformed} = await parseChunks(decodeUtf8(counted()));
   const report = summarize(calls,loops);
   const elapsedMs = Math.round(performance.now() - start);
-  return {scenario,elapsedMs,calls:report.calls,loops:report.loops,repeats:report.repeats,malformed};
+  return {scenario,bytes,elapsedMs,calls:report.calls,loops:report.loops,repeats:report.repeats,malformed};
 }
 
 async function main() {

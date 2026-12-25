@@ -73,6 +73,6 @@ Run `python3 test_package.py` to verify archive contents, entry metadata and byt
 
 ## Measure parser performance
 
-Run `npm run benchmark` with Node 22. The first case streams 100,000 synthetic calls in a two-call pattern. The second places a 32 MiB tool result between two identical calls in 64 KiB chunks. Both run entirely in memory.
+Run `npm run benchmark` with Node 22. The first case streams 100,000 synthetic calls in a two-call pattern. The second places a 32 MiB tool result between two identical calls in 64 KiB chunks. Both run entirely in memory and report bytes consumed, malformed event counts and elapsed milliseconds.
 
 Each JSON line reports elapsed milliseconds for generating and decoding the stream, parsing, detecting loops and summarizing the result. Compare several runs on the same machine and Node version. Check counts before interpreting timing differences.
