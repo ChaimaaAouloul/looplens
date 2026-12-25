@@ -921,3 +921,30 @@ test("local shell tools remain Run actions even inside a read-named namespace", 
   await page.locator("#category").selectOption("Run");
   await expect(page.locator("#list button")).toHaveCount(1);
 });
+
+test("expanded retry details and searches stay out of all downloads", async ({page}) => {
+  await open(page);
+  const rows = ["initial","private retry description"].map(description => JSON.stringify({
+    role:"assistant",content:[{type:"tool_use",name:"read",input:{path:"private.txt",description}}]
+  }));
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("2");
+  await page.locator("#near").check();
+  async function downloads() {
+    const files = [];
+    for (const id of ["save","save-json","save-loops"]) {
+      const ready = page.waitForEvent("download");
+      await page.locator("#" + id).click();
+      const data = await readFile(await (await ready).path());
+      expect(data.includes("private")).toBe(false);
+      files.push(data);
+    }
+    return files;
+  }
+  const before = await downloads();
+  await page.locator("#search").fill("private retry");
+  await page.locator("#detail summary").click();
+  await expect(page.locator("#detail details p").last()).toBeVisible();
+  const after = await downloads();
+  expect(after.every((data,i) => data.equals(before[i]))).toBe(true);
+});
