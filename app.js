@@ -395,9 +395,22 @@ byId("zoom").onclick = () => {
   zoomed = !zoomed;
   updateTimeline();
 };
+function movePage(direction, position = 0) {
+  const offset = session.offset + direction * 100;
+  if (offset < 0 || offset >= session.filtered.length) return;
+  const index = Math.min(position, session.filtered.length - offset - 1);
+  renderPage(offset, index);
+  byId("list").children[index].focus();
+}
+
 byId("list").onkeydown = event => {
   const current = session.visible.indexOf(selected);
   const last = session.visible.length - 1;
+  if (event.key === "PageUp" || event.key === "PageDown") {
+    event.preventDefault();
+    movePage(event.key === "PageUp" ? -1 : 1, current);
+    return;
+  }
   const target = {
     ArrowDown: Math.min(last,current + 1),
     ArrowUp: Math.max(0,current - 1),
@@ -410,8 +423,8 @@ byId("list").onkeydown = event => {
   select(session.visible[index]);
   byId("list").children[index].focus();
 };
-byId("previous").onclick = () => renderPage(session.offset - 100);
-byId("next").onclick = () => renderPage(session.offset + 100);
+byId("previous").onclick = () => movePage(-1);
+byId("next").onclick = () => movePage(1);
 byId("clear-filters").onclick = () => {
   byId("search").value = "";
   byId("category").value = "";

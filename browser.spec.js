@@ -141,8 +141,19 @@ test("filter, search and paginate without changing totals", async ({page}) => {
   await page.locator("#next").click();
   await expect(page.locator("#list button")).toHaveCount(1);
   await expect(page.locator("#detail")).toContainText("100");
+  const buttons = page.locator("#list button");
+  await expect(buttons.first()).toBeFocused();
   await page.locator("#previous").click();
-  await expect(page.locator("#list button")).toHaveCount(100);
+  await expect(buttons).toHaveCount(100);
+  await expect(buttons.first()).toBeFocused();
+  await page.keyboard.press("End");
+  await page.keyboard.press("PageDown");
+  await expect(buttons).toHaveCount(1);
+  await expect(buttons.first()).toBeFocused();
+  await expect(page.locator("#detail")).toContainText("100");
+  await page.keyboard.press("PageUp");
+  await expect(buttons).toHaveCount(100);
+  await expect(buttons.first()).toBeFocused();
 });
 
 test("sort loops by repeated calls or measured time without changing the totals", async ({page}) => {

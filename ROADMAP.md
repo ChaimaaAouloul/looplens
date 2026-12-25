@@ -58,8 +58,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Distinguish filtered-out loops from sessions with no repeats.
 - [x] Provide a one-click way to reset the current search and category.
 - [x] Keep the selected result visible after sorting a long list.
-- [ ] Support Page Up and Page Down across result pages with keyboard focus.
-- [ ] Avoid losing focus when the next or previous page button becomes disabled.
+- [x] Support Page Up and Page Down across result pages with keyboard focus.
+- [x] Avoid losing focus when the next or previous page button becomes disabled.
 - [ ] Announce filtered result counts without reading the entire list.
 - [ ] Show the active matching mode on exported summaries.
 - [ ] Add a category key to the exported timeline in both languages.
