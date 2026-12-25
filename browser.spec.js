@@ -606,8 +606,12 @@ test("clearing a baseline leaves the current import running", async ({page}) => 
 
 test("cancelling a comparison focuses the comparison file control", async ({page}) => {
   await open(page);
+  await page.locator("#file").setInputFiles("examples/mixed-timing.jsonl");
+  await expect(page.locator("#total")).toHaveText("5");
+  await page.locator("#search").fill("read");
+  await page.locator("#timing").selectOption("missing");
   await page.evaluate(() => {
-    window.load({size:20,stream:() => new ReadableStream()},true);
+    window.load({size:32 * 1024 * 1024,stream:() => new ReadableStream()},true);
   });
   await expect(page.getByRole("progressbar",{name:"Baseline bytes read"})).toBeVisible();
   await expect(page.locator("#status")).toHaveText("Reading baseline…");
@@ -620,6 +624,10 @@ test("cancelling a comparison focuses the comparison file control", async ({page
   await page.locator("#language").click();
   await expect(page.locator("#status")).toHaveText("Baseline import cancelled.");
   await expect(page.locator("#comparison")).toBeEmpty();
+  await expect(page.locator("#total")).toHaveText("5");
+  await expect(page.locator("#search")).toHaveValue("read");
+  await expect(page.locator("#timing")).toHaveValue("missing");
+  await expect(page.locator("#filtered-cost")).toContainText("Filtered repeats · 4");
 });
 
 test("search and sort remain usable on tablets in both languages", async ({page}) => {
