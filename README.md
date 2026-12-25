@@ -70,7 +70,7 @@ Relaxed mode ignores top-level descriptions, timeout, timeout_ms, yield_time_ms 
 - **Gemini CLI** headless JSONL from [`--output-format stream-json`](https://geminicli.com/docs/cli/headless/#streaming-json-output).
 - **[OpenAI Responses](https://platform.openai.com/docs/api-reference/responses)** objects with function or custom tool calls in the output array. Save one response per line or one streaming event per line. LoopLens reads `response.output_item.done` and `response.completed` and deduplicates call IDs. Keep user messages or `response.create` events with user input between turns. The [stream sample](examples/openai-responses.jsonl) contains three calls plus a final response that repeats their IDs. It should report three calls and two repeats.
 - **OpenAI Chat Completions** or **Anthropic Messages** with one message object per JSONL line. Keep user messages to mark prompt boundaries and use one conversation per file. The [Anthropic Messages sample](examples/anthropic-messages.jsonl) reports four calls and two repeats.
-  For Chat Completions you can also save one complete `chat.completion` response per line. LoopLens reads choices with `finish_reason` set to `tool_calls` and analyzes alternative choices independently.
+  Chat Completions accepts function tools with JSON arguments and custom tools with raw text input. You can also save one complete `chat.completion` response per line. LoopLens reads choices with `finish_reason` set to `tool_calls` and analyzes alternative choices independently.
 
 Tool results can occur between calls in a repeated sequence.
 

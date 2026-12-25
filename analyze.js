@@ -122,7 +122,9 @@ function createParser() {
   function addChatMessage(message) {
     if (message?.role !== "assistant" || !Array.isArray(message.tool_calls)) return;
     for (const tool of message.tool_calls) {
-      if (tool?.type === "function") {
+      if (tool?.type === "custom") {
+        add("OpenAI Chat", tool.id, tool.custom?.name, tool.custom?.input, "custom");
+      } else if (tool?.type === "function") {
         add("OpenAI Chat", tool.id, tool.function?.name, decodeArguments(tool.function?.arguments));
       }
     }

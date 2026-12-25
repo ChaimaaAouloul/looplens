@@ -583,3 +583,15 @@ test("CLI help examples run on the bundled logs and report the expected sessions
   assert.equal(comparison.baseline.calls,3);
   assert.equal(comparison.repeatDelta,0);
 });
+
+test("Chat custom tools keep raw text distinct from function arguments", () => {
+  const custom = id => ({type:"custom",id,custom:{name:"run",input:"echo demo"}});
+  const fn = {type:"function",id:"a",function:{name:"run",arguments:JSON.stringify("echo demo")}};
+  const message = (...tool_calls) => ({role:"assistant",tool_calls});
+  const result = parseSession(lines(message(fn,custom("b")),{
+    object:"chat.completion",choices:[{finish_reason:"tool_calls",message:message(custom("c"))}]
+  }));
+  assert.equal(result.calls.length,3);
+  assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+  assert.deepEqual(findLoops(result.calls,true),result.loops);
+});

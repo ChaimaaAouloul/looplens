@@ -156,6 +156,31 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Validate website metadata against built image dimensions.
 - [x] Test CLI help examples as executable commands on synthetic data.
 
+## Parser and export audit
+
+- [x] Support OpenAI Chat custom tools with raw text inputs, keeping them distinct from functions.
+- [ ] Isolate tool IDs reused by alternative Chat completion choices.
+- [ ] Read legacy Chat function_call messages without requiring tool IDs.
+- [ ] Treat legacy Chat completion finish reasons consistently with direct messages.
+- [ ] Recognize completed Codex local_shell_call actions.
+- [ ] Read completed OpenAI Responses local shell actions with structured command arrays.
+- [ ] Support Responses MCP calls and distinguish servers with matching tool names.
+- [ ] Keep failed MCP calls out of repeat estimates.
+- [ ] Cover OpenAI Responses conversation changes using synthetic streams with repeated IDs.
+- [ ] Recover after a corrupt multi-call row and retry its valid tool IDs.
+- [ ] Test UTF-8 sequences split at every byte boundary in multilingual tool inputs.
+- [ ] Compare streaming and in-memory summaries with randomized deterministic chunk boundaries.
+- [ ] Skip wider pattern scans after a loop covers the entire remaining session.
+- [ ] Avoid serializing deduplication keys for anonymous calls.
+- [ ] Check detection against a simple reference implementation for overlapping patterns.
+- [ ] Include the matching mode in an optional detailed CLI export.
+- [ ] Offer detailed JSON downloads with the same loop locations in the viewer.
+- [ ] Verify detailed exports across baseline imports, filtering and zoom.
+- [ ] Explain how to compare two exported loop ranges in both guides.
+- [ ] Add a synthetic benchmark command for call-heavy files and long result records.
+- [ ] Verify benchmark counts against known synthetic loop lengths in CI.
+- [ ] Document changes since v0.4.0 in the changelog.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
