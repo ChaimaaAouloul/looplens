@@ -308,6 +308,9 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
     assert.equal(comparison.session.repeatRate,0.5);
     assert.equal(comparison.baseline.repeatRate,0);
     assert.equal(comparison.repeatRateDeltaPoints,undefined);
+    assert.ok(run(input,"-",path).stdout.includes("Repeat rate change: +50 percentage points"));
+    assert.ok(run(input,path,"-").stdout.includes("Repeat rate change: -50 percentage points"));
+    assert.ok(run(input,path,path).stdout.includes("Repeat rate change: 0 percentage points"));
     assert.equal(JSON.parse(run(input,"--loops","-",path).stdout).repeatRateDeltaPoints,50);
     assert.equal(JSON.parse(run(input,"--loops",path,"-").stdout).repeatRateDeltaPoints,-50);
   } finally {

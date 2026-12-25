@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const {createReadStream} = require("node:fs");
-const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate} = require("./analyze");
+const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate,rateDeltaPoints} = require("./analyze");
 
 const usage = "Usage: node cli.js [--near] [--strict] [--json] [--loops] [--max-repeats=N] [--max-repeat-percent=N] [--max-repeat-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, {near, details}, role) {
@@ -96,6 +96,9 @@ Examples
       (result.secondsDelta === null ? "unavailable" : result.secondsDelta + "s"));
     console.log("Repeat rate (current / baseline): " +
       percent.format(result.session.repeatRate) + " / " + percent.format(result.baseline.repeatRate));
+    const change = rateDeltaPoints(result.session.repeatRate,result.baseline.repeatRate);
+    const points = new Intl.NumberFormat("en",{signDisplay:"exceptZero",maximumFractionDigits:3});
+    console.log("Repeat rate change: " + points.format(change) + " percentage points");
   } else {
     console.log("Repeat rate: " + percent.format(repeatRate(session)));
   }
