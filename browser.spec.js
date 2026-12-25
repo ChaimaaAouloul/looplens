@@ -1763,14 +1763,25 @@ test("French timing filters and summaries remain keyboard accessible at 320px", 
 });
 
 test("comparison shows usable intervals in each file even when a total is unavailable", async ({page}) => {
-  await open(page);
-  await page.locator("#file").setInputFiles("examples/mixed-timing.jsonl");
+  const {execFileSync} = require("node:child_process");
+  const requests = await open(page,"looplens.html");
+  const current = "examples/mixed-timing.jsonl";
+  const baseline = "examples/reversed-time.jsonl";
+  await page.locator("#file").setInputFiles(current);
   await expect(page.locator("#total")).toHaveText("5");
-  await page.locator("#baseline").setInputFiles("examples/copilot-sdk.jsonl");
+  await page.locator("#baseline").setInputFiles(baseline);
   const comparison = page.locator("#comparison");
-  await expect(comparison).toContainText("Timed repeats (current, baseline): 1 / 4, 2 / 2");
+  await expect(comparison).toContainText("Timed repeats (current, baseline): 1 / 4, 2 / 3");
   await page.locator("#language").click();
-  await expect(comparison).toContainText("Répétitions chronométrées (session, référence) : 1 / 4, 2 / 2");
+  await expect(comparison).toContainText("Répétitions chronométrées (session, référence) : 1 / 4, 2 / 3");
+  const pending = page.waitForEvent("download");
+  await page.locator("#save-loops").click();
+  const content = await readFile(await (await pending).path(),"utf8");
+  expect(content).toBe(execFileSync(process.execPath,["cli.js","--loops",current,baseline],{encoding:"utf8"}));
+  const reports = JSON.parse(content);
+  expect(reports.session.timingIssues).toEqual(["missing","reversed"]);
+  expect(reports.baseline.timingIssues).toEqual(["reversed"]);
+  expect(requests).toEqual([]);
 });
 
 test("duration labels preserve milliseconds at minute boundaries and measured zero", async ({page}) => {

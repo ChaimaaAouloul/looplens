@@ -425,7 +425,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check that aborting a large baseline does not discard an already imported current file or its filters.
 - [x] Verify that a failed baseline replacement preserves the previously displayed timing coverage.
 - [x] Explain coverage separately from duration deltas in the bilingual comparison help.
-- [ ] Verify report parity for a baseline comparison with different timing issues in each file.
+- [x] Verify report parity for a baseline comparison with different timing issues in each file.
 - [ ] Exercise timing and source sort together after changing matching mode on an imported file.
 - [ ] Check keyboard reachability of comparison controls without a pointer at 200% zoom.
 - [ ] Verify keyboard scroll and focus when clearing a timing filter on the last results page.
