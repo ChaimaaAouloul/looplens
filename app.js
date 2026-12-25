@@ -355,6 +355,9 @@ function show(result, demo) {
   session = result;
   session.demo = demo;
   byId("line-lookup").hidden = demo;
+  const spanSort = byId("sort").querySelector('option[value="span"]');
+  spanSort.hidden = demo;
+  spanSort.disabled = demo;
   const {calls} = session;
   const loops = activeLoops(session);
   const previous = sameSession

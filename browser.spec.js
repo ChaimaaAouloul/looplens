@@ -1570,6 +1570,8 @@ test("reversed and missing timestamp filters follow changes in matching mode", a
 
 test("source span sort counts blank lines and breaks equal spans in session order", async ({page}) => {
   await open(page);
+  const span = page.locator('#sort option[value="span"]');
+  await expect(span).toBeDisabled();
   const row = path => JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path}}]});
   await upload(page,[row("a"),row("a"),row("b"),"","",row("b"),row("c"),row("c")].join("\n"));
   await expect(page.locator("#total")).toHaveText("6");
@@ -1581,6 +1583,9 @@ test("source span sort counts blank lines and breaks equal spans in session orde
   await expect(page.locator("#list button").first()).toBeFocused();
   await page.locator("#language").click();
   await expect(ranges.first()).toHaveText("Lignes 3–6");
+  await page.locator("#reset").click();
+  await expect(span).toBeDisabled();
+  await expect(page.locator("#sort")).toHaveValue("position");
 });
 
 test("token minimum counts repeated arguments and includes equality in near mode", async ({page}) => {

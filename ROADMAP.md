@@ -400,7 +400,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Exercise strict diagnostics with duplicate budget flags and paths after the option terminator.
 - [x] Test filtered summaries and timing controls on a 320-pixel French page with keyboard navigation.
 - [x] Improve timing filter readability for narrow result panels.
-- [ ] Keep line span sorting specific to imported files with visible source numbers.
+- [x] Keep line span sorting specific to imported files with visible source numbers.
 - [ ] Review output item deduplication when a Realtime session starts midway through a response.
 - [ ] Surface file-level timing coverage beside comparison estimates.
 - [ ] Add a regression case for fractional seconds at minute boundaries and zero-second intervals.
