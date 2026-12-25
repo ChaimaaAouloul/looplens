@@ -798,3 +798,19 @@ test("Anthropic server tool calls keep search results inside the turn and remain
     assert.deepEqual(findLoops(parsed.calls,true),parsed.loops);
   }
 });
+
+test("JSON Unicode escapes and literal UTF-8 produce identical exact arguments", () => {
+  const input = {file_path:"café/雪/😀.ts"};
+  const literal = lines(claude("literal",input));
+  const escaped = lines(claude("escaped",input))
+    .replaceAll("é","\\u00e9").replaceAll("雪","\\u96ea").replaceAll("😀","\\ud83d\\ude00");
+  const encoded = codex({type:"function_call",call_id:"literal",name:"Read",arguments:JSON.stringify(input)});
+  const escapedArgs = JSON.stringify(input)
+    .replaceAll("é","\\u00e9").replaceAll("雪","\\u96ea").replaceAll("😀","\\ud83d\\ude00");
+  const {calls,loops} = parseSession([literal,escaped,lines(encoded),
+    lines(codex({...encoded.payload,call_id:"escaped",arguments:escapedArgs}))].join("\n"));
+  assert.deepEqual(calls.map(call => call.label),Array(4).fill(input.file_path));
+  assert.deepEqual(loops,[
+    {start:0,width:1,count:2,length:2}, {start:2,width:1,count:2,length:2}
+  ]);
+});

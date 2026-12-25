@@ -220,7 +220,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Document Responses limitations when parallel streams are interleaved.
 - [x] Keep incomplete Gemini tool invocations from collapsing into a missing-input loop.
 - [x] Add synthetic nested Anthropic server-tool examples with proper result boundaries.
-- [ ] Verify exact matching treats Unicode JSON escapes and literal UTF-8 identically.
+- [x] Verify exact matching treats Unicode JSON escapes and literal UTF-8 identically.
 - [ ] Make tool name detection handle shell tool names without relying on a generic substring.
 - [x] Make tool category classification reusable by the CLI and viewer.
 - [ ] Export absolute byte counts and malformed counts in the benchmark without reading local logs.
