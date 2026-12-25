@@ -272,9 +272,9 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show the signed rate change in the CLI text comparison.
 - [x] Include matching mode in plain text reports to distinguish saved near-mode results.
 - [x] Explain the argument token heuristic in CLI help.
-- [ ] Add a downloadable synthetic Responses stream with a replayed final event.
-- [ ] Demonstrate stream deduplication in English and French guides.
-- [ ] Test the streamed sample through the standalone viewer and CLI.
+- [x] Add a downloadable synthetic Responses stream with a replayed final event.
+- [x] Demonstrate stream deduplication in English and French guides.
+- [x] Test the streamed sample through the standalone viewer and CLI.
 - [ ] Verify offline ZIP contents include every documented synthetic input.
 - [ ] Check narrow-screen comparison layout with unavailable timing and malformed records together.
 - [ ] Test keyboard navigation after filtering removes the selected loop on a later page.

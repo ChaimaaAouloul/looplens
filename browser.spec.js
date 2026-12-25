@@ -1074,3 +1074,22 @@ test("the downloadable near-match sample exposes the changed timeout in French",
   await page.getByText("Arguments modifiés",{exact:false}).click();
   await expect(page.locator("#detail details p")).toHaveText(['#1  {"timeout":1000}','#2  {"timeout":5000}']);
 });
+
+test("the portable viewer and CLI count replayed Responses calls once", async ({page},testInfo) => {
+  const {execFileSync} = require("node:child_process");
+  const portable = testInfo.outputPath("viewer.html");
+  await copyFile("looplens.html",portable);
+  const requests = await open(page,portable);
+  const sample = "examples/openai-responses.jsonl";
+  await page.locator("#file").setInputFiles(sample);
+  await expect(page.locator("#total")).toHaveText("3");
+  await expect(page.locator("#repeats")).toHaveText("2");
+  const ready = page.waitForEvent("download");
+  await page.locator("#save-loops").click();
+  const report = await readFile(await (await ready).path(),"utf8");
+  expect(report).toBe(execFileSync(process.execPath,["cli.js","--loops",sample],{encoding:"utf8"}));
+  expect(JSON.parse(report).session.loopDetails).toEqual([
+    expect.objectContaining({firstLine:1,lastLine:3,passes:3})
+  ]);
+  expect(requests).toEqual([]);
+});
