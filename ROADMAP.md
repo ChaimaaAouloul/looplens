@@ -186,7 +186,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Keep expanded retry details open when changing language.
 - [x] Keep expanded details on search or sort changes that preserve the same loop.
 - [x] Preserve keyboard scroll position in long details after filtering.
-- [ ] Support composed and decomposed Unicode path searches.
+- [x] Support composed and decomposed Unicode path searches.
 - [ ] Avoid allocating a filtered copy when all loops are shown in session order.
 - [ ] Add a minimum repeat-count filter for long sessions.
 - [ ] Keep the repeat threshold accessible at 320 px in both languages.

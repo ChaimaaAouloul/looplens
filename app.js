@@ -295,7 +295,7 @@ function show(result, demo) {
 }
 
 function filterLoops(previous = null) {
-  const query = byId("search").value.trim().toLowerCase();
+  const query = byId("search").value.trim().toLowerCase().normalize();
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
   const category = byId("category").value;
   const includeMetadata = byId("near").checked;
@@ -308,8 +308,8 @@ function filterLoops(previous = null) {
       const call = session.calls[i];
       if (category && group(call.name) !== category) continue;
       if (!query) return true;
-      const text = (call.name + " " + call.label).toLowerCase();
-      if (includeMetadata && call.metadata?.toLowerCase().includes(query)) return true;
+      const text = (call.name + " " + call.label).toLowerCase().normalize();
+      if (includeMetadata && call.metadata?.toLowerCase().normalize().includes(query)) return true;
       if (text.includes(query) ||
           (pathQuery && call.isPath && text.replaceAll("\\", "/").includes(pathQuery))) return true;
     }

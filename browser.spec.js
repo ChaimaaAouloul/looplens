@@ -818,3 +818,16 @@ test("detailed exports include hidden loops and baseline positions while zoomed"
   expect(session.loopDetails.map(loop => loop.firstLine)).toEqual([1,3]);
   expect(baseline.loopDetails.map(loop => loop.firstLine)).toEqual([2]);
 });
+
+test("Unicode-equivalent paths match in search but stay distinct during detection", async ({page}) => {
+  await open(page);
+  const path = "café/résumé.ts";
+  const rows = [path,path,path.normalize("NFD"),path.normalize("NFD")].map(path =>
+    JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"read",input:{path}}]}));
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#count")).toHaveText("2");
+  for (const query of [path,path.toUpperCase().normalize("NFD")]) {
+    await page.locator("#search").fill(query);
+    await expect(page.locator("#list button")).toHaveCount(2);
+  }
+});
