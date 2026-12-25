@@ -966,3 +966,22 @@ test("clearing a baseline dismisses only baseline errors", async ({page}) => {
     else await expect(status).toContainText("Previous session still displayed.");
   }
 });
+
+test("selecting the same file after a transient read failure retries the import", async ({page}) => {
+  await open(page);
+  await page.evaluate(() => {
+    const stream = File.prototype.stream;
+    File.prototype.stream = function () {
+      File.prototype.stream = stream;
+      throw new Error("temporary read failure");
+    };
+  });
+  const file = page.locator("#file");
+  await file.setInputFiles("examples/codex.jsonl");
+  await expect(page.locator("#status")).toContainText("Could not read the file");
+  await expect(file).toHaveValue("");
+  await file.setInputFiles("examples/codex.jsonl");
+  await expect(page.locator("#name")).toHaveText("Codex");
+  await expect(page.locator("#status")).toBeEmpty();
+  await expect(page.locator("#total")).toHaveText("3");
+});
