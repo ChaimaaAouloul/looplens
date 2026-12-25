@@ -1418,3 +1418,16 @@ test("unnamed completed Responses and Codex tools interrupt exact and near match
     }
   }
 });
+
+test("a corrected Realtime snapshot can replay calls rolled back on a malformed line", () => {
+  const call = call_id => ({type:"function_call",call_id,name:"read",arguments:"{}"});
+  const snapshot = (...output) => ({type:"response.done",response:{object:"realtime.response",output}});
+  const fixed = snapshot(call("a"),call("b"),call("c"));
+  const result = parseSession(lines(
+    snapshot(call("a")),snapshot(call("a"),call("b"),{...call("c"),arguments:"{"}),fixed,fixed
+  ));
+  assert.deepEqual(result.calls.map(item => item.lineNumber),[1,3,3]);
+  assert.deepEqual(result.diagnostics.malformedLines,[2]);
+  assert.equal(result.diagnostics.duplicateCalls,4);
+  assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+});
