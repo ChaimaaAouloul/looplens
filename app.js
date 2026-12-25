@@ -8,7 +8,6 @@ const lime = "#c1fa72";
 let session;
 let selected;
 let zoomed = false;
-let request = 0;
 let baseline;
 
 function sourceLabel(data) {
@@ -207,8 +206,13 @@ function select(loop) {
 }
 
 let importError = "";
-let reading = false;
+let reading = null;
 let cancelled = false;
+function stopReading() {
+  reading?.abort();
+  reading = null;
+}
+
 function updateStatus() {
   byId("cancel").hidden = !reading;
   byId("import-progress").hidden = !reading;
@@ -329,15 +333,16 @@ function renderPage(offset, position = 0) {
 }
 
 // Use a reader because some browsers have streams without async iteration.
-async function* readFileChunks(file, current) {
+async function* readFileChunks(file, signal) {
   const reader = file.stream().getReader();
+  const cancel = () => reader.cancel().catch(() => {});
+  signal.addEventListener("abort",cancel,{once:true});
   let bytes = 0;
   let lastYield = performance.now();
   try {
-    while (true) {
+    while (!signal.aborted) {
       const {value,done} = await reader.read();
-      if (current !== request) return;
-      if (done) return;
+      if (done || signal.aborted) return;
       bytes += value.byteLength;
       byId("import-progress").value = bytes;
       yield value;
@@ -347,25 +352,27 @@ async function* readFileChunks(file, current) {
       }
     }
   } finally {
-    await reader.cancel();
+    signal.removeEventListener("abort",cancel);
+    await cancel();
     reader.releaseLock();
   }
 }
 
 async function load(file, comparing = false) {
   if (!file) return;
-  const current = ++request;
+  stopReading();
+  reading = new AbortController();
+  const {signal} = reading;
   importError = "";
   cancelled = false;
   byId("import-progress").max = file.size || 1;
   byId("import-progress").value = 0;
-  reading = true;
   updateStatus();
   try {
     if (file.size > 256 * 1024 * 1024) throw new Error("Choose a file up to 256 MiB.");
-    const chunks = readFileChunks(file, current);
-    const result = await parseChunks(decodeUtf8(chunks), () => current === request);
-    if (current !== request || !result) return;
+    const chunks = readFileChunks(file,signal);
+    const result = await parseChunks(decodeUtf8(chunks), () => !signal.aborted);
+    if (signal.aborted || !result) return;
     if (comparing) {
       baseline = result;
       compare();
@@ -373,10 +380,10 @@ async function load(file, comparing = false) {
       show(result, false);
     }
   } catch (error) {
-    if (current === request) importError = error.message;
+    if (!signal.aborted) importError = error.message;
   } finally {
-    if (current === request) {
-      reading = false;
+    if (!signal.aborted) {
+      reading = null;
       updateStatus();
     }
   }
@@ -511,9 +518,8 @@ byId("baseline").onchange = event => {
   event.target.value = "";
 };
 byId("clear").onclick = () => {
-  request++;
+  stopReading();
   baseline = null;
-  reading = false;
   cancelled = false;
   importError = "";
   updateStatus();
@@ -541,8 +547,7 @@ window.ondrop = event => {
   load(files[0]);
 };
 byId("cancel").onclick = () => {
-  request++;
-  reading = false;
+  stopReading();
   cancelled = true;
   importError = "";
   updateStatus();
@@ -555,9 +560,8 @@ byId("reset").onclick = () => {
 };
 
 byId("demo").onclick = () => {
-  request++;
+  stopReading();
   baseline = null;
-  reading = false;
   cancelled = false;
   importError = "";
   show(parseSession(sample()), true);
