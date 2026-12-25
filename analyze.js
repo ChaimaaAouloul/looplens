@@ -354,7 +354,9 @@ function detailedReport(report, calls, loops, near) {
       width:loop.width, passes:loop.count, repeats, tokens, seconds
     };
   });
-  return {...report, matchingMode:near ? "near" : "exact", categories:categoryBreakdown(calls), loopDetails};
+  const totalArgumentTokens = calls.reduce((total,call) => total + call.tokens,0);
+  const repeatedArgumentTokenShare = totalArgumentTokens ? report.tokens / totalArgumentTokens : null;
+  return {...report, totalArgumentTokens, repeatedArgumentTokenShare, matchingMode:near ? "near" : "exact", categories:categoryBreakdown(calls), loopDetails};
 }
 
 function repeatRate(report) {
