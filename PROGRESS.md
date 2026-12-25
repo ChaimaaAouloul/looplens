@@ -43,3 +43,9 @@ At 316ff26, main had 134 commits (133 since the initial build) and 0 stars. The 
 - Local checks passed 36 Node tests and 44 Chromium tests. Firefox passed the site tests three times and the full applicable suite after a server teardown timeout. A WebKit test found nine pixels of horizontal overflow in French at 320 px. The targeted test passed after constraining the native file inputs.
 - The last recorded full run before resuming was incomplete. The hourly checks and 04:31 checkpoint were missed during the interruption. Next up are a fresh three-engine run and release verification.
 - Issue #1 tracks singular wording. Contributor PR #3 addresses the OpenAI Chat example in #2. The downloadable Chat fixture is deferred to avoid duplicating that work. The detector still limits patterns to 12 calls.
+
+### 0.4.0 release verification
+
+[Version 0.4.0](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.4.0) passed GitHub CI at 37bfc8a. The local suite passed 35 Node tests, one isolated Python archive check, 44 Chromium checks and 43 each in Firefox and WebKit. Forced-color emulation ran only in Chromium.
+
+Both downloaded assets matched fresh builds byte for byte. Offline Chromium opened the published analyzer and matched the CLI on the OpenAI Responses sample (three calls, two repeats) and the Anthropic Messages sample (four calls, two repeats).
