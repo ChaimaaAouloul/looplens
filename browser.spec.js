@@ -1122,3 +1122,28 @@ test("narrow comparisons show both import warnings and unavailable duration", as
   await expect(page.locator("#comparison")).toContainText("durée indisponible");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test("steps per pass filter separates retries from multi-step sequences", async ({page}) => {
+  await page.setViewportSize({width:320,height:700});
+  await open(page);
+  const steps = page.locator("#steps");
+  await steps.selectOption("single");
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await expect(page.locator("#detail")).toContainText("git status");
+  await steps.selectOption("multiple");
+  await expect(page.locator("#list button")).toHaveCount(2);
+  await page.locator("#language").click();
+  await page.locator("#near").check();
+  await expect(steps).toHaveAccessibleName("Étapes par passage");
+  await expect(steps).toHaveValue("multiple");
+  await expect(page.locator("#steps option:checked")).toHaveText("Plusieurs étapes");
+  await expect(page.locator("#repeats")).toHaveText("19");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.locator("#clear-filters").click();
+  await expect(steps).toHaveValue("");
+  await steps.selectOption("multiple");
+  await page.locator("#file").setInputFiles("examples/codex.jsonl");
+  await expect(page.locator("#total")).toHaveText("3");
+  await expect(steps).toHaveValue("");
+  await expect(page.locator("#list button")).toHaveCount(1);
+});

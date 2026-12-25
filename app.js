@@ -271,13 +271,18 @@ function updateStatus() {
   byId("status").textContent = notices.join(" · ");
 }
 
+function resetFilters() {
+  byId("search").value = "";
+  byId("category").value = "";
+  byId("minimum").value = "1";
+  byId("steps").value = "";
+}
+
 function show(result, demo) {
   const previous = result === session ? selected : null;
   if (result !== session) {
     zoomed = false;
-    byId("search").value = "";
-    byId("category").value = "";
-    byId("minimum").value = "1";
+    resetFilters();
     byId("sort").value = "position";
   }
   session = result;
@@ -310,11 +315,15 @@ function filterLoops(previous = null) {
   const category = byId("category").value;
   const includeMetadata = byId("near").checked;
   const minimum = Number(byId("minimum").value);
-  byId("clear-filters").disabled = !byId("search").value && !category && minimum === 1;
+  const steps = byId("steps").value;
+  const allLoops = minimum === 1 && !steps && !category && !query;
+  byId("clear-filters").disabled = allLoops && !byId("search").value;
   const sort = byId("sort").value;
   // Sorted views need their own array so they never reorder the parsed session.
-  const unfiltered = minimum === 1 && !query && !category && sort === "position";
+  const unfiltered = allLoops && sort === "position";
   session.filtered = unfiltered ? session.active : session.active.filter(loop => {
+    if (steps === "single" && loop.width !== 1) return false;
+    if (steps === "multiple" && loop.width === 1) return false;
     if (loop.length - loop.width < minimum) return false;
     if (!query && !category) return true;
     // Only near matches can vary in their searchable arguments across passes.
@@ -592,9 +601,7 @@ byId("skip-results").onclick = () => {
   byId("search").focus({preventScroll:true});
 };
 byId("clear-filters").onclick = () => {
-  byId("search").value = "";
-  byId("category").value = "";
-  byId("minimum").value = "1";
+  resetFilters();
   filterLoops(selected);
   byId("search").focus();
 };
@@ -613,6 +620,7 @@ byId("search").onkeydown = event => {
 };
 byId("search").oninput = () => filterLoops(selected);
 byId("category").onchange = () => filterLoops(selected);
+byId("steps").onchange = () => filterLoops(selected);
 byId("minimum").onchange = () => filterLoops(selected);
 byId("sort").onchange = () => filterLoops(selected);
 byId("near").onchange = () => show(session, session.demo);

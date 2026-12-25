@@ -49,7 +49,7 @@ body.drag main{outline:2px dashed var(--lime)}
 [hidden]{display:none!important}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin:14px 0}
 .controls>*{padding:10px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;min-width:0}
-#search,#sort{grid-column:1/-1}
+#search,#sort,#clear-filters{grid-column:1/-1}
 #pages{margin-top:10px}
 .compare{margin-bottom:20px}
 .compare .open{background:transparent;border-color:var(--line);color:inherit}
@@ -119,6 +119,11 @@ input[type=checkbox]{accent-color:var(--lime)}
   <option value="2">2+ repeated calls</option>
   <option value="5">5+ repeated calls</option>
   <option value="10">10+ repeated calls</option>
+</select>
+<select id="steps" aria-label="Steps per pass">
+  <option value="">Any step count</option>
+  <option value="single">One step</option>
+  <option value="multiple">Multiple steps</option>
 </select>
 <select id="sort" aria-label="Sort loops"><option value="position">Session order</option><option value="repeats">Most repeated calls</option><option value="tokens">Most argument tokens</option><option value="time">Longest repeated time</option></select>
 <button id="clear-filters" disabled>Clear filters</button>

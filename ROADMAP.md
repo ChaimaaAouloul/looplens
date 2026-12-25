@@ -282,8 +282,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Loop inspection and diagnostics
 
-- [ ] Filter single-step retries separately from multi-step sequences in both languages.
-- [ ] Verify shape filters survive mode changes and reset when importing another session.
+- [x] Filter single-step retries separately from multi-step sequences in both languages.
+- [x] Verify shape filters survive mode changes and reset when importing another session.
 - [ ] Sort by pass count to surface persistent retries independently of pattern width.
 - [ ] Sort by pattern width to find the most complex repeated sequences.
 - [ ] Verify tie ordering and retained selection when switching between structural sorts.
