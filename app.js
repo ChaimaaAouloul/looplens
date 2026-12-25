@@ -300,8 +300,10 @@ function filterLoops(previous = null) {
   const category = byId("category").value;
   const includeMetadata = byId("near").checked;
   byId("clear-filters").disabled = !byId("search").value && !category;
-  session.filtered = session.active.filter(loop => {
-    if (!query && !category) return true;
+  const sort = byId("sort").value;
+  // Sorted views need their own array so they never reorder the parsed session.
+  const unfiltered = !query && !category && sort === "position";
+  session.filtered = unfiltered ? session.active : session.active.filter(loop => {
     // Only near matches can vary in their searchable arguments across passes.
     const end = loop.start + (query && includeMetadata ? loop.length : loop.width);
     for (let i = loop.start; i < end; i++) {
@@ -315,13 +317,13 @@ function filterLoops(previous = null) {
     }
     return false;
   });
-  if (byId("sort").value === "repeats") {
+  if (sort === "repeats") {
     session.filtered.sort((a,b) => (b.length - b.width) - (a.length - a.width) || a.start - b.start);
   }
-  if (byId("sort").value === "tokens") {
+  if (sort === "tokens") {
     session.filtered.sort((a,b) => estimateLoop(b).tokens - estimateLoop(a).tokens || a.start - b.start);
   }
-  if (byId("sort").value === "time") {
+  if (sort === "time") {
     session.filtered.sort((a,b) =>
       (estimateLoop(b).seconds ?? -1) - (estimateLoop(a).seconds ?? -1) || a.start - b.start);
   }
