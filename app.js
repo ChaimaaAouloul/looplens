@@ -168,7 +168,10 @@ function select(loop) {
     button.setAttribute("aria-pressed", String(current));
     button.tabIndex = current ? 0 : -1;
   });
-  byId("detail").replaceChildren();
+  const detail = byId("detail");
+  detail.replaceChildren();
+  detail.tabIndex = loop ? 0 : -1;
+  detail.scrollTop = 0;
   const empty = session.active.length ? "No loops match these filters." : "No consecutive patterns found.";
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
     (loop.length - loop.width) + translate(" calls after the first pass") : translate(empty);
@@ -188,7 +191,7 @@ function select(loop) {
       target.textContent = preview(call.label, 500);
       if (byId("near").checked) showChanges(target,loop,i);
       row.append(name,target);
-      byId("detail").append(row);
+      detail.append(row);
     }
   }
   updateTimeline();

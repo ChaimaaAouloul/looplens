@@ -515,3 +515,17 @@ test("search and sort remain usable on tablets in both languages", async ({page}
     }
   }
 });
+
+test("keyboard users can scroll long loop details and new selections start at the top", async ({page}) => {
+  await open(page);
+  const row = path => JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path}}]});
+  const block = Array.from({length:12},(_,i) => row("item-" + i));
+  await upload(page,[...block,...block,row("last"),row("last")].join("\n"));
+  const detail = page.getByRole("region",{name:"Repeated sequence"});
+  await expect(detail).toHaveAttribute("tabindex","0");
+  await detail.press("PageDown");
+  await expect.poll(() => detail.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+  await page.locator("#list button").last().click();
+  await expect(detail).toContainText("last");
+  expect(await detail.evaluate(el => el.scrollTop)).toBe(0);
+});
