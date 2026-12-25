@@ -120,7 +120,12 @@ function createParser() {
   }
 
   function addChatMessage(message, branch) {
-    if (message?.role !== "assistant" || !Array.isArray(message.tool_calls)) return;
+    if (message?.role !== "assistant") return;
+    if (!Array.isArray(message.tool_calls) || !message.tool_calls.length) {
+      const legacy = message.function_call;
+      if (legacy?.name) add("OpenAI Chat", null, legacy.name, decodeArguments(legacy.arguments));
+      return;
+    }
     for (const tool of message.tool_calls) {
       const id = branch && tool?.id ? [...branch,tool.id] : tool?.id;
       if (tool?.type === "custom") {
@@ -164,7 +169,7 @@ function createParser() {
       const alternatives = row.choices.length > 1;
       for (const [position,choice] of row.choices.entries()) {
         if (alternatives) turn++;
-        if (choice?.finish_reason === "tool_calls") {
+        if (choice?.finish_reason === "tool_calls" || choice?.finish_reason === "function_call") {
           const branch = alternatives ? [row.id ?? lineNumber,choice.index ?? position] : null;
           addChatMessage(choice.message,branch);
         }

@@ -604,3 +604,15 @@ test("alternative Chat choices may reuse call IDs while replayed completions sta
   assert.equal(result.calls.length,4);
   assert.deepEqual(result.loops.map(loop => loop.start),[0,2]);
 });
+
+test("legacy Chat function calls respect prompts, completion status and modern tool precedence", () => {
+  const fn = {name:"read",arguments:'{"file":"demo"}'};
+  const message = {role:"assistant",function_call:fn};
+  const envelope = finish_reason => ({object:"chat.completion",choices:[{finish_reason,message}]});
+  const result = parseSession(lines(
+    message,{role:"function",name:"read",content:"done"},envelope("length"),envelope("function_call"),
+    {role:"user",content:"next"},{...message,tool_calls:[{type:"function",function:fn,id:"a"}]}
+  ));
+  assert.equal(result.calls.length,3);
+  assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}]);
+});

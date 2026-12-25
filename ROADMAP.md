@@ -160,8 +160,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Support OpenAI Chat custom tools with raw text inputs, keeping them distinct from functions.
 - [x] Isolate tool IDs reused by alternative Chat completion choices.
-- [ ] Read legacy Chat function_call messages without requiring tool IDs.
-- [ ] Treat legacy Chat completion finish reasons consistently with direct messages.
+- [x] Read legacy Chat function_call messages without requiring tool IDs.
+- [x] Treat legacy Chat completion finish reasons consistently with direct messages.
 - [ ] Recognize completed Codex local_shell_call actions.
 - [ ] Read completed OpenAI Responses local shell actions with structured command arrays.
 - [ ] Support Responses MCP calls and distinguish servers with matching tool names.
