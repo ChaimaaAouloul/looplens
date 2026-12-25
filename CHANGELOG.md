@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.7.0 — 2026-12-25
+
+### Inspect multi-step loops and changed retries
+
+- Choose **One step** to isolate single-call retries or **Multiple steps** to find repeated sequences. Sort by passes or steps per pass.
+- Enable **Include near matches** and **Changed arguments only** to find retries that differ from the first pass. Detailed JSON records exact and changed counts, source formats and loop widths without tool names or arguments.
+- Try the new multi-step sample in either guide. Interleaved tool results leave four calls in one two-step loop.
+
+### Set a repeat-rate budget
+
+From the source directory, run the following command. The sample passes at exactly 40% with two repeats in five calls. Lower the limit to 39 for exit code 2.
+
+```sh
+node cli.js --max-repeat-percent=40 examples/claude-code.jsonl
+```
+
+Plain reports show the matching mode, widest pattern and rate change in percentage points for comparisons.
+
+### Import incomplete logs
+
+Malformed Gemini names, invalid custom tool inputs and broken local shell actions now interrupt sequences and count toward strict status. User text mixed with Claude tool results starts a new turn.
+
+Download **looplens.html** for the offline viewer or **looplens-site.zip** for the bilingual site with seven synthetic logs. The source archives include the CLI.
+
 ## 0.6.0 — 2026-12-25
 
 ### Catch repeat regressions in CI
