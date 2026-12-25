@@ -154,8 +154,9 @@ function select(loop) {
     button.tabIndex = current ? 0 : -1;
   });
   byId("detail").replaceChildren();
+  const empty = session.active.length ? "No loops match these filters." : "No consecutive patterns found.";
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
-    (loop.length - loop.width) + translate(" calls after the first pass") : translate("No consecutive patterns found.");
+    (loop.length - loop.width) + translate(" calls after the first pass") : translate(empty);
   const cost = loop ? estimateLoop(loop) : null;
   byId("loop-estimate").textContent = cost
     ? translate("This loop · ~") + cost.tokens + translate(" argument tokens · ") +
@@ -231,6 +232,7 @@ function filterLoops(previous = null) {
   const query = byId("search").value.trim().toLowerCase();
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
   const category = byId("category").value;
+  byId("clear-filters").disabled = !byId("search").value && !category;
   session.filtered = session.active.filter(loop => {
     if (!query && !category) return true;
     // Tool names repeat every pass. Search all passes for argument variations.
@@ -403,6 +405,12 @@ byId("list").onkeydown = event => {
 };
 byId("previous").onclick = () => renderPage(session.offset - 100);
 byId("next").onclick = () => renderPage(session.offset + 100);
+byId("clear-filters").onclick = () => {
+  byId("search").value = "";
+  byId("category").value = "";
+  filterLoops(selected);
+  byId("search").focus();
+};
 byId("search").oninput = () => filterLoops();
 byId("category").onchange = () => filterLoops();
 byId("sort").onchange = () => filterLoops(selected);

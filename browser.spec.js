@@ -127,6 +127,13 @@ test("filter, search and paginate without changing totals", async ({page}) => {
   await page.locator("#search").fill("absent");
   await expect(page.locator("#list button")).toHaveCount(0);
   await expect(page.locator("#count")).toHaveText("3");
+  await expect(page.locator("#note")).toHaveText("No loops match these filters.");
+  await page.locator("#language").click();
+  await expect(page.locator("#note")).toContainText("Aucune boucle");
+  await page.getByRole("button",{name:"Effacer les filtres"}).click();
+  await expect(page.locator("#search")).toBeFocused();
+  await expect(page.locator("#list button")).toHaveCount(3);
+  await expect(page.locator("#clear-filters")).toBeDisabled();
   const rows = Array.from({length:202},(_,index) => JSON.stringify({
     role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:String(Math.floor(index/2))}}]
   }));

@@ -51,6 +51,8 @@ const french = {
   "This loop · ~":"Cette boucle · ~",
   " argument tokens · ":" jetons d’arguments · ","time unavailable":"durée indisponible",
   "Skipped malformed lines: ":"Lignes invalides ignorées : ","Demo · ":"Démo · ",
+  "Clear filters":"Effacer les filtres",
+  "No loops match these filters.":"Aucune boucle ne correspond à ces filtres.",
   "None":"Aucune","Calls ":"Appels ","Reading session…":"Lecture de la session…",
   "Skipped baseline lines: ":"Lignes de référence ignorées : ",
   "Choose a file up to 256 MiB.":"Choisissez un fichier de 256 Mio maximum.",

@@ -54,9 +54,9 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Next product improvements
 
-- [ ] Publish the bilingual demo and analyzer as version 0.3.0 after three-engine checks.
-- [ ] Distinguish filtered-out loops from sessions with no repeats.
-- [ ] Provide a one-click way to reset the current search and category.
+- [x] Publish the bilingual demo and analyzer as version 0.3.0 after three-engine checks.
+- [x] Distinguish filtered-out loops from sessions with no repeats.
+- [x] Provide a one-click way to reset the current search and category.
 - [ ] Keep the selected result visible after sorting a long list.
 - [ ] Support Page Up and Page Down across result pages with keyboard focus.
 - [ ] Avoid losing focus when the next or previous page button becomes disabled.
@@ -81,8 +81,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Follow-up checks
 
-- [ ] Verify the release download and CLI continue to agree on generated data after future changes.
-- [ ] Review new reproducible reports in this repository. Keep starter tasks available for contributors.
+- [x] Verify the release download and CLI continue to agree on generated data after future changes.
+- [x] Review new reproducible reports in this repository. Keep starter tasks available for contributors.
 - [ ] Watch main for CI regressions, rerun the full local suite hourly and update the progress log every four hours.
 - [ ] Retry description and topic updates if GitHub grants repository Administration write access.
 - [ ] Record closing counts and outstanding issues at the end of the work window.
