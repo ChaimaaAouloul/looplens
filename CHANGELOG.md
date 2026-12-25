@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Find expensive loops in the original log
+
+- Sort by estimated repeated argument tokens and select a loop to see its JSONL line range.
+- Choose **Save loops JSON** or use `--loops` to export inclusive source lines, matching mode and estimates for both sessions. The report excludes filenames, tool names and arguments.
+- Read the repeat percentage directly in single-session CLI output.
+
+### Import more tool calls
+
+- Read OpenAI Chat completion envelopes, custom tools and legacy function calls. Alternative choices have independent call IDs and loop sequences.
+- Analyze local shell actions in Codex and OpenAI Responses logs. Responses MCP tools keep their server labels.
+- Skip malformed encoded arguments and numeric overflow without losing valid retries. File-read failures use localized messages that omit local paths.
+
 ## 0.4.0 — 2026-12-25
 
 Download **looplens.html** to analyze a session offline or extract **looplens-site.zip** to open the bilingual website and guides.

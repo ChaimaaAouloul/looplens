@@ -179,7 +179,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Explain how to compare two exported loop ranges in both guides.
 - [x] Add a synthetic benchmark command for call-heavy files and long result records.
 - [x] Verify benchmark counts against known synthetic loop lengths in CI.
-- [ ] Document changes since v0.4.0 in the changelog.
+- [x] Document changes since v0.4.0 in the changelog.
 
 ## Follow-up checks
 
