@@ -21,6 +21,8 @@ const french = {
   " · Blank lines: ":" · Lignes vides : ",
   " · Duplicate calls skipped: ":" · Appels en double ignorés : ",
   " · Calls with timestamps: ":" · Appels horodatés : ",
+  " · Malformed line numbers: ":" · Numéros des lignes invalides : ",
+  " · More malformed lines: ":" · Autres lignes invalides : ",
   "Save loops JSON ↓":"Enregistrer les boucles JSON ↓",
   "Save JSON ↓":"Enregistrer le JSON ↓",
   "Save summary PNG ↓":"Enregistrer le PNG ↓",

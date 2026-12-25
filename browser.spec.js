@@ -1350,3 +1350,18 @@ test("French source line labels and retry disclosures fit at 320 pixels", async 
     expect(await page.locator(selector).evaluate(node => node.scrollWidth - node.clientWidth)).toBe(0);
   }
 });
+
+test("import details list malformed line numbers without exposing skipped records", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/malformed-recovery.jsonl");
+  const example = await readFile("examples/multi-step.jsonl","utf8");
+  await upload(page,"{synthetic skipped content\n".repeat(23) + example,"#baseline");
+  await page.locator("#diagnostics summary").click();
+  await expect(page.locator("#session-input")).toContainText("Malformed line numbers: 2");
+  const baseline = page.locator("#baseline-input");
+  await expect(baseline).toContainText("18, 19, 20 · More malformed lines: 3");
+  await expect(baseline).not.toContainText("synthetic skipped content");
+  await page.locator("#language").click();
+  await expect(page.locator("#session-input")).toContainText("Numéros des lignes invalides : 2");
+  await expect(baseline).toContainText("Autres lignes invalides : 3");
+});

@@ -39,11 +39,15 @@ function formatFraction(value) {
 
 function inputSummary(data, label) {
   if (!data || data.demo) return "";
-  const {lines,blankLines,duplicateCalls,timestampedCalls} = data.diagnostics;
-  return translate(label) + translate("Input lines: ") + lines +
+  const {lines,blankLines,duplicateCalls,timestampedCalls,malformedLines} = data.diagnostics;
+  const summary = translate(label) + translate("Input lines: ") + lines +
     translate(" · Blank lines: ") + blankLines +
     translate(" · Duplicate calls skipped: ") + duplicateCalls +
     translate(" · Calls with timestamps: ") + timestampedCalls + " / " + data.calls.length;
+  if (!malformedLines.length) return summary;
+  const remaining = data.malformed - malformedLines.length;
+  return summary + translate(" · Malformed line numbers: ") + malformedLines.join(", ") +
+    (remaining ? translate(" · More malformed lines: ") + remaining : "");
 }
 
 function compare() {
