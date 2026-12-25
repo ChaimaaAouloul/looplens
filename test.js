@@ -755,3 +755,17 @@ test("the comparison budget requires a baseline and ignores unchanged or improve
   assert.match(cli(0).stderr,/requires a baseline/);
   assert.equal(cli(-1,sample).status,1);
 });
+
+test("UTF-8 BOMs keep physical line numbers across concatenated sessions", async () => {
+  const {parseChunks,decodeUtf8} = require("./analyze");
+  const first = { ...claude("same-id",{}), sessionId:"example-first" };
+  const second = { ...claude("same-id",{}), sessionId:"example-second" };
+  const input = ["\uFEFF","", "{broken", JSON.stringify(first), "\uFEFF" + JSON.stringify(second)].join("\r\n");
+  const bytes = Buffer.from(input);
+  const parsed = await parseChunks(decodeUtf8(Array.from(bytes, byte => Buffer.from([byte]))));
+  assert.deepEqual(parsed,parseSession(input));
+  assert.deepEqual(parsed.calls.map(call => call.lineNumber),[4,5]);
+  assert.equal(parsed.malformed,1);
+  assert.equal(parsed.firstMalformedLine,3);
+  assert.deepEqual(parsed.loops,[]);
+});

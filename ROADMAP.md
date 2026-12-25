@@ -215,8 +215,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Include the approximate token share of all arguments that came from repeats.
 - [x] Add one synthetic example showing a budget violation and how to inspect it offline.
 - [x] Report mixed input sources in detailed reports without listing session identifiers.
-- [ ] Test malformed JSON immediately after byte order marks and empty lines.
-- [ ] Handle a Unicode BOM at the start of a concatenated file's second session.
+- [x] Test malformed JSON immediately after byte order marks and empty lines.
+- [x] Verify a Unicode BOM at the start of a concatenated file's second session.
 - [ ] Add a metadata-only boundary for OpenAI Responses completed response IDs in multi-stream logs.
 - [ ] Document Responses limitations when parallel streams are interleaved.
 - [ ] Keep incomplete Gemini tool invocations from collapsing into a missing-input loop.
