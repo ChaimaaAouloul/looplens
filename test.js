@@ -1231,3 +1231,18 @@ test("Realtime user input splits completed calls while output items and referenc
   assert.equal(result.calls.length,5);
   assert.deepEqual(result.loops,[{start:0,width:1,count:3,length:3}]);
 });
+
+test("concatenated Codex rollouts isolate reused IDs and skip replays when resuming", () => {
+  const meta = id => ({type:"session_meta",payload:{id,cwd:"/sample"}});
+  const run = call_id => codex({type:"function_call",name:"read",call_id,arguments:"{}"});
+  const result = parseSession(lines(
+    meta("first"),run("a"),run("b"),
+    meta("second"),run("a"),run("b"),
+    meta("third"),run("a"),
+    meta("first"),run("b"),run("c"),run("d")
+  ));
+  assert.deepEqual(result.calls.map(call => call.lineNumber),[2,3,5,6,8,11,12]);
+  assert.equal(result.diagnostics.duplicateCalls,1);
+  assert.deepEqual(result.loops.map(loop => [loop.start,loop.length]),[[0,2],[2,2],[5,2]]);
+  assert.deepEqual(findLoops(result.calls,true),result.loops);
+});
