@@ -886,3 +886,21 @@ test("unnamed Gemini invocations interrupt both matching modes without consuming
     assert.deepEqual(findLoops(result.calls,true),result.loops);
   }
 });
+
+test("user text and images alongside tool results break Claude and Anthropic runs", () => {
+  const result = {type:"tool_result",tool_use_id:"a",content:[{type:"text",text:"ok"}]};
+  for (const format of ["Claude Code","Anthropic Messages"]) {
+    const wrap = (role,content) => format === "Claude Code"
+      ? {type:role,message:{content}} : {role,content};
+    const call = id => wrap("assistant",claude(id,{path:"demo"}).message.content);
+    for (const prompt of ["again",{type:"image",source:{type:"synthetic"}}]) {
+      const parsed = parseSession(lines(
+        call("a"),wrap("user",[result]),call("b"),
+        wrap("user",[{...result,tool_use_id:"b"},prompt]),call("c")
+      ));
+      assert.equal(parsed.malformed,0);
+      assert.deepEqual(parsed.loops,[{start:0,width:1,count:2,length:2}]);
+      assert.deepEqual(findLoops(parsed.calls,true),parsed.loops);
+    }
+  }
+});

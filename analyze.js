@@ -210,7 +210,7 @@ function createParser() {
     const content = row?.message?.content;
     const event = row?.payload;
     if (row?.type === "user" && (typeof content === "string" ||
-        (Array.isArray(content) && content.some(item => ["text","image","document"].includes(item?.type))))) turn++;
+        (Array.isArray(content) && content.some(item => typeof item === "string" || ["text","image","document"].includes(item?.type))))) turn++;
     if (row.type === "assistant") addAnthropicTools("Claude Code", content);
     if (row?.type !== "response_item") return;
     if (event?.type === "message" && event.role === "user") turn++;
