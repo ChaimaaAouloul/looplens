@@ -936,3 +936,15 @@ test("custom tools require raw strings and accept empty text in all three format
     assert.deepEqual(findLoops(parsed.calls,true),parsed.loops);
   }
 });
+
+test("identical display names retain distinct function namespaces", () => {
+  for (const wrap of [codex,item => ({object:"response",output:[item]})]) {
+    const call = (name,namespace) => wrap({type:"function_call",name,namespace,arguments:"{}"});
+    const result = parseSession(lines(
+      call("files.read"),call("read","files"),call("read","files")
+    ));
+    assert.deepEqual(result.calls.map(call => call.name),Array(3).fill("files.read"));
+    assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+    assert.deepEqual(findLoops(result.calls,true),result.loops);
+  }
+});
