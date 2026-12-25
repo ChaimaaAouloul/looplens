@@ -101,7 +101,8 @@ unzip -p "$downloads/looplens-site.zip" looplens.html | cmp looplens.html -
 - [ ] Extract the downloaded ZIP and run the offline package verification from the tagged source checkout. It opens both guides and compares every sample’s offline viewer export with the CLI in exact and near modes.
 
 ```sh
-site_check="$(mktemp -d)"
+site_check="$(mktemp -d)/LoopLens hors ligne # démo"
+mkdir -p "$site_check"
 unzip -q "$downloads/looplens-site.zip" -d "$site_check"
 node verify-package.js "$site_check"
 ```
