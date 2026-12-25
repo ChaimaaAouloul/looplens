@@ -35,6 +35,12 @@
       <li>Choisissez <strong>Ouvrir un JSONL</strong> ou déposez un fichier sur la page. La limite est de 256 Mio par fichier dans le navigateur. Un avertissement indique le nombre de lignes invalides ignorées.</li>
     </ol>
     <p>En cas d’erreur <strong>Encodage UTF-8 invalide</strong>, ouvrez le fichier localement avec son encodage d’origine et enregistrez une copie en UTF-8. Si le dernier enregistrement est tronqué, exportez à nouveau le journal. LoopLens interrompt la lecture en cas d’octets invalides et conserve la session précédente à l’écran. Chaque ligne JSON mal formée est ignorée et interrompt la séquence.</p>
+    <h3 id="formats">Formats de journaux acceptés</h3>
+    <ul>
+      <li>Pour Claude Code et Codex, utilisez le JSONL de session d’origine. Conservez le premier enregistrement de métadonnées de chaque session si vous réunissez plusieurs extraits.</li>
+      <li>Pour Gemini CLI, enregistrez la sortie de <code>--output-format stream-json</code>. Pour le SDK GitHub Copilot, écrivez un événement de session par ligne. Conservez les événements <code>session.start</code>, <code>user.message</code> et <code>tool.execution_start</code>.</li>
+      <li>Pour Chat Completions et Anthropic Messages, enregistrez un message par ligne en conservant les tours utilisateur. Pour OpenAI Responses, enregistrez une réponse ou un événement de flux par ligne.</li>
+    </ul>
     <h3 id="examples">Essayer des journaux fictifs</h3>
     <p>Pour OpenAI Responses, enregistrez une réponse ou un événement du flux par ligne. Dans l’<a href="../examples/openai-responses.jsonl" download>exemple OpenAI Responses</a>, les trois appels terminés figurent aussi dans l’événement final. LoopLens utilise leurs identifiants pour ne compter chaque appel qu’une fois.</p>
     <p>Ouvrez <strong>Détails de l’importation</strong> pour vérifier les compteurs. L’exemple Responses contient quatre lignes et trois doublons ignorés. Un doublon reprend un identifiant d’appel déjà rencontré et conserve la séquence. Une ligne invalide interrompt la séquence et déclenche un avertissement.</p>

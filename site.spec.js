@@ -161,6 +161,12 @@ test("an extracted static site opens directly from disk with no HTTP requests", 
 test("both format FAQs link directly to localized sample downloads", async ({page}) => {
   for (const [home,guide] of [["index.html","guide.html"],["fr.html","guide-fr.html"]]) {
     await page.goto(site + home);
+    const formatLink = page.locator('#faq a[href$="#formats"]');
+    await formatLink.locator("xpath=ancestor::details/summary").click();
+    await formatLink.click();
+    await expect(page).toHaveURL(site + guide + "#formats");
+    await expect(page.locator("#formats")).toBeInViewport();
+    await page.goto(site + home);
     const link = page.locator('#faq a[href$="#examples"]');
     await link.locator("xpath=ancestor::details/summary").click();
     await link.click();
