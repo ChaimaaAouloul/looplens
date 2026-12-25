@@ -558,3 +558,19 @@ test("long near-match runs compare every retry to the original metadata", async 
   await expect(page.locator("#detail details p")).toHaveCount(14);
   await expect(page.locator("#detail details p").last()).toHaveText(/^#14 .*…$/);
 });
+
+test("near-match search includes retry descriptions on subsequent passes", async ({page}) => {
+  await open(page);
+  const rows = ["first","Retry after build"].map(description => JSON.stringify({
+    role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:"demo.ts",description}}]
+  }));
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("2");
+  await page.locator("#near").check();
+  await page.locator("#search").fill("AFTER BUILD");
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await page.locator("#detail summary").click();
+  await expect(page.locator("#detail")).toContainText("Retry after build");
+  await page.locator("#category").selectOption("Edit");
+  await expect(page.locator("#list button")).toHaveCount(0);
+});

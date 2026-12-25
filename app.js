@@ -257,6 +257,7 @@ function filterLoops(previous = null) {
   const query = byId("search").value.trim().toLowerCase();
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
   const category = byId("category").value;
+  const includeMetadata = byId("near").checked;
   byId("clear-filters").disabled = !byId("search").value && !category;
   session.filtered = session.active.filter(loop => {
     if (!query && !category) return true;
@@ -267,6 +268,7 @@ function filterLoops(previous = null) {
       if (category && group(call.name) !== category) continue;
       if (!query) return true;
       const text = (call.name + " " + call.label).toLowerCase();
+      if (includeMetadata && call.metadata?.toLowerCase().includes(query)) return true;
       if (text.includes(query) ||
           (pathQuery && call.isPath && text.replaceAll("\\", "/").includes(pathQuery))) return true;
     }
