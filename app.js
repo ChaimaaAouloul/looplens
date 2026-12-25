@@ -163,13 +163,16 @@ function select(loop) {
 
 let importError = "";
 let reading = false;
+let cancelled = false;
 function updateStatus() {
   byId("cancel").hidden = !reading;
+  byId("import-progress").hidden = !reading;
   byId("reset").hidden = session.demo && !baseline;
   const notices = [];
   if (session.malformed) notices.push(translate("Skipped malformed lines: ") + session.malformed);
   if (baseline?.malformed) notices.push(translate("Skipped baseline lines: ") + baseline.malformed);
   if (reading) notices.push(translate("Reading session…"));
+  if (cancelled) notices.push(translate("Import cancelled."));
   if (importError) notices.push(translate(importError) + translate(" Previous session still displayed."));
   byId("status").textContent = notices.join(" · ");
 }
@@ -259,14 +262,23 @@ function renderPage(offset) {
 }
 
 // Use a reader because some browsers have streams without async iteration.
-async function* readFileChunks(file) {
-  const reader = file.stream().pipeThrough(new TextDecoderStream()).getReader();
+async function* readFileChunks(file, current) {
+  const reader = file.stream().getReader();
+  const decoder = new TextDecoder();
+  let bytes = 0;
   let lastYield = performance.now();
   try {
     while (true) {
       const {value,done} = await reader.read();
-      if (done) return;
-      yield value;
+      if (current !== request) return;
+      if (done) {
+        const final = decoder.decode();
+        if (final) yield final;
+        return;
+      }
+      bytes += value.byteLength;
+      byId("import-progress").value = bytes;
+      yield decoder.decode(value, {stream:true});
       if (performance.now() - lastYield >= 32) {
         await new Promise(resolve => setTimeout(resolve,0));
         lastYield = performance.now();
@@ -282,11 +294,14 @@ async function load(file, comparing = false) {
   if (!file) return;
   const current = ++request;
   importError = "";
+  cancelled = false;
+  byId("import-progress").max = file.size || 1;
+  byId("import-progress").value = 0;
   reading = true;
   updateStatus();
   try {
     if (file.size > 256 * 1024 * 1024) throw new Error("Choose a file up to 256 MiB.");
-    const chunks = readFileChunks(file);
+    const chunks = readFileChunks(file, current);
     const result = await parseChunks(chunks, () => current === request);
     if (current !== request || !result) return;
     if (comparing) {
@@ -385,6 +400,7 @@ byId("clear").onclick = () => {
   request++;
   baseline = null;
   reading = false;
+  cancelled = false;
   importError = "";
   updateStatus();
   compare();
@@ -406,6 +422,7 @@ window.ondrop = event => {
 byId("cancel").onclick = () => {
   request++;
   reading = false;
+  cancelled = true;
   importError = "";
   updateStatus();
   byId("file").focus();
@@ -420,6 +437,7 @@ byId("demo").onclick = () => {
   request++;
   baseline = null;
   reading = false;
+  cancelled = false;
   importError = "";
   show(parseSession(sample()), true);
 };

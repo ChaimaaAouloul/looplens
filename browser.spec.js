@@ -293,17 +293,26 @@ test("clear private data drops imported calls, search and baseline", async ({pag
 
 test("cancel an in-flight import without replacing the visible session", async ({page}) => {
   await open(page);
-  await page.evaluate(() => {
+  const initial = await page.evaluate(() => {
     const input = document.querySelector("#file");
     const transfer = new DataTransfer();
     transfer.items.add(new File(["{}"],"example.jsonl"));
     input.files = transfer.files;
     input.dispatchEvent(new Event("change"));
+    const progress = document.querySelector("progress");
+    const before = [progress.hidden, progress.value, progress.max];
     document.querySelector("#cancel").click();
+    return before;
   });
+  expect(initial).toEqual([false, 0, 2]);
+  await expect(page.locator("progress")).toBeHidden();
   await expect(page.locator("#cancel")).toBeHidden();
   await expect(page.locator("#file")).toBeFocused();
   await expect(page.locator("#total")).toHaveText("80");
+  await expect(page.locator("#status")).toHaveText("Import cancelled.");
+  await page.locator("#language").click();
+  await expect(page.locator("#status")).toHaveText("Importation annulée.");
+  await page.locator("#demo").click();
   await expect(page.locator("#status")).toBeEmpty();
 });
 

@@ -2,6 +2,7 @@
 
 const french = {
   "Cancel import":"Annuler l’importation","Clear private data":"Effacer les données privées",
+  "Session bytes read":"Octets de la session lus","Import cancelled.":"Importation annulée.",
   "Changed arguments · ":"Arguments modifiés · ","First 20 changes shown":"20 premières modifications affichées",
   "LoopLens · Agent session profiler":"LoopLens · Analyse de sessions d’agents",
   "Offline session profiler":"Analyse de sessions hors ligne",
