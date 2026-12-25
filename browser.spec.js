@@ -49,6 +49,10 @@ test("portable build downloads a real PNG offline without embedding arguments", 
   const first = await load("private-α.ts");
   const second = await load("<img src=example>");
   expect(first.equals(second)).toBe(true);
+  // Identical counts, different matching policy.
+  await page.locator("#near").check();
+  await expect(page.locator("#repeats")).toHaveText("1");
+  expect((await exportImage(page)).equals(first)).toBe(false);
   const pixels = await page.evaluate(async data => {
     const image = new Image();
     image.src = "data:image/png;base64," + data;

@@ -355,6 +355,11 @@ byId("save").onclick = () => {
   ctx.fillStyle = lime;
   ctx.font = "bold 46px sans-serif";
   ctx.fillText(translate("LoopLens   /   Agent session"),60,85);
+  ctx.font = "24px sans-serif";
+  ctx.textAlign = "right";
+  const mode = byId("near").checked ? "Includes near matches" : "Exact matches only";
+  ctx.fillText(translate(mode),1140,85,440);
+  ctx.textAlign = "left";
   ["total","count","repeats"].forEach((id,i) => {
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 72px sans-serif";

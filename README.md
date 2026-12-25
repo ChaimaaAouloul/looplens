@@ -28,7 +28,7 @@ The demo starts in English. Select **Calls 19–33** to inspect a three-step seq
 2. Drop it onto LoopLens. The limit is 256 MiB per file.
 3. Select a loop to see one pass through the sequence. Check whether the agent was intentionally polling or repeating work.
 4. Turn on **Include near matches** to group calls with small metadata changes. **Compare file** adds a baseline and shows the difference in repeat counts. Filters affect the list only.
-5. Use **Save summary PNG** to share counts and the tool category timeline. The details panel can contain private command text, paths or patch contents. The export omits those details.
+5. Use **Save summary PNG** to share counts, matching mode and the tool category timeline. The details panel can contain private command text, paths or patch contents. The export omits those details.
 
 The app reads files in memory and makes no network requests. No API keys or packages are needed.
 
