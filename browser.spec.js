@@ -1338,13 +1338,34 @@ test("pending source line feedback updates across language and matching mode cha
   await expect(feedback).toHaveText("No loop spans that line.");
   await page.locator("#language").click();
   await expect(feedback).toHaveText("Aucune boucle ne couvre cette ligne.");
-  await page.locator("#near").check();
+  await page.locator("#near").focus();
+  await page.locator("#near").press("Space");
   await expect(feedback).toContainText("Une boucle couvre cette ligne.");
   await expect(page.locator("#near")).toBeFocused();
   await expect(input).toHaveValue("3");
   await input.press("Enter");
   await expect(feedback).toBeEmpty();
   await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
+});
+
+test("exact and near modes restore their independent loop selections", async ({page}) => {
+  await open(page);
+  const rows = [[1,"alpha"],[1,"alpha"],[2,"alpha"],[2,"alpha"],[1,"beta"],[2,"beta"]].map(([timeout,path]) =>
+    JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path,timeout}}]}));
+  await upload(page,rows.join("\n"));
+  const list = page.locator("#list button");
+  const selected = page.locator("#list button[aria-pressed=true]");
+  const near = page.locator("#near");
+  await list.nth(1).click();
+  await expect(selected).toContainText("Calls 3–4");
+  await near.check();
+  await list.nth(1).click();
+  await expect(selected).toContainText("Calls 5–6");
+  await near.uncheck();
+  await expect(selected).toContainText("Calls 3–4");
+  await near.check();
+  await expect(selected).toContainText("Calls 5–6");
+  await expect(page.locator("#detail")).toContainText("beta");
 });
 
 test("source lookup selects the earliest matching loop when two share a line", async ({page}) => {

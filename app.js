@@ -10,6 +10,7 @@ let session;
 let selected;
 let zoomed = false;
 let baseline;
+const loopSelections = new WeakMap();
 
 function sourceLabel(data) {
   data.sources ??= sessionSources(data.calls);
@@ -225,6 +226,7 @@ function select(loop) {
   const detail = byId("detail");
   const reuse = loop && loop === selected && detail.lang === document.documentElement.lang;
   selected = loop;
+  if (loop) loopSelections.set(session.active,loop);
   Array.from(byId("list").children).forEach((button,i) => {
     const current = session.visible[i] === loop;
     button.setAttribute("aria-pressed", String(current));
@@ -328,7 +330,7 @@ function resetFilters() {
 function show(result, demo) {
   byId("changes-filter").hidden = !byId("near").checked;
   if (byId("changes-filter").hidden) byId("changes-only").checked = false;
-  const previous = result === session ? selected : null;
+  const sameSession = result === session;
   if (result !== session) {
     zoomed = false;
     resetFilters();
@@ -341,6 +343,9 @@ function show(result, demo) {
   byId("line-lookup").hidden = demo;
   const {calls} = session;
   const loops = activeLoops(session);
+  const previous = sameSession
+    ? (session.active === loops ? selected : loopSelections.get(loops) ?? selected)
+    : null;
   const report = aggregateReport(session);
   compare();
   session.totalArgumentTokens ??= argumentTokenTotal(calls);
