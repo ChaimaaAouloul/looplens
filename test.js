@@ -288,7 +288,7 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   assert.deepEqual(JSON.parse(detailed).session.categories,{Read:2,Search:0,Edit:0,Run:0,Other:0});
   assert.equal(JSON.parse(run(input,"--near","--loops","-").stdout).session.matchingMode,"near");
   assert.deepEqual(JSON.parse(detailed).session.loopDetails,[{
-    sources:["Claude Code"],firstCall:1,lastCall:2,firstLine:2,lastLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null
+    sources:["Claude Code"],exactRepeats:1,changedRepeats:0,firstCall:1,lastCall:2,firstLine:2,lastLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null
   }]);
   assert.equal(JSON.parse(json.stdout).session.firstMalformedLine,null);
   const broken = input + "\r\n\r\n{private\n{";
@@ -1013,4 +1013,21 @@ test("detailed loop sources omit user-defined namespaces and MCP labels", () => 
   assert.deepEqual(loopDetails.map(loop => loop.sources),[
     ["Codex","OpenAI Responses"],["OpenAI Responses"]
   ]);
+});
+
+test("near-loop counts compare each step with its original even after rolling keys expire", () => {
+  const {detailedReport,summarize} = require("./analyze");
+  const rows = [];
+  for (const timeout of [1,...Array(14).fill(2),1]) {
+    rows.push(claude(null,{path:"a",timeout}),claude(null,{path:"b",timeout:3}));
+  }
+  const {calls} = parseSession(lines(...rows));
+  const loops = findLoops(calls,true);
+  const report = detailedReport(summarize(calls,loops),calls,loops,true);
+  assert.equal(report.loopDetails.length,1);
+  const [loop] = report.loopDetails;
+  assert.equal(loop.width,2);
+  assert.equal(loop.changedRepeats,14);
+  assert.equal(loop.exactRepeats,16);
+  assert.equal(loop.repeats,loop.changedRepeats + loop.exactRepeats);
 });

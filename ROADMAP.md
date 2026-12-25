@@ -292,8 +292,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show a per-loop source format in the detailed JSON export.
 - [x] Verify detailed output never includes user-defined tool namespaces or server labels.
 - [x] Count single-step and multi-step loops in detailed reports.
-- [ ] Report how many calls match exactly inside each near-mode loop.
-- [ ] Test a near loop whose later passes return to the first arguments.
+- [x] Report how many calls match exactly inside each near-mode loop.
+- [x] Test a near loop whose later passes return to the first arguments.
 - [ ] Surface exact versus changed calls beside near-mode details in the viewer.
 - [ ] Explain how near mode can merge several shorter exact loops.
 - [ ] Offer a filter for near loops with changed arguments.

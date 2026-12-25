@@ -379,11 +379,23 @@ function argumentTokenTotal(calls) {
   return calls.reduce((total,call) => total + call.tokens,0);
 }
 
+function changedRepeats(calls, loop) {
+  // Only retry metadata can vary within a near match. Rolling keys can expire
+  // between the first pass and a later return to its original arguments.
+  let changed = 0;
+  for (let offset = loop.width; offset < loop.length; offset++) {
+    const original = calls[loop.start + offset % loop.width];
+    if (calls[loop.start + offset].metadata !== original.metadata) changed++;
+  }
+  return changed;
+}
+
 function detailedReport(report, calls, loops, near) {
   const loopDetails = loops.map(loop => {
     const {repeats,tokens,seconds} = summarize(calls,[loop]);
+    const changed = near ? changedRepeats(calls,loop) : 0;
     return {
-      sources:loopSources(calls,loop),
+      sources:loopSources(calls,loop), exactRepeats:repeats - changed, changedRepeats:changed,
       firstCall:loop.start + 1, lastCall:loop.start + loop.length,
       firstLine:calls[loop.start].lineNumber, lastLine:calls[loop.start + loop.length - 1].lineNumber,
       width:loop.width, passes:loop.count, repeats, tokens, seconds
