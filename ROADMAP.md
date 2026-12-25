@@ -427,7 +427,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Explain coverage separately from duration deltas in the bilingual comparison help.
 - [x] Verify report parity for a baseline comparison with different timing issues in each file.
 - [x] Exercise timing and source sort together after changing matching mode on an imported file.
-- [ ] Check keyboard reachability of comparison controls without a pointer at 200% zoom.
+- [x] Check keyboard reachability of comparison controls without a pointer at 200% zoom.
 - [ ] Verify keyboard scroll and focus when clearing a timing filter on the last results page.
 - [ ] Measure the first render and filter changes for a session with many long distinct arguments.
 - [ ] Verify selecting a source line remains responsive after filtering and changing to French.

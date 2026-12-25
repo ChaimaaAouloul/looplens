@@ -1803,3 +1803,20 @@ test("duration labels preserve milliseconds at minute boundaries and measured ze
   await page.locator("#language").click();
   await expect(times).toHaveText(["~1 min 0,001 s","~1 min 0 s","~59,999 s","~0 s"]);
 });
+
+test("comparison controls are keyboard reachable at 200 percent zoom", async ({page}) => {
+  await page.setViewportSize({width:680,height:800});
+  await open(page);
+  await page.addStyleTag({content:"body { zoom: 200% }"});
+  await page.locator("#baseline").setInputFiles("examples/copilot-sdk.jsonl");
+  await expect(page.locator("#comparison")).toContainText("GitHub Copilot");
+  await page.locator("#near").focus();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#baseline")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#clear")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#comparison")).toBeEmpty();
+  await expect(page.locator("#baseline")).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(680);
+});
