@@ -515,6 +515,12 @@ test("configured website builds use canonical project URLs for each locale", t =
       const card = page === "fr.html" ? "social-fr.png" : "social.png";
       assert.ok(html.includes(`property="og:url" content="${url}"`));
       assert.ok(html.includes(`property="og:image" content="${base}/images/${card}"`));
+      const png = fs.readFileSync(resolve(cwd,"site-dist/images",card));
+      // PNG stores width and height in the first eight bytes of IHDR data.
+      const width = png.readUInt32BE(16);
+      const height = png.readUInt32BE(20);
+      assert.ok(html.includes(`property="og:image:width" content="${width}"`),page);
+      assert.ok(html.includes(`property="og:image:height" content="${height}"`),page);
     }
   }
 
