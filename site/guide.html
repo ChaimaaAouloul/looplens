@@ -69,6 +69,9 @@ node cli.js --json - &lt; session.jsonl</code></pre>
     <p>Choose <strong>Save loops JSON</strong> to include every loop in both files. Read <code>session.loopDetails</code> against the current file and <code>baseline.loopDetails</code> against the baseline. A loop at lines 8–12 in one file may start elsewhere in the other. Compare the repeated steps in the original logs using the same <code>matchingMode</code>.</p>
     <pre><code>node cli.js --loops examples/claude-code.jsonl</code></pre>
     <p>Use <code>--json</code> for aggregate output as JSON and <code>--near</code> to include near matches. A single hyphen reads the primary log from standard input.</p>
+    <h3>Budget repeated argument tokens</h3>
+    <p>First inspect <code>session.tokens</code> and <code>baseline.tokens</code> with <code>--json</code>. Claude Code has 19 estimated repeated argument tokens and Codex has 18. The command below allows 19 in total and an increase of one. Both limits pass. Reduce either limit by one to get code 2. The estimate uses one token per four UTF-16 units of serialized arguments, rounded up per repeated call. Billing also depends on the model and other input and output.</p>
+    <pre><code>node cli.js --json --max-repeat-tokens=19 --max-token-increase=1 examples/claude-code.jsonl examples/codex.jsonl</code></pre>
     <h3 id="exit-codes">CLI exit codes</h3>
     <p>Run this command on the malformed log sample. It prints a JSON report with <code>diagnostics.malformedLines</code> set to <code>[2]</code> and exits with code 3.</p>
     <pre><code>node cli.js --strict --loops examples/malformed-recovery.jsonl</code></pre>
@@ -89,7 +92,7 @@ node cli.js --max-rate-increase=0 examples/claude-code.jsonl - &lt; examples/cod
       <tbody>
         <tr><th scope="row">0</th><td>Analysis succeeded within the chosen limits.</td></tr>
         <tr><th scope="row">1</th><td>Invalid options or input prevented analysis.</td></tr>
-        <tr><th scope="row">2</th><td>The repeat count, rate or increase exceeded a limit. The report is still available.</td></tr>
+        <tr><th scope="row">2</th><td>A repeat count, rate or estimated token budget was exceeded. The report is still available.</td></tr>
         <tr><th scope="row">3</th><td>Strict mode found malformed lines in either log. Check <code>firstMalformedLine</code> in the report.</td></tr>
       </tbody>
     </table>

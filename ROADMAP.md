@@ -362,7 +362,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Document budget failures and exit status handling in both guides with a combined example.
 - [x] Add an absolute repeated argument token budget for CI.
 - [x] Add a baseline token increase budget and verify it with stdin in either position.
-- [ ] Document how to calibrate a token budget against a synthetic trace and avoid treating it as billed usage.
+- [x] Document how to calibrate a token budget against a synthetic trace and avoid treating it as billed usage.
 - [ ] Show usable interval totals and timing issues per file in detailed JSON, including sessions with no repeats.
 - [ ] Include first repeated call positions alongside first repeated lines in detailed JSON.
 - [ ] Provide source ranges for the individual steps of a loop’s first pass in detailed JSON.

@@ -69,6 +69,9 @@ node cli.js --json - &lt; session.jsonl</code></pre>
     <p>Choisissez <strong>Enregistrer les boucles JSON</strong> pour inclure toutes les boucles des deux fichiers. Consultez <code>session.loopDetails</code> pour le fichier actuel et <code>baseline.loopDetails</code> pour le fichier de référence. Une boucle située aux lignes 8 à 12 du premier fichier peut commencer ailleurs dans le second. Comparez les étapes répétées dans les journaux d’origine avec le même mode de détection (<code>matchingMode</code>).</p>
     <pre><code>node cli.js --loops examples/claude-code.jsonl</code></pre>
     <p>Utilisez <code>--json</code> pour produire les totaux au format JSON et <code>--near</code> pour inclure les appels similaires. Un tiret seul lit le journal principal depuis l’entrée standard.</p>
+    <h3>Limiter les jetons des arguments répétés</h3>
+    <p>Consultez d’abord <code>session.tokens</code> et <code>baseline.tokens</code> avec <code>--json</code>. L’estimation atteint 19 jetons pour Claude Code et 18 pour Codex. La commande ci-dessous autorise un total de 19 et une hausse d’un jeton. Les deux limites sont respectées. Réduisez l’une des limites d’une unité pour obtenir le code 2. L’estimation compte un jeton pour quatre unités UTF-16 des arguments sérialisés et arrondit au supérieur pour chaque appel répété. La facturation dépend aussi du modèle et des autres entrées et sorties.</p>
+    <pre><code>node cli.js --json --max-repeat-tokens=19 --max-token-increase=1 examples/claude-code.jsonl examples/codex.jsonl</code></pre>
     <h3 id="exit-codes">Codes de sortie de la CLI</h3>
     <p>Appliquez cette commande à l’exemple de journal invalide. Elle affiche un rapport JSON où <code>diagnostics.malformedLines</code> vaut <code>[2]</code>, puis renvoie le code 3.</p>
     <pre><code>node cli.js --strict --loops examples/malformed-recovery.jsonl</code></pre>
@@ -89,7 +92,7 @@ node cli.js --max-rate-increase=0 examples/claude-code.jsonl - &lt; examples/cod
       <tbody>
         <tr><th scope="row">0</th><td>L’analyse a réussi dans les limites choisies.</td></tr>
         <tr><th scope="row">1</th><td>Des options ou des données invalides ont empêché l’analyse.</td></tr>
-        <tr><th scope="row">2</th><td>Le nombre de répétitions, leur taux ou la hausse du nombre de répétitions dépasse le seuil. Le rapport reste disponible.</td></tr>
+        <tr><th scope="row">2</th><td>Un seuil de répétitions, de taux ou de jetons estimés a été dépassé. Le rapport reste disponible.</td></tr>
         <tr><th scope="row">3</th><td>En mode strict, au moins un journal contient des lignes invalides. Consultez <code>firstMalformedLine</code> dans le rapport.</td></tr>
       </tbody>
     </table>
