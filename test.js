@@ -328,3 +328,22 @@ test("Responses streams ignore argument deltas and deduplicate final output", ()
   assert.equal(result.calls.length,3);
   assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}]);
 });
+
+test("CLI stops parsing flags after the option terminator", () => {
+  const {spawnSync} = require("node:child_process");
+  const fs = require("node:fs");
+  const cli = require("node:path").resolve("cli.js");
+  const cwd = fs.mkdtempSync("fixture-");
+  const run = (...args) => spawnSync(process.execPath,[cli,...args],{cwd,encoding:"utf8"});
+  try {
+    fs.writeFileSync(cwd + "/--help",lines(claude("a",{})));
+    fs.writeFileSync(cwd + "/--near",lines(claude("b",{timeout:1}),claude("c",{timeout:2})));
+    assert.equal(run("--unknown").status,1);
+    const result = JSON.parse(run("--json","--","--near","--help").stdout);
+    assert.equal(result.session.repeats,0);
+    assert.equal(result.baseline.calls,1);
+    assert.equal(JSON.parse(run("--near","--json","--","--near").stdout).session.repeats,1);
+  } finally {
+    fs.rmSync(cwd,{recursive:true});
+  }
+});

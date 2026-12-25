@@ -3,7 +3,7 @@
 const {createReadStream} = require("node:fs");
 const {parseChunks,decodeUtf8,findLoops,summarize,repeatRate} = require("./analyze");
 
-const usage = "Usage: node cli.js [--near] [--json] <session.jsonl | -> [baseline.jsonl]";
+const usage = "Usage: node cli.js [--near] [--json] [--] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, near) {
   const input = path === "-" ? process.stdin : createReadStream(path);
   const {calls,loops,malformed,firstMalformedLine} = await parseChunks(decodeUtf8(input));
@@ -11,7 +11,10 @@ async function inspect(path, near) {
 }
 
 async function main(args) {
-  if (args.includes("--help")) {
+  const separator = args.indexOf("--");
+  const options = separator < 0 ? args : args.slice(0,separator);
+  const filenames = separator < 0 ? [] : args.slice(separator + 1);
+  if (options.includes("--help")) {
     console.log(usage + `
 
 Read one UTF-8 JSONL event per line. Use - for standard input in either
@@ -20,6 +23,7 @@ The repeat delta is the current count minus the baseline count.
 
   --near  Ignore timeout settings, descriptions and outer command whitespace.
   --json  Print aggregate results as JSON. Repeat rates are fractions.
+  --      Treat remaining arguments as paths, including names like --near.
   --help  Show these instructions.
 
 Examples
@@ -27,19 +31,21 @@ Examples
   node cli.js --near --json - examples/codex.jsonl < examples/gemini-cli.jsonl`);
     return;
   }
-  const paths = args.filter(arg => !["--near","--json"].includes(arg));
-  if (!paths.length || paths.length > 2 || paths.some(path => path.startsWith("--")) ||
+  const paths = options.filter(arg => !["--near","--json"].includes(arg));
+  if (paths.some(path => path.startsWith("--"))) throw new Error(usage);
+  paths.push(...filenames);
+  if (!paths.length || paths.length > 2 ||
       paths.every(path => path === "-") && paths.length > 1) {
     throw new Error(usage);
   }
-  const result = {session:await inspect(paths[0],args.includes("--near"))};
+  const result = {session:await inspect(paths[0],options.includes("--near"))};
   if (paths[1]) {
-    result.baseline = await inspect(paths[1],args.includes("--near"));
+    result.baseline = await inspect(paths[1],options.includes("--near"));
     result.repeatDelta = result.session.repeats - result.baseline.repeats;
     result.session.repeatRate = repeatRate(result.session);
     result.baseline.repeatRate = repeatRate(result.baseline);
   }
-  if (args.includes("--json")) return console.log(JSON.stringify(result));
+  if (options.includes("--json")) return console.log(JSON.stringify(result));
   for (const key of ["session","baseline"]) {
     const report = result[key];
     if (!report) continue;
