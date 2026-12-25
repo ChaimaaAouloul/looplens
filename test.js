@@ -1345,3 +1345,16 @@ test("baseline token increase budgets read either file from stdin and allow decr
   assert.equal(run(0,["-"],current).status,1);
   assert.equal(run(-1,[current,"-"],baseline).status,1);
 });
+
+test("detailed timing counts usable intervals across loops and handles a baseline without repeats", () => {
+  const {execFileSync} = require("node:child_process");
+  const {readFileSync} = require("node:fs");
+  const input = readFileSync("examples/reversed-time.jsonl","utf8").trimEnd() + "\n" +
+    lines(claude("one",{}),claude("two",{}));
+  const {session,baseline} = JSON.parse(execFileSync(process.execPath,
+    ["cli.js","--loops","-","examples/near-match.jsonl"],{input}));
+  assert.deepEqual(session.timingIssues,["missing","reversed"]);
+  assert.deepEqual([session.timedIntervals,session.repeats,session.seconds],[2,4,null]);
+  assert.deepEqual(baseline.timingIssues,[]);
+  assert.deepEqual([baseline.timedIntervals,baseline.repeats,baseline.seconds],[0,0,0]);
+});

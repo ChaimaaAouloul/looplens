@@ -421,8 +421,12 @@ function changedRepeats(calls, loop) {
 }
 
 function detailedReport(report, calls, loops, near, diagnostics) {
+  let measured = 0;
+  const issues = new Set();
   const loopDetails = loops.map(loop => {
     const {repeats,tokens,seconds,timingIssues,timedIntervals} = summarize(calls,[loop],true);
+    measured += timedIntervals;
+    for (const issue of timingIssues) issues.add(issue);
     const changed = near ? changedRepeats(calls,loop) : 0;
     return {
       sources:loopSources(calls,loop), exactRepeats:repeats - changed, changedRepeats:changed,
@@ -436,7 +440,8 @@ function detailedReport(report, calls, loops, near, diagnostics) {
   const singleStepLoops = loops.filter(loop => loop.width === 1).length;
   const repeatedArgumentTokenShare = totalArgumentTokens ? report.tokens / totalArgumentTokens : null;
   return {
-    ...report, diagnostics, totalArgumentTokens, repeatedArgumentTokenShare, matchingMode:near ? "near" : "exact",
+    ...report, diagnostics, timedIntervals:measured, timingIssues:[...issues].sort(),
+    totalArgumentTokens, repeatedArgumentTokenShare, matchingMode:near ? "near" : "exact",
     singleStepLoops, multiStepLoops:loops.length - singleStepLoops,
     categories:categoryBreakdown(calls), sources:sessionSources(calls), loopDetails
   };
