@@ -275,7 +275,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Add a downloadable synthetic Responses stream with a replayed final event.
 - [x] Demonstrate stream deduplication in English and French guides.
 - [x] Test the streamed sample through the standalone viewer and CLI.
-- [ ] Verify offline ZIP contents include every documented synthetic input.
+- [x] Verify offline ZIP contents include every documented synthetic input.
 - [ ] Check narrow-screen comparison layout with unavailable timing and malformed records together.
 - [ ] Test keyboard navigation after filtering removes the selected loop on a later page.
 - [ ] Measure the large-log cost of near matching on changing retry metadata.

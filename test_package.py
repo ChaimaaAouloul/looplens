@@ -28,6 +28,9 @@ class WebsitePackageTest(unittest.TestCase):
             files = [p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()]
             with ZipFile(archive) as website:
                 self.assertCountEqual(website.namelist(), files)
+                for sample in (root / "examples").glob("*.jsonl"):
+                    with self.subTest(sample=sample.name):
+                        self.assertEqual(website.read("examples/" + sample.name), sample.read_bytes())
                 for entry in website.infolist():
                     self.assertEqual(entry.date_time, (1980, 1, 1, 0, 0, 0))
                     self.assertEqual(entry.external_attr >> 16, 0o100644)
