@@ -28,6 +28,8 @@ async function main(args) {
 Read one UTF-8 JSONL event per line. Use - for standard input in either
 position, at most once. Add a baseline to compare repeat counts and rates.
 The repeat delta is the current count minus the baseline count.
+Argument tokens are estimated per repeated call by dividing the serialized
+argument length in UTF-16 code units by four and rounding up.
 
   --strict  Exit with status 3 if either report skipped malformed lines. Takes priority over budgets.
   --near  Ignore timeout settings, descriptions and outer whitespace on single-line commands.

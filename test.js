@@ -322,6 +322,7 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   assert.equal(help.status,0);
   assert.match(help.stdout,/standard input/);
   assert.match(help.stdout,/current count minus the baseline count/);
+  assert.match(help.stdout,/UTF-16 code units by four and rounding up/);
 });
 
 test("Chat completion envelopes isolate alternative choices and ignore partial events", () => {
