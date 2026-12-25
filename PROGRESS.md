@@ -102,3 +102,12 @@ At 5950938, main had 333 commits (332 since baseline), 0 stars and 1 fork.
 - GitHub Copilot SDK imports separate sessions, prompts and agents. Both guides include a synthetic session. Its offline detailed exports matched CLI output in exact and near modes in all three browsers.
 - GitHub CI passed. Local checks passed lint, 101 Node tests, ZIP reproducibility and 283 browser checks (95 Chromium, 94 Firefox and 94 WebKit). Forced colors ran in Chromium.
 - Issue #1 still tracks singular wording. Issue #2 and contribution #3 remain open. Next, explain filtered totals and multi-step report positions in both guides, then check the documented token limits against the CLI.
+
+## 2026-12-25 23:27 UTC
+
+At e2d2a9e, main had 370 commits (369 since baseline), 0 stars and 2 forks.
+
+- Published v0.9.0 and matched both downloads byte for byte against local builds. All 11 packaged samples produced identical offline viewer and CLI reports in exact and near modes.
+- Main now uses original timestamps for forwarded Copilot events. Both landing pages link to localized format instructions.
+- After a gap in hourly checks, GitHub CI passed at de2f463. Local lint, 107 Node tests, ZIP reproducibility and 304 browser checks passed (102 Chromium, 101 Firefox and 101 WebKit). The restored 10-token equality test then passed in all three engines.
+- Issue #1 tracks singular wording with contribution #4 open. Issue #2 and contribution #3 cover the Chat example. Next, check malformed Copilot MCP identities and replay handling.
