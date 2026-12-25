@@ -60,6 +60,18 @@ node cli.js --json - &lt; session.jsonl</code></pre>
     <p>Choose <strong>Save loops JSON</strong> to include every loop in both files. Read <code>session.loopDetails</code> against the current file and <code>baseline.loopDetails</code> against the baseline. A loop at lines 8–12 in one file may start elsewhere in the other. Compare the repeated steps in the original logs using the same <code>matchingMode</code>.</p>
     <pre><code>node cli.js --loops examples/claude-code.jsonl</code></pre>
     <p>Use <code>--json</code> for aggregate output as JSON and <code>--near</code> to include near matches. A single hyphen reads the primary log from standard input.</p>
+    <h3 id="exit-codes">CLI exit codes</h3>
+    <p>Both samples have two repeats. This check allows up to two repeats and fails on any increase over the Codex baseline. With <code>--strict</code>, skipped lines take priority over a budget failure.</p>
+    <pre><code>node cli.js --json --strict --max-repeats=2 --max-repeat-increase=0 examples/claude-code.jsonl examples/codex.jsonl</code></pre>
+    <table aria-labelledby="exit-codes">
+      <thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td>Analysis succeeded within the chosen limits.</td></tr>
+        <tr><th scope="row">1</th><td>Invalid options or input prevented analysis.</td></tr>
+        <tr><th scope="row">2</th><td>The repeat count or increase exceeded a limit. The report is still available.</td></tr>
+        <tr><th scope="row">3</th><td>Strict mode found malformed lines in either log. Check <code>firstMalformedLine</code> in the report.</td></tr>
+      </tbody>
+    </table>
   </section>
 </main>
 <footer class="shell site-footer">

@@ -240,8 +240,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Avoid scanning every retry when a near-mode filter only uses tool category.
 - [x] Add a keyboard shortcut to focus the search field outside editable controls.
 - [x] Allow Escape to clear a search without resetting category and repeat filters.
-- [ ] Add a portable CLI exit-code table to both website guides.
-- [ ] Provide a reproducible current-versus-baseline budget example with synthetic inputs.
+- [x] Add a portable CLI exit-code table to both website guides.
+- [x] Provide a reproducible current-versus-baseline budget example with synthetic inputs.
 - [x] Test combined absolute and baseline budgets with the JSON detail option.
 - [x] Check thresholds against near matches and standard input as the baseline.
 - [x] Reject empty CLI paths instead of silently dropping the baseline.
