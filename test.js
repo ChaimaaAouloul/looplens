@@ -353,3 +353,34 @@ test("CLI stops parsing flags after the option terminator", () => {
     fs.rmSync(cwd,{recursive:true});
   }
 });
+
+test("configured website builds use canonical project URLs for each locale", t => {
+  const fs = require("node:fs");
+  const {resolve} = require("node:path");
+  const {execFileSync} = require("node:child_process");
+  const cwd = fs.mkdtempSync("fixture-site-");
+  t.after(() => fs.rmSync(cwd,{recursive:true}));
+  for (const file of ["index.html","analyze.js","app.js","locale.js","site","docs","examples"]) {
+    fs.cpSync(file,resolve(cwd,file),{recursive:true});
+  }
+  const base = "https://example.org/apps/looplens";
+  execFileSync(process.execPath,[resolve("build-site.mjs")],{
+    cwd,env:{...process.env, LOOPLENS_SITE_URL:base}
+  });
+  for (const page of ["index.html","fr.html","guide.html","guide-fr.html"]) {
+    const html = fs.readFileSync(resolve(cwd,"site-dist",page),"utf8");
+    const url = base + "/" + (page === "index.html" ? "" : page);
+    const guide = page.startsWith("guide");
+    assert.ok(html.includes(`rel="canonical" href="${url}"`),page);
+    const en = base + "/" + (guide ? "guide.html" : "");
+    const fr = base + "/" + (guide ? "guide-fr.html" : "fr.html");
+    for (const [lang,href] of [["en",en],["fr",fr],["x-default",en]]) {
+      assert.ok(html.includes(`hreflang="${lang}" href="${href}"`),page + " " + lang);
+    }
+    if (!guide) {
+      const card = page === "fr.html" ? "social-fr.png" : "social.png";
+      assert.ok(html.includes(`property="og:url" content="${url}"`));
+      assert.ok(html.includes(`property="og:image" content="${base}/images/${card}"`));
+    }
+  }
+});
