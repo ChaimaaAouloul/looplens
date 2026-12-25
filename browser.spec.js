@@ -1820,3 +1820,27 @@ test("comparison controls are keyboard reachable at 200 percent zoom", async ({p
   await expect(page.locator("#baseline")).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(680);
 });
+
+test("clearing a timing filter on the last page preserves selection and restores search focus", async ({page}) => {
+  await open(page);
+  const rows = Array.from({length:103},(_,index) => {
+    const timestamp = index > 0 ? "2026-01-01T00:00:00Z" : undefined;
+    const row = JSON.stringify({timestamp,role:"assistant",
+      content:[{type:"tool_use",name:"Read",input:{path:"file-" + index}}]});
+    return row + "\n" + row;
+  });
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("206");
+  const timing = page.locator("#timing");
+  await timing.selectOption("measured");
+  await page.locator("#source-line").fill("206");
+  await page.locator("#source-line").press("Enter");
+  const selected = page.locator("#list button[aria-pressed=true]");
+  await expect(selected).toHaveText(/Calls 205–206/);
+  await expect(page.locator("#next")).toBeDisabled();
+  await page.locator("#clear-filters").press("Enter");
+  await expect(page.locator("#search")).toBeFocused();
+  await expect(selected).toHaveText(/Calls 205–206/);
+  await expect(page.locator("#list button")).toHaveCount(3);
+  await expect(timing).toHaveValue("");
+});
