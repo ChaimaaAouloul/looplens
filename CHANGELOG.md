@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.6.0 — 2026-12-25
+
+### Catch repeat regressions in CI
+
+- Set a limit with `--max-repeats=N` or compare against a baseline with `--max-repeat-increase=N`. Exceeding either budget prints the report and returns status 2.
+- Use `--strict` to return status 3 when a usable log has malformed records. Input errors still return status 1.
+- Try this example from the source directory. Both synthetic logs have two repeats, so the comparison passes.
+
+```sh
+node cli.js --json --strict --max-repeat-increase=0 examples/claude-code.jsonl examples/codex.jsonl
+```
+
+### Compare sessions offline
+
+- See the repeat-rate change in percentage points and the estimated share of argument tokens spent on repeats. Detailed JSON also includes tool category totals and detected formats.
+- Detect Anthropic server tools and skip incomplete Gemini invocations. The near-match tutorial shows a command retried with a longer timeout.
+- Focus search with Ctrl+/ or Command+/ and clear its text with Escape. The timeline legend and its screen reader description follow the zoomed range.
+
+Download **looplens.html** for the offline viewer or **looplens-site.zip** for the bilingual site with six synthetic logs. The CLI is included in the source archives.
+
 ## 0.5.0 — 2026-12-25
 
 ### Find expensive loops in the original log

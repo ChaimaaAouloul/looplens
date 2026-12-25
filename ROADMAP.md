@@ -253,7 +253,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Expose the estimated repeated argument-token share in the viewer.
 - [x] Add a sample with one intentional near match to the offline collection.
 - [x] Demonstrate near-match metadata changes in both guides using that sample.
-- [ ] Include synthetic CLI regression workflows in the next changelog.
+- [x] Include synthetic CLI regression workflows in the next changelog.
 
 ## Follow-up checks
 
