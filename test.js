@@ -17,7 +17,8 @@ test("Claude normalizes key order, ignores duplicate ids and respects prompts", 
 test("the downloadable session samples match the guide", () => {
   const {readFileSync} = require("node:fs");
   const {summarize} = require("./analyze");
-  for (const [file, source, total] of [["claude-code", "Claude Code", 5], ["codex", "Codex", 3], ["gemini-cli", "Gemini CLI", 4]]) {
+  for (const [file, source, total] of [["claude-code", "Claude Code", 5], ["codex", "Codex", 3], ["gemini-cli", "Gemini CLI", 4],
+    ["openai-responses", "OpenAI Responses", 3]]) {
     const {calls, loops, malformed} = parseSession(readFileSync(`examples/${file}.jsonl`, "utf8"));
     assert.equal(malformed, 0);
     assert.ok(calls.every(call => call.source === source));
