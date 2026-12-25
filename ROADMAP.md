@@ -359,7 +359,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Explain which CLI budgets failed on stderr without changing stdout or strict priority.
 - [x] Identify the file role when strict mode rejects malformed lines from one or both inputs.
-- [ ] Document budget failures and exit status handling in both guides with a combined example.
+- [x] Document budget failures and exit status handling in both guides with a combined example.
 - [ ] Add an absolute repeated argument token budget for CI.
 - [ ] Add a baseline token increase budget and verify it with stdin in either position.
 - [ ] Document how to calibrate a token budget against a synthetic trace and avoid treating it as billed usage.

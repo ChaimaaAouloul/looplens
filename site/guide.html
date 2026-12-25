@@ -82,6 +82,8 @@ node cli.js --max-repeat-percent=40 examples/codex.jsonl</code></pre>
 node cli.js --max-rate-increase=0 examples/claude-code.jsonl - &lt; examples/codex.jsonl</code></pre>
     <p>The second command reads the baseline from standard input. Its negative rate change passes a zero limit. To read the current session from standard input instead, run the following command.</p>
     <pre><code>node cli.js --max-rate-increase=0 - examples/codex.jsonl &lt; examples/claude-code.jsonl</code></pre>
+    <p>The command below returns code 2. Both limits appear on stderr. Redirect stdout to keep a valid JSON report even when the check fails. With <code>--strict</code>, malformed lines take priority. Code 3 identifies each affected input (<code>session</code> or <code>baseline</code>) and its first malformed line on stderr.</p>
+    <pre><code>node cli.js --json --max-repeats=1 --max-repeat-percent=40 examples/codex.jsonl &gt; report.json</code></pre>
     <table aria-labelledby="exit-codes">
       <thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead>
       <tbody>

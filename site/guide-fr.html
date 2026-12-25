@@ -82,6 +82,8 @@ node cli.js --max-repeat-percent=40 examples/codex.jsonl</code></pre>
 node cli.js --max-rate-increase=0 examples/claude-code.jsonl - &lt; examples/codex.jsonl</code></pre>
     <p>La deuxième commande lit la référence sur l’entrée standard. La baisse du taux respecte le seuil de zéro. La commande suivante donne le même résultat en lisant la session courante sur l’entrée standard.</p>
     <pre><code>node cli.js --max-rate-increase=0 - examples/codex.jsonl &lt; examples/claude-code.jsonl</code></pre>
+    <p>La commande suivante renvoie le code 2. Les deux seuils dépassés apparaissent sur la sortie d’erreur. Redirigez la sortie standard pour conserver un rapport JSON valide même en cas d’échec. Avec <code>--strict</code>, les lignes invalides ont priorité. Le code 3 s’accompagne d’un message indiquant chaque journal concerné (<code>session</code> ou <code>baseline</code>) et sa première ligne invalide.</p>
+    <pre><code>node cli.js --json --max-repeats=1 --max-repeat-percent=40 examples/codex.jsonl &gt; report.json</code></pre>
     <table aria-labelledby="exit-codes">
       <thead><tr><th scope="col">Code</th><th scope="col">Signification</th></tr></thead>
       <tbody>
