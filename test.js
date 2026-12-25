@@ -649,3 +649,20 @@ test("Responses MCP calls separate servers and skip errors, partial calls and fi
   assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
   assert.deepEqual(findLoops(result.calls,true),result.loops);
 });
+
+test("a corrupt Responses completion rolls back its conversation and partial IDs", () => {
+  const tool = (call_id,args = "{}") => ({type:"function_call",call_id,name:"read",arguments:args});
+  const completed = (id,...output) => ({type:"response.completed",response:{
+    object:"response",conversation:{id},output
+  }});
+  const result = parseSession(lines(
+    completed("first",tool("a")),
+    completed("second",tool("a"),tool("b","{")),
+    {type:"response.output_item.done",item:tool("a")},
+    completed("second",tool("a"),tool("b")),
+    completed("first",tool("a"),tool("c"))
+  ));
+  assert.equal(result.firstMalformedLine,2);
+  assert.deepEqual(result.calls.map(call => call.lineNumber),[1,4,4,5]);
+  assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+});

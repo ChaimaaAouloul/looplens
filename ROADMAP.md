@@ -166,8 +166,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Read completed OpenAI Responses local shell actions with structured command arrays.
 - [x] Support Responses MCP calls and distinguish servers with matching tool names.
 - [x] Keep failed MCP calls out of repeat estimates.
-- [ ] Cover OpenAI Responses conversation changes using synthetic streams with repeated IDs.
-- [ ] Recover after a corrupt multi-call row and retry its valid tool IDs.
+- [x] Cover OpenAI Responses conversation changes using synthetic streams with repeated IDs.
+- [x] Recover after a corrupt multi-call row and retry its valid tool IDs.
 - [ ] Test UTF-8 sequences split at every byte boundary in multilingual tool inputs.
 - [ ] Compare streaming and in-memory summaries with randomized deterministic chunk boundaries.
 - [ ] Skip wider pattern scans after a loop covers the entire remaining session.
