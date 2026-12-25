@@ -637,6 +637,9 @@ test("long near-match runs compare every retry to the original metadata", async 
   await page.locator("#theme").click();
   await expect(page.locator("#detail details")).toHaveAttribute("open","");
   await expect(page.locator("#detail b")).toHaveCSS("color","rgb(36, 93, 174)");
+  await page.locator("#language").click();
+  await expect(page.locator("#detail details p").last()).toBeVisible();
+  await expect(summary).not.toContainText("Changed arguments");
 });
 
 test("near-match search includes retry descriptions on subsequent passes", async ({page}) => {

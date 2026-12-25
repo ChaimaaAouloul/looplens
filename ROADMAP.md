@@ -181,6 +181,31 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify benchmark counts against known synthetic loop lengths in CI.
 - [x] Document changes since v0.4.0 in the changelog.
 
+## Viewer and comparison audit
+
+- [x] Keep expanded retry details open when changing language.
+- [ ] Keep expanded details on search or sort changes that preserve the same loop.
+- [ ] Preserve keyboard scroll position in long details after filtering.
+- [ ] Support composed and decomposed Unicode path searches.
+- [ ] Avoid allocating a filtered copy when all loops are shown in session order.
+- [ ] Add a minimum repeat-count filter for long sessions.
+- [ ] Keep the repeat threshold accessible at 320 px in both languages.
+- [ ] Explain threshold filtering and full-session exports in both guides.
+- [ ] Let keyboard users jump to the first and last result across pages.
+- [ ] Add cross-page shortcuts to localized keyboard help.
+- [ ] Include physical source lines in accessible loop button descriptions.
+- [ ] Expose per-loop repeated token estimates in the sorted list.
+- [ ] Display measured seconds or missing timing alongside time-sorted results.
+- [ ] Test equal-cost ordering across result pages in all sort modes.
+- [ ] Classify local shell actions as Run even when the tool name is namespaced.
+- [ ] Keep summary downloads independent of expanded retry text and raw search terms.
+- [ ] Give baseline read failures a distinct localized status.
+- [ ] Preserve current-session errors when clearing a baseline.
+- [ ] Distinguish cancellations of a comparison from current-session cancellations.
+- [ ] Test recovery after a read failure when selecting the same file again.
+- [ ] Verify the French website guide links back to the French offline viewer.
+- [ ] Add a direct link to the hosted guide’s synthetic downloads from each FAQ.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

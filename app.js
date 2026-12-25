@@ -489,11 +489,15 @@ for (const [kind,color] of Object.entries(colors)) {
   byId("legend").append(item);
 }
 byId("language").onclick = () => {
+  const expanded = Array.from(byId("detail").querySelectorAll("details"), item => item.open);
   switchLanguage();
   for (const option of byId("category").options) {
     if (option.value) option.textContent = translate(option.value);
   }
   show(session,session.demo);
+  byId("detail").querySelectorAll("details").forEach((item,i) => {
+    item.open = expanded[i];
+  });
 };
 byId("theme").onclick = () => {
   const light = document.documentElement.classList.toggle("light");
