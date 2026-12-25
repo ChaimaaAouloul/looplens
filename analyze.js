@@ -430,7 +430,7 @@ function detailedReport(report, calls, loops, near, diagnostics) {
     const changed = near ? changedRepeats(calls,loop) : 0;
     return {
       sources:loopSources(calls,loop), exactRepeats:repeats - changed, changedRepeats:changed,
-      firstCall:loop.start + 1, lastCall:loop.start + loop.length,
+      firstCall:loop.start + 1, firstRepeatCall:loop.start + loop.width + 1, lastCall:loop.start + loop.length,
       firstLine:calls[loop.start].lineNumber, lastLine:calls[loop.start + loop.length - 1].lineNumber,
       firstRepeatLine:calls[loop.start + loop.width].lineNumber,
       width:loop.width, passes:loop.count, repeats, tokens, seconds, timingIssues, timedIntervals
