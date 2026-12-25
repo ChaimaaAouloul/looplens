@@ -67,3 +67,11 @@ At 8726cf1, main had 218 commits (217 since the initial build) and 0 stars.
 - Empty baseline paths now trigger an input error. The CLI accepts `--strict` to report skipped malformed lines with status 3. Both guides include a tested budget example and exit-code reference.
 - The latest push passed 61 Chromium checks. Firefox and WebKit passed targeted checks for zoomed counts, downloads, keyboard search, help and guide navigation. GitHub CI passed through 9e246d9 and was running on the three newest commits.
 - Issue #1 still tracks singular wording. Issue #2 remains open. Next up are the estimated token share in the viewer and a downloadable near-match tutorial.
+
+## 2026-12-25 12:39 UTC — version 0.6.0
+
+At 83c0d92, main had 222 commits and 0 stars.
+
+- [Version 0.6.0](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.6.0) ships repeat budgets, strict input checks and comparison metrics. The viewer shows the estimated share of argument tokens spent on repeats. Both guides explain the new synthetic retry sample.
+- GitHub CI passed. Local checks passed lint, 59 Node tests, ZIP reproducibility and 184 browser checks (62 Chromium, 61 Firefox, 61 WebKit). The release tag points to 83c0d92. Both downloaded assets matched the tested builds byte for byte.
+- Issue #1 tracks singular wording and #2 remains open for the Chat example. Next, audit malformed event recovery and session boundaries across formats.
