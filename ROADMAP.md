@@ -322,10 +322,10 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show the original line of each first-pass step in imported loop details.
 - [x] Include the first repeated call’s line number in detailed JSON.
 - [x] Show the line of each changed near-mode retry beside its pass number.
-- [ ] Add a local source-line lookup to select loops spanning a requested line.
-- [ ] Handle several loops on the same physical line and document the tie rule.
-- [ ] Verify source lookup across pages and with user-selected sort order.
-- [ ] Localize missing-line feedback and restore focus after a successful lookup.
+- [x] Add a local source-line lookup to select loops spanning a requested line.
+- [x] Handle several loops on the same physical line and document the tie rule.
+- [x] Verify source lookup across pages and with user-selected sort order.
+- [x] Localize missing-line feedback and restore focus after a successful lookup.
 - [ ] Test long numeric line labels and disclosure controls at 320 pixels.
 - [ ] Document the difference between call positions and source line numbers.
 - [ ] Add a synthetic malformed-log tutorial that demonstrates recovery and strict status.

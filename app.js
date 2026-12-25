@@ -329,9 +329,11 @@ function show(result, demo) {
     zoomed = false;
     resetFilters();
     byId("sort").value = "position";
+    byId("source-line").value = "";
   }
   session = result;
   session.demo = demo;
+  byId("line-lookup").hidden = demo;
   const {calls} = session;
   const loops = activeLoops(session);
   const report = aggregateReport(session);
@@ -355,6 +357,7 @@ function show(result, demo) {
 }
 
 function filterLoops(previous = null) {
+  byId("line-feedback").textContent = "";
   const query = byId("search").value.trim().toLowerCase().normalize();
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
   const category = byId("category").value;
@@ -448,6 +451,32 @@ function renderPage(offset, position = 0) {
     const bounds = list.getBoundingClientRect();
     list.scrollTop = Math.ceil(Math.max(0, item.bottom - bounds.bottom));
   }
+}
+
+function locateSourceLine(event) {
+  event.preventDefault();
+  const input = byId("source-line");
+  const feedback = byId("line-feedback");
+  const digits = input.value.trim();
+  const line = Number(digits);
+  if (!/^\d+$/.test(digits) || !Number.isSafeInteger(line) || line < 1) {
+    feedback.textContent = translate("Enter a positive whole line number.");
+    return;
+  }
+  let match = -1;
+  session.filtered.forEach((loop,index) => {
+    if (match !== -1 && session.filtered[match].start < loop.start) return;
+    const first = session.calls[loop.start].lineNumber;
+    const last = session.calls[loop.start + loop.length - 1].lineNumber;
+    if (first <= line && line <= last) match = index;
+  });
+  if (match === -1) {
+    feedback.textContent = translate("No matching loop spans that line.");
+    return;
+  }
+  feedback.textContent = "";
+  renderPage(Math.floor(match / 100) * 100, match % 100);
+  byId("list").children[match % 100].focus();
 }
 
 // Use a reader because some browsers have streams without async iteration.
@@ -649,6 +678,8 @@ byId("list").onkeydown = event => {
 };
 byId("previous").onclick = () => movePage(-1);
 byId("next").onclick = () => movePage(1);
+byId("line-lookup").onsubmit = locateSourceLine;
+byId("source-line").oninput = () => { byId("line-feedback").textContent = ""; };
 byId("skip-results").onclick = () => {
   byId("loop-title").scrollIntoView();
   byId("search").focus({preventScroll:true});

@@ -1278,3 +1278,54 @@ test("multi-step details identify physical lines for the first pass", async ({pa
   await page.locator("#language").click();
   await expect(lines).toHaveText(["Ligne 1","Ligne 3"]);
 });
+
+test("source lookup follows filtered results across pages and keeps the chosen sort", async ({page}) => {
+  await open(page);
+  const input = page.locator("#source-line");
+  await expect(input).toBeHidden();
+  const rows = Array.from({length:105}, (_,i) => {
+    const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:"item-" + i}}]});
+    return [row,row];
+  });
+  rows[0].push(rows[0][0]);
+  await upload(page,rows.flat().join("\n"));
+  await page.locator("#sort").selectOption("passes");
+  await input.fill("211");
+  await input.press("Enter");
+  const selected = page.locator("#list button[aria-pressed=true]");
+  await expect(selected).toBeFocused();
+  await expect(selected).toHaveAttribute("aria-description","Lines 210–211");
+  await expect(page.locator("#previous")).toBeEnabled();
+  await expect(page.locator("#sort")).toHaveValue("passes");
+  await page.locator("#search").fill("item-0");
+  await page.locator("#language").click();
+  await input.press("Enter");
+  await expect(input).toBeFocused();
+  await expect(page.locator("#line-feedback")).toHaveText("Aucune boucle correspondant aux filtres ne couvre cette ligne.");
+  await input.fill("2.5");
+  await input.press("Enter");
+  await expect(page.locator("#line-feedback")).toHaveText("Saisissez un numéro de ligne entier positif.");
+  await page.locator("#reset").click();
+  await expect(input).toBeHidden();
+  await expect(input).toHaveValue("");
+});
+
+test("source lookup selects the earliest matching loop when two share a line", async ({page}) => {
+  await open(page);
+  const content = ["first","first","second","second","second"].map(path =>
+    ({type:"tool_use",name:"Read",input:{path}}));
+  await upload(page,JSON.stringify({role:"assistant",content}));
+  await page.locator("#sort").selectOption("passes");
+  const selected = page.locator("#list button[aria-pressed=true]");
+  await expect(page.locator("#list button").first()).toContainText("Calls 3–5");
+  await page.locator("#list button").first().click();
+  await expect(selected).toContainText("Calls 3–5");
+  await page.getByLabel("Source line").fill("1");
+  await page.getByRole("button",{name:"Find loop"}).click();
+  await expect(selected).toBeFocused();
+  await expect(selected).toContainText("Calls 1–2");
+  await page.locator("#file").setInputFiles("examples/multi-step.jsonl");
+  await page.getByLabel("Source line").fill("2");
+  await page.getByRole("button",{name:"Find loop"}).click();
+  await expect(selected).toHaveAttribute("aria-description","Lines 1–7");
+});
