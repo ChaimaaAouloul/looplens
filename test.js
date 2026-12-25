@@ -160,6 +160,19 @@ test("Gemini CLI counts separate timestamped calls without IDs", () => {
   assert.deepEqual(result.loops,[{start:0,width:1,count:3,length:3}]);
 });
 
+test("incomplete Gemini tool invocations break loops and empty parameter objects remain valid", () => {
+  const call = (tool_id,parameters) => ({type:"tool_use",tool_id,tool_name:"list_files",parameters});
+  const result = parseSession(lines(
+    call("first",{}), call("missing"), call("null",null), call("array",[]), call("encoded","{}"),
+    call("missing",{}), call("last",{})
+  ));
+  assert.equal(result.firstMalformedLine,2);
+  assert.equal(result.malformed,4);
+  assert.deepEqual(result.calls.map(call => call.lineNumber),[1,6,7]);
+  assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+  assert.deepEqual(findLoops(result.calls,true),result.loops);
+});
+
 test("Claude sessions can reuse ids, with multiple calls per assistant message", () => {
   const row = claude("a", {file_path:"é.ts"});
   row.message.content.unshift({type:"text", text:"Synthetic example"});
