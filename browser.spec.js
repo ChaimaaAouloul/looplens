@@ -528,6 +528,11 @@ test("cancelling a comparison focuses the comparison file control", async ({page
   await page.evaluate(() => {
     window.load({size:20,stream:() => new ReadableStream()},true);
   });
+  await expect(page.getByRole("progressbar",{name:"Baseline bytes read"})).toBeVisible();
+  await expect(page.locator("#status")).toHaveText("Reading baseline…");
+  await page.locator("#language").click();
+  await expect(page.getByRole("progressbar",{name:"Octets de la session de référence lus"})).toBeVisible();
+  await expect(page.locator("#status")).toHaveText("Lecture de la session de référence…");
   await page.locator("#cancel").click();
   await expect(page.locator("#baseline")).toBeFocused();
   await expect(page.locator("#comparison")).toBeEmpty();

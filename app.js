@@ -216,6 +216,8 @@ function stopReading() {
 function updateStatus() {
   byId("cancel").hidden = !reading;
   byId("import-progress").hidden = !reading;
+  byId("import-progress").setAttribute("aria-label",
+    translate(reading?.comparing ? "Baseline bytes read" : "Session bytes read"));
   byId("reset").hidden = session.demo && !baseline;
   const notices = [];
   function warn(data, label) {
@@ -225,7 +227,7 @@ function updateStatus() {
   }
   warn(session, "Skipped malformed lines: ");
   warn(baseline, "Skipped baseline lines: ");
-  if (reading) notices.push(translate("Reading session…"));
+  if (reading) notices.push(translate(reading.comparing ? "Reading baseline…" : "Reading session…"));
   if (cancelled) notices.push(translate("Import cancelled."));
   if (importError) notices.push(translate(importError) + translate(" Previous session still displayed."));
   byId("status").textContent = notices.join(" · ");

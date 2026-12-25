@@ -125,7 +125,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [ ] Keep expanded argument changes visible when switching the theme.
 - [ ] Skip rescanning repeated passes for exact-match searches with identical arguments.
 - [ ] Reuse session summaries when changing language or downloading JSON.
-- [ ] Label comparison imports explicitly in progress announcements.
+- [x] Label comparison imports explicitly in progress announcements.
 - [ ] Keep the selected loop's timeline accessible on high-contrast displays.
 - [ ] Verify the offline controls and export actions wrap at 320 pixels in both languages.
 - [ ] Describe the comparison deltas, timing requirements and JSON export in both website guides.
