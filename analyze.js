@@ -390,9 +390,11 @@ function detailedReport(report, calls, loops, near) {
     };
   });
   const totalArgumentTokens = argumentTokenTotal(calls);
+  const singleStepLoops = loops.filter(loop => loop.width === 1).length;
   const repeatedArgumentTokenShare = totalArgumentTokens ? report.tokens / totalArgumentTokens : null;
   return {
     ...report, totalArgumentTokens, repeatedArgumentTokenShare, matchingMode:near ? "near" : "exact",
+    singleStepLoops, multiStepLoops:loops.length - singleStepLoops,
     categories:categoryBreakdown(calls), sources:sessionSources(calls), loopDetails
   };
 }

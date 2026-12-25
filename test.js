@@ -1008,6 +1008,8 @@ test("detailed loop sources omit user-defined namespaces and MCP labels", () => 
   const output = execFileSync(process.execPath,["cli.js","--loops","-"],{input,encoding:"utf8"});
   assert.equal(output.includes("private-"),false);
   const {loopDetails} = JSON.parse(output).session;
+  assert.equal(JSON.parse(output).session.singleStepLoops,1);
+  assert.equal(JSON.parse(output).session.multiStepLoops,1);
   assert.deepEqual(loopDetails.map(loop => loop.sources),[
     ["Codex","OpenAI Responses"],["OpenAI Responses"]
   ]);
