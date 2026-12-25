@@ -85,6 +85,18 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("OpenAI Responses");
 });
 
+test("the standalone demo begins in English with all external requests blocked", async ({page}, testInfo) => {
+  const portable = testInfo.outputPath("LoopLens offline.html");
+  await copyFile("looplens.html",portable);
+  const requests = await open(page,portable);
+  await expect(page.locator("html")).toHaveAttribute("lang","en");
+  await expect(page.locator("#language")).toHaveText("Français");
+  await expect(page.locator("#total")).toHaveText("80");
+  await expect(page.locator("#count")).toHaveText("3");
+  await expect(page.locator("#list button")).toHaveCount(3);
+  expect(requests).toEqual([]);
+});
+
 test("selected loops report physical JSONL lines across blanks and tool results", async ({page}) => {
   await open(page);
   const tool = {type:"tool_use",name:"read",input:{path:"demo"}};
