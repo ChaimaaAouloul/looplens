@@ -84,3 +84,12 @@ At 6c6ff96, main had 256 commits and 0 stars.
 - GitHub CI passed. Local checks passed lint, 71 Node tests, ZIP reproducibility and 202 browser checks (68 Chromium, 67 Firefox, 67 WebKit). The tag resolves to 6c6ff96 and the downloaded HTML and ZIP matched local builds byte for byte.
 - The synthetic near-mode benchmark processed 100,000 calls with 99,999 repeats and no malformed records in 758 ms on this VM.
 - Issue #1 tracks singular wording. Issue #2 and its contribution #3 are still open. Next, review session diagnostics and improve offline navigation between detected loops and original log lines.
+
+## 2026-12-25 18:25 UTC — source navigation and comparison budgets
+
+At 2e1f4ab, main had 282 commits and 0 stars. The interruption after 13:32 UTC left a gap in hourly runs and delayed the 16:31 UTC checkpoint.
+
+- Source-line lookup now finds the first matching loop in session order across filtered, sorted pages. Import details show timestamp coverage, skipped replays and up to 20 malformed line numbers per file. Both guides include a synthetic recovery exercise.
+- The CLI now checks repeat-rate increases against a baseline in percentage points. Tests exercise equality, standard input in either position and a tiny increase that rounds to zero for display.
+- GitHub CI passed. The resumed local suite passed lint, 79 Node tests, the reproducible ZIP check and 241 browser checks (81 Chromium, 80 Firefox and 80 WebKit).
+- Issue #1 tracks singular wording. Issue #2 and contribution #3 remain open. Next, report usable repeat intervals, demonstrate reversed timestamps and check nested request boundaries.
