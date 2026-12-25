@@ -383,6 +383,31 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check keyboard traversal of filtered and empty states at 200% zoom.
 - [x] Verify the standalone viewer at a local path containing spaces, accents and a hash.
 
+## Copilot session events and offline workflows
+
+- [ ] Parse GitHub Copilot SDK tool execution starts, preserving optional JSON arguments and ignoring completion records.
+- [ ] Separate Copilot sessions and user turns, including logs with restarted IDs.
+- [ ] Distinguish Copilot agent IDs in signatures and replay detection.
+- [ ] Preserve Copilot MCP server identity, including older configured keys and original tool names.
+- [ ] Verify incomplete Copilot starts roll back cleanly and do not consume IDs.
+- [ ] Extend mixed-format replay coverage to Copilot and verify delivery through a split UTF-8 stream.
+- [ ] Add a downloadable synthetic Copilot SDK example with a tool result, timestamps and a user boundary.
+- [ ] Show the Copilot format in the viewer and both landing FAQs.
+- [ ] Verify the new sample’s JSON downloads against CLI output for both matching modes.
+- [ ] Document filtered totals, token thresholds, timing filters and source-span sorting in both guides.
+- [ ] Explain first-pass line arrays and first repeated call indices with the multi-step example.
+- [ ] Verify all documented CLI token budget commands and return codes directly from both guides.
+- [ ] Exercise strict diagnostics with duplicate budget flags and paths after the option terminator.
+- [ ] Test filtered summaries and timing controls on a 320-pixel French page with keyboard navigation.
+- [ ] Improve timing filter readability for narrow result panels.
+- [ ] Keep line span sorting specific to imported files with visible source numbers.
+- [ ] Review output item deduplication when a Realtime session starts midway through a response.
+- [ ] Surface file-level timing coverage beside comparison estimates.
+- [ ] Add a regression case for fractional seconds at minute boundaries and zero-second intervals.
+- [ ] Audit supported-format lists across viewer help, website, README and launch drafts.
+- [ ] Add an offline CLI and browser verification recipe for maintainers using the same synthetic session.
+- [ ] Verify the next release against all synthetic samples after downloading the packaged site.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
