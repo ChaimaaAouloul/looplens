@@ -1391,3 +1391,16 @@ test("Realtime final snapshots retain completed calls and ignore replayed output
   assert.equal(result.diagnostics.duplicateCalls,1);
   assert.deepEqual(result.loops.map(loop => loop.start),[0,2]);
 });
+
+test("Realtime conversation echoes split the turn only once per user item ID", () => {
+  const message = (type,id) => ({type:"conversation.item." + type,item:{type:"message",role:"user",id}});
+  const done = call_id => ({type:"response.output_item.done",item:{type:"function_call",call_id,name:"Read",arguments:"{}"}});
+  const result = parseSession(lines(
+    done("before"),message("added","a"),done("a"),message("done","a"),done("b"),
+    message("create","c"),done("c"),message("created","c"),done("d"),
+    message("done"),done("e"),message("done"),done("f")
+  ));
+  assert.deepEqual(result.loops.map(loop => [loop.start,loop.length]),[[1,2],[3,2]]);
+  assert.equal(result.diagnostics.duplicateCalls,0);
+  assert.equal(result.calls.length,7);
+});

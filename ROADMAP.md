@@ -376,7 +376,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Speed up source line lookup in session order using ordered, non-overlapping loop ranges.
 - [x] Benchmark a large number of distinct short loops, including lookup on the final page.
 - [x] Check Realtime final response snapshots and item replay behavior using documented synthetic envelopes.
-- [ ] Exercise user prompts in Realtime conversation item server events and deduplicate echoed items.
+- [x] Exercise user prompts in Realtime conversation item server events and deduplicate echoed items.
 - [ ] Check how missing names in completed Responses and Codex calls affect sequence boundaries.
 - [ ] Verify tool call replay behavior when snapshots are repeated after a malformed row.
 - [ ] Add a synthetic trace with mixed timing issues and document expected coverage in both guides.

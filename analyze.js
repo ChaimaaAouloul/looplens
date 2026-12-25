@@ -46,6 +46,10 @@ function relaxedArgs(args) {
   return copy;
 }
 
+const conversationItems = new Set([
+  "conversation.item.create", "conversation.item.created", "conversation.item.added", "conversation.item.done"
+]);
+
 const maxWidth = 12;
 
 // Every comparison is at most maxWidth calls apart. Reuse a numeric key
@@ -193,7 +197,16 @@ function createParser() {
       if (typeof input === "string" ||
           (Array.isArray(input) && input.some(item => item?.role === "user"))) turn++;
     }
-    if (row.type === "conversation.item.create" && row.item?.role === "user") turn++;
+    if (conversationItems.has(row.type) && row.item?.role === "user") {
+      const id = row.item.id;
+      if (typeof id === "string" && id) {
+        const key = JSON.stringify([sessionId,"Realtime user",id]);
+        if (seen.has(key)) return;
+        seen.add(key);
+        lineIds.push(key);
+      }
+      turn++;
+    }
     if (row.type === "event_msg" && row.payload?.type === "user_message") turn++;
     if (row.role === "user" && (!Array.isArray(row.content) ||
         row.content.some(block => block?.type !== "tool_result"))) turn++;
