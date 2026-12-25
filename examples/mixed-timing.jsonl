@@ -1,0 +1,5 @@
+{"role":"assistant","content":[{"type":"tool_use","id":"demo-1","name":"Read","input":{"path":"fixture.txt"}}],"timestamp":"2026-01-01T00:00:04Z"}
+{"role":"assistant","content":[{"type":"tool_use","id":"demo-2","name":"Read","input":{"path":"fixture.txt"}}],"timestamp":"2026-01-01T00:00:02Z"}
+{"role":"assistant","content":[{"type":"tool_use","id":"demo-3","name":"Read","input":{"path":"fixture.txt"}}]}
+{"role":"assistant","content":[{"type":"tool_use","id":"demo-4","name":"Read","input":{"path":"fixture.txt"}}],"timestamp":"2026-01-01T00:00:06Z"}
+{"role":"assistant","content":[{"type":"tool_use","id":"demo-5","name":"Read","input":{"path":"fixture.txt"}}],"timestamp":"2026-01-01T00:00:09Z"}

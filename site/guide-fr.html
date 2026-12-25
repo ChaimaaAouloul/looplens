@@ -45,6 +45,7 @@
     <p>Le mode similaire peut regrouper plusieurs boucles. Quatre appels avec des délais de 1, 1, 5 et 5 secondes forment deux boucles exactes. En incluant les appels similaires, on obtient une seule boucle. Par rapport au premier passage, une répétition est identique et deux ont des arguments modifiés.</p>
     <p>L’<a href="../examples/malformed-recovery.jsonl" download>exemple de journal invalide</a> contient un enregistrement tronqué à la ligne 2 et une ligne vide à la ligne 3. L’analyseur signale la ligne 2 et trouve une répétition dans la boucle des lignes 4 et 5. L’appel de la ligne 1 reste en dehors de cette boucle.</p>
     <p>Ouvrez l’<a href="../examples/reversed-time.jsonl" download>exemple avec horodatages inversés</a>. L’horloge recule à la ligne 2. Un seul des deux intervalles de la première boucle est mesurable. La deuxième boucle dure 75,25 secondes. LoopLens conserve les appels dans l’ordre du fichier.</p>
+    <p>Essayez l’<a href="../examples/mixed-timing.jsonl" download>exemple avec plusieurs problèmes d’horodatage</a>. Sur quatre répétitions, un seul intervalle est mesurable. L’horloge recule à la ligne 2 et l’horodatage manque à la ligne 3, ce qui rend les deux intervalles voisins inconnus. Seules les lignes 4 et 5 donnent un écart mesurable. Les filtres <strong>Horodatages manquants</strong> et <strong>Horodatages inversés</strong> permettent chacun de retrouver cette boucle.</p>
   </section>
   <section id="interpret">
     <h2>Lire les résultats</h2>

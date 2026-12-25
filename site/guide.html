@@ -45,6 +45,7 @@
     <p>Near mode can merge shorter loops. Four calls with timeouts of 1, 1, 5 and 5 seconds form two exact loops. With near matching they form one loop. Compared with the first pass, one retry is identical and two have changed arguments.</p>
     <p>The <a href="../examples/malformed-recovery.jsonl" download>malformed log sample</a> contains a truncated record at line 2 and a blank line at line 3. The viewer warns about line 2 and finds one repeat in the loop at lines 4–5. The call at line 1 stays outside that loop.</p>
     <p>Open the <a href="../examples/reversed-time.jsonl" download>reversed timestamp sample</a>. The clock goes backward at line 2, so the first loop has only one usable interval out of two. The second loop still has a measured duration of 75.25 seconds. LoopLens keeps the calls in file order.</p>
+    <p>Try the <a href="../examples/mixed-timing.jsonl" download>mixed timing sample</a>. Four repeats have one usable interval. The clock goes backward on line 2 and line 3 lacks a timestamp, so both adjacent intervals are unknown. Only lines 4–5 give a measurable gap. Select <strong>Missing timestamps</strong> or <strong>Reversed timestamps</strong> to find this loop with either filter.</p>
   </section>
   <section id="interpret">
     <h2>Read the results</h2>

@@ -1431,3 +1431,13 @@ test("a corrected Realtime snapshot can replay calls rolled back on a malformed 
   assert.equal(result.diagnostics.duplicateCalls,4);
   assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
 });
+
+test("mixed timing sample has two missing gaps, one reversed and one measurable", () => {
+  const {execFileSync} = require("node:child_process");
+  const report = execFileSync(process.execPath,["cli.js","--strict","--loops","examples/mixed-timing.jsonl"]);
+  const {session} = JSON.parse(report);
+  assert.equal(session.diagnostics.timestampedCalls,4);
+  assert.equal(session.loops,1);
+  assert.deepEqual(session.loopDetails[0].timingIssues,["missing","reversed"]);
+  assert.deepEqual([session.repeats,session.timedIntervals,session.seconds],[4,1,null]);
+});
