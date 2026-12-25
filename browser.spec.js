@@ -1726,3 +1726,22 @@ test("offline Copilot SDK downloads match CLI timing and source locations in bot
   }
   expect(requests).toEqual([]);
 });
+
+test("French timing filters and summaries remain keyboard accessible at 320px", async ({page}) => {
+  await page.setViewportSize({width:320,height:800});
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/mixed-timing.jsonl");
+  await expect(page.locator("#total")).toHaveText("5");
+  await page.locator("#language").click();
+  await page.locator("#steps").focus();
+  await page.keyboard.press("Tab");
+  const timing = page.locator("#timing");
+  await expect(timing).toBeFocused();
+  await timing.selectOption("missing");
+  await expect(page.locator("#filtered-cost")).toContainText("Répétitions filtrées · 4");
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#token-minimum")).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(timing).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
