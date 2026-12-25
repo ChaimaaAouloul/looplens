@@ -79,6 +79,33 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Test replacement imports while another read is pending.
 - [x] Check canonical and alternate language URLs in a configured static build.
 
+## Inspection and comparison audit
+
+- [x] Keep loop search usable at tablet widths and when French labels are longer.
+- [ ] Avoid displaying a fraction with a zero denominator for empty results.
+- [ ] Make keyboard controls discoverable in the viewer.
+- [ ] Make scrolling long sequences possible without a pointing device.
+- [ ] Keep the current loop when a changed filter still includes it.
+- [ ] Avoid reporting unchanged retries as edits beyond the 12-call comparison window.
+- [ ] Indicate truncation on long retry metadata.
+- [ ] Make near-match descriptions searchable alongside paths and commands.
+- [ ] Bound argument nesting consistently across browser engines.
+- [ ] Distinguish missing tool input from an explicit JSON null.
+- [ ] Reject ambiguous multi-file drops with localized recovery instructions.
+- [ ] Show how to import API log formats in the offline viewer.
+- [ ] Add an OpenAI Responses example with final-event deduplication.
+- [ ] Include OpenAI Responses in both website guides.
+- [ ] Clarify the PNG contents in the app and guides.
+- [ ] Add keyboard links to skip directly to results on mobile.
+- [ ] Keep light-theme comparison controls legible when hovered.
+- [ ] Show repeat rate for a single session in the browser.
+- [ ] Compare estimated token usage for current and baseline repeats.
+- [ ] Compare elapsed intervals only when both sessions have valid timing.
+- [ ] Provide a JSON summary download matching CLI aggregate output.
+- [ ] Exercise the static website directly from disk in a fresh directory.
+- [ ] Preserve the existing site when a build fails on a missing input.
+- [ ] Package the website ZIP with a reproducible local release command.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

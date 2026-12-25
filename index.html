@@ -45,9 +45,9 @@ summary{cursor:pointer;color:white}
 body.drag main{outline:2px dashed var(--lime)}
 @media(max-width:700px){.grid{grid-template-columns:1fr}section,article{padding:16px}header small{display:none}.stats div{padding-left:7%}.stats small{font-size:11px}.legend{gap:10px}.row .push{margin:0}.stats div:first-child{padding:0}}
 [hidden]{display:none!important}
-.controls{display:flex;gap:8px;margin:14px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin:14px 0}
 .controls>*{padding:10px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;min-width:0}
-#search{flex:1}
+#search,#sort{grid-column:1/-1}
 #pages{margin-top:10px}
 .compare{margin-bottom:20px}
 .compare .open{background:transparent;border-color:var(--line);color:inherit}
@@ -67,7 +67,6 @@ input[type=checkbox]{accent-color:var(--lime)}
   header .brand{flex:1}
   header button,header .open{padding:10px}
   #demo,header .open{flex:1 0 40%;text-align:center}
-  .controls{flex-direction:column}
   #detail div{grid-template-columns:1fr;gap:3px}
   .stats strong{font-size:20px}
   h1{margin-top:22px}

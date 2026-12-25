@@ -499,3 +499,17 @@ test("a delayed first import cannot replace the latest selected session", async 
   await expect(page.locator("#status")).toBeEmpty();
   await expect(page.locator("#import-progress")).toBeHidden();
 });
+
+test("search and sort remain usable on tablets in both languages", async ({page}) => {
+  await open(page);
+  for (const width of [701,900,1200]) {
+    await page.setViewportSize({width,height:900});
+    for (let i = 0; i < 2; i++) {
+      for (const control of ["#search","#sort"]) {
+        const box = await page.locator(control).boundingBox();
+        expect(box.width).toBeGreaterThan(180);
+      }
+      await page.locator("#language").click();
+    }
+  }
+});
