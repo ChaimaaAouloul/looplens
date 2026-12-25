@@ -25,3 +25,5 @@
 - Reject invalid UTF-8 when importing files. Substituting replacement characters could combine distinct arguments into a false repeat. Keep the previous session visible on a decoding error.
 
 - Use the official Playwright Ubuntu 24.04 image matching the pinned test package in CI. A timed-out dependency install left apt holding the package lock during the retry. The image supplies the browsers and their system libraries together.
+
+- For OpenAI Responses, use conversation IDs as boundaries and call IDs for deduplication. Distinguish tool namespaces and call types. Ignore incomplete items. Response creation times describe an entire response, so only explicit event timestamps contribute to interval estimates.

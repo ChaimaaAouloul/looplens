@@ -68,15 +68,15 @@ function createParser() {
   let timestamp;
   const lineIds = [];
 
-  function add(source, id, name, args) {
+  function add(source, id, name, args, scope = null) {
     if (!name || typeof name !== "string") return;
     const identity = JSON.stringify([sessionId, source, id]);
     if (id && seen.has(identity)) return;
     const normalized = canonical(args);
-    const signature = JSON.stringify([turn, source, name, normalized]);
+    const signature = JSON.stringify([turn, source, scope, name, normalized]);
     const argumentText = JSON.stringify(normalized) ?? "";
     // Keep file paths and edit content exact. Relax retry metadata only.
-    const approximate = JSON.stringify([turn, source, name, relaxedArgs(normalized)]);
+    const approximate = JSON.stringify([turn, source, scope, name, relaxedArgs(normalized)]);
     const path = args?.file_path ?? args?.path;
     const target = path ?? args?.command ?? args?.cmd ?? args?.pattern;
     if (id) {
@@ -97,6 +97,16 @@ function createParser() {
     try { return JSON.parse(value); } catch { return value; }
   }
 
+  function addResponseTool(item) {
+    if (item?.type !== "function_call" && item?.type !== "custom_tool_call") return;
+    if (item.status && item.status !== "completed") return;
+    if (typeof item.name !== "string" || !item.name) return;
+    const namespace = typeof item.namespace === "string" ? item.namespace : "";
+    const name = namespace ? namespace + "." + item.name : item.name;
+    const args = item.type === "function_call" ? decodeArguments(item.arguments) : item.input;
+    add("OpenAI Responses", item.call_id ?? item.id, name, args, [item.type, namespace]);
+  }
+
   function consume(row) {
     if (!row || typeof row !== "object" || Array.isArray(row)) {
       throw new TypeError("Expected a session event");
@@ -104,7 +114,8 @@ function createParser() {
     timestamp = typeof row.timestamp === "string" ? Date.parse(row.timestamp) : NaN;
     const codexId = row.type === "session_meta" ? row.payload?.id : undefined;
     const geminiId = row.type === "init" ? row.session_id : undefined;
-    const nextId = row.sessionId ?? codexId ?? geminiId;
+    const responseId = row.object === "response" ? row.conversation?.id : undefined;
+    const nextId = row.sessionId ?? codexId ?? geminiId ?? responseId;
     if (typeof nextId === "string" && sessionId !== nextId) {
       sessionId = nextId;
       turn++;
@@ -114,6 +125,9 @@ function createParser() {
         row.content.some(block => block?.type !== "tool_result"))) turn++;
     if (row.type === "tool_use" && typeof row.tool_id === "string") {
       add("Gemini CLI", row.tool_id, row.tool_name, row.parameters);
+    }
+    if (row.object === "response" && Array.isArray(row.output)) {
+      for (const item of row.output) addResponseTool(item);
     }
     if (row.role === "assistant" && Array.isArray(row.tool_calls)) {
       for (const tool of row.tool_calls) {

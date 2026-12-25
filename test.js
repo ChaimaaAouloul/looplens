@@ -289,3 +289,22 @@ test("documentation links, image paths and local heading fragments resolve", () 
     }
   }
 });
+
+test("OpenAI Responses arrays keep completed calls, scopes and conversation boundaries", () => {
+  const response = (id,...output) => ({object:"response",conversation:{id},output});
+  const tool = (call_id,namespace = "files") => ({
+    type:"function_call",call_id,namespace,name:"read",arguments:'{"path":"demo.ts"}',status:"completed"
+  });
+  const custom = {type:"custom_tool_call",call_id:"c",name:"patch",input:"example"};
+  const result = parseSession(lines(
+    response("one", {type:"message"},tool("1"),tool("1"),{...tool("2"),status:"incomplete"}),
+    response("one", tool("2"),tool("3","other")),
+    response("two", tool("3","other"),custom,{...custom,call_id:"d"}),
+    {role:"user",content:"continue"},response("two",{...custom,call_id:"e"})
+  ));
+  assert.equal(result.calls.length,7);
+  assert.equal(result.calls[0].source,"OpenAI Responses");
+  assert.equal(result.calls[0].name,"files.read");
+  assert.equal(result.calls[0].label,"demo.ts");
+  assert.deepEqual(result.loops.map(loop => loop.start),[0,4]);
+});
