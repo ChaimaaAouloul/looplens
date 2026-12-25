@@ -230,6 +230,31 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify the standalone demo still starts in English with third-party requests disabled.
 - [x] Add a French summary of the estimate caveats next to the site’s privacy explanation.
 
+## Timeline and regression workflow audit
+
+- [ ] Announce a single set of category counts and cache counts per zoomed loop.
+- [ ] Preserve the viewer language fragment after opening format help.
+- [ ] Move keyboard focus to the opened help summary and check both languages.
+- [ ] Give the supported formats link sufficient contrast in both themes.
+- [ ] Distinguish empty search results from a file with no loops in the status announcement.
+- [ ] Avoid scanning every retry when a near-mode filter only uses tool category.
+- [ ] Add a keyboard shortcut to focus the search field outside editable controls.
+- [ ] Allow Escape to clear a search without resetting category and repeat filters.
+- [ ] Add a portable CLI exit-code table to both website guides.
+- [ ] Provide a reproducible current-versus-baseline budget example with synthetic inputs.
+- [ ] Test combined absolute and baseline budgets with the JSON detail option.
+- [ ] Check thresholds against near matches and standard input as the baseline.
+- [ ] Reject empty CLI paths instead of silently dropping the baseline.
+- [ ] Support a strict CLI option to report malformed records with a distinct exit status.
+- [ ] Document precedence when both a budget and strict parsing fail.
+- [ ] Distinguish a zero repeat rate from unavailable timing in the viewer.
+- [ ] Surface percentage-point change in the baseline comparison panel.
+- [ ] Verify the new comparison labels at 320px with long French text.
+- [ ] Expose the estimated repeated argument-token share in the viewer.
+- [ ] Add a sample with one intentional near match to the offline collection.
+- [ ] Demonstrate near-match metadata changes in both guides using that sample.
+- [ ] Include synthetic CLI regression workflows in the next changelog.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
