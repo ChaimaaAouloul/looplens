@@ -414,7 +414,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check every packaged example link by filename in both guide languages.
 - [x] Confirm downloadable example links still resolve when guides open from a directory containing spaces and accents.
 - [x] Add a stateless link from the landing FAQ to the exact place showing the supported import schemas.
-- [ ] Show example outcomes alongside downloads so users can check their first run.
+- [x] Show example outcomes alongside downloads so users can check their first run.
 - [ ] Clarify in both guides which viewer reports omit tool names and arguments.
 - [ ] Document how to preserve session boundaries when concatenating exported JSONL files.
 - [ ] Use Copilot's recorded occurrence time for copied agent events when the original timestamp is available.
