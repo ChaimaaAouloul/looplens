@@ -250,6 +250,7 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   const run = (input,...args) => spawnSync(process.execPath,["cli.js",...args],{input,encoding:"utf8"});
   const input = lines(claude(null,{path:"secret.txt"}),claude(null,{path:"secret.txt"}));
   const json = run(input,"--json","-");
+  assert.match(run(input,"-").stdout,/Repeat rate: 50%/);
   assert.equal(json.status,0);
   assert.equal(JSON.parse(json.stdout).session.repeats,1);
   assert.equal(json.stdout.includes("secret"),false);

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const {createReadStream} = require("node:fs");
-const {parseChunks,decodeUtf8,findLoops,summarize,compareReports} = require("./analyze");
+const {parseChunks,decodeUtf8,findLoops,summarize,compareReports,repeatRate} = require("./analyze");
 
 const usage = "Usage: node cli.js [--near] [--json] [--loops] [--] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, {near, details}, role) {
@@ -70,14 +70,16 @@ Examples
       ", " + report.malformed + " malformed lines" +
       (report.malformed ? " (first at line " + report.firstMalformedLine + ")" : ""));
   }
+  const percent = new Intl.NumberFormat("en", {style:"percent", maximumFractionDigits:1});
   if (result.baseline) {
     console.log("Repeat delta: " + result.repeatDelta);
     console.log("Estimated argument token delta: " + result.tokenDelta);
     console.log("Estimated time delta: " +
       (result.secondsDelta === null ? "unavailable" : result.secondsDelta + "s"));
-    const percent = new Intl.NumberFormat("en", {style:"percent", maximumFractionDigits:1});
     console.log("Repeat rate (current / baseline): " +
       percent.format(result.session.repeatRate) + " / " + percent.format(result.baseline.repeatRate));
+  } else {
+    console.log("Repeat rate: " + percent.format(repeatRate(session)));
   }
 }
 
