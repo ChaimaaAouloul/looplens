@@ -1582,3 +1582,23 @@ test("source span sort counts blank lines and breaks equal spans in session orde
   await page.locator("#language").click();
   await expect(ranges.first()).toHaveText("Lignes 3–6");
 });
+
+test("token minimum counts repeated arguments and includes equality in near mode", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/near-match.jsonl");
+  await expect(page.locator("#total")).toHaveText("2");
+  const minimum = page.locator("#token-minimum");
+  await minimum.selectOption("10");
+  const results = page.locator("#list button");
+  await expect(results).toHaveCount(0);
+  await page.locator("#near").check();
+  await expect(results).toHaveCount(1);
+  await expect(page.locator("#loop-estimate")).toContainText("~10 argument tokens");
+  await minimum.selectOption("100");
+  await expect(results).toHaveCount(0);
+  await page.locator("#language").click();
+  await expect(minimum.locator("option:checked")).toHaveText("100 jetons répétés ou plus");
+  await page.locator("#clear-filters").click();
+  await expect(minimum).toHaveValue("0");
+  await expect(results).toHaveCount(1);
+});

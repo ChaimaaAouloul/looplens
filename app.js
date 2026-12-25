@@ -337,6 +337,7 @@ function resetFilters() {
   byId("minimum").value = "1";
   byId("steps").value = "";
   byId("timing").value = "";
+  byId("token-minimum").value = "0";
   byId("changes-only").checked = false;
 }
 
@@ -387,8 +388,9 @@ function filterLoops(previous = null) {
   const minimum = Number(byId("minimum").value);
   const steps = byId("steps").value;
   const timing = byId("timing").value;
+  const tokenMinimum = Number(byId("token-minimum").value);
   const changesOnly = byId("changes-only").checked;
-  const allLoops = !changesOnly && minimum === 1 && !steps && !timing && !category && !query;
+  const allLoops = !changesOnly && minimum === 1 && !steps && !tokenMinimum && !timing && !category && !query;
   byId("clear-filters").disabled = allLoops && !byId("search").value;
   const sort = byId("sort").value;
   // Sorted views need their own array so they never reorder the parsed session.
@@ -398,6 +400,7 @@ function filterLoops(previous = null) {
     if (steps === "multiple" && loop.width === 1) return false;
     if (loop.length - loop.width < minimum) return false;
     if (changesOnly && !countChanges(loop)) return false;
+    if (tokenMinimum && estimateLoop(loop).tokens < tokenMinimum) return false;
     if (timing === "measured" && estimateLoop(loop).seconds === null) return false;
     if (timing === "unavailable" && estimateLoop(loop).seconds !== null) return false;
     if ((timing === "missing" || timing === "reversed") && !estimateLoop(loop).timingIssues.includes(timing)) return false;
@@ -766,6 +769,7 @@ byId("category").onchange = () => filterLoops(selected);
 byId("changes-only").onchange = () => filterLoops(selected);
 byId("steps").onchange = () => filterLoops(selected);
 byId("timing").onchange = () => filterLoops(selected);
+byId("token-minimum").onchange = () => filterLoops(selected);
 byId("minimum").onchange = () => filterLoops(selected);
 byId("sort").onchange = () => filterLoops(selected);
 byId("near").onchange = () => show(session, session.demo);

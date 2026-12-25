@@ -50,7 +50,7 @@ body.drag main{outline:2px dashed var(--lime)}
 [hidden]{display:none!important}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin:14px 0}
 .controls>*{padding:10px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;min-width:0}
-#search,#sort,#changes-filter,#clear-filters{grid-column:1/-1}
+#search,#token-minimum,#sort,#changes-filter,#clear-filters{grid-column:1/-1}
 #pages{margin-top:10px}
 #line-lookup{margin:14px 0}
 #line-lookup label{display:block;margin-bottom:6px}
@@ -139,6 +139,12 @@ input[type=checkbox]{accent-color:var(--lime)}
   <option value="unavailable">Time unavailable</option>
   <option value="missing">Missing timestamps</option>
   <option value="reversed">Reversed timestamps</option>
+</select>
+<select id="token-minimum" aria-label="Minimum estimated repeated argument tokens">
+  <option value="0">Any token count</option>
+  <option value="10">10+ repeat tokens</option>
+  <option value="100">100+ repeat tokens</option>
+  <option value="1000">1000+ repeat tokens</option>
 </select>
 <select id="sort" aria-label="Sort loops"><option value="position">Session order</option><option value="repeats">Most repeated calls</option><option value="passes">Most passes</option><option value="width">Most steps per pass</option><option value="tokens">Most argument tokens</option><option value="time">Longest repeated time</option><option value="span">Most source lines</option></select>
 <label id="changes-filter" hidden><input type="checkbox" id="changes-only"> Changed arguments only</label>
