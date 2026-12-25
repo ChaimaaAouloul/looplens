@@ -233,11 +233,11 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Timeline and regression workflow audit
 
 - [x] Announce a single set of category counts and cache counts per zoomed loop.
-- [ ] Preserve the viewer language fragment after opening format help.
-- [ ] Move keyboard focus to the opened help summary and check both languages.
-- [ ] Give the supported formats link sufficient contrast in both themes.
-- [ ] Distinguish empty search results from a file with no loops in the status announcement.
-- [ ] Avoid scanning every retry when a near-mode filter only uses tool category.
+- [x] Preserve the viewer language fragment after opening format help.
+- [x] Move keyboard focus to the opened help summary and check both languages.
+- [x] Give the supported formats link sufficient contrast in both themes.
+- [x] Distinguish empty search results from a file with no loops in the status announcement.
+- [x] Avoid scanning every retry when a near-mode filter only uses tool category.
 - [ ] Add a keyboard shortcut to focus the search field outside editable controls.
 - [ ] Allow Escape to clear a search without resetting category and repeat filters.
 - [ ] Add a portable CLI exit-code table to both website guides.

@@ -75,12 +75,15 @@ test("portable build downloads a real PNG offline without embedding arguments", 
 
 test("the file chooser offers an accessible link to supported log formats in both languages", async ({page}) => {
   await open(page);
-  await page.getByRole("link",{name:"Supported formats"}).click();
+  await page.getByRole("link",{name:"Supported formats"}).press("Enter");
+  await expect(page.locator("#session-help summary")).toBeFocused();
   await expect(page.locator("#session-help")).toHaveAttribute("open","");
   await expect(page.locator("#session-help")).toContainText("OpenAI Responses");
-  await page.locator("#session-help summary").click();
-  await page.locator("#language").click();
-  await page.getByRole("link",{name:"Formats acceptés"}).click();
+  await page.goto(pathToFileURL("index.html").href + "#fr");
+  await page.reload();
+  await page.getByRole("link",{name:"Formats acceptés"}).press("Enter");
+  await expect(page.locator("#session-help summary")).toBeFocused();
+  await expect(page).toHaveURL(/#fr$/);
   await expect(page.locator("#session-help")).toHaveAttribute("open","");
   await expect(page.locator("#session-help")).toContainText("OpenAI Responses");
 });
