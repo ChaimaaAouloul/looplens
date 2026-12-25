@@ -101,7 +101,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show repeat rate for a single session in the browser.
 - [x] Compare estimated token usage for current and baseline repeats.
 - [x] Compare elapsed intervals only when both sessions have valid timing.
-- [ ] Provide a JSON summary download matching CLI aggregate output.
+- [x] Provide a JSON summary download matching CLI aggregate output.
 - [ ] Exercise the static website directly from disk in a fresh directory.
 - [ ] Preserve the existing site when a build fails on a missing input.
 - [ ] Package the website ZIP with a reproducible local release command.

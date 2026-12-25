@@ -613,3 +613,30 @@ test("light-theme comparison label keeps dark text on a light hover background",
   await expect(label).toHaveCSS("background-color","rgb(238, 249, 227)");
   await expect(label).toHaveCSS("color","rgb(50, 99, 10)");
 });
+
+test("downloaded session and comparison JSON match CLI aggregates offline", async ({page}) => {
+  const {execFileSync} = require("node:child_process");
+  const requests = await open(page,"looplens.html");
+  const current = "examples/claude-code.jsonl";
+  const baseline = "examples/gemini-cli.jsonl";
+  await page.locator("#file").setInputFiles(current);
+  await expect(page.locator("#total")).toHaveText("5");
+  await page.locator("#search").fill("private filter");
+  for (const comparing of [false,true]) {
+    const args = ["cli.js","--json",current];
+    if (comparing) {
+      await page.locator("#baseline").setInputFiles(baseline);
+      await expect(page.locator("#comparison")).toContainText("Gemini CLI");
+      args.push(baseline,"--near");
+      await page.locator("#near").check();
+      await page.locator("#language").click();
+    }
+    const ready = page.waitForEvent("download");
+    await page.locator("#save-json").click();
+    const download = await ready;
+    expect(download.suggestedFilename()).toBe("looplens.json");
+    const content = await readFile(await download.path(),"utf8");
+    expect(content).toBe(execFileSync(process.execPath,args,{encoding:"utf8"}));
+  }
+  expect(requests).toEqual([]);
+});

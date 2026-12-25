@@ -382,6 +382,22 @@ async function load(file, comparing = false) {
   }
 }
 
+function aggregateReport(data) {
+  const {malformed,firstMalformedLine} = data;
+  return {...summarize(data.calls,activeLoops(data)),malformed,firstMalformedLine};
+}
+
+byId("save-json").onclick = () => {
+  const current = aggregateReport(session);
+  const result = baseline ? compareReports(current,aggregateReport(baseline)) : {session:current};
+  const blob = new Blob([JSON.stringify(result) + "\n"],{type:"application/json"});
+  const link = document.createElement("a");
+  link.download = "looplens.json";
+  link.href = URL.createObjectURL(blob);
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),1000);
+};
+
 byId("save").onclick = () => {
   const image = document.createElement("canvas");
   image.width = 1200;
