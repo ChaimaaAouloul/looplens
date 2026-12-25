@@ -328,7 +328,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Localize missing-line feedback and restore focus after a successful lookup.
 - [x] Test long numeric line labels and disclosure controls at 320 pixels.
 - [x] Document the difference between call positions and source line numbers.
-- [ ] Add a synthetic malformed-log tutorial that demonstrates recovery and strict status.
+- [x] Add a synthetic malformed-log tutorial that demonstrates recovery and strict status.
 
 ## Follow-up checks
 

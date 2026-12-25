@@ -1,0 +1,5 @@
+{"role":"assistant","content":[{"type":"tool_use","id":"read_1","name":"Read","input":{"path":"sample.txt"}}]}
+{"role":"assistant","content":[
+
+{"role":"assistant","content":[{"type":"tool_use","id":"read_2","name":"Read","input":{"path":"sample.txt"}}]}
+{"role":"assistant","content":[{"type":"tool_use","id":"read_3","name":"Read","input":{"path":"sample.txt"}}]}

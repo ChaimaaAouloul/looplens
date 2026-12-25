@@ -1145,3 +1145,15 @@ test("strict reports retain only the first twenty malformed line numbers", () =>
   assert.deepEqual(session.diagnostics.malformedLines,Array.from({length:20},(_,i) => 2*i+2));
   assert.equal(session.diagnostics.lines,20001);
 });
+
+test("the malformed recovery sample reports the later loop and returns strict status", () => {
+  const {spawnSync} = require("node:child_process");
+  const result = spawnSync(process.execPath,["cli.js","--strict","--loops","examples/malformed-recovery.jsonl"],{encoding:"utf8"});
+  assert.equal(result.status,3);
+  const {session} = JSON.parse(result.stdout);
+  assert.deepEqual([session.calls,session.repeats,session.loops],[3,1,1]);
+  assert.deepEqual(session.diagnostics.malformedLines,[2]);
+  assert.equal(session.diagnostics.blankLines,1);
+  const [loop] = session.loopDetails;
+  assert.deepEqual([loop.firstLine,loop.lastLine],[4,5]);
+});

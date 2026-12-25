@@ -43,6 +43,7 @@
     <p>Open the <a href="../examples/multi-step.jsonl" download>multi-step sample</a> and choose <strong>Multiple steps</strong>. The agent reads a file and runs tests twice. The four calls span lines 1–7. Tool results between calls stay in the same turn.</p>
     <p>Open the <a href="../examples/near-match.jsonl" download>near-match example</a>. Exact mode finds zero repeats. Turn on <strong>Include near matches</strong> to see one retry. Expand <strong>Changed arguments</strong> to see the timeout increase from 1,000 to 5,000 milliseconds.</p>
     <p>Near mode can merge shorter loops. Four calls with timeouts of 1, 1, 5 and 5 seconds form two exact loops. With near matching they form one loop. Compared with the first pass, one retry is identical and two have changed arguments.</p>
+    <p>The <a href="../examples/malformed-recovery.jsonl" download>malformed log sample</a> contains a truncated record at line 2 and a blank line at line 3. The viewer warns about line 2 and finds one repeat in the loop at lines 4–5. The call at line 1 stays outside that loop.</p>
   </section>
   <section id="interpret">
     <h2>Read the results</h2>
@@ -68,6 +69,8 @@ node cli.js --json - &lt; session.jsonl</code></pre>
     <pre><code>node cli.js --loops examples/claude-code.jsonl</code></pre>
     <p>Use <code>--json</code> for aggregate output as JSON and <code>--near</code> to include near matches. A single hyphen reads the primary log from standard input.</p>
     <h3 id="exit-codes">CLI exit codes</h3>
+    <p>Run this command on the malformed log sample. It prints a JSON report with <code>diagnostics.malformedLines</code> set to <code>[2]</code> and exits with code 3.</p>
+    <pre><code>node cli.js --strict --loops examples/malformed-recovery.jsonl</code></pre>
     <p>Both samples have two repeats. This check allows up to two repeats and fails on any increase over the Codex baseline. With <code>--strict</code>, skipped lines take priority over a budget failure.</p>
     <pre><code>node cli.js --json --strict --max-repeats=2 --max-repeat-increase=0 examples/claude-code.jsonl examples/codex.jsonl</code></pre>
     <p>Set a whole percentage from 0 to 100 with <code>--max-repeat-percent</code>. The Claude Code sample passes at 40% (two repeats in five calls). The Codex sample exceeds that limit with two repeats in three calls and returns code 2.</p>
