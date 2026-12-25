@@ -3,7 +3,7 @@
 const {createReadStream} = require("node:fs");
 const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate} = require("./analyze");
 
-const usage = "Usage: node cli.js [--near] [--json] [--loops] [--] <session.jsonl | -> [baseline.jsonl]";
+const usage = "Usage: node cli.js [--near] [--json] [--loops] [--max-repeats=N] [--] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, {near, details}, role) {
   let session;
   try {
@@ -31,6 +31,7 @@ The repeat delta is the current count minus the baseline count.
 
   --near  Ignore timeout settings, descriptions and outer whitespace on single-line commands.
   --loops Include matching mode, loop positions and estimates. Implies --json.
+  --max-repeats=N  Exit with status 2 if current repeats exceed N. Still print the report.
   --json  Print aggregate results as JSON. Repeat rates are fractions.
   --      Treat remaining arguments as paths, including names like --near.
   --help  Show these instructions.
@@ -40,7 +41,12 @@ Examples
   node cli.js --near --json - examples/codex.jsonl < examples/gemini-cli.jsonl`);
     return;
   }
-  const paths = options.filter(arg => !["--near","--json","--loops"].includes(arg));
+  const budgets = options.filter(arg => arg.startsWith("--max-repeats="));
+  const limit = budgets[0]?.slice("--max-repeats=".length);
+  if (budgets.length > 1 || (limit !== undefined && (!/^\d+$/.test(limit) || !Number.isSafeInteger(Number(limit))))) {
+    throw new Error("--max-repeats requires one non-negative integer.");
+  }
+  const paths = options.filter(arg => !["--near","--json","--loops",...budgets].includes(arg));
   if (paths.some(path => path.startsWith("--"))) throw new Error(usage);
   paths.push(...filenames);
   if (!paths.length || paths.length > 2 ||
@@ -50,6 +56,7 @@ Examples
   const settings = {near:options.includes("--near"),details:options.includes("--loops")};
   const session = await inspect(paths[0],settings,"session");
   const result = paths[1] ? compareReports(session,await inspect(paths[1],settings,"baseline")) : {session};
+  if (limit !== undefined && session.repeats > Number(limit)) process.exitCode = 2;
   if (settings.details || options.includes("--json")) return console.log(JSON.stringify(result));
   for (const key of ["session","baseline"]) {
     const report = result[key];

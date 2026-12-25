@@ -703,3 +703,23 @@ test("benchmark scenarios preserve expected loop counts without timing threshold
     {scenario:"32 MiB result",calls:2,loops:1,repeats:1,malformed:0}
   ]);
 });
+
+test("the CLI repeat budget reports counts even when a run exceeds the threshold", () => {
+  const {spawnSync} = require("node:child_process");
+  const run = (...args) => spawnSync(process.execPath,[
+    "cli.js","--json","examples/claude-code.jsonl",...args
+  ],{encoding:"utf8"});
+  const below = run("--max-repeats=2");
+  assert.equal(below.status,0);
+  const above = run("--max-repeats=1","examples/codex.jsonl");
+  assert.equal(above.status,2);
+  assert.equal(JSON.parse(above.stdout).session.repeats,2);
+  assert.equal(JSON.parse(above.stdout).baseline.repeats,2);
+  for (const args of [["--max-repeats="],["--max-repeats=-1"],["--max-repeats=1.5"],
+    ["--max-repeats=9007199254740992"],["--max-repeats=1","--max-repeats=2"]]) {
+    const invalid = run(...args);
+    assert.equal(invalid.status,1);
+    assert.match(invalid.stderr,/non-negative integer/);
+  }
+  assert.equal(run("--max-repeats=0","examples/missing.jsonl").status,1);
+});

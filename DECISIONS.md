@@ -36,3 +36,5 @@
 - Treat malformed JSON inside encoded function arguments as a malformed event. Raw custom tool input remains text. This keeps broken arguments from matching a valid JSON string with the same characters.
 
 - Read OpenAI Chat completion choices ending with `tool_calls`. When a response contains multiple choices, treat each as an independent sequence because the caller can select any alternative.
+
+- Use status 2 for a CLI repeat-budget violation and still emit the requested report. Keep status 1 for invalid inputs so CI can distinguish a measurement from a failure to load the logs.

@@ -206,6 +206,31 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify the French website guide links back to the French offline viewer.
 - [x] Add a direct link to the hosted guide’s synthetic downloads from each FAQ.
 
+## Regression reports and parser coverage
+
+- [x] Allow CI to detect a repeat budget violation with a distinct CLI exit code.
+- [ ] Add a comparison exit status when repeat count exceeds the baseline by a given threshold.
+- [ ] Expose the percentage-point repeat-rate change in detailed reports.
+- [ ] Include an argument-free category breakdown in detailed reports.
+- [ ] Include the approximate token share of all arguments that came from repeats.
+- [ ] Add one synthetic example showing a budget violation and how to inspect it offline.
+- [ ] Report mixed input sources in detailed reports without listing session identifiers.
+- [ ] Test malformed JSON immediately after byte order marks and empty lines.
+- [ ] Handle a Unicode BOM at the start of a concatenated file's second session.
+- [ ] Add a metadata-only boundary for OpenAI Responses completed response IDs in multi-stream logs.
+- [ ] Document Responses limitations when parallel streams are interleaved.
+- [ ] Keep incomplete Gemini tool invocations from collapsing into a missing-input loop.
+- [ ] Add synthetic nested Anthropic server-tool examples with proper result boundaries.
+- [ ] Verify exact matching treats Unicode JSON escapes and literal UTF-8 identically.
+- [ ] Make tool name detection handle shell tool names without relying on a generic substring.
+- [ ] Make tool category classification reusable by the CLI and viewer.
+- [ ] Export absolute byte counts and malformed counts in the benchmark without reading local logs.
+- [ ] Include category counts in the viewer’s accessible timeline description after zooming.
+- [ ] Add a first-run help link to the supported input formats from the viewer file chooser.
+- [ ] Compare summary downloads under explicit and default language settings.
+- [ ] Verify the standalone demo still starts in English with third-party requests disabled.
+- [ ] Add a French summary of the estimate caveats next to the site’s privacy explanation.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
