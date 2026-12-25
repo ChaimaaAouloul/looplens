@@ -1556,3 +1556,18 @@ test("a mid-response Realtime import links the first snapshot by response ID", (
   assert.equal(separate.calls.length,2);
   assert.deepEqual(separate.loops,[]);
 });
+
+test("Copilot timing prefers the original timestamp of forwarded events", () => {
+  const event = (id,timestamp,occurredAt) => ({
+    ...copilot(id,{}),agentId:"remote",timestamp,occurredAt
+  });
+  const {calls,loops,diagnostics} = parseSession(lines(
+    event("a","2026-01-01T00:00:11Z","2026-01-01T00:00:01Z"),
+    event("b","2026-01-01T00:00:30Z","2026-01-01T00:00:02Z"),
+    event("c","2026-01-01T00:00:03Z","unavailable"),
+    event("d","2026-01-01T00:00:04Z")
+  ));
+  assert.equal(diagnostics.timestampedCalls,4);
+  const {summarize} = require("./analyze");
+  assert.equal(summarize(calls,loops).seconds,3);
+});

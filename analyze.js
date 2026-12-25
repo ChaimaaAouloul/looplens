@@ -186,6 +186,8 @@ function createParser() {
         typeof data.toolCallId !== "string" || !data.toolCallId.trim()) {
       throw new TypeError("Expected a Copilot tool name and call ID");
     }
+    const occurredAt = typeof row.occurredAt === "string" ? Date.parse(row.occurredAt) : NaN;
+    if (Number.isFinite(occurredAt)) timestamp = occurredAt;
     const agent = typeof row.agentId === "string" ? row.agentId : null;
     const server = data.mcpConfigServerName ?? data.mcpServerName;
     const tool = data.mcpToolName ?? data.toolName;
