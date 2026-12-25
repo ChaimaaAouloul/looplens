@@ -1326,3 +1326,22 @@ test("estimated repeated token budgets use the active matching mode and accept e
   for (const value of ["","-1","0.5","9007199254740992"]) assert.equal(run(value).status,1);
   assert.equal(run(1,"--max-repeat-tokens=2").status,1);
 });
+
+test("baseline token increase budgets read either file from stdin and allow decreases", () => {
+  const {spawnSync} = require("node:child_process");
+  const {readFileSync} = require("node:fs");
+  const current = "examples/claude-code.jsonl";
+  const baseline = "examples/codex.jsonl";
+  const run = (limit,files,stdin) => spawnSync(process.execPath,["cli.js","--json",
+    "--max-token-increase=" + limit,...files],{input:readFileSync(stdin),encoding:"utf8"});
+  for (const [files,stdin] of [[["-",baseline],current],[[current,"-"],baseline]]) {
+    const result = run(0,files,stdin);
+    assert.equal(result.status,2);
+    assert.equal(result.stderr,"Exceeded budgets: --max-token-increase=0\n");
+    assert.equal(JSON.parse(result.stdout).tokenDelta,1);
+    assert.equal(run(1,files,stdin).status,0);
+  }
+  assert.equal(run(0,[baseline,"-"],current).status,0);
+  assert.equal(run(0,["-"],current).status,1);
+  assert.equal(run(-1,[current,"-"],baseline).status,1);
+});

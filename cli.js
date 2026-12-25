@@ -3,7 +3,7 @@
 const {createReadStream} = require("node:fs");
 const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate,rateDeltaPoints} = require("./analyze");
 
-const usage = "Usage: node cli.js [--near] [--strict] [--json] [--loops] [--max-repeats=N] [--max-repeat-tokens=N] [--max-repeat-percent=N] [--max-repeat-increase=N] [--max-rate-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
+const usage = "Usage: node cli.js [--near] [--strict] [--json] [--loops] [--max-repeats=N] [--max-repeat-tokens=N] [--max-repeat-percent=N] [--max-repeat-increase=N] [--max-token-increase=N] [--max-rate-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, {near, details, text}, role) {
   let session;
   try {
@@ -41,6 +41,7 @@ argument length in UTF-16 code units by four and rounding up.
   --max-repeat-tokens=N  Exit with status 2 if estimated repeated argument tokens exceed N.
   --max-repeat-percent=N  Exit with status 2 above N percent repeated calls (whole number, 0 to 100).
   --max-repeat-increase=N  Exit with status 2 if repeats grow by more than N over the baseline.
+  --max-token-increase=N  Exit with status 2 if estimated repeat tokens grow by more than N over the baseline.
   --max-rate-increase=N  Exit with status 2 if the repeat rate rises by more than N percentage points (0 to 100).
   --json  Print aggregate results as JSON. Repeat rates are fractions.
   --      Treat remaining arguments as paths, including names like --near.
@@ -70,6 +71,7 @@ Examples
     throw new Error("--max-repeat-percent must be between 0 and 100.");
   }
   const increase = threshold("--max-repeat-increase");
+  const tokenIncrease = threshold("--max-token-increase");
   const rateIncrease = threshold("--max-rate-increase");
   if (Number.isFinite(rateIncrease) && rateIncrease > 100) {
     throw new Error("--max-rate-increase must be between 0 and 100.");
@@ -83,6 +85,7 @@ Examples
     throw new Error(usage);
   }
   if (Number.isFinite(increase) && paths.length !== 2) throw new Error("--max-repeat-increase requires a baseline.");
+  if (Number.isFinite(tokenIncrease) && paths.length !== 2) throw new Error("--max-token-increase requires a baseline.");
   if (Number.isFinite(rateIncrease) && paths.length !== 2) throw new Error("--max-rate-increase requires a baseline.");
   const details = options.includes("--loops");
   const settings = {near:options.includes("--near"),details,text:!details && !options.includes("--json")};
@@ -104,6 +107,7 @@ Examples
       exceeded.push("--max-repeat-percent=" + percentLimit);
     }
     if (result.repeatDelta > increase) exceeded.push("--max-repeat-increase=" + increase);
+    if (result.tokenDelta > tokenIncrease) exceeded.push("--max-token-increase=" + tokenIncrease);
     if (result.baseline && Number.isFinite(rateIncrease)) {
       const baseline = result.baseline;
       const difference = BigInt(session.repeats) * BigInt(baseline.calls) -

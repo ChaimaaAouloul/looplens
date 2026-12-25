@@ -63,7 +63,7 @@ Detailed reports include `diagnostics.lines` (physical input lines), `blankLines
 
 Use `--max-repeats=N` in CI to enforce a maximum repeat count for the current session. The CLI prints the report and returns status 2 when the repeat count exceeds the threshold. With a baseline, use `--max-repeat-increase=N` to allow at most N additional repeats in the current session. Use 0 to reject any increase. Input errors return status 1.
 
-Use `--max-repeat-tokens=N` to cap estimated repeated argument tokens in the current session. The Claude Code sample passes at 19 and returns status 2 at 18.
+Use `--max-repeat-tokens=N` to cap estimated repeated argument tokens in the current session. The Claude Code sample passes at 19 and returns status 2 at 18. With a baseline, `--max-token-increase=N` permits up to N additional estimated repeated argument tokens. Use 0 to reject any increase.
 
 For sessions of different lengths, use `--max-repeat-percent=N` with a whole percentage from 0 to 100. The current session passes at exactly N percent. For example, `node cli.js --max-repeat-percent=40 examples/claude-code.jsonl` passes with two repeats in five calls. Any exceeded budget returns status 2. The CLI lists exceeded limits on stderr and writes the report to stdout.
 
