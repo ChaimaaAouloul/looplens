@@ -397,7 +397,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Document filtered totals, token thresholds, timing filters and source-span sorting in both guides.
 - [x] Explain first-pass line arrays and first repeated call indices with the multi-step example.
 - [x] Verify all documented CLI token budget commands and return codes directly from both guides.
-- [ ] Exercise strict diagnostics with duplicate budget flags and paths after the option terminator.
+- [x] Exercise strict diagnostics with duplicate budget flags and paths after the option terminator.
 - [ ] Test filtered summaries and timing controls on a 320-pixel French page with keyboard navigation.
 - [ ] Improve timing filter readability for narrow result panels.
 - [ ] Keep line span sorting specific to imported files with visible source numbers.

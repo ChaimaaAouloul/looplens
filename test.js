@@ -517,6 +517,15 @@ test("CLI stops parsing flags after the option terminator", () => {
     fs.writeFileSync(cwd + "/--help",lines(claude("a",{})));
     fs.writeFileSync(cwd + "/--near",lines(claude("b",{timeout:1}),claude("c",{timeout:2})));
     assert.equal(run("--unknown").status,1);
+    const budget = "--max-repeat-tokens=0";
+    fs.writeFileSync(cwd + "/" + budget,lines(claude("a",{})) + "\n{");
+    const duplicate = run("--strict",budget,budget,"--",budget);
+    assert.equal(duplicate.status,1);
+    assert.equal(duplicate.stdout,"");
+    const strict = run("--strict","--json",budget,"--","--help",budget);
+    assert.equal(strict.status,3);
+    assert.equal(strict.stderr,"baseline: --strict rejected malformed input at line 2\n");
+    assert.equal(JSON.parse(strict.stdout).baseline.malformed,1);
     const result = JSON.parse(run("--json","--","--near","--help").stdout);
     assert.equal(result.session.repeats,0);
     assert.equal(result.baseline.calls,1);
