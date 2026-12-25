@@ -1232,3 +1232,27 @@ test("import details explain replays and clear counts with the loaded files", as
   await expect(details).toBeHidden();
   await expect(page.locator("#session-input")).toBeEmpty();
 });
+
+test("failed or cancelled baseline replacements preserve the last successful diagnostics", async ({page}) => {
+  await open(page);
+  const input = page.locator("#baseline");
+  const details = page.locator("#baseline-input");
+  await input.setInputFiles("examples/openai-responses.jsonl");
+  await page.locator("#diagnostics summary").click();
+  await expect(details).toContainText("Duplicate calls skipped: 3");
+  await expect(page.locator("#session-input")).toBeEmpty();
+  await upload(page,"{","#baseline");
+  await expect(page.locator("#status")).toContainText("Baseline import failed");
+  await expect(details).toContainText("Input lines: 4");
+  await page.evaluate(() => {
+    window.load({size:20,stream:() => new ReadableStream()},true);
+  });
+  await page.locator("#cancel").click();
+  await expect(details).toContainText("Duplicate calls skipped: 3");
+  await input.setInputFiles("examples/multi-step.jsonl");
+  await expect(details).toContainText("Input lines: 8");
+  await expect(details).toContainText("Duplicate calls skipped: 0");
+  await page.locator("#clear").click();
+  await expect(page.locator("#diagnostics")).toBeHidden();
+  await expect(details).toBeEmpty();
+});
