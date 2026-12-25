@@ -25,6 +25,16 @@ function activeLoops(data) {
   return data.nearLoops;
 }
 
+const reports = new WeakMap();
+function aggregateReport(data) {
+  const loops = activeLoops(data);
+  if (!reports.has(loops)) {
+    const {malformed,firstMalformedLine} = data;
+    reports.set(loops,{...summarize(data.calls,loops),malformed,firstMalformedLine});
+  }
+  return reports.get(loops);
+}
+
 function formatRate(report) {
   const percent = new Intl.NumberFormat(document.documentElement.lang, {style:"percent", maximumFractionDigits:1});
   return percent.format(repeatRate(report));
@@ -36,15 +46,15 @@ function compare() {
     byId("comparison").textContent = "";
     return;
   }
-  const loops = activeLoops(baseline);
-  const previous = summarize(baseline.calls,loops);
-  const {repeatDelta,tokenDelta,secondsDelta} = compareReports(session.report,previous);
+  const current = aggregateReport(session);
+  const previous = aggregateReport(baseline);
+  const {repeatDelta,tokenDelta,secondsDelta} = compareReports(current,previous);
   const signed = new Intl.NumberFormat(document.documentElement.lang,{signDisplay:"exceptZero"});
   const time = secondsDelta === null ? translate("time unavailable") : signed.format(secondsDelta) + " s";
   byId("comparison").textContent = translate("Baseline · ") + sourceLabel(baseline) + " · " +
     previous.calls + translate(" calls · ") + previous.repeats + translate(" repeats · Change ") +
     signed.format(repeatDelta) + translate(" · Repeat rate (current / baseline) ") +
-    formatRate(session.report) + " / " + formatRate(previous) +
+    formatRate(current) + " / " + formatRate(previous) +
     translate(" · Estimated change: ") + signed.format(tokenDelta) + translate(" argument tokens · ") + time;
 }
 
@@ -245,8 +255,7 @@ function show(result, demo) {
   session.demo = demo;
   const {calls} = session;
   const loops = activeLoops(session);
-  const report = summarize(calls,loops);
-  session.report = report;
+  const report = aggregateReport(session);
   compare();
   byId("estimate").textContent = translate("Estimated repeat cost · ~") + report.tokens +
     translate(" argument tokens · ") + (report.seconds === null ? translate("time unavailable") : "~" + report.seconds + " s");
@@ -390,11 +399,6 @@ async function load(file, comparing = false) {
       updateStatus();
     }
   }
-}
-
-function aggregateReport(data) {
-  const {malformed,firstMalformedLine} = data;
-  return {...summarize(data.calls,activeLoops(data)),malformed,firstMalformedLine};
 }
 
 byId("save-json").onclick = () => {

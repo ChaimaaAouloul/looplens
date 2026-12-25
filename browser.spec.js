@@ -676,3 +676,22 @@ test("downloaded session and comparison JSON match CLI aggregates offline", asyn
   }
   expect(requests).toEqual([]);
 });
+
+test("localization and JSON exports reuse the active comparison summaries", async ({page}) => {
+  await open(page);
+  await page.locator("#baseline").setInputFiles("examples/gemini-cli.jsonl");
+  await expect(page.locator("#comparison")).toContainText("Gemini CLI");
+  await page.evaluate(() => {
+    window.summaryCalls = 0;
+    const summarize = window.summarize;
+    window.summarize = (...args) => {
+      window.summaryCalls++;
+      return summarize(...args);
+    };
+  });
+  await page.locator("#language").click();
+  const ready = page.waitForEvent("download");
+  await page.locator("#save-json").click();
+  await ready;
+  expect(await page.evaluate(() => window.summaryCalls)).toBe(0);
+});

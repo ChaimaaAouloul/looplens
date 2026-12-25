@@ -124,7 +124,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Return keyboard focus to the relevant chooser when a comparison import is cancelled.
 - [x] Keep expanded argument changes visible when switching the theme.
 - [x] Skip rescanning repeated passes for exact-match searches with identical arguments.
-- [ ] Reuse session summaries when changing language or downloading JSON.
+- [x] Reuse session summaries when changing language or downloading JSON.
 - [x] Label comparison imports explicitly in progress announcements.
 - [ ] Keep the selected loop's timeline accessible on high-contrast displays.
 - [ ] Verify the offline controls and export actions wrap at 320 pixels in both languages.
