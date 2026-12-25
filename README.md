@@ -17,8 +17,8 @@ The demo starts in English. Select **Calls 19–33** to inspect a three-step seq
 <details>
 <summary>Desktop and mobile screenshots</summary>
 
-<img src="docs/overview.png" width="68%" alt="Dark desktop session with selected calls and tool counts">
-<img src="docs/mobile.png" width="23%" alt="French light theme with a filtered loop on mobile">
+<img src="docs/overview.png" width="68%" alt="Dark desktop session with source line 22 selected inside calls 19–33">
+<img src="docs/mobile.png" width="23%" alt="French light theme with source lookup and a filtered loop on mobile">
 
 </details>
 

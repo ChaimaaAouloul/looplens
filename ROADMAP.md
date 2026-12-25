@@ -352,7 +352,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify large-argument previews truncate before adding ellipses without retaining generated display strings across filters.
 - [x] Check a 320-pixel light-theme session with long names and malformed baseline input using keyboard and automated accessibility tests.
 - [x] Verify guide back links and release links with static hosting both at the domain root and at a project subpath.
-- [ ] Regenerate the README and landing screenshots with the source-line lookup visible on real synthetic results.
+- [x] Regenerate the README and landing screenshots with the source-line lookup visible on real synthetic results.
 - [ ] Add a maintainer checklist for verifying the release HTML and website archive against the tagged source.
 
 ## Follow-up checks
