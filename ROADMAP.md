@@ -65,7 +65,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Add a category key to the exported timeline in both languages.
 - [x] Preserve full-session export scope when zoomed and test pixel parity.
 - [x] Explain sorting, zoom and rate comparisons in both website guides.
-- [ ] Run axe against the guide pages and check small-screen code blocks.
+- [x] Run axe against the guide pages and check small-screen code blocks.
 - [ ] Document UTF-8 troubleshooting and malformed-line recovery.
 - [ ] Show the first malformed line number without exposing its contents.
 - [ ] Distinguish multiple input sources in the viewer’s session title.

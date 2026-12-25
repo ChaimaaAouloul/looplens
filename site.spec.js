@@ -101,3 +101,17 @@ test("locales expose share metadata and pass automated accessibility checks", as
       .toEqual([]);
   }
 });
+
+test("both guides remain readable and accessible at narrow widths", async ({page}) => {
+  await page.setViewportSize({width:320, height:700});
+  for (const guide of ["guide.html","guide-fr.html"]) {
+    await page.goto(site + guide);
+    for (const selector of ["html","pre"]) {
+      const overflow = await page.locator(selector).evaluate(node => node.scrollWidth - node.clientWidth);
+      expect(overflow, guide + " " + selector).toBeLessThanOrEqual(0);
+    }
+    const results = await new AxeBuilder({page}).analyze();
+    expect(results.violations.map(rule => ({id:rule.id, targets:rule.nodes.map(node => node.target)})), guide)
+      .toEqual([]);
+  }
+});
