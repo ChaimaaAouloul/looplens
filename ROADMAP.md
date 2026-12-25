@@ -174,7 +174,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Avoid serializing deduplication keys for anonymous calls.
 - [x] Check detection against a simple reference implementation for overlapping patterns.
 - [x] Include the matching mode in an optional detailed CLI export.
-- [ ] Offer detailed JSON downloads with the same loop locations in the viewer.
+- [x] Offer detailed JSON downloads with the same loop locations in the viewer.
 - [ ] Verify detailed exports across baseline imports, filtering and zoom.
 - [ ] Explain how to compare two exported loop ranges in both guides.
 - [ ] Add a synthetic benchmark command for call-heavy files and long result records.

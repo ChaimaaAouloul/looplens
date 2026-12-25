@@ -424,16 +424,23 @@ async function load(file, comparing = false) {
   }
 }
 
-byId("save-json").onclick = () => {
-  const current = aggregateReport(session);
-  const result = baseline ? compareReports(current,aggregateReport(baseline)) : {session:current};
+function saveJson(details) {
+  function reportFor(data) {
+    const summary = aggregateReport(data);
+    return details ? detailedReport(summary,data.calls,activeLoops(data),byId("near").checked) : summary;
+  }
+  const current = reportFor(session);
+  const result = baseline ? compareReports(current,reportFor(baseline)) : {session:current};
   const blob = new Blob([JSON.stringify(result) + "\n"],{type:"application/json"});
   const link = document.createElement("a");
-  link.download = "looplens.json";
+  link.download = details ? "looplens-loops.json" : "looplens.json";
   link.href = URL.createObjectURL(blob);
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href),1000);
-};
+}
+
+byId("save-json").onclick = () => saveJson(false);
+byId("save-loops").onclick = () => saveJson(true);
 
 byId("save").onclick = () => {
   const image = document.createElement("canvas");

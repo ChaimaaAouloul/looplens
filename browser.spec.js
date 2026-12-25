@@ -695,7 +695,7 @@ test("export controls wrap and stay reachable at 320 pixels in both languages", 
   await page.setViewportSize({width:320,height:700});
   await open(page);
   for (let index = 0; index < 2; index++) {
-    for (const selector of ["#save-json","#save","#baseline"]) {
+    for (const selector of ["#save-json","#save-loops","#save","#baseline"]) {
       const bounds = await page.locator(selector).evaluate(element =>
         (element.id === "baseline" ? element.parentElement : element).getBoundingClientRect().toJSON());
       expect(bounds.x,selector).toBeGreaterThanOrEqual(0);
@@ -707,7 +707,7 @@ test("export controls wrap and stay reachable at 320 pixels in both languages", 
   }
 });
 
-test("downloaded session and comparison JSON match CLI aggregates offline", async ({page}) => {
+test("downloaded session and comparison JSON match aggregate and detailed CLI output offline", async ({page}) => {
   const {execFileSync} = require("node:child_process");
   const requests = await open(page,"looplens.html");
   const current = "examples/claude-code.jsonl";
@@ -724,12 +724,15 @@ test("downloaded session and comparison JSON match CLI aggregates offline", asyn
       await page.locator("#near").check();
       await page.locator("#language").click();
     }
-    const ready = page.waitForEvent("download");
-    await page.locator("#save-json").click();
-    const download = await ready;
-    expect(download.suggestedFilename()).toBe("looplens.json");
-    const content = await readFile(await download.path(),"utf8");
-    expect(content).toBe(execFileSync(process.execPath,args,{encoding:"utf8"}));
+    for (const details of [true,false]) {
+      const ready = page.waitForEvent("download");
+      await page.locator(details ? "#save-loops" : "#save-json").click();
+      const download = await ready;
+      expect(download.suggestedFilename()).toBe(details ? "looplens-loops.json" : "looplens.json");
+      const content = await readFile(await download.path(),"utf8");
+      const command = details ? [...args,"--loops"] : args;
+      expect(content).toBe(execFileSync(process.execPath,command,{encoding:"utf8"}));
+    }
   }
   expect(requests).toEqual([]);
 });

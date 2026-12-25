@@ -28,7 +28,7 @@ The demo starts in English. Select **Calls 19–33** to inspect a three-step seq
 2. Drop it onto LoopLens. The limit is 256 MiB per file.
 3. Select a loop to see one pass through the sequence. Check whether the agent was intentionally polling or repeating work.
 4. Turn on **Include near matches** to group calls with small metadata changes. **Compare file** adds a baseline and shows the difference in repeat counts. In near-match mode, search also checks retry descriptions and timeout fields across passes. Filters affect the list only.
-5. Choose **Save JSON** for the same aggregate report as the CLI’s `--json` option, including a comparison if loaded. Search text, filenames and raw arguments stay out of the report.
+5. Choose **Save JSON** for the same aggregate report as the CLI’s `--json` option, including a comparison if loaded. Choose **Save loops JSON** for the matching mode and locations of every loop in both sessions. Search text, filenames and raw arguments stay out of the report.
 6. Use **Save summary PNG** to share counts, matching mode and the tool category timeline. The details panel can contain private command text, paths or patch contents. The export omits those details.
 
 The app reads files in memory and makes no network requests. No API keys or packages are needed.
