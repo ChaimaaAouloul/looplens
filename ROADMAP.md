@@ -313,7 +313,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Include input diagnostics in detailed CLI and browser reports for both files.
 - [x] Surface duplicate counts and input lines in a collapsible bilingual import summary.
 - [x] Keep baseline diagnostics synchronized after aborted or failed replacements.
-- [ ] Explain skipped replays versus malformed lines in both guides.
+- [x] Explain skipped replays versus malformed lines in both guides.
 - [ ] Track calls with valid timestamp coverage for timing diagnostics.
 - [ ] Distinguish missing from reversed timestamps in detailed duration estimates.
 - [ ] Explain unavailable duration for the selected loop in both languages.
