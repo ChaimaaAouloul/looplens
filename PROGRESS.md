@@ -58,3 +58,12 @@ At 03347ee, main had 206 commits (205 since the initial build) and 0 stars. The 
 - Since the release, main gained CLI budgets for repeats and baseline regressions, category and source summaries, estimates of repeated argument-token share, Anthropic server tools and stricter Gemini input validation.
 - GitHub CI passed. The resumed local run passed lint, 56 Node tests, the archive test and 178 browser checks (60 Chromium, 59 Firefox, 59 WebKit). Forced colors ran in Chromium.
 - The timeline currently announces two sets of category counts. A repeat run caught both language-switch listeners collecting the same download. The fix in f337ca2 passed five consecutive Chromium runs. Next, clarify the estimate caveats in the FAQs and correct the duplicate timeline counts. Issues #1 and #2 remain open.
+
+## 2026-12-25 12:33 UTC — keyboard navigation and CI budgets
+
+At 8726cf1, main had 218 commits (217 since the initial build) and 0 stars.
+
+- The timeline now announces just the categories in view. Format help keeps the French URL and receives keyboard focus. Ctrl+/ focuses search, and Escape clears the query while keeping filters. The comparison panel shows the repeat-rate change in percentage points.
+- Empty baseline paths now trigger an input error. The CLI accepts `--strict` to report skipped malformed lines with status 3. Both guides include a tested budget example and exit-code reference.
+- The latest push passed 61 Chromium checks. Firefox and WebKit passed targeted checks for zoomed counts, downloads, keyboard search, help and guide navigation. GitHub CI passed through 9e246d9 and was running on the three newest commits.
+- Issue #1 still tracks singular wording. Issue #2 remains open. Next up are the estimated token share in the viewer and a downloadable near-match tutorial.
