@@ -192,13 +192,14 @@ function createParser() {
     }
     timestamp = typeof row.timestamp === "string" ? Date.parse(row.timestamp) : NaN;
     const codexId = row.type === "session_meta" ? row.payload?.id : undefined;
+    const copilotId = row.type === "session.start" ? row.data?.sessionId : undefined;
     const geminiId = row.type === "init" ? row.session_id : undefined;
     const response = row.type === "response.created" || row.type === "response.completed" || row.type === "response.done"
       ? row.response : row;
     const realtime = response?.object === "realtime.response" || row.type === "response.done";
     const conversationId = response?.object === "response" ? response.conversation?.id :
       realtime ? response?.conversation_id : undefined;
-    const nextId = row.sessionId ?? codexId ?? geminiId ?? conversationId;
+    const nextId = row.sessionId ?? codexId ?? copilotId ?? geminiId ?? conversationId;
     if (typeof nextId === "string" && sessionId !== nextId) {
       sessionId = nextId;
       turn++;
@@ -218,6 +219,7 @@ function createParser() {
       }
       turn++;
     }
+    if (row.type === "user.message" || row.type === "session.resume") turn++;
     if (row.type === "event_msg" && row.payload?.type === "user_message") turn++;
     if (row.role === "user" && (!Array.isArray(row.content) ||
         row.content.some(block => block?.type !== "tool_result"))) turn++;

@@ -1459,3 +1459,16 @@ test("Copilot starts preserve JSON arguments and exclude completion records", ()
   assert.equal(result.diagnostics.duplicateCalls,1);
   assert.deepEqual(result.loops.map(loop => loop.start),[0,4]);
 });
+
+test("Copilot session IDs scope replays and prompts and resumes split sequences", () => {
+  const start = sessionId => ({type:"session.start",data:{sessionId}});
+  const result = parseSession(lines(
+    start("first"),copilot("a"),{type:"user.message",data:{content:"again"}},copilot("b"),
+    {type:"session.resume",data:{}},copilot("c"),start("second"),copilot("a"),copilot("b"),
+    start("first"),copilot("a"),copilot("d")
+  ));
+  assert.equal(result.calls.length,6);
+  assert.equal(result.diagnostics.duplicateCalls,1);
+  assert.deepEqual(result.loops,[{start:3,width:1,count:2,length:2}]);
+  assert.deepEqual(findLoops(result.calls,true),result.loops);
+});
