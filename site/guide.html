@@ -39,7 +39,8 @@
   <section id="interpret">
     <h2>Read the results</h2>
     <p>Select a loop to see one pass through the tools and their arguments. The repeat count excludes the first pass. <strong>Include near matches</strong> also groups calls that differ in selected metadata. Expand <strong>Changed arguments</strong> to review those differences.</p>
-    <p>Use <strong>Compare file</strong> to add a baseline. The repeat delta is the current session’s repeat count minus the baseline’s. Check both totals when session lengths differ.</p>
+    <p>Sort by <strong>Most repeated calls</strong> to find the largest repeat counts or <strong>Longest repeated time</strong> to investigate waits. Loops with incomplete timing appear last when sorting by time. Select <strong>Zoom to selected loop</strong> and use the up and down arrows in the list to move between loops.</p>
+    <p>Use <strong>Compare file</strong> to add a baseline. The repeat delta subtracts baseline repeats from current repeats. For sessions of different lengths, compare the percentage of calls that repeated. For example, 10 repeats in 100 calls (10%) represent a smaller share than 8 in 40 (20%).</p>
     <p><strong>Save summary PNG</strong> exports aggregate counts and the tool-category timeline. Review the result before sharing it. <strong>Clear private data</strong> returns to the synthetic sample and clears your imports.</p>
   </section>
   <section id="cli">
