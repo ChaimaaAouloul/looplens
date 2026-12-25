@@ -1511,3 +1511,25 @@ test("malformed Copilot starts interrupt runs and leave call IDs available", () 
     assert.deepEqual(findLoops(result.calls,true),result.loops);
   }
 });
+
+test("both guides' token budget commands pass exactly at the documented limits", () => {
+  const {readFileSync} = require("node:fs");
+  const {spawnSync} = require("node:child_process");
+  for (const guide of ["site/guide.html","site/guide-fr.html"]) {
+    const html = readFileSync(guide,"utf8");
+    const commands = [...html.matchAll(/<code>node cli\.js ([^<]*--max-repeat-tokens=[^<]*)<\/code>/g)];
+    assert.equal(commands.length,1,guide);
+    const args = commands[0][1].split(" ");
+    const run = flags => spawnSync(process.execPath,["cli.js",...flags],{encoding:"utf8"});
+    const result = run(args);
+    assert.equal(result.status,0,guide);
+    const {session,baseline} = JSON.parse(result.stdout);
+    assert.deepEqual([session.tokens,baseline.tokens],[19,18]);
+    for (const flag of ["--max-repeat-tokens=18","--max-token-increase=0"]) {
+      const lower = args.map(arg => arg.startsWith(flag.split("=")[0] + "=") ? flag : arg);
+      const failure = run(lower);
+      assert.equal(failure.status,2,guide);
+      assert.equal(failure.stderr,"Exceeded budgets: " + flag + "\n");
+    }
+  }
+});
