@@ -22,7 +22,7 @@ function retryMetadata(args) {
       values[field] = value;
     }
   }
-  if (Object.keys(values).length) return JSON.stringify(values).slice(0,500);
+  if (Object.keys(values).length) return JSON.stringify(values);
 }
 
 function relaxedArgs(args) {

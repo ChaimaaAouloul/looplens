@@ -128,7 +128,9 @@ function showChanges(target, loop, index) {
   let count = 0;
   for (let pass = 1; pass < loop.count; pass++) {
     const current = session.calls[index + pass * loop.width];
-    if (current.key === original.key) continue;
+    // Rolling signature keys expire after 12 calls. Within a near match,
+    // only retry metadata can differ from the first pass.
+    if (current.metadata === original.metadata) continue;
     count++;
     if (changes.length < 20) changes.push([pass + 1,current.metadata]);
   }
@@ -139,7 +141,7 @@ function showChanges(target, loop, index) {
   details.append(summary);
   for (const [pass,value] of [[1,original.metadata],...changes]) {
     const line = document.createElement("p");
-    line.textContent = "#" + pass + "  " + (value ?? "{}");
+    line.textContent = "#" + pass + "  " + preview(value ?? "{}", 500);
     details.append(line);
   }
   if (count > changes.length) details.append(translate("First 20 changes shown"));

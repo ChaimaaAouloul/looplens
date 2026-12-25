@@ -86,8 +86,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Make keyboard controls discoverable in the viewer.
 - [x] Make scrolling long sequences possible without a pointing device.
 - [x] Keep the current loop when a changed filter still includes it.
-- [ ] Avoid reporting unchanged retries as edits beyond the 12-call comparison window.
-- [ ] Indicate truncation on long retry metadata.
+- [x] Avoid reporting unchanged retries as edits beyond the 12-call comparison window.
+- [x] Indicate truncation on long retry metadata.
 - [ ] Make near-match descriptions searchable alongside paths and commands.
 - [ ] Bound argument nesting consistently across browser engines.
 - [ ] Distinguish missing tool input from an explicit JSON null.

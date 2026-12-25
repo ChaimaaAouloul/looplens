@@ -542,3 +542,19 @@ test("broadening a search or changing category keeps a matching selection", asyn
   await page.locator("#category").selectOption("Search");
   await expect(details).toContainText("npm test -- session");
 });
+
+test("long near-match runs compare every retry to the original metadata", async ({page}) => {
+  await open(page);
+  const row = suffix => JSON.stringify({role:"assistant",content:[{
+    type:"tool_use",name:"Read",input:{path:"example",description:"a".repeat(600) + suffix}
+  }]});
+  const rows = [row("first"),...Array.from({length:13},() => row("other")),row("first")];
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("15");
+  await page.locator("#near").check();
+  const summary = page.locator("#detail summary");
+  await expect(summary).toHaveText("Changed arguments · 13");
+  await summary.click();
+  await expect(page.locator("#detail details p")).toHaveCount(14);
+  await expect(page.locator("#detail details p").last()).toHaveText(/^#14 .*…$/);
+});
