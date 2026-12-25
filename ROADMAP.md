@@ -144,7 +144,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Test prompt boundaries for Codex image-only message events.
 - [x] Handle Codex namespaces consistently with OpenAI Responses tools.
 - [x] Show the raw JSONL source line range for a selected loop.
-- [ ] Include the same line range in CLI per-loop JSON.
+- [x] Include the same line range in CLI per-loop JSON.
 - [x] Confirm source line numbers across blank lines, malformed rows and streamed CRLF.
 - [ ] Sort loops by estimated argument tokens with stable ties.
 - [ ] Show a comparison-friendly repeat rate in single-session CLI text.

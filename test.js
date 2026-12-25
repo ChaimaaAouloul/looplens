@@ -254,10 +254,10 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   assert.equal(JSON.parse(json.stdout).session.repeats,1);
   assert.equal(json.stdout.includes("secret"),false);
   assert.equal(JSON.parse(json.stdout).session.loopDetails,undefined);
-  const detailed = run(input,"--loops","-").stdout;
+  const detailed = run("\r\n" + input.replace("\n","\r\n{}\r\n"),"--loops","-").stdout;
   assert.equal(detailed.includes("secret"),false);
   assert.deepEqual(JSON.parse(detailed).session.loopDetails,[{
-    firstCall:1,lastCall:2,width:1,passes:2,repeats:1,tokens:6,seconds:null
+    firstCall:1,lastCall:2,firstLine:2,lastLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null
   }]);
   assert.equal(JSON.parse(json.stdout).session.firstMalformedLine,null);
   const broken = input + "\r\n\r\n{private\n{";
