@@ -10,7 +10,7 @@ export default [
   {
     files: ["app.js", "browser.spec.js", "locale.js"],
     languageOptions: {
-      globals: { ...globals.browser, translate: "readonly", switchLanguage: "readonly", parseSession: "readonly", parseChunks: "readonly", summarize: "readonly", findLoops: "readonly" }
+      globals: { ...globals.browser, translate: "readonly", switchLanguage: "readonly", parseSession: "readonly", parseChunks: "readonly", summarize: "readonly", findLoops: "readonly", repeatRate: "readonly" }
     }
   }
 ];

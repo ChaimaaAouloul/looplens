@@ -42,6 +42,7 @@ const french = {
   "Near matches ignore timeout controls, descriptions and surrounding command whitespace. Estimated repeat cost counts four characters per argument token and intervals before repeats, including waits.":"La comparaison approximative ignore les délais, les descriptions et les espaces autour des commandes. L’estimation utilise quatre caractères par jeton d’argument et les intervalles avant les répétitions, attentes comprises.",
   "Read":"Lecture","Edit":"Édition","Run":"Exécution","Search":"Recherche","Other":"Autre",
   "Baseline · ":"Référence · "," calls · ":" appels · "," repeats · Change ":" répétitions · Écart ",
+  " · Repeat rate (current / baseline) ":" · Taux de répétition (session / référence) ",
   "Selected · calls ":"Sélection · appels ","Zoomed · calls ":"Agrandissement · appels ","All calls":"Tous les appels",
   " step × ":" étape × "," steps × ":" étapes × "," passes · ":" passages · ",
   " calls after the first pass":" appels après le premier passage",

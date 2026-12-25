@@ -20,9 +20,11 @@ function compare() {
   const loops = byId("near").checked ? findLoops(baseline.calls,true) : baseline.loops;
   const previous = summarize(baseline.calls,loops);
   const delta = session.report.repeats - previous.repeats;
+  const percent = new Intl.NumberFormat(document.documentElement.lang, {style:"percent", maximumFractionDigits:1});
   byId("comparison").textContent = translate("Baseline · ") + baseline.calls[0].source + " · " +
     previous.calls + translate(" calls · ") + previous.repeats + translate(" repeats · Change ") +
-    (delta > 0 ? "+" : "") + delta;
+    (delta > 0 ? "+" : "") + delta + translate(" · Repeat rate (current / baseline) ") +
+    percent.format(repeatRate(session.report)) + " / " + percent.format(repeatRate(previous));
 }
 
 function group(name) {

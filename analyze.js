@@ -243,4 +243,8 @@ function summarize(calls, loops) {
   };
 }
 
-if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, summarize };
+function repeatRate(report) {
+  return report.calls ? report.repeats / report.calls : 0;
+}
+
+if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, summarize, repeatRate };

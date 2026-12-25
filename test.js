@@ -140,7 +140,10 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   try {
     const path = dir + "/baseline.jsonl";
     fs.writeFileSync(path,lines(claude(null,{})));
-    assert.equal(JSON.parse(run(input,"--json","-",path).stdout).repeatDelta,1);
+    const comparison = JSON.parse(run(input,"--json","-",path).stdout);
+    assert.equal(comparison.repeatDelta,1);
+    assert.equal(comparison.session.repeatRate,0.5);
+    assert.equal(comparison.baseline.repeatRate,0);
   } finally {
     fs.rmSync(dir,{recursive:true});
   }

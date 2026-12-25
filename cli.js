@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const {createReadStream} = require("node:fs");
-const {parseChunks,findLoops,summarize} = require("./analyze");
+const {parseChunks,findLoops,summarize,repeatRate} = require("./analyze");
 
 const usage = "Usage: node cli.js [--near] [--json] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, near) {
@@ -22,6 +22,8 @@ async function main(args) {
   if (paths[1]) {
     result.baseline = await inspect(paths[1],args.includes("--near"));
     result.repeatDelta = result.session.repeats - result.baseline.repeats;
+    result.session.repeatRate = repeatRate(result.session);
+    result.baseline.repeatRate = repeatRate(result.baseline);
   }
   if (args.includes("--json")) return console.log(JSON.stringify(result));
   for (const key of ["session","baseline"]) {
@@ -32,7 +34,12 @@ async function main(args) {
       (report.seconds === null ? "time unavailable" : "~" + report.seconds + "s") +
       ", " + report.malformed + " malformed lines");
   }
-  if (result.baseline) console.log("Repeat delta: " + result.repeatDelta);
+  if (result.baseline) {
+    console.log("Repeat delta: " + result.repeatDelta);
+    const percent = new Intl.NumberFormat("en", {style:"percent", maximumFractionDigits:1});
+    console.log("Repeat rate (current / baseline): " +
+      percent.format(result.session.repeatRate) + " / " + percent.format(result.baseline.repeatRate));
+  }
 }
 
 main(process.argv.slice(2)).catch(error => {
