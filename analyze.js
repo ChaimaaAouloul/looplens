@@ -382,6 +382,10 @@ function repeatRate(report) {
   return report.calls ? report.repeats / report.calls : 0;
 }
 
+function rateDeltaPoints(currentRate, baselineRate) {
+  return Math.round((currentRate - baselineRate) * 100000) / 1000;
+}
+
 function compareReports(current, baseline) {
   const currentRate = repeatRate(current);
   const baselineRate = repeatRate(baseline);
@@ -394,9 +398,9 @@ function compareReports(current, baseline) {
       ? null : Math.round((current.seconds - baseline.seconds) * 1000) / 1000
   };
   if (current.loopDetails && baseline.loopDetails) {
-    comparison.repeatRateDeltaPoints = Math.round((currentRate - baselineRate) * 100000) / 1000;
+    comparison.repeatRateDeltaPoints = rateDeltaPoints(currentRate,baselineRate);
   }
   return comparison;
 }
 
-if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, toolCategory, categoryBreakdown, sessionSources, detailedReport, repeatRate, compareReports };
+if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, toolCategory, categoryBreakdown, sessionSources, detailedReport, repeatRate, rateDeltaPoints, compareReports };

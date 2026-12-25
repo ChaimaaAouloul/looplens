@@ -55,6 +55,7 @@ const french = {
   "Read":"Lecture","Edit":"Édition","Run":"Exécution","Search":"Recherche","Other":"Autre",
   "Baseline · ":"Référence · "," calls · ":" appels · "," repeats · Change ":" répétitions · Écart ",
   " · Estimated change: ":" · Écart estimé : ",
+  " · Rate change (percentage points) ":" · Écart de taux (points de pourcentage) ",
   "Repeat rate · ":"Taux de répétition · ",
   " · Repeat rate (current / baseline) ":" · Taux de répétition (session / référence) ",
   "Selected · calls ":"Sélection · appels ","Zoomed · calls ":"Agrandissement · appels ","All calls":"Tous les appels",

@@ -47,11 +47,13 @@ function compare() {
   const previous = aggregateReport(baseline);
   const {repeatDelta,tokenDelta,secondsDelta} = compareReports(current,previous);
   const signed = new Intl.NumberFormat(document.documentElement.lang,{signDisplay:"exceptZero"});
+  const points = rateDeltaPoints(repeatRate(current),repeatRate(previous));
   const time = secondsDelta === null ? translate("time unavailable") : signed.format(secondsDelta) + " s";
   byId("comparison").textContent = translate("Baseline · ") + sourceLabel(baseline) + " · " +
     previous.calls + translate(" calls · ") + previous.repeats + translate(" repeats · Change ") +
     signed.format(repeatDelta) + translate(" · Repeat rate (current / baseline) ") +
     formatRate(current) + " / " + formatRate(previous) +
+    translate(" · Rate change (percentage points) ") + signed.format(points) +
     translate(" · Estimated change: ") + signed.format(tokenDelta) + translate(" argument tokens · ") + time;
 }
 

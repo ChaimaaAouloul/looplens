@@ -247,9 +247,9 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Reject empty CLI paths instead of silently dropping the baseline.
 - [x] Support a strict CLI option to report malformed records with a distinct exit status.
 - [x] Document precedence when both a budget and strict parsing fail.
-- [ ] Distinguish a zero repeat rate from unavailable timing in the viewer.
-- [ ] Surface percentage-point change in the baseline comparison panel.
-- [ ] Verify the new comparison labels at 320px with long French text.
+- [x] Distinguish a zero repeat rate from unavailable timing in the viewer.
+- [x] Surface percentage-point change in the baseline comparison panel.
+- [x] Verify the new comparison labels at 320px with long French text.
 - [ ] Expose the estimated repeated argument-token share in the viewer.
 - [ ] Add a sample with one intentional near match to the offline collection.
 - [ ] Demonstrate near-match metadata changes in both guides using that sample.
