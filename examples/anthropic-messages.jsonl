@@ -1,0 +1,9 @@
+{"role":"user","content":[{"type":"text","text":"Review the example file."}]}
+{"type":"message","id":"msg_example_1","role":"assistant","content":[{"type":"tool_use","id":"toolu_example_1","name":"read_file","input":{"path":"src/example.ts"}}],"stop_reason":"tool_use"}
+{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_example_1","content":"Sample output"}]}
+{"type":"message","id":"msg_example_2","role":"assistant","content":[{"type":"tool_use","id":"toolu_example_2","name":"read_file","input":{"path":"src/example.ts"}}],"stop_reason":"tool_use"}
+{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_example_2","content":"Sample output"}]}
+{"type":"message","id":"msg_example_3","role":"assistant","content":[{"type":"tool_use","id":"toolu_example_3","name":"read_file","input":{"path":"src/example.ts"}}],"stop_reason":"tool_use"}
+{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_example_3","content":"Sample output"}]}
+{"role":"user","content":[{"type":"text","text":"Read it again."}]}
+{"type":"message","id":"msg_example_4","role":"assistant","content":[{"type":"tool_use","id":"toolu_example_4","name":"read_file","input":{"path":"src/example.ts"}}],"stop_reason":"tool_use"}

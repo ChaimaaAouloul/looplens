@@ -13,7 +13,7 @@ const files = new Set([
   "index.html", "fr.html", "guide.html", "guide-fr.html", "looplens.html",
   "styles.css", "images/overview.png", "images/mobile.png",
   "images/social.png", "images/social-fr.png", "examples/claude-code.jsonl", "examples/codex.jsonl", "examples/gemini-cli.jsonl",
-  "examples/openai-responses.jsonl"
+  "examples/openai-responses.jsonl", "examples/anthropic-messages.jsonl"
 ]);
 let site;
 let server;

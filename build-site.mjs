@@ -46,7 +46,7 @@ try {
   for (const image of ["overview.png", "mobile.png", "social.png", "social-fr.png"]) {
     copyFileSync(`docs/${image}`, `${staging}/images/${image}`);
   }
-  for (const sample of ["claude-code.jsonl", "codex.jsonl", "gemini-cli.jsonl", "openai-responses.jsonl"]) {
+  for (const sample of ["claude-code.jsonl", "codex.jsonl", "gemini-cli.jsonl", "openai-responses.jsonl", "anthropic-messages.jsonl"]) {
     copyFileSync(`examples/${sample}`, `${staging}/examples/${sample}`);
   }
 
