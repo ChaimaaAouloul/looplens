@@ -332,6 +332,7 @@ function resetFilters() {
   byId("category").value = "";
   byId("minimum").value = "1";
   byId("steps").value = "";
+  byId("timing").value = "";
   byId("changes-only").checked = false;
 }
 
@@ -381,8 +382,9 @@ function filterLoops(previous = null) {
   const includeMetadata = byId("near").checked;
   const minimum = Number(byId("minimum").value);
   const steps = byId("steps").value;
+  const timing = byId("timing").value;
   const changesOnly = byId("changes-only").checked;
-  const allLoops = !changesOnly && minimum === 1 && !steps && !category && !query;
+  const allLoops = !changesOnly && minimum === 1 && !steps && !timing && !category && !query;
   byId("clear-filters").disabled = allLoops && !byId("search").value;
   const sort = byId("sort").value;
   // Sorted views need their own array so they never reorder the parsed session.
@@ -392,6 +394,8 @@ function filterLoops(previous = null) {
     if (steps === "multiple" && loop.width === 1) return false;
     if (loop.length - loop.width < minimum) return false;
     if (changesOnly && !countChanges(loop)) return false;
+    if (timing === "measured" && estimateLoop(loop).seconds === null) return false;
+    if (timing === "unavailable" && estimateLoop(loop).seconds !== null) return false;
     if (!query && !category) return true;
     // Only near matches can vary in their searchable arguments across passes.
     const end = loop.start + (query && includeMetadata ? loop.length : loop.width);
@@ -748,6 +752,7 @@ byId("search").oninput = () => filterLoops(selected);
 byId("category").onchange = () => filterLoops(selected);
 byId("changes-only").onchange = () => filterLoops(selected);
 byId("steps").onchange = () => filterLoops(selected);
+byId("timing").onchange = () => filterLoops(selected);
 byId("minimum").onchange = () => filterLoops(selected);
 byId("sort").onchange = () => filterLoops(selected);
 byId("near").onchange = () => show(session, session.demo);

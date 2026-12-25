@@ -133,6 +133,11 @@ input[type=checkbox]{accent-color:var(--lime)}
   <option value="single">One step</option>
   <option value="multiple">Multiple steps</option>
 </select>
+<select id="timing" aria-label="Repeat timing">
+  <option value="">All timings</option>
+  <option value="measured">Measured time</option>
+  <option value="unavailable">Time unavailable</option>
+</select>
 <select id="sort" aria-label="Sort loops"><option value="position">Session order</option><option value="repeats">Most repeated calls</option><option value="passes">Most passes</option><option value="width">Most steps per pass</option><option value="tokens">Most argument tokens</option><option value="time">Longest repeated time</option></select>
 <label id="changes-filter" hidden><input type="checkbox" id="changes-only"> Changed arguments only</label>
 <button id="clear-filters" disabled>Clear filters</button>

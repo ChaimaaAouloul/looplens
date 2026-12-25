@@ -1524,3 +1524,24 @@ test("light mobile imports keep long tools and malformed baseline details access
   const result = await new AxeBuilder({page}).analyze();
   expect(result.violations.map(rule => [rule.id,rule.nodes.map(node => node.target)])).toEqual([]);
 });
+
+test("timing filters isolate incomplete loops and reset on clear and import", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/reversed-time.jsonl");
+  await expect(page.locator("#total")).toHaveText("5");
+  const timing = page.locator("#timing");
+  const results = page.locator("#list button");
+  await timing.selectOption("unavailable");
+  await expect(results).toHaveText([/Calls 1–3/]);
+  await timing.selectOption("measured");
+  await expect(results).toHaveText([/Calls 4–5/]);
+  await page.locator("#language").click();
+  await expect(timing).toHaveValue("measured");
+  await expect(timing.locator("option:checked")).toHaveText("Durée mesurée");
+  await page.locator("#clear-filters").click();
+  await expect(results).toHaveCount(2);
+  await timing.selectOption("unavailable");
+  await page.locator("#file").setInputFiles("examples/codex.jsonl");
+  await expect(timing).toHaveValue("");
+  await expect(results).toHaveCount(1);
+});
