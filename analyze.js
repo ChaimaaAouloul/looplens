@@ -111,6 +111,13 @@ function createParser() {
 
   function addResponseTool(item, source = "OpenAI Responses") {
     if (!item || (item.status && item.status !== "completed")) return;
+    if (source === "OpenAI Responses" && item.type === "mcp_call") {
+      if (item.error != null || typeof item.server_label !== "string" || !item.server_label ||
+          typeof item.name !== "string" || !item.name) return;
+      add(source, item.id, item.server_label + "." + item.name,
+        decodeArguments(item.arguments), [item.type, item.server_label]);
+      return;
+    }
     if (item.type === "local_shell_call") {
       const action = item.action;
       if (action?.type !== "exec" || !Array.isArray(action.command) || !action.command.length ||

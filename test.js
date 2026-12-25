@@ -632,3 +632,20 @@ test("Codex and Responses shell loops preserve command boundaries and working di
     assert.deepEqual(findLoops(result.calls,true),result.loops);
   }
 });
+
+test("Responses MCP calls separate servers and skip errors, partial calls and final replays", () => {
+  const call = (id,server_label,changes = {}) => ({
+    type:"mcp_call",id,server_label,name:"read",arguments:'{"path":"demo"}',status:"completed",...changes
+  });
+  const output = [
+    call("a","one"),call("b","two"),call("c","two",{status:"in_progress"}),
+    call("c","two",{error:"unavailable"}),call("d","two",{status:"failed"}),call("e","two")
+  ];
+  const result = parseSession(lines(
+    {type:"response.output_item.done",item:output[0]},
+    {type:"response.completed",response:{object:"response",output}}
+  ));
+  assert.deepEqual(result.calls.map(call => call.name),["one.read","two.read","two.read"]);
+  assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+  assert.deepEqual(findLoops(result.calls,true),result.loops);
+});
