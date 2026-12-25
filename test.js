@@ -68,6 +68,16 @@ test("Codex keeps custom calls distinct from same-name function calls", () => {
   assert.deepEqual(findLoops(result.calls,true),expected);
 });
 
+test("invalid encoded arguments cannot match a JSON string with the same text", () => {
+  const run = (call_id,args) => codex({type:"function_call",name:"read",call_id,arguments:args});
+  const result = parseSession(lines(run("a",'"demo"'),run("b","demo"),run("b",'"demo"')));
+  assert.equal(result.malformed,1);
+  assert.equal(result.firstMalformedLine,2);
+  assert.equal(result.calls.length,2);
+  assert.deepEqual(result.loops,[]);
+  assert.deepEqual(findLoops(result.calls,true),[]);
+});
+
 test("malformed lines break runs and unsupported sessions fail clearly", () => {
   const row = lines(claude(null, {}));
   const result = parseSession(row + "\n{\n" + row);

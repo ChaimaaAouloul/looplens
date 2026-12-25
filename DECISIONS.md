@@ -32,3 +32,5 @@
 - Compare complete retry metadata within near matches, then truncate only its visual preview. A first-pass signature can expire after 12 intervening calls. Retaining retry fields adds memory proportional to descriptions and whitespace-sensitive commands.
 
 - Set the maximum argument depth to 128 edges from the input root. Use the same malformed-line recovery path across engines instead of depending on each runtime’s stack limit.
+
+- Treat malformed JSON inside encoded function arguments as a malformed event. Raw custom tool input remains text. This keeps broken arguments from matching a valid JSON string with the same characters.

@@ -103,8 +103,7 @@ function createParser() {
   }
 
   function decodeArguments(value) {
-    if (typeof value !== "string") return value;
-    try { return JSON.parse(value); } catch { return value; }
+    return typeof value === "string" ? JSON.parse(value) : value;
   }
 
   function addResponseTool(item) {
