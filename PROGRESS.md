@@ -93,3 +93,12 @@ At 2e1f4ab, main had 282 commits and 0 stars. The interruption after 13:32 UTC l
 - The CLI now checks repeat-rate increases against a baseline in percentage points. Tests exercise equality, standard input in either position and a tiny increase that rounds to zero for display.
 - GitHub CI passed. The resumed local suite passed lint, 79 Node tests, the reproducible ZIP check and 241 browser checks (81 Chromium, 80 Firefox and 80 WebKit).
 - Issue #1 tracks singular wording. Issue #2 and contribution #3 remain open. Next, report usable repeat intervals, demonstrate reversed timestamps and check nested request boundaries.
+
+## 2026-12-25 19:19 UTC
+
+At 5950938, main had 333 commits (332 since baseline), 0 stars and 1 fork.
+
+- Published v0.8.0 and verified both release downloads. Subsequent main builds add repeat-token budgets, filtered totals, timing filters and Realtime snapshot support.
+- GitHub Copilot SDK imports separate sessions, prompts and agents. Both guides include a synthetic session. Its offline detailed exports matched CLI output in exact and near modes in all three browsers.
+- GitHub CI passed. Local checks passed lint, 101 Node tests, ZIP reproducibility and 283 browser checks (95 Chromium, 94 Firefox and 94 WebKit). Forced colors ran in Chromium.
+- Issue #1 still tracks singular wording. Issue #2 and contribution #3 remain open. Next, explain filtered totals and multi-step report positions in both guides, then check the documented token limits against the CLI.
