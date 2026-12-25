@@ -5,6 +5,7 @@ const colors = { Read:"#92bafa", Search:"#c2a3ff", Edit:"#ff996a", Run:"#67dfc3"
 const lightColors = { Read:"#245dae", Search:"#7841bd", Edit:"#ab4315", Run:"#007866", Other:"#465248" };
 let palette = colors;
 const lime = "#c1fa72";
+const forcedColors = window.matchMedia("(forced-colors: active)");
 let session;
 let selected;
 let zoomed = false;
@@ -97,15 +98,17 @@ function sample() {
   return events.join("\n");
 }
 
-function plot(ctx, width, height, highlight, shades = colors, visible = null) {
+function plot(ctx, width, height, highlight, shades = colors, visible = null, forced = false) {
   const calls = session.calls;
   const start = visible?.start ?? 0;
   const length = visible?.length ?? calls.length;
   const step = width / length;
   if (highlight) {
-    ctx.fillStyle = shades === colors ? "#c1fa7214" : "#32630a1a";
-    ctx.fillRect(highlight.start * step, 0, highlight.length * step, height);
-    ctx.fillStyle = shades === colors ? lime : "#32630a";
+    if (!forced) {
+      ctx.fillStyle = shades === colors ? "#c1fa7214" : "#32630a1a";
+      ctx.fillRect(highlight.start * step, 0, highlight.length * step, height);
+    }
+    ctx.fillStyle = forced ? "Highlight" : shades === colors ? lime : "#32630a";
     ctx.fillRect(highlight.start * step, height - 4, Math.max(2, highlight.length * step), 3);
   }
   const groups = Object.keys(colors);
@@ -115,7 +118,7 @@ function plot(ctx, width, height, highlight, shades = colors, visible = null) {
     const i = start + Math.floor(column * length / columns);
     const kind = group(calls[i].name);
     const size = (height - 18) * [0.46,0.65,0.98,0.8,0.35][groups.indexOf(kind)];
-    ctx.fillStyle = shades[kind];
+    ctx.fillStyle = forced ? "CanvasText" : shades[kind];
     ctx.fillRect(column * width / columns, (height - size) / 2, Math.max(1,step * 0.76), size);
   }
 }
@@ -124,7 +127,8 @@ function redraw() {
   const scale = window.devicePixelRatio || 1;
   canvas.width = canvas.clientWidth * scale;
   canvas.height = canvas.clientHeight * scale;
-  plot(canvas.getContext("2d"), canvas.width, canvas.height, zoomed ? null : selected, palette, zoomed ? selected : null);
+  plot(canvas.getContext("2d"), canvas.width, canvas.height, zoomed ? null : selected,
+    palette, zoomed ? selected : null, forcedColors.matches);
 }
 
 function updateTimeline() {
@@ -580,3 +584,4 @@ byId("demo").onclick = () => {
 if (window.location.hash === "#fr") switchLanguage();
 show(parseSession(sample()), true);
 window.addEventListener("resize",redraw);
+forcedColors.addEventListener("change",redraw);

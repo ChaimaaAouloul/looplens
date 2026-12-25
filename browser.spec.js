@@ -264,6 +264,28 @@ test("timeline exposes category counts and selection as accessible text", async 
   await expect(page.getByRole("img")).toHaveAccessibleDescription(/Read.*Selected/);
 });
 
+test("forced colors use system ink and highlight while preserving PNG exports", async ({page,browserName}) => {
+  test.skip(browserName !== "chromium","Chromium supports forced-color emulation in CI.");
+  await open(page);
+  const png = await exportImage(page);
+  await page.emulateMedia({forcedColors:"active"});
+  await expect.poll(() => page.locator("canvas").evaluate(canvas => {
+    const ctx = canvas.getContext("2d");
+    const pixel = (x,y) => Array.from(ctx.getImageData(x,y,1,1).data);
+    const selected = parseInt(document.querySelector("#range").textContent.match(/\d+/)[0],10) - 1;
+    const x = Math.floor((selected + 0.5) * canvas.width / 80);
+    const actual = [pixel(0,Math.floor(canvas.height / 2)),pixel(x,canvas.height - 2)];
+    for (const [i,color] of ["CanvasText","Highlight"].entries()) {
+      ctx.fillStyle = color;
+      ctx.clearRect(i,0,1,1);
+      ctx.fillRect(i,0,1,1);
+      if (String(pixel(i,0)) !== String(actual[i])) return false;
+    }
+    return true;
+  })).toBe(true);
+  expect((await exportImage(page)).equals(png)).toBe(true);
+});
+
 test("keyboard zoom follows loop selection and leaves the summary PNG unchanged", async ({page}) => {
   await open(page);
   const original = await exportImage(page);
