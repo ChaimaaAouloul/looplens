@@ -403,7 +403,7 @@ function changedRepeats(calls, loop) {
   return changed;
 }
 
-function detailedReport(report, calls, loops, near) {
+function detailedReport(report, calls, loops, near, diagnostics) {
   const loopDetails = loops.map(loop => {
     const {repeats,tokens,seconds} = summarize(calls,[loop]);
     const changed = near ? changedRepeats(calls,loop) : 0;
@@ -418,7 +418,7 @@ function detailedReport(report, calls, loops, near) {
   const singleStepLoops = loops.filter(loop => loop.width === 1).length;
   const repeatedArgumentTokenShare = totalArgumentTokens ? report.tokens / totalArgumentTokens : null;
   return {
-    ...report, totalArgumentTokens, repeatedArgumentTokenShare, matchingMode:near ? "near" : "exact",
+    ...report, diagnostics, totalArgumentTokens, repeatedArgumentTokenShare, matchingMode:near ? "near" : "exact",
     singleStepLoops, multiStepLoops:loops.length - singleStepLoops,
     categories:categoryBreakdown(calls), sources:sessionSources(calls), loopDetails
   };

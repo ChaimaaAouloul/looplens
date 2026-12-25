@@ -494,7 +494,7 @@ async function load(file, comparing = false) {
 function saveJson(details) {
   function reportFor(data) {
     const summary = aggregateReport(data);
-    return details ? detailedReport(summary,data.calls,activeLoops(data),byId("near").checked) : summary;
+    return details ? detailedReport(summary,data.calls,activeLoops(data),byId("near").checked,data.diagnostics) : summary;
   }
   const current = reportFor(session);
   const result = baseline ? compareReports(current,reportFor(baseline)) : {session:current};

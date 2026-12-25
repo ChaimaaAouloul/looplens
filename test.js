@@ -1096,3 +1096,16 @@ test("discarded snapshots contribute neither duplicate counts nor new call IDs",
   assert.equal(result.malformed,1);
   assert.deepEqual(result.diagnostics,{lines:3,blankLines:0,duplicateCalls:1});
 });
+
+test("detailed comparisons separate line diagnostics for session and baseline", () => {
+  const {execFileSync} = require("node:child_process");
+  const run = flag => JSON.parse(execFileSync(process.execPath,[
+    "cli.js",flag,"examples/openai-responses.jsonl","-"
+  ],{input:"\n" + lines(claude(null,{}))}));
+  const details = run("--loops");
+  assert.deepEqual(details.session.diagnostics,{lines:4,blankLines:0,duplicateCalls:3});
+  assert.deepEqual(details.baseline.diagnostics,{lines:2,blankLines:1,duplicateCalls:0});
+  const summary = run("--json");
+  assert.equal(summary.session.diagnostics,undefined);
+  assert.equal(summary.baseline.diagnostics,undefined);
+});

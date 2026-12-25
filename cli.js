@@ -16,7 +16,7 @@ async function inspect(path, {near, details, text}, role) {
   const loops = near ? findLoops(calls,true) : session.loops;
   const report = {...summarize(calls,loops),malformed,firstMalformedLine};
   if (text) report.widest = loops.reduce((width,loop) => Math.max(width,loop.width),0);
-  return details ? detailedReport(report,calls,loops,near) : report;
+  return details ? detailedReport(report,calls,loops,near,session.diagnostics) : report;
 }
 
 async function main(args) {

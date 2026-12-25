@@ -59,6 +59,8 @@ node cli.js --json - < session.jsonl
 
 Run `node cli.js --loops examples/claude-code.jsonl` for JSON with a `matchingMode` (`exact` or `near`), `categories` totals, detected `sources`, `singleStepLoops` and `multiStepLoops` counts, and a `loopDetails` array per session. Each entry lists its own `sources` in encounter order and gives one-based inclusive call positions, JSONL source lines (`firstLine` and `lastLine`), pattern width, passes, repeats, estimated tokens and seconds. Within each loop, `exactRepeats` and `changedRepeats` compare each repeated call with the same step in the first pass. The report includes `totalArgumentTokens` and `repeatedArgumentTokenShare`, a fraction from 0 to 1 or null when there are no argument tokens. It omits tool names and arguments.
 
+Detailed reports include `diagnostics.lines` (physical input lines), `blankLines` and `duplicateCalls` (replayed tool IDs skipped on valid lines). The OpenAI Responses sample has four lines and three skipped replays.
+
 Use `--max-repeats=N` in CI to enforce a maximum repeat count for the current session. The CLI prints the report and returns status 2 when the repeat count exceeds the threshold. With a baseline, use `--max-repeat-increase=N` to allow at most N additional repeats in the current session. Use 0 to reject any increase. Input errors return status 1.
 
 For sessions of different lengths, use `--max-repeat-percent=N` with a whole percentage from 0 to 100. The current session passes at exactly N percent. For example, `node cli.js --max-repeat-percent=40 examples/claude-code.jsonl` passes with two repeats in five calls. Any exceeded budget returns status 2.
