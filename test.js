@@ -254,3 +254,32 @@ test("a large single result spans chunks without dropping the next call", async 
   assert.equal(result.calls.length,2);
   assert.equal(result.loops.length,1);
 });
+
+test("documentation links, image paths and local heading fragments resolve", () => {
+  const {readFileSync, readdirSync, statSync} = require("node:fs");
+  const {dirname, resolve} = require("node:path");
+  const documents = [".", "launch", "site"].flatMap(directory =>
+    readdirSync(directory).filter(file => /\.(md|html)$/.test(file) && file !== "looplens.html")
+      .map(file => resolve(directory, file)));
+  for (const file of documents) {
+    const content = readFileSync(file, "utf8");
+    const links = content.matchAll(/(?:\]\(|(?:href|src)=")([^")\s]+)/g);
+    for (const [,link] of links) {
+      if (/^(?:https?:|mailto:)/.test(link)) continue;
+      const [path, fragment] = link.split("#");
+      const target = path ? resolve(dirname(file), decodeURIComponent(path)) : file;
+      const context = file + " links to " + link;
+      // The portable app is generated after the Node tests.
+      if (target === resolve("looplens.html")) {
+        assert.ok(!fragment || fragment === "fr", context);
+        continue;
+      }
+      assert.ok(statSync(target, {throwIfNoEntry:false})?.isFile(), context);
+      if (!fragment) continue;
+      const source = readFileSync(target, "utf8");
+      const headings = Array.from(source.matchAll(/^#+ (.+)$/gm), match =>
+        match[1].toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, "").replaceAll(" ", "-"));
+      assert.ok(source.includes('id="' + fragment + '"') || headings.includes(fragment), context);
+    }
+  }
+});
