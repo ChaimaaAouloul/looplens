@@ -1627,3 +1627,18 @@ test("invalid Copilot identities cannot merge tools or suppress corrected replay
     assert.deepEqual(findLoops(result.calls,true),result.loops);
   }
 });
+
+test("Responses snapshots reconcile a partial stream when the conversation first appears", () => {
+  const call = call_id => ({type:"function_call",call_id,name:"read",arguments:"{}"});
+  const item = {type:"response.output_item.done",response_id:"r",item:call("a")};
+  const response = {object:"response",id:"r",conversation:{id:"one"},output:[call("a"),call("b")]};
+  for (const snapshot of [response,{type:"response.completed",response}]) {
+    const result = parseSession(lines(item,snapshot,snapshot));
+    assert.deepEqual(result.calls.map(call => call.lineNumber),[1,2]);
+    assert.equal(result.diagnostics.duplicateCalls,3);
+    assert.deepEqual(result.loops,[{start:0,width:1,length:2,count:2}]);
+  }
+  const unrelated = parseSession(lines(item,{...response,id:"other",output:[call("a")]}));
+  assert.equal(unrelated.calls.length,2);
+  assert.deepEqual(unrelated.loops,[]);
+});

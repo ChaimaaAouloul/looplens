@@ -215,7 +215,8 @@ function createParser() {
       realtime ? response?.conversation_id : undefined;
     const nextId = row.sessionId ?? codexId ?? copilotId ?? geminiId ?? conversationId;
     if (typeof nextId === "string" && sessionId !== nextId) {
-      const continuation = !sessionId && realtime && pendingResponseId && pendingResponseId === response?.id;
+      const continuation = !sessionId && nextId === conversationId &&
+        pendingResponseId && pendingResponseId === response?.id;
       sessionId = nextId;
       if (continuation) {
         for (const id of pendingCallIds) {

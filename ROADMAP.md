@@ -437,6 +437,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Explain Copilot replay counts and session resume boundaries in both guides.
 
+- [x] Reconcile partial OpenAI Responses streams with raw and wrapped conversation snapshots.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

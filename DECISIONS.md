@@ -56,3 +56,5 @@
 - Count Copilot SDK execution starts, including attempts whose outcome is unknown. A completion or an assistant request can describe the same operation. Keep the SDK’s JSON arguments as supplied, including plain strings and omitted values. Require the call ID and tool name specified by the SDK.
 
 - Treat null Copilot agent and MCP identifiers as absent. Reject blank or non-string effective identifiers before deduplication so a corrected replay can still supply the call.
+
+- Apply partial-stream recovery to Responses and Realtime when the snapshot supplies the first conversation ID and matches the pending response ID. A different response starts a fresh sequence.
