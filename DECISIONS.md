@@ -48,3 +48,5 @@
 - Count each newline-terminated JSONL line plus any final unterminated text. Whitespace-only rows count as blank. Count duplicate tool IDs only on successfully parsed lines, excluding the entire contents of malformed snapshots.
 
 - Look up physical lines within the current matching mode and filters. Include all lines in a loop’s source range. If several loops span the requested line, select the one that starts earliest in the session, even when the list is sorted differently.
+
+- Treat explicit user messages in Realtime response input and conversation item creation as turn boundaries. References alone carry no role, so keep them in the current turn alongside tool results.

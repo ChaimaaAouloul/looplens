@@ -1214,3 +1214,20 @@ test("a reversed timestamp leaves later loop durations intact in the downloadabl
   assert.deepEqual([second.seconds,second.timedIntervals,second.repeats],[75.25,1,1]);
   assert.deepEqual(second.timingIssues,[]);
 });
+
+test("Realtime user input splits completed calls while output items and references preserve the turn", () => {
+  const done = call_id => ({
+    type:"response.output_item.done",
+    item:{type:"function_call",call_id,name:"read",arguments:"{}",status:"completed"}
+  });
+  const request = (...input) => ({type:"response.create",response:{input}});
+  const prompt = {type:"message",role:"user",content:[{type:"input_text",text:"Read again"}]};
+  const result = parseSession(lines(
+    done("1"),request({type:"function_call_output",call_id:"1",output:"ok"}),done("2"),
+    request({type:"item_reference",id:"previous"}),done("3"),
+    request({type:"item_reference",id:"previous"},prompt),done("4"),
+    {type:"conversation.item.create",item:prompt},done("5")
+  ));
+  assert.equal(result.calls.length,5);
+  assert.deepEqual(result.loops,[{start:0,width:1,count:3,length:3}]);
+});

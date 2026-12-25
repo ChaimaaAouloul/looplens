@@ -186,8 +186,12 @@ function createParser() {
       sessionId = nextId;
       turn++;
     }
-    if (row.type === "response.create" && (typeof row.input === "string" ||
-        (Array.isArray(row.input) && row.input.some(item => item?.role === "user")))) turn++;
+    if (row.type === "response.create") {
+      const input = row.input ?? row.response?.input;
+      if (typeof input === "string" ||
+          (Array.isArray(input) && input.some(item => item?.role === "user"))) turn++;
+    }
+    if (row.type === "conversation.item.create" && row.item?.role === "user") turn++;
     if (row.type === "event_msg" && row.payload?.type === "user_message") turn++;
     if (row.role === "user" && (!Array.isArray(row.content) ||
         row.content.some(block => block?.type !== "tool_result"))) turn++;
