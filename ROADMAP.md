@@ -336,7 +336,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Distinguish a line outside the imported file from one excluded by active filters or outside any loop.
 - [x] Keep the source-line lookup’s value and pending feedback synchronized when switching language or matching mode.
 - [x] Restore each matching mode’s previous loop selection when switching between exact and near.
-- [ ] Preserve the viewer’s scroll position when changing locale with a loop selected on a later page.
+- [x] Preserve the viewer’s scroll position when changing locale with a loop selected on a later page.
 - [ ] Check whether export filenames and report totals stay correct after clearing a failed comparison.
 - [ ] Include baseline-relative percentage-point budgets in the CLI for comparing sessions of different lengths.
 - [ ] Document integer precision, negative deltas and exact threshold equality for percentage-point budgets.

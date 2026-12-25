@@ -1368,6 +1368,25 @@ test("exact and near modes restore their independent loop selections", async ({p
   await expect(page.locator("#detail")).toContainText("beta");
 });
 
+test("switching language keeps scroll and selection on a later results page", async ({page}) => {
+  await open(page);
+  const rows = Array.from({length:180}, (_,i) => {
+    const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:"result-" + i}}]});
+    return [row,row];
+  });
+  await upload(page,rows.flat().join("\n"));
+  await page.getByLabel("Source line").fill("250");
+  await page.getByRole("button",{name:"Find loop"}).click();
+  const list = page.locator("#list");
+  const position = await list.evaluate(node => {
+    node.scrollTop += 85;
+    return node.scrollTop;
+  });
+  await page.locator("#language").click();
+  await expect(page.locator("#list button[aria-pressed=true]")).toHaveAttribute("aria-description","Lignes 249–250");
+  expect(await list.evaluate(node => node.scrollTop)).toBe(position);
+});
+
 test("source lookup selects the earliest matching loop when two share a line", async ({page}) => {
   await open(page);
   const content = ["first","first","second","second","second"].map(path =>

@@ -643,15 +643,21 @@ byId("formats-link").onclick = event => {
   help.scrollIntoView();
 };
 byId("language").onclick = () => {
-  const expanded = Array.from(byId("detail").querySelectorAll("details"), item => item.open);
+  const list = byId("list");
+  const detail = byId("detail");
+  const listScroll = list.scrollTop;
+  const detailScroll = detail.scrollTop;
+  const expanded = Array.from(detail.querySelectorAll("details"), item => item.open);
   switchLanguage();
   for (const option of byId("category").options) {
     if (option.value) option.textContent = translate(option.value);
   }
   show(session,session.demo);
-  byId("detail").querySelectorAll("details").forEach((item,i) => {
+  detail.querySelectorAll("details").forEach((item,i) => {
     item.open = expanded[i];
   });
+  list.scrollTop = listScroll;
+  detail.scrollTop = detailScroll;
 };
 byId("theme").onclick = () => {
   const light = document.documentElement.classList.toggle("light");
