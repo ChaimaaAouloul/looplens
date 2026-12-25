@@ -1,0 +1,11 @@
+{"type":"init","session_id":"example","model":"synthetic"}
+{"type":"message","role":"user","content":"Review the example file."}
+{"type":"tool_use","tool_id":"read-0","tool_name":"read_file","parameters":{"file_path":"src/example.ts"},"timestamp":"2026-01-01T00:00:00Z"}
+{"type":"tool_result","tool_id":"read-0","status":"success","output":"example"}
+{"type":"tool_use","tool_id":"read-1","tool_name":"read_file","parameters":{"file_path":"src/example.ts"},"timestamp":"2026-01-01T00:00:01Z"}
+{"type":"tool_result","tool_id":"read-1","status":"success","output":"example"}
+{"type":"tool_use","tool_id":"read-2","tool_name":"read_file","parameters":{"file_path":"src/example.ts"},"timestamp":"2026-01-01T00:00:02Z"}
+{"type":"tool_result","tool_id":"read-2","status":"success","output":"example"}
+{"type":"message","role":"user","content":"Read it again."}
+{"type":"tool_use","tool_id":"read-3","tool_name":"read_file","parameters":{"file_path":"src/example.ts"},"timestamp":"2026-01-01T00:00:03Z"}
+{"type":"tool_result","tool_id":"read-3","status":"success","output":"example"}

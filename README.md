@@ -32,7 +32,7 @@ The demo starts in English. Select **Calls 19–33** to inspect a three-step seq
 
 The app reads files in memory and makes no network requests. No API keys or packages are needed.
 
-Try importing a synthetic [Claude Code log](examples/claude-code.jsonl) or [Codex log](examples/codex.jsonl). Each contains one loop with two repeated calls.
+Try importing a synthetic [Claude Code log](examples/claude-code.jsonl), [Codex log](examples/codex.jsonl) or [Gemini CLI log](examples/gemini-cli.jsonl). Each contains one loop with two repeated calls.
 
 ### Troubleshoot an import
 

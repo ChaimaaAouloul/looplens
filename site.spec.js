@@ -11,7 +11,7 @@ const contentTypes = {
 const files = new Set([
   "index.html", "fr.html", "guide.html", "guide-fr.html", "looplens.html",
   "styles.css", "images/overview.png", "images/mobile.png",
-  "images/social.png", "images/social-fr.png", "examples/claude-code.jsonl", "examples/codex.jsonl"
+  "images/social.png", "images/social-fr.png", "examples/claude-code.jsonl", "examples/codex.jsonl", "examples/gemini-cli.jsonl"
 ]);
 let site;
 let server;
@@ -60,6 +60,8 @@ test("published navigation, screenshots and translated guide work under a subpat
   await page.getByRole("link", {name: "English"}).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", {name: "Run LoopLens from the command line"})).toBeVisible();
+  const sample = await page.getByRole("link", {name:"Gemini CLI sample"}).getAttribute("href");
+  expect((await page.request.get(site + sample)).ok()).toBe(true);
   const pendingDownload = page.waitForEvent("download");
   await page.getByRole("link", {name: "Claude Code sample"}).click();
   expect((await pendingDownload).suggestedFilename()).toBe("claude-code.jsonl");
