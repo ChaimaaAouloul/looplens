@@ -29,6 +29,7 @@ async function main(args) {
 Read one UTF-8 JSONL event per line. Use - for standard input in either
 position, at most once. Add a baseline to compare repeat counts and rates.
 The repeat delta is the current count minus the baseline count.
+LoopLens looks for adjacent patterns of 1 to 12 calls per pass.
 Argument tokens are estimated per repeated call by dividing the serialized
 argument length in UTF-16 code units by four and rounding up.
 
