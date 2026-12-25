@@ -1,6 +1,6 @@
 "use strict";
 const {performance} = require("node:perf_hooks");
-const {decodeUtf8, parseChunks, summarize} = require("./analyze");
+const {decodeUtf8, parseChunks, findLoops, summarize} = require("./analyze");
 
 function read(path) {
   return JSON.stringify({type:"response_item",payload:{
@@ -20,7 +20,17 @@ function* longResult() {
   yield Buffer.from('"}}\n' + read("a"));
 }
 
-async function measure(scenario, chunks) {
+function* changingTimeouts() {
+  const rows = Array.from({length:500}, (_, timeout) => JSON.stringify({
+    type:"response_item",payload:{
+      type:"function_call",name:"exec_command",arguments:JSON.stringify({cmd:"pwd",timeout})
+    }
+  }));
+  const block = Buffer.from(rows.join("\n") + "\n");
+  for (let i = 0; i < 200; i++) yield block;
+}
+
+async function measure(scenario, chunks, near = false) {
   let bytes = 0;
   function* counted() {
     for (const chunk of chunks) {
@@ -30,7 +40,7 @@ async function measure(scenario, chunks) {
   }
   const start = performance.now();
   const {calls,loops,malformed} = await parseChunks(decodeUtf8(counted()));
-  const report = summarize(calls,loops);
+  const report = summarize(calls,near ? findLoops(calls,true) : loops);
   const elapsedMs = Math.round(performance.now() - start);
   return {scenario,bytes,elapsedMs,calls:report.calls,loops:report.loops,repeats:report.repeats,malformed};
 }
@@ -38,6 +48,7 @@ async function measure(scenario, chunks) {
 async function main() {
   console.log(JSON.stringify(await measure("repeated pairs",repeatedPairs())));
   console.log(JSON.stringify(await measure("32 MiB result",longResult())));
+  console.log(JSON.stringify(await measure("near retries",changingTimeouts(),true)));
 }
 
 main().catch(error => {

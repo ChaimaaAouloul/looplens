@@ -278,7 +278,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify offline ZIP contents include every documented synthetic input.
 - [x] Check narrow-screen comparison layout with unavailable timing and malformed records together.
 - [x] Test keyboard navigation after filtering removes the selected loop on a later page.
-- [ ] Measure the large-log cost of near matching on changing retry metadata.
+- [x] Measure the large-log cost of near matching on changing retry metadata.
 
 ## Follow-up checks
 

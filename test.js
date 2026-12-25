@@ -735,7 +735,8 @@ test("benchmark scenarios preserve expected loop counts without timing threshold
   }
   assert.deepEqual(reports,[
     {scenario:"repeated pairs",bytes:10500000,calls:100000,loops:1,repeats:99998,malformed:0},
-    {scenario:"32 MiB result",bytes:33554721,calls:2,loops:1,repeats:1,malformed:0}
+    {scenario:"32 MiB result",bytes:33554721,calls:2,loops:1,repeats:1,malformed:0},
+    {scenario:"near retries",bytes:12978000,calls:100000,loops:1,repeats:99999,malformed:0}
   ]);
 });
 
