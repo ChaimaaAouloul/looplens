@@ -56,6 +56,8 @@ const french = {
   "One step":"Une étape",
   "Multiple steps":"Plusieurs étapes",
   "Repeat timing":"Durée des répétitions",
+  "Missing timestamps":"Horodatages manquants",
+  "Reversed timestamps":"Horodatages inversés",
   "All timings":"Toutes les durées",
   "Measured time":"Durée mesurée",
   "Time unavailable":"Durée indisponible",

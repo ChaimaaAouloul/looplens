@@ -1545,3 +1545,25 @@ test("timing filters isolate incomplete loops and reset on clear and import", as
   await expect(timing).toHaveValue("");
   await expect(results).toHaveCount(1);
 });
+
+test("reversed and missing timestamp filters follow changes in matching mode", async ({page}) => {
+  await open(page);
+  const row = (path,timeout,timestamp) => JSON.stringify({
+    timestamp,role:"assistant",content:[{type:"tool_use",name:"Read",input:{path,timeout}}]
+  });
+  await upload(page,[row("one",1,"2026-01-01T00:00:03Z"),row("one",2,"2026-01-01T00:00:01Z"),
+    row("two",1),row("two",1)].join("\n"));
+  await expect(page.locator("#total")).toHaveText("4");
+  const timing = page.locator("#timing");
+  const buttons = page.locator("#list button");
+  await timing.selectOption("reversed");
+  await expect(buttons).toHaveCount(0);
+  await page.locator("#near").check();
+  await expect(buttons).toHaveText([/Calls 1–2/]);
+  await timing.selectOption("missing");
+  await expect(buttons).toHaveText([/Calls 3–4/]);
+  await page.locator("#changes-only").check();
+  await expect(buttons).toHaveCount(0);
+  await timing.selectOption("reversed");
+  await expect(buttons).toHaveText([/Calls 1–2/]);
+});

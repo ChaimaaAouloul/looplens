@@ -396,6 +396,7 @@ function filterLoops(previous = null) {
     if (changesOnly && !countChanges(loop)) return false;
     if (timing === "measured" && estimateLoop(loop).seconds === null) return false;
     if (timing === "unavailable" && estimateLoop(loop).seconds !== null) return false;
+    if ((timing === "missing" || timing === "reversed") && !estimateLoop(loop).timingIssues.includes(timing)) return false;
     if (!query && !category) return true;
     // Only near matches can vary in their searchable arguments across passes.
     const end = loop.start + (query && includeMetadata ? loop.length : loop.width);
