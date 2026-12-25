@@ -49,3 +49,12 @@ At 316ff26, main had 134 commits (133 since the initial build) and 0 stars. The 
 [Version 0.4.0](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.4.0) passed GitHub CI at 37bfc8a. The local suite passed 35 Node tests, one isolated Python archive check, 44 Chromium checks and 43 each in Firefox and WebKit. Forced-color emulation ran only in Chromium.
 
 Both downloaded assets matched fresh builds byte for byte. Offline Chromium opened the published analyzer and matched the CLI on the OpenAI Responses sample (three calls, two repeats) and the Anthropic Messages sample (four calls, two repeats).
+
+## 2026-12-25 12:24 UTC — regression checks and release verification
+
+At 03347ee, main had 206 commits (205 since the initial build) and 0 stars. The interruption after 07:15 UTC left a gap in hourly testing and delayed the 08:31 UTC update.
+
+- [Version 0.5.0](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.5.0) added detailed JSON exports, source lines, repeat filters and support for more Chat, Codex and Responses tools. Both published downloads matched the local builds byte for byte.
+- Since the release, main gained CLI budgets for repeats and baseline regressions, category and source summaries, estimates of repeated argument-token share, Anthropic server tools and stricter Gemini input validation.
+- GitHub CI passed. The resumed local run passed lint, 56 Node tests, the archive test and 178 browser checks (60 Chromium, 59 Firefox, 59 WebKit). Forced colors ran in Chromium.
+- The timeline currently announces two sets of category counts. A repeat run caught both language-switch listeners collecting the same download. The fix in f337ca2 passed five consecutive Chromium runs. Next, clarify the estimate caveats in the FAQs and correct the duplicate timeline counts. Issues #1 and #2 remain open.
