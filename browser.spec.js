@@ -884,3 +884,26 @@ test("Ctrl+Home and Ctrl+End focus the first and last filtered loop across pages
   await expect(page.locator("#list button").first()).toBeFocused();
   await expect(page.locator("#detail")).toContainText("even0");
 });
+
+test("equal costs retain source order across pages and never reorder the JSON report", async ({page}) => {
+  await open(page);
+  const rows = Array.from({length:105},(_,i) => {
+    const path = String(i).padStart(3,"0");
+    const row = JSON.stringify({role:"assistant",timestamp:"2026-01-01T00:00:00Z",
+      content:[{type:"tool_use",name:"read",input:{path}}]});
+    return [row,row];
+  });
+  await upload(page,rows.flat().join("\n"));
+  await expect(page.locator("#count")).toHaveText("105");
+  await page.locator("#next").click();
+  for (const mode of ["time","tokens","repeats","position"]) {
+    await page.locator("#sort").selectOption(mode);
+    await expect(page.locator("#list button")).toContainText([
+      "201–202","203–204","205–206","207–208","209–210"
+    ]);
+  }
+  const ready = page.waitForEvent("download");
+  await page.locator("#save-loops").click();
+  const {session} = JSON.parse(await readFile(await (await ready).path(),"utf8"));
+  expect(session.loopDetails.map(loop => loop.firstLine)).toEqual(Array.from({length:105},(_,i) => 2*i+1));
+});
