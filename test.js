@@ -1298,3 +1298,17 @@ test("CLI reports each exceeded budget on stderr while preserving the requested 
     assert.equal(failed.stderr,"Exceeded budgets: --max-repeats=1, --max-repeat-percent=66, --max-rate-increase=16\n");
   }
 });
+
+test("strict diagnostics identify each affected input and suppress budget failures", () => {
+  const {spawnSync} = require("node:child_process");
+  const partial = "examples/malformed-recovery.jsonl";
+  const clean = "examples/codex.jsonl";
+  for (const [files,roles] of [
+    [[partial],["session"]],[[clean,partial],["baseline"]],[[partial,partial],["session","baseline"]]
+  ]) {
+    const result = spawnSync(process.execPath,["cli.js","--strict","--max-repeats=0","--json",...files],{encoding:"utf8"});
+    assert.equal(result.status,3);
+    assert.equal(result.stderr,roles.map(role => role + ": --strict rejected malformed input at line 2\n").join(""));
+    assert.ok(JSON.parse(result.stdout).session.calls);
+  }
+});

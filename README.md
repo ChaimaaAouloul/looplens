@@ -67,7 +67,7 @@ For sessions of different lengths, use `--max-repeat-percent=N` with a whole per
 
 Compare a baseline’s repeat rate with `--max-rate-increase=N`, where N is a whole number of percentage points from 0 to 100. For example, `node cli.js --max-rate-increase=26 examples/codex.jsonl examples/claude-code.jsonl` returns status 2. Codex has two repeats in three calls and Claude Code has two in five, an increase of 26⅔ points. Set the limit to 27 to pass, or use 0 to reject any increase. The CLI compares the original call counts without rounding the displayed rate change. It accepts standard input in either file position.
 
-Use `--strict` to detect incomplete reports. If either log contains malformed lines and both inputs can be analyzed, the CLI still prints the report and exits with status 3. This takes priority over a repeat budget violation. Unreadable input, invalid UTF-8 or a log with no supported calls still returns status 1.
+Use `--strict` to detect incomplete reports. If either log contains malformed lines and both inputs can be analyzed, the CLI still prints the report and exits with status 3. The CLI identifies each affected input and its first malformed line on stderr. This takes priority over a repeat budget violation. Unreadable input, invalid UTF-8 or a log with no supported calls still returns status 1.
 
 The synthetic Claude Code sample repeats two calls. This command prints a report and exits with status 2 because the budget allows one repeat.
 

@@ -87,6 +87,12 @@ Examples
   const result = paths[1] ? compareReports(session,await inspect(paths[1],settings,"baseline")) : {session};
   if (options.includes("--strict") && (session.malformed || result.baseline?.malformed)) {
     process.exitCode = 3;
+    for (const role of ["session","baseline"]) {
+      const report = result[role];
+      if (report?.malformed) {
+        console.error(role + ": --strict rejected malformed input at line " + report.firstMalformedLine);
+      }
+    }
   } else {
     const exceeded = [];
     if (session.repeats > limit) exceeded.push("--max-repeats=" + limit);
