@@ -384,6 +384,12 @@ async function* readFileChunks(file, signal) {
   }
 }
 
+const knownImportErrors = new Set([
+  "Choose a file up to 256 MiB.",
+  "Invalid UTF-8. Choose a UTF-8 JSONL file.",
+  "No supported tool calls found. Choose a supported session JSONL file."
+]);
+
 async function load(file, comparing = false) {
   if (!file) return;
   stopReading();
@@ -407,7 +413,9 @@ async function load(file, comparing = false) {
       show(result, false);
     }
   } catch (error) {
-    if (!signal.aborted) importError = error.message;
+    if (!signal.aborted) {
+      importError = knownImportErrors.has(error?.message) ? error.message : "Could not read the file. Select it again.";
+    }
   } finally {
     if (!signal.aborted) {
       reading = null;

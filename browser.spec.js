@@ -766,3 +766,18 @@ test("token sorting ranks large repeated arguments first and keeps tied loops in
   await page.locator("#language").click();
   await expect(page.locator("#sort option:checked")).toHaveText("Plus de jetons d’arguments");
 });
+
+test("file read failures keep local error details out of both languages", async ({page}) => {
+  await open(page);
+  await page.evaluate(() => {
+    File.prototype.stream = () => new ReadableStream({
+      start(controller) { controller.error(new Error("synthetic/private/path")); }
+    });
+  });
+  await upload(page,"{}","#baseline");
+  const status = page.locator("#status");
+  await expect(status).toHaveText("Could not read the file. Select it again. Previous session still displayed.");
+  await page.locator("#language").click();
+  await expect(status).toHaveText("Impossible de lire le fichier. Sélectionnez-le à nouveau. La session précédente reste affichée.");
+  await expect(page.locator("#total")).toHaveText("80");
+});

@@ -150,7 +150,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show a comparison-friendly repeat rate in single-session CLI text.
 - [x] Document the argument-free per-loop output in the website guides.
 - [x] Cache category counts across language changes on large sessions.
-- [ ] Make the viewer show the correct translated text for unknown file read errors.
+- [x] Make the viewer show the correct translated text for unknown file read errors.
 - [ ] Keep both website FAQs aligned with the supported input formats.
 - [ ] Check all example downloads and their published MIME types under a project prefix.
 - [ ] Validate website metadata against built image dimensions.

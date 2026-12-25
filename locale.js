@@ -73,6 +73,7 @@ const french = {
   "Drop one session file at a time. Use Compare file to add a baseline.":"Déposez un seul fichier à la fois. Utilisez Comparer un fichier pour ajouter une référence.",
   "Invalid UTF-8. Choose a UTF-8 JSONL file.":"Encodage UTF-8 invalide. Choisissez un fichier JSONL en UTF-8.",
   "No supported tool calls found. Choose a supported session JSONL file.":"Aucun appel reconnu. Choisissez un fichier JSONL compatible.",
+  "Could not read the file. Select it again.":"Impossible de lire le fichier. Sélectionnez-le à nouveau.",
   " Previous session still displayed.":" La session précédente reste affichée.",
   "LoopLens   /   Agent session":"LoopLens   /   Session d’agent"
 };
