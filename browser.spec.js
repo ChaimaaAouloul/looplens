@@ -591,3 +591,13 @@ test("dropping multiple logs keeps the session and explains comparison", async (
   await page.locator("#demo").click();
   await expect(page.locator("#status")).toBeEmpty();
 });
+
+test("the first keyboard action can skip to results on a narrow screen", async ({page}) => {
+  await page.setViewportSize({width:320,height:680});
+  await open(page);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button",{name:"Skip to loop results"})).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#search")).toBeFocused();
+  await expect(page.locator("#loop-title")).toBeInViewport();
+});

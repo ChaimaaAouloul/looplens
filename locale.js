@@ -54,6 +54,7 @@ const french = {
   "Skipped malformed lines: ":"Lignes invalides ignorées : ","Demo · ":"Démo · ",
   "Includes near matches":"Correspondances approximatives incluses",
   "Exact matches only":"Correspondances exactes uniquement",
+  "Skip to loop results":"Aller aux boucles détectées",
   "Keyboard shortcuts":"Raccourcis clavier",
   "Use ↑ and ↓ to select a loop, Home and End to jump to the first and last results on this page, and Page Up and Page Down to switch pages.":"Utilisez ↑ et ↓ pour sélectionner une boucle, Début et Fin pour atteindre le premier et le dernier résultat de la page, et Page précédente et Page suivante pour changer de page.",
   "Matching loops · ":"Boucles correspondantes · ",

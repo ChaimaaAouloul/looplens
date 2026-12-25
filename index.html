@@ -71,9 +71,12 @@ input[type=checkbox]{accent-color:var(--lime)}
   .stats strong{font-size:20px}
   h1{margin-top:22px}
 }
+#skip-results{position:absolute;top:12px;transform:translateY(-180%);background:var(--card);color:var(--lime);z-index:1}
+#skip-results:focus{transform:none}
 #cancel,#reset{margin-bottom:14px}
 </style>
 <main>
+<button id="skip-results">Skip to loop results</button>
 <header><div class="brand"><span class="mark"></span>LoopLens</div><small>Offline session profiler</small>
 <button class="push" id="language" lang="fr">Français</button>
 <button id="theme" aria-pressed="false">Light theme</button>

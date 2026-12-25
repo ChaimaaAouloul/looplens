@@ -468,6 +468,10 @@ byId("list").onkeydown = event => {
 };
 byId("previous").onclick = () => movePage(-1);
 byId("next").onclick = () => movePage(1);
+byId("skip-results").onclick = () => {
+  byId("loop-title").scrollIntoView();
+  byId("search").focus({preventScroll:true});
+};
 byId("clear-filters").onclick = () => {
   byId("search").value = "";
   byId("category").value = "";
