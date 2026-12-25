@@ -270,7 +270,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check rate budget equality, invalid percentages and combined strict status.
 - [x] Document the rate ceiling with synthetic passing and failing examples in both site guides.
 - [x] Show the signed rate change in the CLI text comparison.
-- [ ] Include matching mode in plain text reports to distinguish saved near-mode results.
+- [x] Include matching mode in plain text reports to distinguish saved near-mode results.
 - [ ] Explain the argument token heuristic in CLI help.
 - [ ] Add a downloadable synthetic Responses stream with a replayed final event.
 - [ ] Demonstrate stream deduplication in English and French guides.

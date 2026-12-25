@@ -79,6 +79,7 @@ Examples
     process.exitCode = 2;
   }
   if (settings.details || options.includes("--json")) return console.log(JSON.stringify(result));
+  console.log("Matching mode: " + (settings.near ? "near" : "exact"));
   for (const key of ["session","baseline"]) {
     const report = result[key];
     if (!report) continue;
