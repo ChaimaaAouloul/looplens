@@ -1466,3 +1466,18 @@ test("import details list malformed line numbers without exposing skipped record
   await expect(page.locator("#session-input")).toContainText("Numéros des lignes invalides : 2");
   await expect(baseline).toContainText("Autres lignes invalides : 3");
 });
+
+test("long estimates use localized minutes and fractional seconds in details and sorted lists", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/reversed-time.jsonl");
+  await expect(page.locator("#loop-estimate")).toContainText("Timed intervals: 1 / 2");
+  await page.locator("#sort").selectOption("time");
+  const longestMeasured = page.locator("#list button").first();
+  await longestMeasured.click();
+  await expect(longestMeasured.locator("small")).toHaveText("~1 min 15.25 s");
+  await expect(page.locator("#loop-estimate")).toContainText("~1 min 15.25 s");
+  await page.locator("#language").click();
+  await expect(longestMeasured.locator("small")).toHaveText("~1 min 15,25 s");
+  await expect(page.locator("#loop-estimate")).toContainText("~1 min 15,25 s");
+  await expect(page.locator("#estimate")).toContainText("durée indisponible");
+});

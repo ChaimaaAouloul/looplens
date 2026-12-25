@@ -343,7 +343,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Add a locally runnable CI budget example for logs piped from stdin and a file baseline.
 - [x] Expose timing coverage across repeated intervals so a few bad timestamps can be distinguished from unavailable timestamps throughout a loop.
 - [x] Add a synthetic log demonstrating timestamps that move backward and valid events that follow.
-- [ ] Include estimates of elapsed time in minutes and seconds when the selected loop spans more than a minute.
+- [x] Include estimates of elapsed time in minutes and seconds when the selected loop spans more than a minute.
 - [ ] Review Realtime-style OpenAI Responses request envelopes for nested user input boundaries and test a documented envelope shape.
 - [ ] Validate Codex session metadata transitions when appending several independently captured rollouts.
 - [ ] Verify same tool IDs from different source formats never deduplicate in a mixed file.

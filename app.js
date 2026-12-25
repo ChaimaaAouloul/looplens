@@ -38,6 +38,13 @@ function formatFraction(value) {
   return percent.format(value);
 }
 
+function formatDuration(seconds) {
+  if (seconds === null) return translate("time unavailable");
+  const minutes = Math.floor(seconds / 60);
+  const remaining = (seconds % 60).toLocaleString(document.documentElement.lang,{maximumFractionDigits:3});
+  return "~" + (minutes ? minutes + " min " : "") + remaining + " s";
+}
+
 function inputSummary(data, label) {
   if (!data || data.demo) return "";
   const {lines,blankLines,duplicateCalls,timestampedCalls,malformedLines} = data.diagnostics;
@@ -257,7 +264,7 @@ function select(loop) {
   const cost = loop ? estimateLoop(loop) : null;
   byId("loop-estimate").textContent = cost
     ? translate("This loop · ~") + cost.tokens + translate(" argument tokens · ") +
-      (cost.seconds === null ? translate("time unavailable") : "~" + cost.seconds + " s")
+      formatDuration(cost.seconds)
     : "";
   if (cost?.timingIssues.length) {
     const issues = cost.timingIssues.map(issue =>
@@ -353,7 +360,7 @@ function show(result, demo) {
   const share = session.totalArgumentTokens
     ? formatFraction(report.tokens / session.totalArgumentTokens) : translate("unavailable");
   byId("estimate").textContent = translate("Estimated repeat cost · ~") + report.tokens +
-    translate(" argument tokens · ") + (report.seconds === null ? translate("time unavailable") : "~" + report.seconds + " s") +
+    translate(" argument tokens · ") + formatDuration(report.seconds) +
     translate(" · Share of argument tokens: ") + share;
   updateStatus();
   byId("name").textContent = (demo ? translate("Demo · ") : "") + sourceLabel(session);
@@ -438,7 +445,7 @@ function renderPage(offset, position = 0) {
       const {tokens,seconds} = estimateLoop(loop);
       const metric = document.createElement("small");
       metric.textContent = sort === "tokens" ? "~" + tokens + translate(" argument tokens") :
-        seconds === null ? translate("time unavailable") : "~" + seconds + " s";
+        formatDuration(seconds);
       button.append(metric);
     }
     if (!session.demo) button.setAttribute("aria-description",sourceLines(loop));
