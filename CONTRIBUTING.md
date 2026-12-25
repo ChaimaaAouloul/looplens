@@ -26,6 +26,16 @@ See the [roadmap](ROADMAP.md) for more tasks. Check open issues and pull request
 
 Keep file processing local. The browser app should continue to open directly from disk with no network or installation.
 
+## Reproduce an API log bug
+
+Start with a fresh JSONL file and invent the prompt, paths, arguments and IDs. Keep one complete response object or stream event on each line. Preserve only the shapes and relationships needed for the bug. For example, give a completed stream item and its final response entry the same call ID when testing deduplication. Give separate calls different IDs.
+
+Use the [OpenAI Responses stream sample](examples/openai-responses.jsonl) as a starting point. Run the synthetic file through the same mode that showed the bug, then include the command and the expected and actual counts in the issue. JSON output reports counts without including tool inputs.
+
+```sh
+node cli.js --json examples/openai-responses.jsonl
+```
+
 ## Browser checks
 
 For development checks, use Node 22 or newer and install the pinned dev dependencies. The app itself remains dependency-free.

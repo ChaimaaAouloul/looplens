@@ -115,7 +115,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Accept timestamped Gemini CLI tool calls that omit an ID, and deduplicate the IDs that are present.
 - [x] Include the input role when reporting CLI errors so users can identify a broken baseline.
 - [x] Test CLI exit status for a missing path and a directory passed as input.
-- [ ] Explain how to prepare synthetic API response JSONL for a bug report.
+- [x] Explain how to prepare synthetic API response JSONL for a bug report.
 - [ ] Add downloadable synthetic OpenAI Chat Completions examples when starter issue #2 is resolved.
 - [ ] Add a downloadable synthetic Anthropic Messages example.
 - [ ] Release the active stream reader immediately when the user cancels a pending read.
