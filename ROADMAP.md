@@ -68,7 +68,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Run axe against the guide pages and check small-screen code blocks.
 - [x] Document UTF-8 troubleshooting and malformed-line recovery.
 - [x] Show the first malformed line number without exposing its contents.
-- [ ] Distinguish multiple input sources in the viewer’s session title.
+- [x] Distinguish multiple input sources in the viewer’s session title.
 - [ ] Parse OpenAI Responses output arrays with synthetic function calls.
 - [ ] Support OpenAI Responses completed output-item events without counting deltas.
 - [ ] Add a downloadable Gemini CLI example with a prompt boundary.

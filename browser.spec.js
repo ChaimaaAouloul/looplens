@@ -436,3 +436,15 @@ test("sorting keeps the current loop visible without moving focus", async ({page
   });
   expect(visible).toBe(true);
 });
+
+test("mixed-source titles include every format once in encounter order", async ({page}) => {
+  await open(page);
+  const claude = JSON.stringify({type:"assistant",message:{content:[{type:"tool_use",name:"Read",input:{}}]}});
+  const codex = JSON.stringify({type:"response_item",payload:{type:"function_call",name:"read",arguments:"{}"}});
+  await upload(page,[claude,codex,claude].join("\n"));
+  await expect(page.locator("#name")).toHaveText("Claude Code + Codex");
+  await upload(page,[codex,claude].join("\n"),"#baseline");
+  await expect(page.locator("#comparison")).toContainText("Baseline · Codex + Claude Code");
+  await page.locator("#language").click();
+  await expect(page.locator("#comparison")).toContainText("Référence · Codex + Claude Code");
+});

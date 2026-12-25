@@ -11,6 +11,15 @@ let zoomed = false;
 let request = 0;
 let baseline;
 
+function sourceLabel(data) {
+  if (!data.sourceLabel) {
+    const sources = new Set();
+    for (const call of data.calls) sources.add(call.source);
+    data.sourceLabel = Array.from(sources).join(" + ");
+  }
+  return data.sourceLabel;
+}
+
 function compare() {
   byId("clear").hidden = !baseline;
   if (!baseline) {
@@ -21,7 +30,7 @@ function compare() {
   const previous = summarize(baseline.calls,loops);
   const delta = session.report.repeats - previous.repeats;
   const percent = new Intl.NumberFormat(document.documentElement.lang, {style:"percent", maximumFractionDigits:1});
-  byId("comparison").textContent = translate("Baseline · ") + baseline.calls[0].source + " · " +
+  byId("comparison").textContent = translate("Baseline · ") + sourceLabel(baseline) + " · " +
     previous.calls + translate(" calls · ") + previous.repeats + translate(" repeats · Change ") +
     (delta > 0 ? "+" : "") + delta + translate(" · Repeat rate (current / baseline) ") +
     percent.format(repeatRate(session.report)) + " / " + percent.format(repeatRate(previous));
@@ -218,7 +227,7 @@ function show(result, demo) {
   byId("estimate").textContent = translate("Estimated repeat cost · ~") + report.tokens +
     translate(" argument tokens · ") + (report.seconds === null ? translate("time unavailable") : "~" + report.seconds + " s");
   updateStatus();
-  byId("name").textContent = (demo ? translate("Demo · ") : "") + calls[0].source;
+  byId("name").textContent = (demo ? translate("Demo · ") : "") + sourceLabel(session);
   byId("total").textContent = calls.length;
   byId("count").textContent = loops.length;
   byId("repeats").textContent = report.repeats;
