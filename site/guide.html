@@ -34,6 +34,7 @@
       <li>Find a session JSONL file under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. For Gemini CLI, save the output of <a href="https://geminicli.com/docs/cli/headless/#streaming-json-output"><code>--output-format stream-json</code></a> to a JSONL file. For OpenAI Chat Completions or Anthropic Messages, save one message object per line and keep the user messages to mark prompt boundaries.</li>
       <li>Choose <strong>Open JSONL</strong> or drop a file onto the page. The browser accepts up to 256 MiB per file. A warning counts any malformed lines the parser skipped.</li>
     </ol>
+    <p>If you see <strong>Invalid UTF-8</strong>, open the original file locally with its original encoding and save a copy as UTF-8. If the last record was cut short, export the log again. LoopLens stops on invalid bytes and keeps the previous session visible. It skips malformed JSON lines and starts a new sequence after each one.</p>
     <p>To try importing before using your own logs, download a synthetic <a href="../examples/claude-code.jsonl" download>Claude Code sample</a> or <a href="../examples/codex.jsonl" download>Codex sample</a>. Each has one loop and two repeated calls.</p>
   </section>
   <section id="interpret">

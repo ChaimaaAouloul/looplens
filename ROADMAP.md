@@ -66,7 +66,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Preserve full-session export scope when zoomed and test pixel parity.
 - [x] Explain sorting, zoom and rate comparisons in both website guides.
 - [x] Run axe against the guide pages and check small-screen code blocks.
-- [ ] Document UTF-8 troubleshooting and malformed-line recovery.
+- [x] Document UTF-8 troubleshooting and malformed-line recovery.
 - [ ] Show the first malformed line number without exposing its contents.
 - [ ] Distinguish multiple input sources in the viewer’s session title.
 - [ ] Parse OpenAI Responses output arrays with synthetic function calls.

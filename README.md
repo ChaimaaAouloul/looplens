@@ -34,6 +34,10 @@ The app reads files in memory and makes no network requests. No API keys or pack
 
 Try importing a synthetic [Claude Code log](examples/claude-code.jsonl) or [Codex log](examples/codex.jsonl). Each contains one loop with two repeated calls.
 
+### Troubleshoot an import
+
+Use UTF-8 with one JSON object per line. If the viewer or CLI reports invalid UTF-8, re-export the complete file or convert a copy locally from its original encoding. The viewer keeps the previous session visible when decoding fails. A malformed JSON line interrupts a loop, and analysis resumes on the next line.
+
 ## What counts as a loop?
 
 For `Read A → Run test → Read A → Run test`, LoopLens counts one loop and two repeated calls. A change in the arguments breaks the match. Object key order is ignored. Detected user prompts and malformed lines break sequences.
