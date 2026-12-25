@@ -406,7 +406,32 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Add a regression case for fractional seconds at minute boundaries and zero-second intervals.
 - [x] Audit supported-format lists across viewer help, website, README and launch drafts.
 - [x] Add an offline CLI and browser verification recipe for maintainers using the same synthetic session.
-- [ ] Verify the next release against all synthetic samples after downloading the packaged site.
+- [x] Verify all 11 v0.9.0 samples against CLI detailed output in exact and near modes after downloading the packaged site.
+
+## After 0.9 — packaged verification, imports and comparison
+
+- [ ] Make offline package verification reproducible for maintainers using the website archive and all its samples.
+- [ ] Check every packaged example link by filename in both guide languages.
+- [ ] Confirm downloadable example links still resolve when guides open from a directory containing spaces and accents.
+- [ ] Add a stateless link from the landing FAQ to the exact place showing the supported import schemas.
+- [ ] Show example outcomes alongside downloads so users can check their first run.
+- [ ] Clarify in both guides which viewer reports omit tool names and arguments.
+- [ ] Document how to preserve session boundaries when concatenating exported JSONL files.
+- [ ] Use Copilot's recorded occurrence time for copied agent events when the original timestamp is available.
+- [ ] Verify replays in Copilot logs with repeated completion events and interleaved agents.
+- [ ] Check Realtime duplicate detection when a malformed snapshot precedes a valid snapshot of the same partial capture.
+- [ ] Prevent a stale Realtime conversation binding from affecting an unrelated response ID.
+- [ ] Bound retained Realtime metadata once the capture identifies its conversation.
+- [ ] Check that aborting a large baseline does not discard an already imported current file or its filters.
+- [ ] Verify that a failed baseline replacement preserves the previously displayed timing coverage.
+- [ ] Explain coverage separately from duration deltas in the bilingual comparison help.
+- [ ] Verify report parity for a baseline comparison with different timing issues in each file.
+- [ ] Exercise timing and source sort together after changing matching mode on an imported file.
+- [ ] Check keyboard reachability of comparison controls without a pointer at 200% zoom.
+- [ ] Verify keyboard scroll and focus when clearing a timing filter on the last results page.
+- [ ] Measure the first render and filter changes for a session with many long distinct arguments.
+- [ ] Verify selecting a source line remains responsive after filtering and changing to French.
+- [ ] Audit automated translations of controls that stay visible after switching files mid-import.
 
 ## Follow-up checks
 
