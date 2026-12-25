@@ -1101,7 +1101,7 @@ test("the portable viewer and CLI count replayed Responses calls once", async ({
   await page.locator("#save-loops").click();
   const report = await readFile(await (await ready).path(),"utf8");
   expect(report).toBe(execFileSync(process.execPath,["cli.js","--loops",sample],{encoding:"utf8"}));
-  expect(JSON.parse(report).session.diagnostics).toEqual({lines:4,blankLines:0,duplicateCalls:3});
+  expect(JSON.parse(report).session.diagnostics).toEqual({lines:4,blankLines:0,duplicateCalls:3,timestampedCalls:0});
   expect(JSON.parse(report).session.loopDetails).toEqual([
     expect.objectContaining({firstLine:1,lastLine:3,passes:3})
   ]);
@@ -1220,6 +1220,7 @@ test("import details explain replays and clear counts with the loaded files", as
   await page.locator("#file").setInputFiles("examples/openai-responses.jsonl");
   await details.locator("summary").click();
   await expect(details).toContainText("Session · Input lines: 4 · Blank lines: 0 · Duplicate calls skipped: 3");
+  await expect(details).toContainText("Calls with timestamps: 0 / 3");
   await page.locator("#baseline").setInputFiles("examples/multi-step.jsonl");
   await expect(details).toContainText("Baseline · Input lines: 8");
   await page.locator("#language").click();

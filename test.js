@@ -1080,7 +1080,7 @@ test("line diagnostics agree across CRLF, trailing blanks and unterminated event
     const input = "\r\n" + row + "\r\n" + row + ending;
     const extra = Number(ending.length > 0 && !["\n","\r\n"].includes(ending));
     const parsed = parseSession(input);
-    assert.deepEqual(parsed.diagnostics,{lines:3+extra,blankLines:1+extra,duplicateCalls:1});
+    assert.deepEqual(parsed.diagnostics,{lines:3+extra,blankLines:1+extra,duplicateCalls:1,timestampedCalls:0});
     assert.deepEqual(await parseChunks([...input,""]),parsed);
   }
 });
@@ -1094,7 +1094,7 @@ test("discarded snapshots contribute neither duplicate counts nor new call IDs",
   ));
   assert.equal(result.calls.length,3);
   assert.equal(result.malformed,1);
-  assert.deepEqual(result.diagnostics,{lines:3,blankLines:0,duplicateCalls:1});
+  assert.deepEqual(result.diagnostics,{lines:3,blankLines:0,duplicateCalls:1,timestampedCalls:0});
 });
 
 test("detailed comparisons separate line diagnostics for session and baseline", () => {
@@ -1103,9 +1103,17 @@ test("detailed comparisons separate line diagnostics for session and baseline", 
     "cli.js",flag,"examples/openai-responses.jsonl","-"
   ],{input:"\n" + lines(claude(null,{}))}));
   const details = run("--loops");
-  assert.deepEqual(details.session.diagnostics,{lines:4,blankLines:0,duplicateCalls:3});
-  assert.deepEqual(details.baseline.diagnostics,{lines:2,blankLines:1,duplicateCalls:0});
+  assert.deepEqual(details.session.diagnostics,{lines:4,blankLines:0,duplicateCalls:3,timestampedCalls:0});
+  assert.deepEqual(details.baseline.diagnostics,{lines:2,blankLines:1,duplicateCalls:0,timestampedCalls:0});
   const summary = run("--json");
   assert.equal(summary.session.diagnostics,undefined);
   assert.equal(summary.baseline.diagnostics,undefined);
+});
+
+test("timestamp coverage counts retained calls with parseable timestamps, including epoch zero", () => {
+  const valid = {...claude("a",{}),timestamp:"1970-01-01T00:00:00Z"};
+  const invalid = {...claude("b",{}),timestamp:"unknown"};
+  const parsed = parseSession(lines(valid,valid,invalid,claude("c",{})));
+  assert.equal(parsed.calls.length,3);
+  assert.equal(parsed.diagnostics.timestampedCalls,1);
 });

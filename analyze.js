@@ -255,7 +255,8 @@ function createParser() {
 
   function finish() {
     if (!calls.length) throw new Error("No supported tool calls found. Choose a supported session JSONL file.");
-    const diagnostics = {lines:lineNumber, blankLines, duplicateCalls};
+    const timestampedCalls = calls.reduce((count,call) => count + Number.isFinite(call.timestamp),0);
+    const diagnostics = {lines:lineNumber, blankLines, duplicateCalls, timestampedCalls};
     return { calls, malformed, firstMalformedLine, diagnostics, loops: findLoops(calls) };
   }
   return {line, finish};

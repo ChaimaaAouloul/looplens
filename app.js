@@ -39,10 +39,11 @@ function formatFraction(value) {
 
 function inputSummary(data, label) {
   if (!data || data.demo) return "";
-  const {lines,blankLines,duplicateCalls} = data.diagnostics;
+  const {lines,blankLines,duplicateCalls,timestampedCalls} = data.diagnostics;
   return translate(label) + translate("Input lines: ") + lines +
     translate(" · Blank lines: ") + blankLines +
-    translate(" · Duplicate calls skipped: ") + duplicateCalls;
+    translate(" · Duplicate calls skipped: ") + duplicateCalls +
+    translate(" · Calls with timestamps: ") + timestampedCalls + " / " + data.calls.length;
 }
 
 function compare() {

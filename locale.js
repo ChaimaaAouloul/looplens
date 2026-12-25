@@ -20,6 +20,7 @@ const french = {
   "Input lines: ":"Lignes du fichier : ",
   " · Blank lines: ":" · Lignes vides : ",
   " · Duplicate calls skipped: ":" · Appels en double ignorés : ",
+  " · Calls with timestamps: ":" · Appels horodatés : ",
   "Save loops JSON ↓":"Enregistrer les boucles JSON ↓",
   "Save JSON ↓":"Enregistrer le JSON ↓",
   "Save summary PNG ↓":"Enregistrer le PNG ↓",
