@@ -564,3 +564,22 @@ test("estimated comparison changes use current minus baseline to the millisecond
   assert.equal(comparison.secondsDelta,-0.101);
   assert.equal(compareReports(current,{...baseline,seconds:null}).secondsDelta,null);
 });
+
+test("CLI help examples run on the bundled logs and report the expected sessions", () => {
+  const {execFileSync} = require("node:child_process");
+  const {readFileSync} = require("node:fs");
+  const help = execFileSync(process.execPath,["cli.js","--help"],{encoding:"utf8"});
+  const commands = help.split("Examples\n")[1].trim().split("\n");
+  const outputs = commands.map(command => {
+    const [invocation,stdin] = command.trim().split(" < ");
+    const [node,script,...args] = invocation.split(" ");
+    assert.deepEqual([node,script],["node","cli.js"]);
+    const input = stdin ? readFileSync(stdin) : undefined;
+    return execFileSync(process.execPath,[script,...args],{encoding:"utf8",input});
+  });
+  assert.match(outputs[0],/Repeat rate: 40%/);
+  const comparison = JSON.parse(outputs[1]);
+  assert.equal(comparison.session.calls,4);
+  assert.equal(comparison.baseline.calls,3);
+  assert.equal(comparison.repeatDelta,0);
+});

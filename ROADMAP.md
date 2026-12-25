@@ -154,7 +154,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Keep both website FAQs aligned with the supported input formats.
 - [x] Check all example downloads and their published MIME types under a project prefix.
 - [x] Validate website metadata against built image dimensions.
-- [ ] Test CLI help examples as executable commands on synthetic data.
+- [x] Test CLI help examples as executable commands on synthetic data.
 
 ## Follow-up checks
 
