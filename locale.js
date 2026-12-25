@@ -13,7 +13,7 @@ const french = {
   "Open JSONL ↑":"Ouvrir un JSONL ↑",
   "Supported formats":"Formats acceptés",
   "Did your agent get stuck?":"Votre agent tourne en rond ?",
-  "Drop a Claude Code, Codex or Gemini CLI session here to find repeated tool calls. Everything runs in your browser.":"Déposez une session Claude Code, Codex ou Gemini CLI pour repérer les appels répétés. Tout se passe dans votre navigateur.",
+  "Drop a Claude Code, Codex, Gemini CLI or GitHub Copilot SDK session here to find repeated tool calls. Everything runs in your browser.":"Déposez une session Claude Code, Codex, Gemini CLI ou du SDK GitHub Copilot pour repérer les appels répétés. Tout se passe dans votre navigateur.",
   "Session overview":"Vue d’ensemble",
   "Import details":"Détails de l’importation",
   "Session · ":"Session · ",

@@ -6,7 +6,7 @@ Spot repeated AI coding agent calls offline
 
 **Description**
 
-Inspect Claude Code and Codex sessions in one offline HTML file. Search a timeline of repeated tool calls, compare sessions and export a summary without commands or file paths. Try the included demo in English or French.
+Inspect Claude Code, Codex, Gemini CLI and GitHub Copilot SDK sessions in one offline HTML file. Search a timeline of repeated tool calls, compare sessions and export a summary without commands or file paths. Try the included demo in English or French.
 
 **Maker comment**
 
