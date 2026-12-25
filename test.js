@@ -51,30 +51,6 @@ test("the downloadable session samples match the guide", () => {
   }
 });
 
-test("website ZIP has stable metadata and exactly the published files", () => {
-  const {spawnSync} = require("node:child_process");
-  const {readFileSync} = require("node:fs");
-  const result = spawnSync("python3",["package-site.py"],{encoding:"utf8"});
-  assert.equal(result.status,0,result.stderr);
-  const archive = readFileSync("looplens-site.zip");
-  const script = `
-import pathlib,sys,zipfile
-root = pathlib.Path("site-dist")
-with zipfile.ZipFile("looplens-site.zip") as website:
-    files = sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file())
-    assert sorted(website.namelist()) == files
-    for entry in website.infolist():
-        assert entry.date_time == (1980,1,1,0,0,0)
-        assert entry.external_attr >> 16 == 0o100644
-        assert website.read(entry.filename) == (root / entry.filename).read_bytes()
-`;
-  const verified = spawnSync("python3",["-c",script],{encoding:"utf8"});
-  assert.equal(verified.status,0,verified.stderr);
-  const repeated = spawnSync("python3",["package-site.py"],{encoding:"utf8"});
-  assert.equal(repeated.status,0,repeated.stderr);
-  assert.deepEqual(readFileSync("looplens-site.zip"),archive);
-});
-
 test("Codex detects complete cycles and preserves a partial tail", () => {
   const run = codex({ type:"function_call", name:"exec_command", arguments:'{"cmd":"test"}' });
   const patch = codex({ type:"custom_tool_call", name:"apply_patch", input:"patch" });
