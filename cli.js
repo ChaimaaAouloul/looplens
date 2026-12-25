@@ -3,11 +3,23 @@
 const {createReadStream} = require("node:fs");
 const {parseChunks,decodeUtf8,findLoops,summarize,repeatRate} = require("./analyze");
 
-const usage = "Usage: node cli.js [--near] [--json] [--] <session.jsonl | -> [baseline.jsonl]";
-async function inspect(path, near) {
+const usage = "Usage: node cli.js [--near] [--json] [--loops] [--] <session.jsonl | -> [baseline.jsonl]";
+async function inspect(path, {near, details}) {
   const input = path === "-" ? process.stdin : createReadStream(path);
-  const {calls,loops,malformed,firstMalformedLine} = await parseChunks(decodeUtf8(input));
-  return {...summarize(calls,near ? findLoops(calls,true) : loops),malformed,firstMalformedLine};
+  const session = await parseChunks(decodeUtf8(input));
+  const {calls,malformed,firstMalformedLine} = session;
+  const loops = near ? findLoops(calls,true) : session.loops;
+  const report = {...summarize(calls,loops),malformed,firstMalformedLine};
+  if (details) {
+    report.loopDetails = loops.map(loop => {
+      const {repeats,tokens,seconds} = summarize(calls,[loop]);
+      return {
+        firstCall:loop.start + 1, lastCall:loop.start + loop.length,
+        width:loop.width, passes:loop.count, repeats, tokens, seconds
+      };
+    });
+  }
+  return report;
 }
 
 async function main(args) {
@@ -22,6 +34,7 @@ position, at most once. Add a baseline to compare repeat counts and rates.
 The repeat delta is the current count minus the baseline count.
 
   --near  Ignore timeout settings, descriptions and outer command whitespace.
+  --loops Include per-loop positions and estimates. Implies --json.
   --json  Print aggregate results as JSON. Repeat rates are fractions.
   --      Treat remaining arguments as paths, including names like --near.
   --help  Show these instructions.
@@ -31,21 +44,22 @@ Examples
   node cli.js --near --json - examples/codex.jsonl < examples/gemini-cli.jsonl`);
     return;
   }
-  const paths = options.filter(arg => !["--near","--json"].includes(arg));
+  const paths = options.filter(arg => !["--near","--json","--loops"].includes(arg));
   if (paths.some(path => path.startsWith("--"))) throw new Error(usage);
   paths.push(...filenames);
   if (!paths.length || paths.length > 2 ||
       paths.every(path => path === "-") && paths.length > 1) {
     throw new Error(usage);
   }
-  const result = {session:await inspect(paths[0],options.includes("--near"))};
+  const settings = {near:options.includes("--near"),details:options.includes("--loops")};
+  const result = {session:await inspect(paths[0],settings)};
   if (paths[1]) {
-    result.baseline = await inspect(paths[1],options.includes("--near"));
+    result.baseline = await inspect(paths[1],settings);
     result.repeatDelta = result.session.repeats - result.baseline.repeats;
     result.session.repeatRate = repeatRate(result.session);
     result.baseline.repeatRate = repeatRate(result.baseline);
   }
-  if (options.includes("--json")) return console.log(JSON.stringify(result));
+  if (settings.details || options.includes("--json")) return console.log(JSON.stringify(result));
   for (const key of ["session","baseline"]) {
     const report = result[key];
     if (!report) continue;

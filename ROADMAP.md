@@ -74,7 +74,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Add a downloadable Gemini CLI example with a prompt boundary.
 - [x] Explain standard input and comparison flags in CLI help.
 - [x] Support CLI filenames beginning with dashes via the option terminator.
-- [ ] Offer per-loop CLI JSON with positions and estimates but no arguments.
+- [x] Offer per-loop CLI JSON with positions and estimates but no arguments.
 - [ ] Cache near-match detection when switching languages on large inputs.
 - [ ] Test replacement imports while another read is pending.
 - [ ] Check canonical and alternate language URLs in a configured static build.

@@ -56,6 +56,8 @@ node cli.js --near --json session.jsonl baseline.jsonl
 node cli.js --json - < session.jsonl
 ```
 
+Run `node cli.js --loops examples/claude-code.jsonl` for JSON with a `loopDetails` array per session. Each entry gives one-based inclusive call positions, pattern width, passes, repeats, estimated tokens and seconds. The report omits tool names and arguments.
+
 When comparing two files, check the repeat rate to account for different session lengths. The rate divides repeated calls by all calls in each session. The browser and CLI display percentages. In JSON comparison output, each `repeatRate` is a fraction between 0 and 1.
 
 Relaxed mode ignores top-level descriptions, timeout, timeout_ms, yield_time_ms and outer whitespace in command or cmd. It can group intentional variations. Estimated tokens cover repeated serialized arguments at four UTF-16 units per token, rounded up per call. Estimated seconds sum the time from each preceding call to a repeat. Missing or reversed timestamps make that estimate unavailable. Both measures can include useful work.
