@@ -94,7 +94,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Reject ambiguous multi-file drops with localized recovery instructions.
 - [x] Show how to import API log formats in the offline viewer.
 - [x] Add an OpenAI Responses example with final-event deduplication.
-- [ ] Include OpenAI Responses in both website guides.
+- [x] Include OpenAI Responses in both website guides.
 - [ ] Clarify the PNG contents in the app and guides.
 - [ ] Add keyboard links to skip directly to results on mobile.
 - [ ] Keep light-theme comparison controls legible when hovered.

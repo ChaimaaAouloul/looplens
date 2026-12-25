@@ -11,7 +11,8 @@ const contentTypes = {
 const files = new Set([
   "index.html", "fr.html", "guide.html", "guide-fr.html", "looplens.html",
   "styles.css", "images/overview.png", "images/mobile.png",
-  "images/social.png", "images/social-fr.png", "examples/claude-code.jsonl", "examples/codex.jsonl", "examples/gemini-cli.jsonl"
+  "images/social.png", "images/social-fr.png", "examples/claude-code.jsonl", "examples/codex.jsonl", "examples/gemini-cli.jsonl",
+  "examples/openai-responses.jsonl"
 ]);
 let site;
 let server;
@@ -112,6 +113,10 @@ test("both guides remain readable and accessible at narrow widths", async ({page
       const overflow = await page.locator(selector).evaluate(node => node.scrollWidth - node.clientWidth);
       expect(overflow, guide + " " + selector).toBeLessThanOrEqual(0);
     }
+    const sample = await page.getByRole("link",{name:/OpenAI Responses/}).getAttribute("href");
+    const response = await page.request.get(site + sample);
+    expect(response.ok()).toBe(true);
+    expect(await response.text()).toContain("response.completed");
     const results = await new AxeBuilder({page}).analyze();
     expect(results.violations.map(rule => ({id:rule.id, targets:rule.nodes.map(node => node.target)})), guide)
       .toEqual([]);
