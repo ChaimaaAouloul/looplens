@@ -36,7 +36,8 @@ canvas{width:100%;display:block;height:150px;margin:16px 0 0}
 .legend span:before{content:"";display:inline-block;width:9px;height:9px;background:var(--color);margin-right:7px;border-radius:2px}
 .grid{display:grid;grid-template-columns:2fr 3fr;gap:16px;margin-top:16px}
 #list{max-height:350px;overflow:auto}
-#list button{display:flex;width:100%;justify-content:space-between;margin-top:10px;align-items:center;text-align:left;padding:15px}
+#list button small{flex-basis:100%;margin-top:4px}
+#list button{display:flex;flex-wrap:wrap;width:100%;justify-content:space-between;margin-top:10px;align-items:center;text-align:left;padding:15px}
 #list button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#242b20}
 #detail div{display:grid;grid-template-columns:90px 1fr;gap:12px;border-top:1px solid var(--line);padding:13px 0;overflow-wrap:anywhere;white-space:pre-wrap}
 #detail{max-height:320px;overflow:auto}

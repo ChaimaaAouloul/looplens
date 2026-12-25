@@ -205,6 +205,7 @@ test("sort loops by repeated calls or measured time without changing the totals"
   await page.locator("#language").click();
   await expect(page.locator("#sort")).toHaveValue("time");
   await expect(buttons.first()).toContainText("Appels 1–2");
+  await expect(buttons.locator("small")).toHaveText(["~10 s","~2 s"]);
 });
 
 test("time sorting computes each loop estimate at most once across filter changes", async ({page}) => {
@@ -781,9 +782,13 @@ test("token sorting ranks large repeated arguments first and keeps tied loops in
   await upload(page,rows.join("\n"));
   await expect(page.locator("#total")).toHaveText("6");
   await page.locator("#sort").selectOption("tokens");
-  await expect(page.locator("#list button")).toHaveText(["Calls 3–42×","Calls 1–22×","Calls 5–62×"]);
+  await expect(page.locator("#list button")).toContainText(["Calls 3–4","Calls 1–2","Calls 5–6"]);
+  await expect(page.locator("#list button small")).toHaveText(["~41 argument tokens","~3 argument tokens","~3 argument tokens"]);
   await page.locator("#language").click();
   await expect(page.locator("#sort option:checked")).toHaveText("Plus de jetons d’arguments");
+  await expect(page.locator("#list button small").first()).toHaveText("~41 jetons d’arguments");
+  await page.locator("#sort").selectOption("time");
+  await expect(page.locator("#list button small").first()).toHaveText("durée indisponible");
 });
 
 test("file read failures keep local error details out of both languages", async ({page}) => {

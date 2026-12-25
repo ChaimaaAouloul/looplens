@@ -343,12 +343,20 @@ function renderPage(offset, position = 0) {
   byId("list").replaceChildren();
   if (!loops.length) byId("list").textContent = translate("None");
   session.visible = loops.slice(offset, offset + 100);
+  const sort = byId("sort").value;
   for (const loop of session.visible) {
     const button = document.createElement("button");
     button.textContent = translate("Calls ") + (loop.start + 1) + "–" + (loop.start + loop.length);
     const count = document.createElement("span");
     count.textContent = loop.count + "×";
     button.append(count);
+    if (sort === "tokens" || sort === "time") {
+      const {tokens,seconds} = estimateLoop(loop);
+      const metric = document.createElement("small");
+      metric.textContent = sort === "tokens" ? "~" + tokens + translate(" argument tokens") :
+        seconds === null ? translate("time unavailable") : "~" + seconds + " s";
+      button.append(metric);
+    }
     if (!session.demo) button.setAttribute("aria-description",sourceLines(loop));
     button.onclick = () => select(loop);
     byId("list").append(button);

@@ -62,6 +62,7 @@ const french = {
   "Estimated repeat cost · ~":"Coût estimé des répétitions · ~",
   "This loop · ~":"Cette boucle · ~",
   "Line ":"Ligne ","Lines ":"Lignes ",
+  " argument tokens":" jetons d’arguments",
   " argument tokens · ":" jetons d’arguments · ","time unavailable":"durée indisponible",
   "Skipped malformed lines: ":"Lignes invalides ignorées : ","Demo · ":"Démo · ",
   "Includes near matches":"Correspondances approximatives incluses",
