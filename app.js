@@ -503,7 +503,14 @@ window.ondragleave = () => document.body.classList.remove("drag");
 window.ondrop = event => {
   event.preventDefault();
   document.body.classList.remove("drag");
-  load(event.dataTransfer.files[0]);
+  const files = event.dataTransfer.files;
+  if (files.length > 1) {
+    importError = "Drop one session file at a time. Use Compare file to add a baseline.";
+    cancelled = false;
+    updateStatus();
+    return;
+  }
+  load(files[0]);
 };
 byId("cancel").onclick = () => {
   request++;

@@ -62,6 +62,7 @@ const french = {
   " (first at line ":" (première à la ligne ",
   "Skipped baseline lines: ":"Lignes de référence ignorées : ",
   "Choose a file up to 256 MiB.":"Choisissez un fichier de 256 Mio maximum.",
+  "Drop one session file at a time. Use Compare file to add a baseline.":"Déposez un seul fichier à la fois. Utilisez Comparer un fichier pour ajouter une référence.",
   "Invalid UTF-8. Choose a UTF-8 JSONL file.":"Encodage UTF-8 invalide. Choisissez un fichier JSONL en UTF-8.",
   "No supported tool calls found. Choose a supported session JSONL file.":"Aucun appel reconnu. Choisissez un fichier JSONL compatible.",
   " Previous session still displayed.":" La session précédente reste affichée.",

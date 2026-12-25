@@ -574,3 +574,20 @@ test("near-match search includes retry descriptions on subsequent passes", async
   await page.locator("#category").selectOption("Edit");
   await expect(page.locator("#list button")).toHaveCount(0);
 });
+
+test("dropping multiple logs keeps the session and explains comparison", async ({page}) => {
+  await open(page);
+  await page.evaluate(() => {
+    const dataTransfer = new DataTransfer();
+    for (const name of ["one","two"]) {
+      dataTransfer.items.add(new File(["{}"], name + ".jsonl"));
+    }
+    window.dispatchEvent(new DragEvent("drop",{dataTransfer}));
+  });
+  await expect(page.locator("#status")).toContainText("Drop one session file at a time");
+  await expect(page.locator("#total")).toHaveText("80");
+  await page.locator("#language").click();
+  await expect(page.locator("#status")).toContainText("Comparer un fichier");
+  await page.locator("#demo").click();
+  await expect(page.locator("#status")).toBeEmpty();
+});

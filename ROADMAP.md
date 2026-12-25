@@ -91,7 +91,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Make near-match descriptions searchable alongside paths and commands.
 - [x] Bound argument nesting consistently across browser engines.
 - [x] Distinguish missing tool input from an explicit JSON null.
-- [ ] Reject ambiguous multi-file drops with localized recovery instructions.
+- [x] Reject ambiguous multi-file drops with localized recovery instructions.
 - [ ] Show how to import API log formats in the offline viewer.
 - [ ] Add an OpenAI Responses example with final-event deduplication.
 - [ ] Include OpenAI Responses in both website guides.
