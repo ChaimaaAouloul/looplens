@@ -188,9 +188,14 @@ function createParser() {
     }
     const occurredAt = typeof row.occurredAt === "string" ? Date.parse(row.occurredAt) : NaN;
     if (Number.isFinite(occurredAt)) timestamp = occurredAt;
-    const agent = typeof row.agentId === "string" ? row.agentId : null;
+    const agent = row.agentId ?? null;
     const server = data.mcpConfigServerName ?? data.mcpServerName;
     const tool = data.mcpToolName ?? data.toolName;
+    for (const value of [agent,server,tool]) {
+      if (value != null && (typeof value !== "string" || !value.trim())) {
+        throw new TypeError("Expected a non-empty Copilot agent, server or tool name");
+      }
+    }
     const name = server ? server + "." + tool : data.toolName;
     add("GitHub Copilot",[agent,data.toolCallId],name,data.arguments,[agent,server ?? null]);
   }

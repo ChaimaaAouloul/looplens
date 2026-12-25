@@ -433,6 +433,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify selecting a source line remains responsive after filtering and changing to French.
 - [x] Audit automated translations of controls that stay visible after switching files mid-import.
 
+- [x] Reject malformed Copilot agent and MCP identities while retaining corrected replays.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

@@ -54,3 +54,5 @@
 - Report every failed CLI limit in a stable order on stderr. Keep stdout suitable for pipelines and omit paths and tool inputs from diagnostics. Strict failures take priority because skipped rows can affect budget calculations.
 
 - Count Copilot SDK execution starts, including attempts whose outcome is unknown. A completion or an assistant request can describe the same operation. Keep the SDK’s JSON arguments as supplied, including plain strings and omitted values. Require the call ID and tool name specified by the SDK.
+
+- Treat null Copilot agent and MCP identifiers as absent. Reject blank or non-string effective identifiers before deduplication so a corrected replay can still supply the call.

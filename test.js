@@ -1607,3 +1607,23 @@ test("Realtime late binding does not link output items to an unrelated response"
   assert.equal(result.diagnostics.duplicateCalls,0);
   assert.deepEqual(result.loops,[]);
 });
+
+test("invalid Copilot identities cannot merge tools or suppress corrected replays", () => {
+  for (const fields of [{mcpServerName:{}},{mcpConfigServerName:" "},
+    {mcpServerName:"files",mcpToolName:[]},{mcpServerName:"files",mcpToolName:""}]) {
+    const invalid = copilot("b");
+    Object.assign(invalid.data,fields);
+    checkRecovery(invalid);
+  }
+  checkRecovery({...copilot("b"),agentId:42});
+  checkRecovery({...copilot("b"),agentId:" "});
+
+  function checkRecovery(invalid) {
+    const result = parseSession(lines(copilot("a"),invalid,copilot("b"),copilot("c")));
+    assert.deepEqual(result.diagnostics.malformedLines,[2]);
+    assert.equal(result.diagnostics.duplicateCalls,0);
+    assert.deepEqual(result.calls.map(call => call.lineNumber),[1,3,4]);
+    assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+    assert.deepEqual(findLoops(result.calls,true),result.loops);
+  }
+});
