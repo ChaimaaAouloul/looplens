@@ -52,6 +52,33 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Add release asset checks that fail when the portable HTML drifts.
 - [x] Check all internal documentation links before release.
 
+## Next product improvements
+
+- [ ] Publish the bilingual demo and analyzer as version 0.3.0 after three-engine checks.
+- [ ] Distinguish filtered-out loops from sessions with no repeats.
+- [ ] Provide a one-click way to reset the current search and category.
+- [ ] Keep the selected result visible after sorting a long list.
+- [ ] Support Page Up and Page Down across result pages with keyboard focus.
+- [ ] Avoid losing focus when the next or previous page button becomes disabled.
+- [ ] Announce filtered result counts without reading the entire list.
+- [ ] Show the active matching mode on exported summaries.
+- [ ] Add a category key to the exported timeline in both languages.
+- [ ] Preserve full-session export scope when zoomed and test pixel parity.
+- [ ] Explain sorting, zoom and rate comparisons in both website guides.
+- [ ] Run axe against the guide pages and check small-screen code blocks.
+- [ ] Document UTF-8 troubleshooting and malformed-line recovery.
+- [ ] Show the first malformed line number without exposing its contents.
+- [ ] Distinguish multiple input sources in the viewer’s session title.
+- [ ] Parse OpenAI Responses output arrays with synthetic function calls.
+- [ ] Support OpenAI Responses completed output-item events without counting deltas.
+- [ ] Add a downloadable Gemini CLI example with a prompt boundary.
+- [ ] Explain standard input and comparison flags in CLI help.
+- [ ] Support CLI filenames beginning with dashes via the option terminator.
+- [ ] Offer per-loop CLI JSON with positions and estimates but no arguments.
+- [ ] Cache near-match detection when switching languages on large inputs.
+- [ ] Test replacement imports while another read is pending.
+- [ ] Check canonical and alternate language URLs in a configured static build.
+
 ## Follow-up checks
 
 - [ ] Verify the release download and CLI continue to agree on generated data after future changes.

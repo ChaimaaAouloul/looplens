@@ -13,7 +13,9 @@ The build creates a portable looplens.html with all scripts embedded. Edit the s
 
 - **Small UI change — singular labels.** Show “1 call” and “1 loop” when the corresponding total is one. Check the demo and a two-call repeat.
 - **New format — another agent log.** Start with a minimal synthetic session matching a documented export. Link the format reference in the PR. Map tool invocations to the same fields as `parseSession` and test that a user prompt interrupts a repeat.
-- **Visualization — zoom into a loop.** Let users display the selected sequence at full width and return to the full timeline. Check a session with 10,000 calls and a narrow viewport.
+- **Visualization — improve the timeline.** Make tool categories distinguishable in grayscale. Check both themes, the zoomed view and the PNG at mobile width.
+
+See the [roadmap](ROADMAP.md) for more tasks. Check open issues and pull requests before starting to avoid duplicating work.
 
 ## Submit a change
 
