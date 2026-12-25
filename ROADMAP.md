@@ -403,7 +403,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Keep line span sorting specific to imported files with visible source numbers.
 - [x] Review output item deduplication when a Realtime session starts midway through a response.
 - [x] Surface file-level timing coverage beside comparison estimates.
-- [ ] Add a regression case for fractional seconds at minute boundaries and zero-second intervals.
+- [x] Add a regression case for fractional seconds at minute boundaries and zero-second intervals.
 - [ ] Audit supported-format lists across viewer help, website, README and launch drafts.
 - [ ] Add an offline CLI and browser verification recipe for maintainers using the same synthetic session.
 - [ ] Verify the next release against all synthetic samples after downloading the packaged site.

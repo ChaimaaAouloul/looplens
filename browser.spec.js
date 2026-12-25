@@ -1761,3 +1761,18 @@ test("comparison shows usable intervals in each file even when a total is unavai
   await page.locator("#language").click();
   await expect(comparison).toContainText("Répétitions chronométrées (session, référence) : 1 / 4, 2 / 2");
 });
+
+test("duration labels preserve milliseconds at minute boundaries and measured zero", async ({page}) => {
+  await open(page);
+  const rows = [0,59999,60000,60001].flatMap((duration,index) => [0,duration].map(ms =>
+    JSON.stringify({timestamp:new Date(ms).toISOString(),role:"assistant",
+      content:[{type:"tool_use",name:"Read",input:{path:String(index)}}]})));
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("8");
+  await page.locator("#timing").selectOption("measured");
+  await page.locator("#sort").selectOption("time");
+  const times = page.locator("#list button small");
+  await expect(times).toHaveText(["~1 min 0.001 s","~1 min 0 s","~59.999 s","~0 s"]);
+  await page.locator("#language").click();
+  await expect(times).toHaveText(["~1 min 0,001 s","~1 min 0 s","~59,999 s","~0 s"]);
+});
