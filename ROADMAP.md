@@ -232,7 +232,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Timeline and regression workflow audit
 
-- [ ] Announce a single set of category counts and cache counts per zoomed loop.
+- [x] Announce a single set of category counts and cache counts per zoomed loop.
 - [ ] Preserve the viewer language fragment after opening format help.
 - [ ] Move keyboard focus to the opened help summary and check both languages.
 - [ ] Give the supported formats link sufficient contrast in both themes.

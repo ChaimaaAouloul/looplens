@@ -119,6 +119,18 @@ function redraw() {
     palette, zoomed ? selected : null, forcedColors.matches);
 }
 
+const zoomCounts = new WeakMap();
+function loopCategories(loop) {
+  if (!zoomCounts.has(loop)) {
+    // Both matching modes preserve tool names across every pass.
+    const pattern = session.calls.slice(loop.start,loop.start + loop.width);
+    const totals = categoryBreakdown(pattern);
+    for (const kind of Object.keys(totals)) totals[kind] *= loop.count;
+    zoomCounts.set(loop,totals);
+  }
+  return zoomCounts.get(loop);
+}
+
 function updateTimeline() {
   const button = byId("zoom");
   if (!selected) zoomed = false;
@@ -127,11 +139,11 @@ function updateTimeline() {
   byId("range").textContent = selected
     ? translate(zoomed ? "Zoomed · calls " : "Selected · calls ") + (selected.start + 1) + "–" + (selected.start + selected.length)
     : translate("All calls");
-  const visibleCalls = zoomed && selected
-    ? session.calls.slice(selected.start,selected.start + selected.length) : session.calls;
-  const totals = categoryBreakdown(visibleCalls);
-  byId("timeline-counts").textContent = Object.entries(totals)
-    .map(([kind,count]) => translate(kind) + " " + count).join(", ");
+  const totals = zoomed ? loopCategories(selected) : session.categoryCounts;
+  Array.from(byId("legend").children).forEach((item,i) => {
+    const key = Object.keys(colors)[i];
+    item.textContent = translate(key) + " " + totals[key];
+  });
   redraw();
 }
 
@@ -281,10 +293,6 @@ function show(result, demo) {
   byId("repeats").textContent = report.repeats;
   byId("rate").textContent = translate("Repeat rate · ") + formatRate(report);
   session.categoryCounts ??= categoryBreakdown(calls);
-  Array.from(byId("legend").children).forEach((item,i) => {
-    const key = Object.keys(colors)[i];
-    item.textContent = translate(key) + " " + session.categoryCounts[key];
-  });
   session.active = loops;
   filterLoops(previous);
 
