@@ -38,3 +38,5 @@
 - Read OpenAI Chat completion choices ending with `tool_calls`. When a response contains multiple choices, treat each as an independent sequence because the caller can select any alternative.
 
 - Use status 2 for a CLI repeat-budget violation and still emit the requested report. Keep status 1 for invalid inputs so CI can distinguish a measurement from a failure to load the logs.
+
+- Keep OpenAI Responses turn boundaries tied to user input and explicit conversation IDs. A new response ID may continue the same turn after tool output. Ordered streams remain supported. The README asks users to split concurrent streams into separate files until individual events carry stream attribution.
