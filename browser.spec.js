@@ -395,3 +395,22 @@ test("long tool names and arguments stay searchable beyond bounded previews", as
   await page.locator("#search").fill(".ts");
   await expect(page.locator("#detail span")).toHaveText("p".repeat(499) + "…");
 });
+
+test("sorting keeps the current loop visible without moving focus", async ({page}) => {
+  await open(page);
+  const row = path => JSON.stringify({role:"assistant", content:[{type:"tool_use", name:"Read", input:{path}}]});
+  const lines = [row("first"),row("first")];
+  for (let i = 0; i < 30; i++) lines.push(row(i),row(i),row(i));
+  await upload(page,lines.join("\n"));
+  await expect(page.locator("#detail")).toContainText("first");
+  await page.locator("#sort").focus();
+  await page.locator("#sort").selectOption("repeats");
+  await expect(page.locator("#sort")).toBeFocused();
+  await expect(page.locator("#detail")).toContainText("first");
+  const visible = await page.locator("#list").evaluate(list => {
+    const item = list.querySelector('[aria-pressed="true"]').getBoundingClientRect();
+    const bounds = list.getBoundingClientRect();
+    return item.top >= bounds.top && item.bottom <= bounds.bottom + 1;
+  });
+  expect(visible).toBe(true);
+});

@@ -255,11 +255,11 @@ function filterLoops(previous = null) {
       (estimateLoop(b).seconds ?? -1) - (estimateLoop(a).seconds ?? -1) || a.start - b.start);
   }
   const index = previous ? session.filtered.findIndex(loop => loop.start === previous.start) : -1;
-  renderPage(index < 0 ? 0 : Math.floor(index / 100) * 100);
-  if (index >= 0) select(session.filtered[index]);
+  const position = Math.max(0, index);
+  renderPage(Math.floor(position / 100) * 100, position % 100);
 }
 
-function renderPage(offset) {
+function renderPage(offset, position = 0) {
   const loops = session.filtered;
   session.offset = offset;
   byId("list").replaceChildren();
@@ -279,8 +279,15 @@ function renderPage(offset) {
   byId("previous").disabled = offset === 0;
   byId("next").disabled = end === loops.length;
   byId("limited").textContent = loops.length ? (offset + 1) + "–" + end + " / " + loops.length : "0";
-  byId("list").scrollTop = 0;
-  select(session.visible[0]);
+  const list = byId("list");
+  list.scrollTop = 0;
+  select(session.visible[position]);
+  if (position > 0) {
+    // Scroll only the results, keeping the sort control in place.
+    const item = list.children[position].getBoundingClientRect();
+    const bounds = list.getBoundingClientRect();
+    list.scrollTop = Math.ceil(Math.max(0, item.bottom - bounds.bottom));
+  }
 }
 
 // Use a reader because some browsers have streams without async iteration.

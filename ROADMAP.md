@@ -57,7 +57,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Publish the bilingual demo and analyzer as version 0.3.0 after three-engine checks.
 - [x] Distinguish filtered-out loops from sessions with no repeats.
 - [x] Provide a one-click way to reset the current search and category.
-- [ ] Keep the selected result visible after sorting a long list.
+- [x] Keep the selected result visible after sorting a long list.
 - [ ] Support Page Up and Page Down across result pages with keyboard focus.
 - [ ] Avoid losing focus when the next or previous page button becomes disabled.
 - [ ] Announce filtered result counts without reading the entire list.
