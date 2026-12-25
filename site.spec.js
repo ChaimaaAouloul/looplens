@@ -151,5 +151,8 @@ test("an extracted static site opens directly from disk with no HTTP requests", 
   await expect(demo.locator("#repeats")).toHaveText("19");
   await page.getByRole("link",{name:"Lire le guide de prise en main"}).click();
   await expect(page.locator("#cli pre")).toContainText(["node cli.js","node cli.js --loops"]);
+  await page.getByRole("link",{name:"Ouvrir la démo",exact:true}).click();
+  await expect(page.locator("html")).toHaveAttribute("lang","fr");
+  await expect(page.locator("#total")).toHaveText("80");
   expect(requests).toEqual([]);
 });
