@@ -295,6 +295,7 @@ function renderPage(offset, position = 0) {
     byId("list").append(button);
   }
   const end = offset + session.visible.length;
+  byId("shortcuts").hidden = loops.length < 2;
   byId("pages").hidden = loops.length <= 100;
   byId("previous").disabled = offset === 0;
   byId("next").disabled = end === loops.length;
