@@ -305,6 +305,31 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify detection at the 12-step limit with repeated output events across chunk boundaries.
 - [x] Verify a 13-step unique pattern does not create a false shorter loop.
 
+## Input diagnostics and source navigation
+
+- [ ] Capture physical line count, blank lines and duplicate call IDs during JSONL parsing.
+- [ ] Roll back duplicate counts from discarded multi-call lines and verify replay recovery.
+- [ ] Verify final line counts for empty trailing fragments and CRLF streams.
+- [ ] Include input diagnostics in detailed CLI and browser reports for both files.
+- [ ] Surface duplicate counts and input lines in a collapsible bilingual import summary.
+- [ ] Keep baseline diagnostics synchronized after aborted or failed replacements.
+- [ ] Explain skipped replays versus malformed lines in both guides.
+- [ ] Track calls with valid timestamp coverage for timing diagnostics.
+- [ ] Distinguish missing from reversed timestamps in detailed duration estimates.
+- [ ] Explain unavailable duration for the selected loop in both languages.
+- [ ] Add a bounded list of malformed line numbers to detailed reports.
+- [ ] Verify large malformed inputs keep bounded diagnostics and omit raw content.
+- [ ] Show the original line of each first-pass step in imported loop details.
+- [ ] Include the first repeated call’s line number in detailed JSON.
+- [ ] Show the line of each changed near-mode retry beside its pass number.
+- [ ] Add a local source-line lookup to select loops spanning a requested line.
+- [ ] Handle several loops on the same physical line and document the tie rule.
+- [ ] Verify source lookup across pages and with user-selected sort order.
+- [ ] Localize missing-line feedback and restore focus after a successful lookup.
+- [ ] Test long numeric line labels and disclosure controls at 320 pixels.
+- [ ] Document the difference between call positions and source line numbers.
+- [ ] Add a synthetic malformed-log tutorial that demonstrates recovery and strict status.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
