@@ -38,6 +38,8 @@ const french = {
   "Session order":"Ordre de la session",
   "Most argument tokens":"Plus de jetons d’arguments",
   "Most repeated calls":"Plus d’appels répétés",
+  "Most passes":"Plus de passages",
+  "Most steps per pass":"Plus d’étapes par passage",
   "Longest repeated time":"Durée répétée la plus longue",
   "Minimum repeated calls":"Minimum d’appels répétés",
   "Any repeat count":"Tous les nombres de répétitions",

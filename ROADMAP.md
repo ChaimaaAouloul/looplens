@@ -284,9 +284,9 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Filter single-step retries separately from multi-step sequences in both languages.
 - [x] Verify shape filters survive mode changes and reset when importing another session.
-- [ ] Sort by pass count to surface persistent retries independently of pattern width.
-- [ ] Sort by pattern width to find the most complex repeated sequences.
-- [ ] Verify tie ordering and retained selection when switching between structural sorts.
+- [x] Sort by pass count to surface persistent retries independently of pattern width.
+- [x] Sort by pattern width to find the most complex repeated sequences.
+- [x] Verify tie ordering and retained selection when switching between structural sorts.
 - [ ] Explain passes, repeated calls and steps with a worked example in both guides.
 - [ ] Show a per-loop source format in mixed-session details.
 - [ ] Show a per-loop source format in the detailed JSON export.

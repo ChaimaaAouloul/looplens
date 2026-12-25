@@ -339,6 +339,12 @@ function filterLoops(previous = null) {
     }
     return false;
   });
+  if (sort === "passes") {
+    session.filtered.sort((a,b) => b.count - a.count || a.start - b.start);
+  }
+  if (sort === "width") {
+    session.filtered.sort((a,b) => b.width - a.width || a.start - b.start);
+  }
   if (sort === "repeats") {
     session.filtered.sort((a,b) => (b.length - b.width) - (a.length - a.width) || a.start - b.start);
   }

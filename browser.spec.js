@@ -1147,3 +1147,24 @@ test("steps per pass filter separates retries from multi-step sequences", async 
   await expect(steps).toHaveValue("");
   await expect(page.locator("#list button")).toHaveCount(1);
 });
+
+test("pass and width sorts keep selection and break ties in session order", async ({page}) => {
+  await open(page);
+  const calls = ["a","b","a","b","c","c","c","c","d","d","e","f","g","e","f","g"];
+  await upload(page,calls.map(path => JSON.stringify({
+    role:"assistant",content:[{type:"tool_use",name:"Read",input:{path}}]
+  })).join("\n"));
+  await expect(page.locator("#count")).toHaveText("4");
+  const sort = page.locator("#sort");
+  const buttons = page.locator("#list button");
+  await sort.selectOption("passes");
+  await expect(buttons).toHaveText(["Calls 5–84×","Calls 1–42×","Calls 9–102×","Calls 11–162×"]);
+  await expect(buttons.nth(1)).toHaveAttribute("aria-pressed","true");
+  await buttons.first().click();
+  await sort.selectOption("width");
+  await expect(buttons).toHaveText(["Calls 11–162×","Calls 1–42×","Calls 5–84×","Calls 9–102×"]);
+  await expect(buttons.nth(2)).toHaveAttribute("aria-pressed","true");
+  await page.locator("#language").click();
+  await expect(page.locator("#sort option:checked")).toHaveText("Plus d’étapes par passage");
+  await expect(buttons.nth(2)).toHaveAttribute("aria-pressed","true");
+});
