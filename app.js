@@ -173,16 +173,17 @@ function showChanges(target, loop, index) {
     // only retry metadata can differ from the first pass.
     if (current.metadata === original.metadata) continue;
     count++;
-    if (changes.length < 20) changes.push([pass + 1,current.metadata]);
+    if (changes.length < 20) changes.push([pass + 1,current]);
   }
   if (!count) return;
   const details = document.createElement("details");
   const summary = document.createElement("summary");
   summary.textContent = translate("Changed arguments · ") + count;
   details.append(summary);
-  for (const [pass,value] of [[1,original.metadata],...changes]) {
+  for (const [pass,call] of [[1,original],...changes]) {
     const line = document.createElement("p");
-    line.textContent = "#" + pass + "  " + preview(value ?? "{}", 500);
+    const location = session.demo ? "" : " · " + translate("Line ") + call.lineNumber;
+    line.textContent = "#" + pass + location + "  " + preview(call.metadata ?? "{}", 500);
     details.append(line);
   }
   if (count > changes.length) details.append(translate("First 20 changes shown"));

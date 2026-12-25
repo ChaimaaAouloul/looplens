@@ -153,7 +153,7 @@ test("relaxed mode updates estimates and returns to exact matching",async ({page
   await expect(page.locator("#loop-estimate")).toContainText("~1 s");
   await expect(page.locator("#loop-estimate")).toContainText("7 argument tokens");
   await page.locator("#detail summary").click();
-  await expect(page.locator("#detail details")).toContainText('#2  {"timeout":2}');
+  await expect(page.locator("#detail details")).toContainText('#2 · Line 2  {"timeout":2}');
   await expect(page.locator("#count")).toHaveText("1");
   await page.locator("#near").uncheck();
   await expect(page.locator("#count")).toHaveText("0");
@@ -1085,7 +1085,7 @@ test("the downloadable near-match sample exposes the changed timeout in French",
   await page.getByLabel("Inclure les appels similaires").check();
   await expect(page.locator("#repeats")).toHaveText("1");
   await page.locator("#detail").getByText("Arguments modifiés · 1",{exact:true}).click();
-  await expect(page.locator("#detail details p")).toHaveText(['#1  {"timeout":1000}','#2  {"timeout":5000}']);
+  await expect(page.locator("#detail details p")).toHaveText(['#1 · Ligne 1  {"timeout":1000}','#2 · Ligne 3  {"timeout":5000}']);
 });
 
 test("the portable viewer and CLI count replayed Responses calls once", async ({page},testInfo) => {
