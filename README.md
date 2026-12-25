@@ -57,7 +57,7 @@ node cli.js --near --json session.jsonl baseline.jsonl
 node cli.js --json - < session.jsonl
 ```
 
-Run `node cli.js --loops examples/claude-code.jsonl` for JSON with a `loopDetails` array per session. Each entry gives one-based inclusive call positions, JSONL source lines (`firstLine` and `lastLine`), pattern width, passes, repeats, estimated tokens and seconds. The report omits tool names and arguments.
+Run `node cli.js --loops examples/claude-code.jsonl` for JSON with a `matchingMode` (`exact` or `near`) and a `loopDetails` array per session. Each entry gives one-based inclusive call positions, JSONL source lines (`firstLine` and `lastLine`), pattern width, passes, repeats, estimated tokens and seconds. The report omits tool names and arguments.
 
 When comparing two files, check the repeat rate to account for different session lengths. The rate divides repeated calls by all calls in each session. The browser and CLI display percentages. In JSON comparison output, each `repeatRate` is a fraction between 0 and 1. The `repeatDelta`, `tokenDelta` and `secondsDelta` fields subtract the baseline from the current session. If either timing estimate is unavailable, `secondsDelta` is null.
 

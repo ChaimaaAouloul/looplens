@@ -173,7 +173,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Skip wider pattern scans after a loop covers the entire remaining session.
 - [x] Avoid serializing deduplication keys for anonymous calls.
 - [x] Check detection against a simple reference implementation for overlapping patterns.
-- [ ] Include the matching mode in an optional detailed CLI export.
+- [x] Include the matching mode in an optional detailed CLI export.
 - [ ] Offer detailed JSON downloads with the same loop locations in the viewer.
 - [ ] Verify detailed exports across baseline imports, filtering and zoom.
 - [ ] Explain how to compare two exported loop ranges in both guides.

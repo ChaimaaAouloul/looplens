@@ -330,6 +330,18 @@ function summarize(calls, loops) {
   };
 }
 
+function detailedReport(report, calls, loops, near) {
+  const loopDetails = loops.map(loop => {
+    const {repeats,tokens,seconds} = summarize(calls,[loop]);
+    return {
+      firstCall:loop.start + 1, lastCall:loop.start + loop.length,
+      firstLine:calls[loop.start].lineNumber, lastLine:calls[loop.start + loop.length - 1].lineNumber,
+      width:loop.width, passes:loop.count, repeats, tokens, seconds
+    };
+  });
+  return {...report, matchingMode:near ? "near" : "exact", loopDetails};
+}
+
 function repeatRate(report) {
   return report.calls ? report.repeats / report.calls : 0;
 }
@@ -345,4 +357,4 @@ function compareReports(current, baseline) {
   };
 }
 
-if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, repeatRate, compareReports };
+if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, detailedReport, repeatRate, compareReports };

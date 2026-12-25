@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const {createReadStream} = require("node:fs");
-const {parseChunks,decodeUtf8,findLoops,summarize,compareReports,repeatRate} = require("./analyze");
+const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate} = require("./analyze");
 
 const usage = "Usage: node cli.js [--near] [--json] [--loops] [--] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, {near, details}, role) {
@@ -15,17 +15,7 @@ async function inspect(path, {near, details}, role) {
   const {calls,malformed,firstMalformedLine} = session;
   const loops = near ? findLoops(calls,true) : session.loops;
   const report = {...summarize(calls,loops),malformed,firstMalformedLine};
-  if (details) {
-    report.loopDetails = loops.map(loop => {
-      const {repeats,tokens,seconds} = summarize(calls,[loop]);
-      return {
-        firstCall:loop.start + 1, lastCall:loop.start + loop.length,
-        firstLine:calls[loop.start].lineNumber, lastLine:calls[loop.start + loop.length - 1].lineNumber,
-        width:loop.width, passes:loop.count, repeats, tokens, seconds
-      };
-    });
-  }
-  return report;
+  return details ? detailedReport(report,calls,loops,near) : report;
 }
 
 async function main(args) {
@@ -40,7 +30,7 @@ position, at most once. Add a baseline to compare repeat counts and rates.
 The repeat delta is the current count minus the baseline count.
 
   --near  Ignore timeout settings, descriptions and outer whitespace on single-line commands.
-  --loops Include per-loop positions and estimates. Implies --json.
+  --loops Include matching mode, loop positions and estimates. Implies --json.
   --json  Print aggregate results as JSON. Repeat rates are fractions.
   --      Treat remaining arguments as paths, including names like --near.
   --help  Show these instructions.
