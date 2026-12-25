@@ -1542,3 +1542,17 @@ test("both guides' token budget commands pass exactly at the documented limits",
     }
   }
 });
+
+test("a mid-response Realtime import links the first snapshot by response ID", () => {
+  const call = call_id => ({type:"function_call",call_id,name:"read",arguments:"{}"});
+  const item = {type:"response.output_item.done",response_id:"r",item:call("a")};
+  const done = (id,conversation_id,...output) => ({type:"response.done",response:{id,conversation_id,output}});
+  const result = parseSession(lines(item,done("r","first",call("a"),call("b")),
+    done("r","first",call("a")),done("next","second",call("a"))));
+  assert.deepEqual(result.calls.map(call => call.lineNumber),[1,2,4]);
+  assert.equal(result.diagnostics.duplicateCalls,2);
+  assert.deepEqual(result.loops,[{start:0,width:1,length:2,count:2}]);
+  const separate = parseSession(lines(item,done("other","second",call("a"))));
+  assert.equal(separate.calls.length,2);
+  assert.deepEqual(separate.loops,[]);
+});

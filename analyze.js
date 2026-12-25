@@ -82,6 +82,9 @@ function createParser() {
   const malformedLines = [];
   let turn = 0;
   let sessionId = "";
+  // A truncated Realtime log may first identify its conversation in response.done.
+  let pendingResponseId;
+  let pendingCallIds = [];
   let timestamp;
   const lineIds = [];
 
@@ -205,8 +208,17 @@ function createParser() {
       realtime ? response?.conversation_id : undefined;
     const nextId = row.sessionId ?? codexId ?? copilotId ?? geminiId ?? conversationId;
     if (typeof nextId === "string" && sessionId !== nextId) {
+      const continuation = !sessionId && realtime && pendingResponseId && pendingResponseId === response?.id;
       sessionId = nextId;
-      turn++;
+      if (continuation) {
+        for (const id of pendingCallIds) {
+          const identity = JSON.stringify([sessionId,"OpenAI Responses",id]);
+          seen.add(identity);
+          lineIds.push(identity);
+        }
+      } else {
+        turn++;
+      }
     }
     if (row.type === "response.create") {
       const input = row.input ?? row.response?.input;
@@ -239,7 +251,16 @@ function createParser() {
       add("Gemini CLI", id, row.tool_name, parameters);
     }
     if (row.type === "tool.execution_start") addCopilotTool(row);
-    if (row.type === "response.output_item.done") addResponseTool(row.item);
+    if (row.type === "response.output_item.done") {
+      const before = calls.length;
+      addResponseTool(row.item);
+      if (!sessionId && calls.length > before) {
+        if (pendingResponseId !== row.response_id) pendingCallIds = [];
+        pendingResponseId = typeof row.response_id === "string" ? row.response_id : undefined;
+        const id = row.item.type === "mcp_call" ? row.item.id : row.item.call_id ?? row.item.id;
+        if (pendingResponseId && id) pendingCallIds.push(id);
+      }
+    }
     if (row.type !== "response.created" && (response?.object === "response" || realtime) &&
         Array.isArray(response?.output)) {
       for (const item of response.output) addResponseTool(item);
