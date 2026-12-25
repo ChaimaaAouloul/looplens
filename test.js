@@ -360,7 +360,7 @@ test("CLI stops parsing flags after the option terminator", () => {
 test("configured website builds use canonical project URLs for each locale", t => {
   const fs = require("node:fs");
   const {resolve} = require("node:path");
-  const {execFileSync} = require("node:child_process");
+  const {execFileSync, spawnSync} = require("node:child_process");
   const cwd = fs.mkdtempSync("fixture-site-");
   t.after(() => fs.rmSync(cwd,{recursive:true}));
   for (const file of ["index.html","analyze.js","app.js","locale.js","site","docs","examples"]) {
@@ -386,6 +386,14 @@ test("configured website builds use canonical project URLs for each locale", t =
       assert.ok(html.includes(`property="og:image" content="${base}/images/${card}"`));
     }
   }
+
+  const index = resolve(cwd,"site-dist/index.html");
+  const published = fs.readFileSync(index);
+  fs.unlinkSync(resolve(cwd,"docs/mobile.png"));
+  const broken = spawnSync(process.execPath,[resolve("build-site.mjs")],{cwd});
+  assert.equal(broken.status,1);
+  assert.deepEqual(fs.readFileSync(index),published);
+  assert.equal(fs.readdirSync(cwd).some(file => file.startsWith(".site-dist-")),false);
 });
 
 test("argument depth limit counts object and array edges consistently", () => {

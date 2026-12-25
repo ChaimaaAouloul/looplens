@@ -1,4 +1,4 @@
-import {copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {copyFileSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync} from "node:fs";
 import "./build.mjs";
 
 const output = "site-dist";
@@ -28,23 +28,30 @@ function addSiteUrls(page, html) {
     .replace("</head>", tags.join("\n") + "\n</head>");
 }
 
-rmSync(output, {recursive: true, force: true});
-mkdirSync(`${output}/images`, {recursive: true});
-mkdirSync(`${output}/examples`);
+const staging = mkdtempSync(".site-dist-");
+try {
+  mkdirSync(`${staging}/images`, {recursive: true});
+  mkdirSync(`${staging}/examples`);
 
-for (const page of pages) {
-  const html = readFileSync(`site/${page}`, "utf8")
-    .replaceAll("../looplens.html", "looplens.html")
-    .replaceAll("../docs/", "images/")
-    .replaceAll("../examples/", "examples/");
-  writeFileSync(`${output}/${page}`, siteUrl ? addSiteUrls(page, html) : html);
-}
+  for (const page of pages) {
+    const html = readFileSync(`site/${page}`, "utf8")
+      .replaceAll("../looplens.html", "looplens.html")
+      .replaceAll("../docs/", "images/")
+      .replaceAll("../examples/", "examples/");
+    writeFileSync(`${staging}/${page}`, siteUrl ? addSiteUrls(page, html) : html);
+  }
 
-copyFileSync("site/styles.css", `${output}/styles.css`);
-copyFileSync("looplens.html", `${output}/looplens.html`);
-for (const image of ["overview.png", "mobile.png", "social.png", "social-fr.png"]) {
-  copyFileSync(`docs/${image}`, `${output}/images/${image}`);
-}
-for (const sample of ["claude-code.jsonl", "codex.jsonl", "gemini-cli.jsonl", "openai-responses.jsonl"]) {
-  copyFileSync(`examples/${sample}`, `${output}/examples/${sample}`);
+  copyFileSync("site/styles.css", `${staging}/styles.css`);
+  copyFileSync("looplens.html", `${staging}/looplens.html`);
+  for (const image of ["overview.png", "mobile.png", "social.png", "social-fr.png"]) {
+    copyFileSync(`docs/${image}`, `${staging}/images/${image}`);
+  }
+  for (const sample of ["claude-code.jsonl", "codex.jsonl", "gemini-cli.jsonl", "openai-responses.jsonl"]) {
+    copyFileSync(`examples/${sample}`, `${staging}/examples/${sample}`);
+  }
+
+  rmSync(output, {recursive: true, force: true});
+  renameSync(staging, output);
+} finally {
+  rmSync(staging, {recursive: true, force: true});
 }
