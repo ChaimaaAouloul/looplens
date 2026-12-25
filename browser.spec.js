@@ -1609,7 +1609,7 @@ test("token minimum counts repeated arguments and includes equality in near mode
   await page.locator("#file").setInputFiles("examples/near-match.jsonl");
   await expect(page.locator("#total")).toHaveText("2");
   const minimum = page.locator("#token-minimum");
-  await minimum.selectOption("10");
+  await minimum.selectOption("0");
   const results = page.locator("#list button");
   await expect(results).toHaveCount(0);
   await page.locator("#near").check();
@@ -1843,4 +1843,27 @@ test("clearing a timing filter on the last page preserves selection and restores
   await expect(selected).toHaveText(/Calls 205–206/);
   await expect(page.locator("#list button")).toHaveCount(3);
   await expect(timing).toHaveValue("");
+});
+
+test("source lookup stays responsive after token filtering and a language switch", async ({page}) => {
+  await open(page);
+  const rows = Array.from({length:1200},(_,index) => {
+    const path = "sample-" + index.toString().padStart(4,"0") + "-with-a-longer-argument-path";
+    const row = JSON.stringify({role:"assistant",content:[
+      {type:"tool_use",name:"Read",input:{path}}
+    ]});
+    return row + "\n" + row;
+  });
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("2400");
+  await page.locator("#token-minimum").selectOption("10");
+  await expect(page.locator("#filtered-cost")).toContainText("Filtered repeats · 1200");
+  await page.locator("#language").click();
+  await page.locator("#source-line").fill("2400");
+  await page.locator("#source-line").press("Enter");
+  const last = page.locator("#list button[aria-pressed=true]");
+  await expect(last).toContainText("Appels 2399–2400");
+  await expect(last).toBeFocused();
+  await expect(page.locator("#next")).toBeDisabled();
+  await expect(page.locator("#filtered-cost")).toContainText("Répétitions filtrées · 1200");
 });
