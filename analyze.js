@@ -98,7 +98,7 @@ function createParser() {
       timestamp, approximate: relaxedKey(approximate),
       tokens: Math.ceil(argumentText.length / 4),
       source, name, turn, key: exactKey(signature), isPath: typeof path === "string",
-      label: typeof target === "string" ? target : JSON.stringify(args) ?? ""
+      label: typeof target === "string" ? target : argumentText
     });
   }
 

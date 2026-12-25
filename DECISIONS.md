@@ -27,6 +27,7 @@
 - Use the official Playwright Ubuntu 24.04 image matching the pinned test package in CI. A timed-out dependency install left apt holding the package lock during the retry. The image supplies the browsers and their system libraries together.
 
 - For OpenAI Responses, use conversation IDs as boundaries and call IDs for deduplication. Distinguish tool namespaces and call types. Ignore incomplete items. Response creation times describe an entire response, so only explicit event timestamps contribute to interval estimates.
+- Use canonical argument text for labels when the parser finds no path, command or pattern. This keeps exact-match labels identical across passes even when JSON keys arrive in different orders.
 
 - Compare complete retry metadata within near matches, then truncate only its visual preview. A first-pass signature can expire after 12 intervening calls. Retaining retry fields adds memory proportional to descriptions and whitespace-sensitive commands.
 

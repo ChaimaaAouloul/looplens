@@ -81,6 +81,12 @@ test("same tool with changed arguments is distinct", () => {
   assert.equal(findLoops(Array(100000).fill({key:1}))[0].count, 100000);
 });
 
+test("identical calls use the same searchable argument text regardless of key order", () => {
+  const {calls,loops} = parseSession(lines(claude("a",{z:1,a:2}),claude("b",{a:2,z:1})));
+  assert.equal(loops.length,1);
+  assert.deepEqual(calls.map(call => call.label),['{"a":2,"z":1}','{"a":2,"z":1}']);
+});
+
 test("Gemini CLI stream events retain tool inputs, session IDs and prompt boundaries", () => {
   const init = session_id => ({type:"init", session_id, model:"gemini-example"});
   const message = (role, content) => ({type:"message", role, content});

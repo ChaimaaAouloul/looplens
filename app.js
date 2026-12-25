@@ -275,8 +275,8 @@ function filterLoops(previous = null) {
   byId("clear-filters").disabled = !byId("search").value && !category;
   session.filtered = session.active.filter(loop => {
     if (!query && !category) return true;
-    // Tool names repeat every pass. Search all passes for argument variations.
-    const end = loop.start + (query ? loop.length : loop.width);
+    // Only near matches can vary in their searchable arguments across passes.
+    const end = loop.start + (query && includeMetadata ? loop.length : loop.width);
     for (let i = loop.start; i < end; i++) {
       const call = session.calls[i];
       if (category && group(call.name) !== category) continue;
