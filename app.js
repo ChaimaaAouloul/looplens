@@ -183,6 +183,12 @@ function preview(text, limit) {
   return text.slice(0, end) + "…";
 }
 
+function sourceLines(loop) {
+  const first = session.calls[loop.start].lineNumber;
+  const last = session.calls[loop.start + loop.length - 1].lineNumber;
+  return first === last ? translate("Line ") + first : translate("Lines ") + first + "–" + last;
+}
+
 function select(loop) {
   const detail = byId("detail");
   const reuse = loop && loop === selected && detail.lang === document.documentElement.lang;
@@ -203,12 +209,7 @@ function select(loop) {
   const empty = session.active.length ? "No loops match these filters." : "No consecutive patterns found.";
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
     (loop.length - loop.width) + translate(" calls after the first pass") : translate(empty);
-  if (loop && !session.demo) {
-    const first = session.calls[loop.start].lineNumber;
-    const last = session.calls[loop.start + loop.length - 1].lineNumber;
-    byId("note").append(first === last ? translate(" · Line ") + first :
-      translate(" · Lines ") + first + "–" + last);
-  }
+  if (loop && !session.demo) byId("note").append(" · " + sourceLines(loop));
   const cost = loop ? estimateLoop(loop) : null;
   byId("loop-estimate").textContent = cost
     ? translate("This loop · ~") + cost.tokens + translate(" argument tokens · ") +
@@ -348,6 +349,7 @@ function renderPage(offset, position = 0) {
     const count = document.createElement("span");
     count.textContent = loop.count + "×";
     button.append(count);
+    if (!session.demo) button.setAttribute("aria-description",sourceLines(loop));
     button.onclick = () => select(loop);
     byId("list").append(button);
   }

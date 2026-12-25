@@ -79,10 +79,13 @@ test("selected loops report physical JSONL lines across blanks and tool results"
   const row = JSON.stringify({role:"assistant",content:[tool]});
   await upload(page,["{","",row,'{"role":"tool","content":"done"}',row].join("\r\n"));
   await expect(page.locator("#note")).toContainText("Lines 3–5");
+  await expect(page.locator("#list button")).toHaveAccessibleDescription("Lines 3–5");
   await page.locator("#language").click();
   await expect(page.locator("#note")).toContainText("Lignes 3–5");
+  await expect(page.locator("#list button")).toHaveAccessibleDescription("Lignes 3–5");
   await upload(page,JSON.stringify({role:"assistant",content:[tool,tool]}));
   await expect(page.locator("#note")).toContainText("Ligne 1");
+  await expect(page.locator("#list button")).toHaveAccessibleDescription("Ligne 1");
 });
 
 test("bad imports preserve the demo and Codex recovery works", async ({page}) => {

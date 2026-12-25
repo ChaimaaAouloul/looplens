@@ -193,7 +193,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Explain threshold filtering and full-session exports in both guides.
 - [x] Let keyboard users jump to the first and last result across pages.
 - [x] Add cross-page shortcuts to localized keyboard help.
-- [ ] Include physical source lines in accessible loop button descriptions.
+- [x] Include physical source lines in accessible loop button descriptions.
 - [ ] Expose per-loop repeated token estimates in the sorted list.
 - [ ] Display measured seconds or missing timing alongside time-sorted results.
 - [ ] Test equal-cost ordering across result pages in all sort modes.
