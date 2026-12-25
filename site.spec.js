@@ -1,8 +1,9 @@
 const {test, expect} = require("@playwright/test");
 const {AxeBuilder} = require("@axe-core/playwright");
-const {readFile} = require("node:fs/promises");
+const {cp,readFile} = require("node:fs/promises");
 const {createServer} = require("node:http");
 const {extname} = require("node:path");
+const {pathToFileURL} = require("node:url");
 const {once} = require("node:events");
 
 const contentTypes = {
@@ -121,4 +122,24 @@ test("both guides remain readable and accessible at narrow widths", async ({page
     expect(results.violations.map(rule => ({id:rule.id, targets:rule.nodes.map(node => node.target)})), guide)
       .toEqual([]);
   }
+});
+
+test("an extracted static site opens directly from disk with no HTTP requests", async ({page}, testInfo) => {
+  const directory = testInfo.outputPath("LoopLens site");
+  await cp("site-dist",directory,{recursive:true});
+  const requests = [];
+  await page.route(/^https?:/, route => {
+    requests.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto(pathToFileURL(directory + "/index.html").href);
+  await page.getByRole("link",{name:"Français"}).click();
+  await expect(page.locator("html")).toHaveAttribute("lang","fr");
+  await page.getByRole("link",{name:"Essayer la démo"}).click();
+  const demo = page.frameLocator("iframe");
+  await expect(demo.locator("html")).toHaveAttribute("lang","fr");
+  await expect(demo.locator("#repeats")).toHaveText("19");
+  await page.getByRole("link",{name:"Lire le guide de prise en main"}).click();
+  await expect(page.locator("#cli pre")).toContainText("node cli.js");
+  expect(requests).toEqual([]);
 });
