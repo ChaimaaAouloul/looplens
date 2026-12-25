@@ -36,7 +36,7 @@ Try importing a synthetic [Claude Code log](examples/claude-code.jsonl), [Codex 
 
 ### Troubleshoot an import
 
-Use UTF-8 with one JSON object per line. If the viewer or CLI reports invalid UTF-8, re-export the complete file or convert a copy locally from its original encoding. The viewer keeps the previous session visible when decoding fails. A malformed JSON line interrupts a loop, and analysis resumes on the next line.
+Use UTF-8 with one JSON object per line. If the viewer or CLI reports invalid UTF-8, re-export the complete file or convert a copy locally from its original encoding. The viewer keeps the previous session visible when decoding fails. LoopLens skips records with tool arguments nested more than 128 levels deep. A malformed JSON line interrupts a loop, and analysis resumes on the next line.
 
 ## What counts as a loop?
 

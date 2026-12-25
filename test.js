@@ -384,3 +384,17 @@ test("configured website builds use canonical project URLs for each locale", t =
     }
   }
 });
+
+test("argument depth limit counts object and array edges consistently", () => {
+  function nested(depth) {
+    let value = "leaf";
+    for (let i = 0; i < depth; i++) value = i % 2 ? {child:value} : [value];
+    return value;
+  }
+  const result = parseSession(lines(
+    claude("1",nested(128)),claude("2",nested(129)),claude("2",nested(128))
+  ));
+  assert.equal(result.firstMalformedLine,2);
+  assert.equal(result.calls.length,2);
+  assert.equal(result.loops.length,0);
+});

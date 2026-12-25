@@ -89,7 +89,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Avoid reporting unchanged retries as edits beyond the 12-call comparison window.
 - [x] Indicate truncation on long retry metadata.
 - [x] Make near-match descriptions searchable alongside paths and commands.
-- [ ] Bound argument nesting consistently across browser engines.
+- [x] Bound argument nesting consistently across browser engines.
 - [ ] Distinguish missing tool input from an explicit JSON null.
 - [ ] Reject ambiguous multi-file drops with localized recovery instructions.
 - [ ] Show how to import API log formats in the offline viewer.

@@ -1,9 +1,12 @@
 "use strict";
 
-function canonical(value) {
-  if (Array.isArray(value)) return value.map(canonical);
+const maxArgumentDepth = 128;
+
+function canonical(value, depth = 0) {
+  if (depth > maxArgumentDepth) throw new RangeError("Tool argument depth exceeded");
+  if (Array.isArray(value)) return value.map(item => canonical(item, depth + 1));
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
+    return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key], depth + 1)]));
   }
   return value;
 }
