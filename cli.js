@@ -6,8 +6,8 @@ const {parseChunks,decodeUtf8,findLoops,summarize,repeatRate} = require("./analy
 const usage = "Usage: node cli.js [--near] [--json] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, near) {
   const input = path === "-" ? process.stdin : createReadStream(path);
-  const {calls,loops,malformed} = await parseChunks(decodeUtf8(input));
-  return {...summarize(calls,near ? findLoops(calls,true) : loops),malformed};
+  const {calls,loops,malformed,firstMalformedLine} = await parseChunks(decodeUtf8(input));
+  return {...summarize(calls,near ? findLoops(calls,true) : loops),malformed,firstMalformedLine};
 }
 
 async function main(args) {
@@ -31,7 +31,8 @@ async function main(args) {
     console.log(key + ": " + report.calls + " calls, " + report.loops + " loops, " +
       report.repeats + " repeats, ~" + report.tokens + " argument tokens, " +
       (report.seconds === null ? "time unavailable" : "~" + report.seconds + "s") +
-      ", " + report.malformed + " malformed lines");
+      ", " + report.malformed + " malformed lines" +
+      (report.malformed ? " (first at line " + report.firstMalformedLine + ")" : ""));
   }
   if (result.baseline) {
     console.log("Repeat delta: " + result.repeatDelta);

@@ -156,6 +156,12 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   assert.equal(json.status,0);
   assert.equal(JSON.parse(json.stdout).session.repeats,1);
   assert.equal(json.stdout.includes("secret"),false);
+  assert.equal(JSON.parse(json.stdout).session.firstMalformedLine,null);
+  const broken = input + "\r\n\r\n{private\n{";
+  const report = run(broken,"--json","-").stdout;
+  assert.equal(JSON.parse(report).session.firstMalformedLine,4);
+  assert.equal(report.includes("private"),false);
+  assert.match(run(broken,"-").stdout,/2 malformed lines \(first at line 4\)/);
   assert.equal(run("{","-").status,1);
   assert.equal(run(input,"-","-").status,1);
   const fs = require("node:fs");

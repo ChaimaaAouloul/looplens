@@ -187,8 +187,13 @@ function updateStatus() {
   byId("import-progress").hidden = !reading;
   byId("reset").hidden = session.demo && !baseline;
   const notices = [];
-  if (session.malformed) notices.push(translate("Skipped malformed lines: ") + session.malformed);
-  if (baseline?.malformed) notices.push(translate("Skipped baseline lines: ") + baseline.malformed);
+  function warn(data, label) {
+    if (!data?.malformed) return;
+    notices.push(translate(label) + data.malformed +
+      translate(" (first at line ") + data.firstMalformedLine + ")");
+  }
+  warn(session, "Skipped malformed lines: ");
+  warn(baseline, "Skipped baseline lines: ");
   if (reading) notices.push(translate("Reading session…"));
   if (cancelled) notices.push(translate("Import cancelled."));
   if (importError) notices.push(translate(importError) + translate(" Previous session still displayed."));

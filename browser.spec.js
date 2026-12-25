@@ -330,14 +330,14 @@ test("view changes keep both session warnings and the active query", async ({pag
   const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:"index"}}]});
   await upload(page,["{",row,row].join("\n"));
   await expect(page.locator("#total")).toHaveText("2");
-  await upload(page,["{","{",row].join("\n"),"#baseline");
-  await expect(page.locator("#status")).toContainText("baseline lines: 2");
+  await upload(page,["","{","{",row].join("\n"),"#baseline");
+  await expect(page.locator("#status")).toContainText("baseline lines: 2 (first at line 2)");
   await page.locator("#search").fill("index");
   await page.locator("#near").check();
   await page.locator("#language").click();
   await expect(page.locator("#search")).toHaveValue("index");
-  await expect(page.locator("#status")).toContainText("ignorées : 1");
-  await expect(page.locator("#status")).toContainText("ignorées : 2");
+  await expect(page.locator("#status")).toContainText("ignorées : 1 (première à la ligne 1)");
+  await expect(page.locator("#status")).toContainText("ignorées : 2 (première à la ligne 2)");
 });
 
 test("clear private data drops imported calls, search and baseline", async ({page}) => {

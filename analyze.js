@@ -61,6 +61,8 @@ function createParser() {
   const exactKey = rollingKeys();
   const relaxedKey = rollingKeys();
   let malformed = 0;
+  let lineNumber = 0;
+  let firstMalformedLine = null;
   let turn = 0;
   let sessionId = "";
   let timestamp;
@@ -142,6 +144,7 @@ function createParser() {
     if (event?.type === "custom_tool_call") add("Codex", event.call_id, event.name, event.input);
   }
   function line(text) {
+    lineNumber++;
     const trimmed = text.trim();
     if (!trimmed) return;
     const before = calls.length;
@@ -154,6 +157,7 @@ function createParser() {
       calls.length = before;
       sessionId = previousSession;
       for (const id of lineIds) seen.delete(id);
+      firstMalformedLine ??= lineNumber;
       malformed++;
       turn++;
     }
@@ -161,7 +165,7 @@ function createParser() {
 
   function finish() {
     if (!calls.length) throw new Error("No supported tool calls found. Choose a supported session JSONL file.");
-    return { calls, malformed, loops: findLoops(calls) };
+    return { calls, malformed, firstMalformedLine, loops: findLoops(calls) };
   }
   return {line, finish};
 }

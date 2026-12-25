@@ -57,6 +57,7 @@ const french = {
   "Clear filters":"Effacer les filtres",
   "No loops match these filters.":"Aucune boucle ne correspond à ces filtres.",
   "None":"Aucune","Calls ":"Appels ","Reading session…":"Lecture de la session…",
+  " (first at line ":" (première à la ligne ",
   "Skipped baseline lines: ":"Lignes de référence ignorées : ",
   "Choose a file up to 256 MiB.":"Choisissez un fichier de 256 Mio maximum.",
   "Invalid UTF-8. Choose a UTF-8 JSONL file.":"Encodage UTF-8 invalide. Choisissez un fichier JSONL en UTF-8.",
