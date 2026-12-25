@@ -353,7 +353,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check a 320-pixel light-theme session with long names and malformed baseline input using keyboard and automated accessibility tests.
 - [x] Verify guide back links and release links with static hosting both at the domain root and at a project subpath.
 - [x] Regenerate the README and landing screenshots with the source-line lookup visible on real synthetic results.
-- [ ] Add a maintainer checklist for verifying the release HTML and website archive against the tagged source.
+- [x] Add a maintainer checklist for verifying the release HTML and website archive against the tagged source.
 
 ## Follow-up checks
 

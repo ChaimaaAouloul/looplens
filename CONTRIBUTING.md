@@ -71,6 +71,35 @@ To build `looplens-site.zip` for a release, run `python3 package-site.py` with N
 
 Run `python3 test_package.py` to verify archive contents, entry metadata and byte-for-byte reproducibility. The test builds in a temporary directory and runs separately from the Node suite in CI.
 
+### Maintainer checklist
+
+- [ ] Confirm the release tag points to the tested commit and GitHub Actions passed for that SHA. Start from a clean checkout of the tag with Node 22, Python 3 and the browser dependencies above.
+- [ ] Run the commands below with the portable site defaults. Stop on any failure.
+- [ ] Download both assets from that exact release into a separate directory. Keep the local builds for comparison.
+
+```sh
+set -e
+unset LOOPLENS_SITE_URL
+npm ci
+npm run check
+npx playwright test --browser=firefox
+npx playwright test --browser=webkit
+python3 test_package.py
+python3 package-site.py
+npm run check:assets
+```
+
+- [ ] Set `downloads` to the directory containing the two published files. Check the standalone viewer, ZIP bytes and embedded viewer against the tagged build.
+
+```sh
+set -e
+node build.mjs --check "${downloads:?Set downloads first}/looplens.html"
+cmp looplens-site.zip "$downloads/looplens-site.zip"
+unzip -p "$downloads/looplens-site.zip" looplens.html | cmp looplens.html -
+```
+
+- [ ] Open the downloaded HTML offline and import `examples/multi-step.jsonl`. Expect four calls, one loop and two repeats. Extract the ZIP and open both guides to check the sample links.
+
 ## Measure parser performance
 
 Run `npm run benchmark` with Node 22. The first case streams 100,000 synthetic calls in a two-call pattern. The second places a 32 MiB tool result between two identical calls in 64 KiB chunks. The third streams 100,000 calls with changing timeouts and measures parsing plus near matching. All three run entirely in memory and report bytes consumed, malformed event counts and elapsed milliseconds.
