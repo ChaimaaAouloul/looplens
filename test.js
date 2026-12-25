@@ -1247,11 +1247,11 @@ test("concatenated Codex rollouts isolate reused IDs and skip replays when resum
   assert.deepEqual(findLoops(result.calls,true),result.loops);
 });
 
-test("every supported source retains its own copy of a shared tool ID", () => {
+test("every supported source retains its own copy of a shared tool ID", async () => {
   const id = "shared";
   const tool = {type:"function_call",call_id:id,name:"Read",arguments:"{}"};
   const rows = [
-    claude(id,{}),codex(tool),
+    copilot(id,{path:"données/図.txt"}),claude(id,{}),codex(tool),
     {type:"tool_use",tool_id:id,tool_name:"Read",parameters:{}},
     {role:"assistant",content:claude(id,{}).message.content},
     {role:"assistant",tool_calls:[{type:"function",id,function:{name:"Read",arguments:"{}"}}]},
@@ -1259,9 +1259,13 @@ test("every supported source retains its own copy of a shared tool ID", () => {
   ];
   const result = parseSession(lines(...rows,...rows));
   assert.deepEqual(result.calls.map(call => call.source),[
-    "Claude Code","Codex","Gemini CLI","Anthropic Messages","OpenAI Chat","OpenAI Responses"
+    "GitHub Copilot","Claude Code","Codex","Gemini CLI","Anthropic Messages","OpenAI Chat","OpenAI Responses"
   ]);
-  assert.equal(result.diagnostics.duplicateCalls,6);
+  assert.equal(result.diagnostics.duplicateCalls,7);
+  const {parseChunks,decodeUtf8} = require("./analyze");
+  const bytes = Buffer.from(lines(...rows,...rows));
+  const chunks = Array.from(bytes,byte => Buffer.from([byte]));
+  assert.deepEqual(await parseChunks(decodeUtf8(chunks)),result);
   assert.deepEqual(result.loops,[]);
   assert.deepEqual(findLoops(result.calls,true),[]);
 });
