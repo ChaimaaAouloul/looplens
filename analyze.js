@@ -336,27 +336,33 @@ function findLoops(calls, near = false) {
   return loops;
 }
 
-function summarize(calls, loops) {
+function summarize(calls, loops, explainTime = false) {
   let repeats = 0;
   let tokens = 0;
   let milliseconds = 0;
-  let measured = 0;
+  let missing = false;
+  let reversed = false;
   for (const {start,width,length} of loops) {
     const firstRepeat = start + width;
     for (let i = firstRepeat; i < start + length; i++) {
       repeats++;
       tokens += calls[i].tokens;
       const delta = calls[i].timestamp - calls[i-1].timestamp;
-      if (Number.isFinite(delta) && delta >= 0) {
-        milliseconds += delta;
-        measured++;
-      }
+      if (!Number.isFinite(delta)) missing = true;
+      else if (delta < 0) reversed = true;
+      else milliseconds += delta;
     }
   }
-  return {
+  const report = {
     calls: calls.length, loops: loops.length, repeats, tokens,
-    seconds: measured === repeats ? milliseconds / 1000 : null
+    seconds: missing || reversed ? null : milliseconds / 1000
   };
+  if (explainTime) {
+    report.timingIssues = [];
+    if (missing) report.timingIssues.push("missing");
+    if (reversed) report.timingIssues.push("reversed");
+  }
+  return report;
 }
 
 function toolCategory(name) {
@@ -406,13 +412,13 @@ function changedRepeats(calls, loop) {
 
 function detailedReport(report, calls, loops, near, diagnostics) {
   const loopDetails = loops.map(loop => {
-    const {repeats,tokens,seconds} = summarize(calls,[loop]);
+    const {repeats,tokens,seconds,timingIssues} = summarize(calls,[loop],true);
     const changed = near ? changedRepeats(calls,loop) : 0;
     return {
       sources:loopSources(calls,loop), exactRepeats:repeats - changed, changedRepeats:changed,
       firstCall:loop.start + 1, lastCall:loop.start + loop.length,
       firstLine:calls[loop.start].lineNumber, lastLine:calls[loop.start + loop.length - 1].lineNumber,
-      width:loop.width, passes:loop.count, repeats, tokens, seconds
+      width:loop.width, passes:loop.count, repeats, tokens, seconds, timingIssues
     };
   });
   const totalArgumentTokens = argumentTokenTotal(calls);

@@ -288,7 +288,7 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   assert.deepEqual(JSON.parse(detailed).session.categories,{Read:2,Search:0,Edit:0,Run:0,Other:0});
   assert.equal(JSON.parse(run(input,"--near","--loops","-").stdout).session.matchingMode,"near");
   assert.deepEqual(JSON.parse(detailed).session.loopDetails,[{
-    sources:["Claude Code"],exactRepeats:1,changedRepeats:0,firstCall:1,lastCall:2,firstLine:2,lastLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null
+    sources:["Claude Code"],exactRepeats:1,changedRepeats:0,firstCall:1,lastCall:2,firstLine:2,lastLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null,timingIssues:["missing"]
   }]);
   assert.equal(JSON.parse(json.stdout).session.firstMalformedLine,null);
   const broken = input + "\r\n\r\n{private\n{";
@@ -1116,4 +1116,19 @@ test("timestamp coverage counts retained calls with parseable timestamps, includ
   const parsed = parseSession(lines(valid,valid,invalid,claude("c",{})));
   assert.equal(parsed.calls.length,3);
   assert.equal(parsed.diagnostics.timestampedCalls,1);
+});
+
+test("duration diagnostics identify only issues affecting repeat intervals", () => {
+  const {summarize} = require("./analyze");
+  const call = second => ({...claude(null,{}),timestamp:second == null ? undefined : "2026-01-01T00:00:0" + second + "Z"});
+  for (const [times,issues] of [
+    [[1,1],[]],[[1,2],[]],[[2,1],["reversed"]],[[1,null],["missing"]],
+    [[2,1,null,3],["missing","reversed"]]
+  ]) {
+    const {calls,loops} = parseSession(lines(...times.map(call)));
+    const report = summarize(calls,loops,true);
+    assert.deepEqual(report.timingIssues,issues);
+    assert.equal(report.seconds,issues.length ? null : times[1] - times[0]);
+    assert.equal(summarize(calls,loops).timingIssues,undefined);
+  }
 });
