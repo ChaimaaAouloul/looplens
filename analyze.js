@@ -302,6 +302,10 @@ function createParser() {
     lineIds.length = 0;
     try {
       consume(JSON.parse(trimmed));
+      if (sessionId && pendingResponseId) {
+        pendingResponseId = undefined;
+        pendingCallIds = [];
+      }
     } catch (error) {
       if (!(error instanceof SyntaxError || error instanceof RangeError || error instanceof TypeError)) throw error;
       calls.length = before;

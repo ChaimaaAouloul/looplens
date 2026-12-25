@@ -421,7 +421,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify replays in Copilot logs with repeated completion events and interleaved agents.
 - [x] Check Realtime duplicate detection when a malformed snapshot precedes a valid snapshot of the same partial capture.
 - [x] Prevent a stale Realtime conversation binding from affecting an unrelated response ID.
-- [ ] Bound retained Realtime metadata once the capture identifies its conversation.
+- [x] Bound retained Realtime metadata once the capture identifies its conversation.
 - [ ] Check that aborting a large baseline does not discard an already imported current file or its filters.
 - [ ] Verify that a failed baseline replacement preserves the previously displayed timing coverage.
 - [ ] Explain coverage separately from duration deltas in the bilingual comparison help.
