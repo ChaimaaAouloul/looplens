@@ -907,3 +907,17 @@ test("equal costs retain source order across pages and never reorder the JSON re
   const {session} = JSON.parse(await readFile(await (await ready).path(),"utf8"));
   expect(session.loopDetails.map(loop => loop.firstLine)).toEqual(Array.from({length:105},(_,i) => 2*i+1));
 });
+
+test("local shell tools remain Run actions even inside a read-named namespace", async ({page}) => {
+  await open(page);
+  const row = JSON.stringify({object:"response",output:[
+    {type:"function_call",namespace:"reader",name:"local_shell",arguments:"{}"},
+    {type:"local_shell_call",action:{type:"exec",command:["echo","example"]}}
+  ]});
+  await upload(page,row + "\n" + row);
+  await expect(page.locator("#legend")).toContainText("Run 4");
+  await page.locator("#category").selectOption("Read");
+  await expect(page.locator("#list button")).toHaveCount(0);
+  await page.locator("#category").selectOption("Run");
+  await expect(page.locator("#list button")).toHaveCount(1);
+});

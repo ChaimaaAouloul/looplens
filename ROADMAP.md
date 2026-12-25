@@ -197,7 +197,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Expose per-loop repeated token estimates in the sorted list.
 - [x] Display measured seconds or missing timing alongside time-sorted results.
 - [x] Test equal-cost ordering across result pages in all sort modes.
-- [ ] Classify local shell actions as Run even when the tool name is namespaced.
+- [x] Classify local shell actions as Run even when the tool name is namespaced.
 - [ ] Keep summary downloads independent of expanded retry text and raw search terms.
 - [ ] Give baseline read failures a distinct localized status.
 - [ ] Preserve current-session errors when clearing a baseline.

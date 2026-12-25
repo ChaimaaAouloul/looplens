@@ -60,6 +60,7 @@ function compare() {
 }
 
 function group(name) {
+  if (/(^|\.)local_shell$/i.test(name)) return "Run";
   if (/read|view/i.test(name)) return "Read";
   if (/grep|glob|search/i.test(name)) return "Search";
   if (/edit|write|patch/i.test(name)) return "Edit";
