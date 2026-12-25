@@ -834,3 +834,22 @@ test("empty filenames cannot silently disable baseline regression checks", () =>
     assert.equal(run.stdout,"");
   }
 });
+
+test("combined thresholds use the selected matching mode for the stdin baseline", () => {
+  const {spawnSync} = require("node:child_process");
+  const input = lines(claude("1",{path:"a",timeout:1}),claude("2",{path:"a",timeout:2}));
+  function compare(absolute,increase,...flags) {
+    const run = spawnSync(process.execPath,[
+      "cli.js","--loops","--max-repeats=" + absolute,"--max-repeat-increase=" + increase,
+      ...flags,"examples/codex.jsonl","-"
+    ],{input,encoding:"utf8"});
+    const result = JSON.parse(run.stdout);
+    assert.equal(result.session.loopDetails[0].repeats,2);
+    assert.equal(result.baseline.repeats,flags.includes("--near") ? 1 : 0);
+    return run.status;
+  }
+  assert.equal(compare(2,1),2);
+  assert.equal(compare(2,1,"--near"),0);
+  assert.equal(compare(1,1,"--near"),2);
+  assert.equal(compare(1,0),2);
+});
