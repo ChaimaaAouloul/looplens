@@ -255,6 +255,31 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Demonstrate near-match metadata changes in both guides using that sample.
 - [x] Include synthetic CLI regression workflows in the next changelog.
 
+## Post-0.6 input integrity and reporting audit
+
+- [ ] Flag identified Gemini calls with missing or blank names before they join unrelated runs.
+- [ ] Handle Claude Code user content containing bare strings alongside tool results.
+- [ ] Verify tool-result-only prompts and mixed image prompts in Anthropic Messages.
+- [ ] Break runs on malformed completed local shell actions while ignoring in-progress events.
+- [ ] Exercise full-line rollback when a malformed shell action follows a valid Responses call.
+- [ ] Check custom tool text validation in Chat, Codex and Responses.
+- [ ] Preserve separate scopes for namespaced and unqualified tool names that render alike.
+- [ ] Verify valid UTF-8 across every byte split of an emoji and CRLF boundary.
+- [ ] Test truncated UTF-8 at EOF after otherwise valid session data in both CLI input positions.
+- [ ] Add an absolute CLI repeat-rate ceiling for sessions of different lengths.
+- [ ] Check rate budget equality, invalid percentages and combined strict status.
+- [ ] Document the rate ceiling with synthetic passing and failing examples in both site guides.
+- [ ] Show the signed rate change in the CLI text comparison.
+- [ ] Include matching mode in plain text reports to distinguish saved near-mode results.
+- [ ] Explain the argument token heuristic in CLI help.
+- [ ] Add a downloadable synthetic Responses stream with a replayed final event.
+- [ ] Demonstrate stream deduplication in English and French guides.
+- [ ] Test the streamed sample through the standalone viewer and CLI.
+- [ ] Verify offline ZIP contents include every documented synthetic input.
+- [ ] Check narrow-screen comparison layout with unavailable timing and malformed records together.
+- [ ] Test keyboard navigation after filtering removes the selected loop on a later page.
+- [ ] Measure the large-log cost of near matching on changing retry metadata.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
