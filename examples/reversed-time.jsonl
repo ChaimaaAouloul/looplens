@@ -1,0 +1,5 @@
+{"timestamp":"2026-01-01T00:00:02Z","role":"assistant","content":[{"type":"tool_use","id":"r1","name":"Read","input":{"path":"sample.txt"}}]}
+{"timestamp":"2026-01-01T00:00:01Z","role":"assistant","content":[{"type":"tool_use","id":"r2","name":"Read","input":{"path":"sample.txt"}}]}
+{"timestamp":"2026-01-01T00:00:03Z","role":"assistant","content":[{"type":"tool_use","id":"r3","name":"Read","input":{"path":"sample.txt"}}]}
+{"timestamp":"2026-01-01T00:00:04Z","role":"assistant","content":[{"type":"tool_use","id":"b1","name":"Bash","input":{"command":"npm test"}}]}
+{"timestamp":"2026-01-01T00:01:19.250Z","role":"assistant","content":[{"type":"tool_use","id":"b2","name":"Bash","input":{"command":"npm test"}}]}

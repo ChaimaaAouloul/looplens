@@ -1201,3 +1201,16 @@ test("baseline rate budget compares exact fractions before rounding displayed po
     fs.rmSync(directory,{recursive:true,force:true});
   }
 });
+
+test("a reversed timestamp leaves later loop durations intact in the downloadable sample", () => {
+  const {execFileSync} = require("node:child_process");
+  const output = execFileSync(process.execPath,["cli.js","--strict","--loops","examples/reversed-time.jsonl"]);
+  const {session} = JSON.parse(output);
+  assert.equal(session.seconds,null);
+  assert.equal(session.diagnostics.timestampedCalls,5);
+  const [first,second] = session.loopDetails;
+  assert.deepEqual([first.seconds,first.timedIntervals,first.repeats],[null,1,2]);
+  assert.deepEqual(first.timingIssues,["reversed"]);
+  assert.deepEqual([second.seconds,second.timedIntervals,second.repeats],[75.25,1,1]);
+  assert.deepEqual(second.timingIssues,[]);
+});
