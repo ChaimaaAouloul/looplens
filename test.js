@@ -1441,3 +1441,21 @@ test("mixed timing sample has two missing gaps, one reversed and one measurable"
   assert.deepEqual(session.loopDetails[0].timingIssues,["missing","reversed"]);
   assert.deepEqual([session.repeats,session.timedIntervals,session.seconds],[4,1,null]);
 });
+
+const copilot = (toolCallId,args) => ({
+  type:"tool.execution_start",data:{toolCallId,toolName:"view",arguments:args}
+});
+
+test("Copilot starts preserve JSON arguments and exclude completion records", () => {
+  const result = parseSession(lines(
+    copilot("a",{path:"demo",line:1}),
+    {type:"tool.execution_complete",data:{toolCallId:"a",success:true}},
+    copilot("b",{line:1,path:"demo"}),copilot("b",{}),
+    copilot("c"),copilot("d",null),copilot("e","null"),copilot("f","null")
+  ));
+  assert.equal(result.calls.length,6);
+  assert.equal(result.calls[0].source,"GitHub Copilot");
+  assert.equal(result.calls[0].label,"demo");
+  assert.equal(result.diagnostics.duplicateCalls,1);
+  assert.deepEqual(result.loops.map(loop => loop.start),[0,4]);
+});

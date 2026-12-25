@@ -177,6 +177,15 @@ function createParser() {
     }
   }
 
+  function addCopilotTool(row) {
+    const data = row.data;
+    if (typeof data?.toolName !== "string" || !data.toolName.trim() ||
+        typeof data.toolCallId !== "string" || !data.toolCallId.trim()) {
+      throw new TypeError("Expected a Copilot tool name and call ID");
+    }
+    add("GitHub Copilot",data.toolCallId,data.toolName,data.arguments);
+  }
+
   function consume(row) {
     if (!row || typeof row !== "object" || Array.isArray(row)) {
       throw new TypeError("Expected a session event");
@@ -223,6 +232,7 @@ function createParser() {
       const id = typeof row.tool_id === "string" ? row.tool_id : undefined;
       add("Gemini CLI", id, row.tool_name, parameters);
     }
+    if (row.type === "tool.execution_start") addCopilotTool(row);
     if (row.type === "response.output_item.done") addResponseTool(row.item);
     if (row.type !== "response.created" && (response?.object === "response" || realtime) &&
         Array.isArray(response?.output)) {

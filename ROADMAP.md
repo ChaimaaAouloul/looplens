@@ -385,7 +385,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Copilot session events and offline workflows
 
-- [ ] Parse GitHub Copilot SDK tool execution starts, preserving optional JSON arguments and ignoring completion records.
+- [x] Parse GitHub Copilot SDK tool execution starts, preserving optional JSON arguments and ignoring completion records.
 - [ ] Separate Copilot sessions and user turns, including logs with restarted IDs.
 - [ ] Distinguish Copilot agent IDs in signatures and replay detection.
 - [ ] Preserve Copilot MCP server identity, including older configured keys and original tool names.
