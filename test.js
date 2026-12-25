@@ -1054,3 +1054,21 @@ test("plain CLI labels widest patterns separately and excludes them from aggrega
   assert.match(run("--near",retry),/Widest pattern \(session\): 1 step$/m);
   assert.equal(JSON.parse(run("--json",multi)).session.widest,undefined);
 });
+
+test("streamed Codex patterns respect the 12-step boundary across interleaved outputs", async () => {
+  const {parseChunks} = require("./analyze");
+  for (const width of [12,13]) {
+    const rows = [];
+    for (let i = 0; i < width * 3; i++) {
+      const call_id = String(i);
+      rows.push(codex({type:"function_call",name:"read",call_id,arguments:JSON.stringify({path:String(i % width)})}));
+      rows.push(codex({type:"function_call_output",call_id,output:"ok"}));
+    }
+    const result = await parseChunks(lines(...rows).match(/[\s\S]{1,17}/g));
+    assert.equal(result.calls.length,width * 3);
+    assert.equal(result.malformed,0);
+    const expected = width === 12 ? [{start:0,width:12,length:36,count:3}] : [];
+    assert.deepEqual(result.loops,expected);
+    assert.deepEqual(findLoops(result.calls,true),expected);
+  }
+});

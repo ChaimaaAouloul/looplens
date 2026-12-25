@@ -302,8 +302,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check detailed source ranges against a multi-step fixture with interleaved tool output.
 - [x] Show the widest repeated sequence in the plain CLI report.
 - [x] Expose the maximum supported pattern width in CLI help and both guides.
-- [ ] Verify detection at the 12-step limit with repeated output events across chunk boundaries.
-- [ ] Verify a 13-step unique pattern does not create a false shorter loop.
+- [x] Verify detection at the 12-step limit with repeated output events across chunk boundaries.
+- [x] Verify a 13-step unique pattern does not create a false shorter loop.
 
 ## Follow-up checks
 
