@@ -800,9 +800,9 @@ test("file read failures keep local error details out of both languages", async 
   });
   await upload(page,"{}","#baseline");
   const status = page.locator("#status");
-  await expect(status).toHaveText("Could not read the file. Select it again. Previous session still displayed.");
+  await expect(status).toHaveText("Baseline import failed. Could not read the file. Select it again.");
   await page.locator("#language").click();
-  await expect(status).toHaveText("Impossible de lire le fichier. Sélectionnez-le à nouveau. La session précédente reste affichée.");
+  await expect(status).toHaveText("Échec de l’import de la référence. Impossible de lire le fichier. Sélectionnez-le à nouveau.");
   await expect(page.locator("#total")).toHaveText("80");
 });
 
@@ -947,4 +947,19 @@ test("expanded retry details and searches stay out of all downloads", async ({pa
   await expect(page.locator("#detail details p").last()).toBeVisible();
   const after = await downloads();
   expect(after.every((data,i) => data.equals(before[i]))).toBe(true);
+});
+
+test("clearing a baseline dismisses only baseline errors", async ({page}) => {
+  await open(page);
+  const status = page.locator("#status");
+  for (const target of ["#baseline","#file"]) {
+    await page.locator("#baseline").setInputFiles("examples/codex.jsonl");
+    await expect(page.locator("#comparison")).toContainText("Codex");
+    await upload(page,"{}",target);
+    await expect(status).toContainText("No supported");
+    await expect(page.locator("#comparison")).toContainText("Codex");
+    await page.locator("#clear").click();
+    if (target === "#baseline") await expect(status).toBeEmpty();
+    else await expect(status).toContainText("Previous session still displayed.");
+  }
 });

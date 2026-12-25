@@ -233,7 +233,7 @@ function select(loop) {
   updateTimeline();
 }
 
-let importError = "";
+let importError = null;
 let reading = null;
 let cancelled = false;
 function stopReading() {
@@ -257,7 +257,11 @@ function updateStatus() {
   warn(baseline, "Skipped baseline lines: ");
   if (reading) notices.push(translate(reading.comparing ? "Reading baseline…" : "Reading session…"));
   if (cancelled) notices.push(translate("Import cancelled."));
-  if (importError) notices.push(translate(importError) + translate(" Previous session still displayed."));
+  if (importError) {
+    const message = translate(importError.message);
+    notices.push(importError.comparing ? translate("Baseline import failed. ") + message :
+      message + translate(" Previous session still displayed."));
+  }
   byId("status").textContent = notices.join(" · ");
 }
 
@@ -419,7 +423,7 @@ async function load(file, comparing = false) {
   const controller = new AbortController();
   const {signal} = controller;
   reading = {controller,comparing};
-  importError = "";
+  importError = null;
   cancelled = false;
   byId("import-progress").max = file.size || 1;
   byId("import-progress").value = 0;
@@ -437,7 +441,8 @@ async function load(file, comparing = false) {
     }
   } catch (error) {
     if (!signal.aborted) {
-      importError = knownImportErrors.has(error?.message) ? error.message : "Could not read the file. Select it again.";
+      const message = knownImportErrors.has(error?.message) ? error.message : "Could not read the file. Select it again.";
+      importError = {message,comparing};
     }
   } finally {
     if (!signal.aborted) {
@@ -596,7 +601,7 @@ byId("clear").onclick = () => {
   if (reading?.comparing) stopReading();
   baseline = null;
   cancelled = false;
-  importError = "";
+  if (importError?.comparing) importError = null;
   updateStatus();
   compare();
   byId("baseline").focus();
@@ -615,7 +620,7 @@ window.ondrop = event => {
   document.body.classList.remove("drag");
   const files = event.dataTransfer.files;
   if (files.length > 1) {
-    importError = "Drop one session file at a time. Use Compare file to add a baseline.";
+    importError = {message:"Drop one session file at a time. Use Compare file to add a baseline.",comparing:false};
     cancelled = false;
     updateStatus();
     return;
@@ -626,7 +631,7 @@ byId("cancel").onclick = () => {
   const chooser = reading?.comparing ? "baseline" : "file";
   stopReading();
   cancelled = true;
-  importError = "";
+  importError = null;
   updateStatus();
   byId(chooser).focus();
 };
@@ -640,7 +645,7 @@ byId("demo").onclick = () => {
   stopReading();
   baseline = null;
   cancelled = false;
-  importError = "";
+  importError = null;
   show(parseSession(sample()), true);
 };
 if (window.location.hash === "#fr") switchLanguage();

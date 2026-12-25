@@ -199,8 +199,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Test equal-cost ordering across result pages in all sort modes.
 - [x] Classify local shell actions as Run even when the tool name is namespaced.
 - [x] Keep summary downloads independent of expanded retry text and raw search terms.
-- [ ] Give baseline read failures a distinct localized status.
-- [ ] Preserve current-session errors when clearing a baseline.
+- [x] Give baseline read failures a distinct localized status.
+- [x] Preserve current-session errors when clearing a baseline.
 - [ ] Distinguish cancellations of a comparison from current-session cancellations.
 - [ ] Test recovery after a read failure when selecting the same file again.
 - [ ] Verify the French website guide links back to the French offline viewer.

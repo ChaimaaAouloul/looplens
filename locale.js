@@ -81,6 +81,7 @@ const french = {
   "Invalid UTF-8. Choose a UTF-8 JSONL file.":"Encodage UTF-8 invalide. Choisissez un fichier JSONL en UTF-8.",
   "No supported tool calls found. Choose a supported session JSONL file.":"Aucun appel reconnu. Choisissez un fichier JSONL compatible.",
   "Could not read the file. Select it again.":"Impossible de lire le fichier. Sélectionnez-le à nouveau.",
+  "Baseline import failed. ":"Échec de l’import de la référence. ",
   " Previous session still displayed.":" La session précédente reste affichée.",
   "LoopLens   /   Agent session":"LoopLens   /   Session d’agent"
 };
