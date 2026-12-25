@@ -349,7 +349,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify same tool IDs from different source formats never deduplicate in a mixed file.
 - [x] Check argument normalization with deeply nested object keys that resemble inherited JavaScript properties.
 - [x] Measure parse and initial render costs for many short rows versus a few very long rows with equivalent total input size.
-- [ ] Verify large-argument previews truncate before adding ellipses without retaining generated display strings across filters.
+- [x] Verify large-argument previews truncate before adding ellipses without retaining generated display strings across filters.
 - [ ] Check a 320-pixel light-theme session with long names and malformed baseline input using keyboard and automated accessibility tests.
 - [ ] Verify guide back links and release links with static hosting both at the domain root and at a project subpath.
 - [ ] Regenerate the README and landing screenshots with the source-line lookup visible on real synthetic results.

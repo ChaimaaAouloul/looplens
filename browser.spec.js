@@ -1481,3 +1481,23 @@ test("long estimates use localized minutes and fractional seconds in details and
   await expect(page.locator("#loop-estimate")).toContainText("~1 min 15,25 s");
   await expect(page.locator("#estimate")).toContainText("durée indisponible");
 });
+
+test("filter changes replace long previews and preserve exact limits", async ({page}) => {
+  await open(page);
+  const row = path => JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path}}]});
+  const exact = "a".repeat(500);
+  const large = "b".repeat(1024 * 1024) + "tail";
+  await upload(page,[exact,exact,large,large].map(row).join("\n"));
+  await expect(page.locator("#total")).toHaveText("4");
+  const search = page.locator("#search");
+  const preview = page.locator("#detail span");
+  await expect(preview).toHaveText(exact);
+  for (let i = 0; i < 3; i++) {
+    await search.fill("tail");
+    await expect(preview).toHaveText("b".repeat(500) + "…");
+    await search.fill("absent");
+    await expect(page.locator("#detail")).toBeEmpty();
+    await search.fill("aaa");
+    await expect(preview).toHaveText(exact);
+  }
+});
