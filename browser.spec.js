@@ -1501,3 +1501,26 @@ test("filter changes replace long previews and preserve exact limits", async ({p
     await expect(preview).toHaveText(exact);
   }
 });
+
+test("light mobile imports keep long tools and malformed baseline details accessible", async ({page}) => {
+  const {AxeBuilder} = require("@axe-core/playwright");
+  await page.setViewportSize({width:320,height:680});
+  await open(page);
+  await page.locator("#theme").press("Enter");
+  await expect(page.locator("#theme")).toHaveAttribute("aria-pressed","true");
+  const row = JSON.stringify({role:"assistant",content:[
+    {type:"tool_use",name:"Read".repeat(200),input:{path:"source".repeat(200)}}
+  ]});
+  await upload(page,row + "\n" + row);
+  await expect(page.locator("#total")).toHaveText("2");
+  await page.locator("#baseline").setInputFiles("examples/malformed-recovery.jsonl");
+  await expect(page.locator("#status")).toContainText("Skipped baseline lines: 1");
+  await page.locator("#diagnostics summary").press("Enter");
+  await expect(page.locator("#baseline-input")).toBeVisible();
+  await page.locator("#source-line").fill("2");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#list button")).toBeFocused();
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  const result = await new AxeBuilder({page}).analyze();
+  expect(result.violations.map(rule => [rule.id,rule.nodes.map(node => node.target)])).toEqual([]);
+});
