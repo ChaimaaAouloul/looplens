@@ -1496,3 +1496,14 @@ test("Copilot MCP tools use their configured server key and original tool name",
   assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}]);
   assert.deepEqual(findLoops(result.calls,true),result.loops);
 });
+
+test("malformed Copilot starts interrupt runs and leave call IDs available", () => {
+  for (const data of [undefined,{}, {toolCallId:"b",toolName:" "},
+    {toolCallId:0,toolName:"view"},{toolName:"view"},{toolName:1,toolCallId:"b"}]) {
+    const result = parseSession(lines(copilot("a"),{type:"tool.execution_start",data},copilot("b"),copilot("c")));
+    assert.equal(result.diagnostics.duplicateCalls,0);
+    assert.deepEqual(result.diagnostics.malformedLines,[2]);
+    assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+    assert.deepEqual(findLoops(result.calls,true),result.loops);
+  }
+});

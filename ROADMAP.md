@@ -389,7 +389,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Separate Copilot sessions and user turns, including logs with restarted IDs.
 - [x] Distinguish Copilot agent IDs in signatures and replay detection.
 - [x] Preserve Copilot MCP server identity, including older configured keys and original tool names.
-- [ ] Verify incomplete Copilot starts roll back cleanly and do not consume IDs.
+- [x] Verify incomplete Copilot starts roll back cleanly and do not consume IDs.
 - [ ] Extend mixed-format replay coverage to Copilot and verify delivery through a split UTF-8 stream.
 - [ ] Add a downloadable synthetic Copilot SDK example with a tool result, timestamps and a user boundary.
 - [ ] Show the Copilot format in the viewer and both landing FAQs.
