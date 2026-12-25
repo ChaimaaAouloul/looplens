@@ -4,9 +4,14 @@ const {createReadStream} = require("node:fs");
 const {parseChunks,decodeUtf8,findLoops,summarize,compareReports} = require("./analyze");
 
 const usage = "Usage: node cli.js [--near] [--json] [--loops] [--] <session.jsonl | -> [baseline.jsonl]";
-async function inspect(path, {near, details}) {
-  const input = path === "-" ? process.stdin : createReadStream(path);
-  const session = await parseChunks(decodeUtf8(input));
+async function inspect(path, {near, details}, role) {
+  let session;
+  try {
+    const input = path === "-" ? process.stdin : createReadStream(path);
+    session = await parseChunks(decodeUtf8(input));
+  } catch (error) {
+    throw new Error(role + ": " + (error.code || error.message), {cause:error});
+  }
   const {calls,malformed,firstMalformedLine} = session;
   const loops = near ? findLoops(calls,true) : session.loops;
   const report = {...summarize(calls,loops),malformed,firstMalformedLine};
@@ -52,8 +57,8 @@ Examples
     throw new Error(usage);
   }
   const settings = {near:options.includes("--near"),details:options.includes("--loops")};
-  const session = await inspect(paths[0],settings);
-  const result = paths[1] ? compareReports(session,await inspect(paths[1],settings)) : {session};
+  const session = await inspect(paths[0],settings,"session");
+  const result = paths[1] ? compareReports(session,await inspect(paths[1],settings,"baseline")) : {session};
   if (settings.details || options.includes("--json")) return console.log(JSON.stringify(result));
   for (const key of ["session","baseline"]) {
     const report = result[key];

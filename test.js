@@ -14,6 +14,20 @@ test("Claude normalizes key order, ignores duplicate ids and respects prompts", 
   assert.deepEqual(result.loops, [{ start:0, width:1, count:2, length:2 }]);
 });
 
+test("CLI failures identify the input role and emit no partial JSON", () => {
+  const {spawnSync} = require("node:child_process");
+  const options = {encoding:"utf8"};
+  const directory = spawnSync(process.execPath,["cli.js","--json","examples"],options);
+  assert.equal(directory.status,1);
+  assert.match(directory.stderr,/^session: /);
+  assert.equal(directory.stdout,"");
+
+  const missing = spawnSync(process.execPath,["cli.js","--json","examples/claude-code.jsonl","examples/missing.jsonl"],options);
+  assert.equal(missing.status,1);
+  assert.equal(missing.stderr,"baseline: ENOENT\n");
+  assert.equal(missing.stdout,"");
+});
+
 test("Claude image and document prompts separate repetitions", () => {
   for (const type of ["image","document"]) {
     const prompt = {type:"user",message:{content:[{type,source:{type:"url",url:"https://example.invalid/attachment"}}]}};
