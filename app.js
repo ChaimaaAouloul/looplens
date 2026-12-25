@@ -139,6 +139,13 @@ function estimateLoop(loop) {
   return loopEstimates.get(loop);
 }
 
+function preview(text, limit) {
+  if (text.length <= limit) return text;
+  // Avoid cutting through a surrogate pair.
+  const end = text.codePointAt(limit - 1) > 0xffff ? limit - 1 : limit;
+  return text.slice(0, end) + "…";
+}
+
 function select(loop) {
   selected = loop;
   Array.from(byId("list").children).forEach((button,i) => {
@@ -159,10 +166,10 @@ function select(loop) {
       const call = session.calls[i];
       const row = document.createElement("div");
       const name = document.createElement("b");
-      name.textContent = call.name;
+      name.textContent = preview(call.name, 100);
       name.style.color = palette[group(call.name)];
       const target = document.createElement("span");
-      target.textContent = call.label.length > 500 ? call.label.slice(0,500) + "…" : call.label;
+      target.textContent = preview(call.label, 500);
       if (byId("near").checked) showChanges(target,loop,i);
       row.append(name,target);
       byId("detail").append(row);

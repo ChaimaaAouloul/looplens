@@ -376,3 +376,15 @@ test("large on-disk logs give the same counts in the browser and CLI", async ({p
     await rm(path,{force:true});
   }
 });
+
+test("long tool names and arguments stay searchable beyond bounded previews", async ({page}) => {
+  await open(page);
+  const name = "x".repeat(99) + "𠮷" + "a".repeat(50000) + "suffix";
+  const path = "p".repeat(499) + "𠮷" + "b".repeat(50000) + ".ts";
+  const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name,input:{path}}]});
+  await upload(page, [row,row].join("\n"));
+  await page.locator("#search").fill("suffix");
+  await expect(page.locator("#detail b")).toHaveText("x".repeat(99) + "…");
+  await page.locator("#search").fill(".ts");
+  await expect(page.locator("#detail span")).toHaveText("p".repeat(499) + "…");
+});
