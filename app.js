@@ -265,6 +265,7 @@ function show(result, demo) {
     zoomed = false;
     byId("search").value = "";
     byId("category").value = "";
+    byId("minimum").value = "1";
     byId("sort").value = "position";
   }
   session = result;
@@ -299,11 +300,14 @@ function filterLoops(previous = null) {
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
   const category = byId("category").value;
   const includeMetadata = byId("near").checked;
-  byId("clear-filters").disabled = !byId("search").value && !category;
+  const minimum = Number(byId("minimum").value);
+  byId("clear-filters").disabled = !byId("search").value && !category && minimum === 1;
   const sort = byId("sort").value;
   // Sorted views need their own array so they never reorder the parsed session.
-  const unfiltered = !query && !category && sort === "position";
+  const unfiltered = minimum === 1 && !query && !category && sort === "position";
   session.filtered = unfiltered ? session.active : session.active.filter(loop => {
+    if (loop.length - loop.width < minimum) return false;
+    if (!query && !category) return true;
     // Only near matches can vary in their searchable arguments across passes.
     const end = loop.start + (query && includeMetadata ? loop.length : loop.width);
     for (let i = loop.start; i < end; i++) {
@@ -557,11 +561,13 @@ byId("skip-results").onclick = () => {
 byId("clear-filters").onclick = () => {
   byId("search").value = "";
   byId("category").value = "";
+  byId("minimum").value = "1";
   filterLoops(selected);
   byId("search").focus();
 };
 byId("search").oninput = () => filterLoops(selected);
 byId("category").onchange = () => filterLoops(selected);
+byId("minimum").onchange = () => filterLoops(selected);
 byId("sort").onchange = () => filterLoops(selected);
 byId("near").onchange = () => show(session, session.demo);
 byId("baseline").onchange = event => {

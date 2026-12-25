@@ -188,8 +188,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Preserve keyboard scroll position in long details after filtering.
 - [x] Support composed and decomposed Unicode path searches.
 - [x] Avoid allocating a filtered copy when all loops are shown in session order.
-- [ ] Add a minimum repeat-count filter for long sessions.
-- [ ] Keep the repeat threshold accessible at 320 px in both languages.
+- [x] Add a minimum repeat-count filter for long sessions.
+- [x] Keep the repeat threshold accessible at 320 px in both languages.
 - [ ] Explain threshold filtering and full-session exports in both guides.
 - [ ] Let keyboard users jump to the first and last result across pages.
 - [ ] Add cross-page shortcuts to localized keyboard help.

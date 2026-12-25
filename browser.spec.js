@@ -831,3 +831,28 @@ test("Unicode-equivalent paths match in search but stay distinct during detectio
     await expect(page.locator("#list button")).toHaveCount(2);
   }
 });
+
+test("minimum repeat filter excludes the first pass and resets with new imports", async ({page}) => {
+  await page.setViewportSize({width:320,height:700});
+  await open(page);
+  const minimum = page.locator("#minimum");
+  await minimum.selectOption("10");
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await expect(page.locator("#detail")).not.toBeEmpty();
+  await expect(page.locator("#repeats")).toHaveText("19");
+  await page.locator("#language").click();
+  await expect(minimum).toHaveAccessibleName("Minimum d’appels répétés");
+  await expect(minimum).toHaveValue("10");
+  await expect(page.locator("#minimum option:checked")).toHaveText("10 appels répétés ou plus");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.locator("#clear-filters").click();
+  await expect(minimum).toHaveValue("1");
+  await minimum.selectOption("5");
+  await page.locator("#file").setInputFiles("examples/codex.jsonl");
+  await expect(page.locator("#total")).toHaveText("3");
+  await expect(minimum).toHaveValue("1");
+  await minimum.selectOption("2");
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await minimum.selectOption("5");
+  await expect(page.locator("#list button")).toHaveCount(0);
+});
