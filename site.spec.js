@@ -119,10 +119,15 @@ test("both guides remain readable and accessible at narrow widths", async ({page
       const overflow = await page.locator(selector).evaluateAll(nodes => Math.max(...nodes.map(node => node.scrollWidth - node.clientWidth)));
       expect(overflow, guide + " " + selector).toBeLessThanOrEqual(0);
     }
-    const sample = await page.getByRole("link",{name:/OpenAI Responses/}).getAttribute("href");
-    const response = await page.request.get(site + sample);
-    expect(response.ok()).toBe(true);
-    expect(await response.text()).toContain("response.completed");
+    const samples = await page.locator("a[download]").evaluateAll(links => links.map(link => link.href));
+    const examples = [...files].filter(file => file.endsWith(".jsonl"));
+    expect(samples.sort()).toEqual(examples.map(file => site + file).sort());
+    for (const file of examples) {
+      const response = await page.request.get(site + file);
+      expect(response.status(),file).toBe(200);
+      expect(response.headers()["content-type"],file).toBe("application/x-ndjson");
+      expect(await response.body(),file).toEqual(await readFile(file));
+    }
     const results = await new AxeBuilder({page}).analyze();
     expect(results.violations.map(rule => ({id:rule.id, targets:rule.nodes.map(node => node.target)})), guide)
       .toEqual([]);

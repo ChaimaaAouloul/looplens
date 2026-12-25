@@ -152,7 +152,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Cache category counts across language changes on large sessions.
 - [x] Make the viewer show the correct translated text for unknown file read errors.
 - [x] Keep both website FAQs aligned with the supported input formats.
-- [ ] Check all example downloads and their published MIME types under a project prefix.
+- [x] Check all example downloads and their published MIME types under a project prefix.
 - [ ] Validate website metadata against built image dimensions.
 - [ ] Test CLI help examples as executable commands on synthetic data.
 
