@@ -410,8 +410,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## After 0.9 — packaged verification, imports and comparison
 
-- [ ] Make offline package verification reproducible for maintainers using the website archive and all its samples.
-- [ ] Check every packaged example link by filename in both guide languages.
+- [x] Make offline package verification reproducible for maintainers using the website archive and all its samples.
+- [x] Check every packaged example link by filename in both guide languages.
 - [ ] Confirm downloadable example links still resolve when guides open from a directory containing spaces and accents.
 - [ ] Add a stateless link from the landing FAQ to the exact place showing the supported import schemas.
 - [ ] Show example outcomes alongside downloads so users can check their first run.
