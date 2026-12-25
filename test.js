@@ -1483,3 +1483,16 @@ test("Copilot subagents can reuse tool IDs without merging adjacent calls", () =
   assert.deepEqual(result.loops.map(loop => loop.start),[1,3]);
   assert.deepEqual(findLoops(result.calls,true),result.loops);
 });
+
+test("Copilot MCP tools use their configured server key and original tool name", () => {
+  function remote(id,server,config) {
+    const row = copilot(id,{path:"README.md"});
+    Object.assign(row.data,{toolName:"alias_" + id,mcpToolName:"view",
+      mcpServerName:server,mcpConfigServerName:config});
+    return row;
+  }
+  const result = parseSession(lines(remote("a","Demo","files"),remote("b","files"),remote("c","Demo","other")));
+  assert.deepEqual(result.calls.map(call => call.name),["files.view","files.view","other.view"]);
+  assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}]);
+  assert.deepEqual(findLoops(result.calls,true),result.loops);
+});

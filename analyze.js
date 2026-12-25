@@ -184,7 +184,10 @@ function createParser() {
       throw new TypeError("Expected a Copilot tool name and call ID");
     }
     const agent = typeof row.agentId === "string" ? row.agentId : null;
-    add("GitHub Copilot",[agent,data.toolCallId],data.toolName,data.arguments,agent);
+    const server = data.mcpConfigServerName ?? data.mcpServerName;
+    const tool = data.mcpToolName ?? data.toolName;
+    const name = server ? server + "." + tool : data.toolName;
+    add("GitHub Copilot",[agent,data.toolCallId],name,data.arguments,[agent,server ?? null]);
   }
 
   function consume(row) {
