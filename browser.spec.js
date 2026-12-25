@@ -1616,3 +1616,27 @@ test("filtered costs change with the query while the session totals stay visible
   await expect(cost).toBeHidden();
   await expect(cost).toBeEmpty();
 });
+
+test("filtered totals span all pages while detailed downloads include excluded loops", async ({page}) => {
+  await open(page);
+  const rows = Array.from({length:102},(_,index) => {
+    const path = index ? "a" + String(index).padStart(3,"0") : "b000";
+    const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path}}]});
+    return row + "\n" + row;
+  });
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("204");
+  await page.locator("#search").fill("read a");
+  const cost = page.locator("#filtered-cost");
+  await expect(cost).toHaveText("Filtered repeats · 101 · ~404 argument tokens");
+  await page.locator("#next").click();
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await page.locator("#language").click();
+  await expect(cost).toHaveText("Répétitions filtrées · 101 · ~404 jetons d’arguments");
+  const pending = page.waitForEvent("download");
+  await page.locator("#save-loops").click();
+  const {session} = JSON.parse(await readFile(await (await pending).path(),"utf8"));
+  expect(session.loopDetails).toHaveLength(102);
+  expect(session.repeats).toBe(102);
+  expect(session.tokens).toBe(408);
+});

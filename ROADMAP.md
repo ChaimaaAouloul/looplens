@@ -371,7 +371,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Let readers sort loops by physical line span, breaking ties by occurrence.
 - [x] Add filterable repeat-token minimums to the viewer.
 - [x] Show repeat and token totals for filtered results separately from the complete session.
-- [ ] Verify filtered totals and unfiltered downloads on paginated lists in both languages.
+- [x] Verify filtered totals and unfiltered downloads on paginated lists in both languages.
 - [ ] Add an accessible way to clear a pending line lookup with Escape.
 - [ ] Speed up source line lookup in session order using ordered, non-overlapping loop ranges.
 - [ ] Benchmark a large number of distinct short loops, including lookup on the final page.
