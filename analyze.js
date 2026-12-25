@@ -178,9 +178,11 @@ function createParser() {
     timestamp = typeof row.timestamp === "string" ? Date.parse(row.timestamp) : NaN;
     const codexId = row.type === "session_meta" ? row.payload?.id : undefined;
     const geminiId = row.type === "init" ? row.session_id : undefined;
-    const response = row.type === "response.created" || row.type === "response.completed"
+    const response = row.type === "response.created" || row.type === "response.completed" || row.type === "response.done"
       ? row.response : row;
-    const conversationId = response?.object === "response" ? response.conversation?.id : undefined;
+    const realtime = response?.object === "realtime.response" || row.type === "response.done";
+    const conversationId = response?.object === "response" ? response.conversation?.id :
+      realtime ? response?.conversation_id : undefined;
     const nextId = row.sessionId ?? codexId ?? geminiId ?? conversationId;
     if (typeof nextId === "string" && sessionId !== nextId) {
       sessionId = nextId;
@@ -207,7 +209,8 @@ function createParser() {
       add("Gemini CLI", id, row.tool_name, parameters);
     }
     if (row.type === "response.output_item.done") addResponseTool(row.item);
-    if (row.type !== "response.created" && response?.object === "response" && Array.isArray(response.output)) {
+    if (row.type !== "response.created" && (response?.object === "response" || realtime) &&
+        Array.isArray(response?.output)) {
       for (const item of response.output) addResponseTool(item);
     }
     addChatMessage(row);

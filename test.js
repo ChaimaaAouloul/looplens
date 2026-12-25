@@ -1376,3 +1376,18 @@ test("first-pass source lines keep shared rows and nonzero loop offsets", () => 
   assert.deepEqual(loop.firstPassLines,[2,2]);
   assert.deepEqual([loop.firstRepeatCall,loop.firstRepeatLine],[4,3]);
 });
+
+test("Realtime final snapshots retain completed calls and ignore replayed output items", () => {
+  const call = call_id => ({type:"function_call",call_id,status:"completed",name:"read",arguments:"{}"});
+  const response = (conversation_id,...output) => ({object:"realtime.response",conversation_id,output});
+  const result = parseSession(lines(
+    {type:"response.created",response:response("first",call("pending"))},
+    {type:"response.output_item.done",item:call("a")},
+    {type:"response.done",response:response("first",call("a"),call("b"),{...call("c"),status:"incomplete"})},
+    {type:"response.done",response:response("second",call("a"))},
+    response("second",call("b"))
+  ));
+  assert.deepEqual(result.calls.map(call => call.lineNumber),[2,3,4,5]);
+  assert.equal(result.diagnostics.duplicateCalls,1);
+  assert.deepEqual(result.loops.map(loop => loop.start),[0,2]);
+});
