@@ -1472,3 +1472,14 @@ test("Copilot session IDs scope replays and prompts and resumes split sequences"
   assert.deepEqual(result.loops,[{start:3,width:1,count:2,length:2}]);
   assert.deepEqual(findLoops(result.calls,true),result.loops);
 });
+
+test("Copilot subagents can reuse tool IDs without merging adjacent calls", () => {
+  const child = (agentId,id) => ({...copilot(id,{path:"demo"}),agentId});
+  const result = parseSession(lines(
+    copilot("a",{path:"demo"}),child("one","a"),child("one","a"),child("one","b"),
+    child("two","a"),child("two","b")
+  ));
+  assert.equal(result.diagnostics.duplicateCalls,1);
+  assert.deepEqual(result.loops.map(loop => loop.start),[1,3]);
+  assert.deepEqual(findLoops(result.calls,true),result.loops);
+});

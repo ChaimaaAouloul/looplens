@@ -183,7 +183,8 @@ function createParser() {
         typeof data.toolCallId !== "string" || !data.toolCallId.trim()) {
       throw new TypeError("Expected a Copilot tool name and call ID");
     }
-    add("GitHub Copilot",data.toolCallId,data.toolName,data.arguments);
+    const agent = typeof row.agentId === "string" ? row.agentId : null;
+    add("GitHub Copilot",[agent,data.toolCallId],data.toolName,data.arguments,agent);
   }
 
   function consume(row) {
