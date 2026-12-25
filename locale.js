@@ -11,6 +11,7 @@ const french = {
   "Light theme":"Thème clair",
   "Load demo":"Charger la démo",
   "Open JSONL ↑":"Ouvrir un JSONL ↑",
+  "Supported formats":"Formats acceptés",
   "Did your agent get stuck?":"Votre agent tourne en rond ?",
   "Drop a Claude Code, Codex or Gemini CLI session here to find repeated tool calls. Everything runs in your browser.":"Déposez une session Claude Code, Codex ou Gemini CLI pour repérer les appels répétés. Tout se passe dans votre navigateur.",
   "Session overview":"Vue d’ensemble",

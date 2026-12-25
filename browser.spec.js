@@ -73,6 +73,18 @@ test("portable build downloads a real PNG offline without embedding arguments", 
   expect(requests).toEqual([]);
 });
 
+test("the file chooser offers an accessible link to supported log formats in both languages", async ({page}) => {
+  await open(page);
+  await page.getByRole("link",{name:"Supported formats"}).click();
+  await expect(page.locator("#session-help")).toHaveAttribute("open","");
+  await expect(page.locator("#session-help")).toContainText("OpenAI Responses");
+  await page.locator("#session-help summary").click();
+  await page.locator("#language").click();
+  await page.getByRole("link",{name:"Formats acceptés"}).click();
+  await expect(page.locator("#session-help")).toHaveAttribute("open","");
+  await expect(page.locator("#session-help")).toContainText("OpenAI Responses");
+});
+
 test("selected loops report physical JSONL lines across blanks and tool results", async ({page}) => {
   await open(page);
   const tool = {type:"tool_use",name:"read",input:{path:"demo"}};

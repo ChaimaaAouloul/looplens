@@ -505,6 +505,9 @@ for (const [kind,color] of Object.entries(colors)) {
   item.textContent = kind;
   byId("legend").append(item);
 }
+byId("formats-link").onclick = () => {
+  byId("session-help").open = true;
+};
 byId("language").onclick = () => {
   const expanded = Array.from(byId("detail").querySelectorAll("details"), item => item.open);
   switchLanguage();
