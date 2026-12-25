@@ -1595,3 +1595,15 @@ test("a corrected Realtime snapshot recovers the response identity after a malfo
   assert.deepEqual(result.diagnostics.malformedLines,[2]);
   assert.deepEqual(result.loops,[{start:1,width:1,length:2,count:2}]);
 });
+
+test("Realtime late binding does not link output items to an unrelated response", () => {
+  const item = {type:"function_call",call_id:"call-a",name:"Read",arguments:"{}"};
+  const result = parseSession(lines(
+    {type:"response.output_item.done",response_id:"before",item},
+    {type:"response.done",response:{id:"other",conversation_id:"one",output:[item]}},
+    {type:"response.done",response:{id:"before",conversation_id:"two",output:[item]}}
+  ));
+  assert.deepEqual(result.calls.map(call => call.lineNumber),[1,2,3]);
+  assert.equal(result.diagnostics.duplicateCalls,0);
+  assert.deepEqual(result.loops,[]);
+});
