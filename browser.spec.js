@@ -1093,3 +1093,21 @@ test("the portable viewer and CLI count replayed Responses calls once", async ({
   ]);
   expect(requests).toEqual([]);
 });
+
+test("narrow comparisons show both import warnings and unavailable duration", async ({page}) => {
+  await page.setViewportSize({width:320,height:700});
+  await open(page);
+  const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{}}]});
+  await upload(page,["{",row,row].join("\n"));
+  await expect(page.locator("#repeats")).toHaveText("1");
+  await upload(page,[row,"{"].join("\n"),"#baseline");
+  await expect(page.locator("#status")).toContainText("Skipped malformed lines: 1 (first at line 1)");
+  await expect(page.locator("#status")).toContainText("Skipped baseline lines: 1 (first at line 2)");
+  await expect(page.locator("#comparison")).toContainText("time unavailable");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.locator("#language").click();
+  await expect(page.locator("#status")).toContainText("Lignes invalides ignorées");
+  await expect(page.locator("#status")).toContainText("Lignes de référence ignorées");
+  await expect(page.locator("#comparison")).toContainText("durée indisponible");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
