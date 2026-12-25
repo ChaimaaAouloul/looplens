@@ -782,3 +782,19 @@ test("UTF-8 BOMs keep physical line numbers across concatenated sessions", async
   assert.equal(parsed.firstMalformedLine,3);
   assert.deepEqual(parsed.loops,[]);
 });
+
+test("Anthropic server tool calls keep search results inside the turn and remain distinct from client calls", () => {
+  const block = (id,type = "server_tool_use") => ({type,id,name:"web_search",input:{query:"example gardens"}});
+  const result = {type:"web_search_tool_result",tool_use_id:"srvtoolu_2",content:[
+    {type:"web_search_result",url:"https://example.invalid/gardens",title:"Example gardens"}
+  ]};
+  const content = [block("toolu_1","tool_use"),block("srvtoolu_2"),result,block("srvtoolu_3")];
+  for (const row of [{role:"assistant",content},{type:"assistant",message:{content}}]) {
+    const parsed = parseSession(lines(row,row,{role:"user",content:"Try again"},
+      {...row,content:[block("srvtoolu_4")],message:{content:[block("srvtoolu_4")]}}
+    ));
+    assert.deepEqual(parsed.calls.map(call => call.name),Array(4).fill("web_search"));
+    assert.deepEqual(parsed.loops,[{start:1,width:1,count:2,length:2}]);
+    assert.deepEqual(findLoops(parsed.calls,true),parsed.loops);
+  }
+});

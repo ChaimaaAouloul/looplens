@@ -150,6 +150,15 @@ function createParser() {
     }
   }
 
+  function addAnthropicTools(source, content) {
+    if (!Array.isArray(content)) return;
+    for (const block of content) {
+      if (block?.type === "tool_use" || block?.type === "server_tool_use") {
+        add(source, block.id, block.name, block.input, block.type);
+      }
+    }
+  }
+
   function consume(row) {
     if (!row || typeof row !== "object" || Array.isArray(row)) {
       throw new TypeError("Expected a session event");
@@ -194,20 +203,12 @@ function createParser() {
       }
       if (alternatives) turn++;
     }
-    if (row.role === "assistant" && Array.isArray(row.content)) {
-      for (const item of row.content) {
-        if (item?.type === "tool_use") add("Anthropic Messages", item.id, item.name, item.input);
-      }
-    }
+    if (row.role === "assistant") addAnthropicTools("Anthropic Messages", row.content);
     const content = row?.message?.content;
     const event = row?.payload;
     if (row?.type === "user" && (typeof content === "string" ||
         (Array.isArray(content) && content.some(item => ["text","image","document"].includes(item?.type))))) turn++;
-    if (row?.type === "assistant" && Array.isArray(content)) {
-      for (const item of content) {
-        if (item?.type === "tool_use") add("Claude Code", item.id, item.name, item.input);
-      }
-    }
+    if (row.type === "assistant") addAnthropicTools("Claude Code", content);
     if (row?.type !== "response_item") return;
     if (event?.type === "message" && event.role === "user") turn++;
     addResponseTool(event,"Codex");

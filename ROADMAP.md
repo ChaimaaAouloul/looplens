@@ -219,7 +219,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify a Unicode BOM at the start of a concatenated file's second session.
 - [x] Document Responses limitations when parallel streams are interleaved.
 - [x] Keep incomplete Gemini tool invocations from collapsing into a missing-input loop.
-- [ ] Add synthetic nested Anthropic server-tool examples with proper result boundaries.
+- [x] Add synthetic nested Anthropic server-tool examples with proper result boundaries.
 - [ ] Verify exact matching treats Unicode JSON escapes and literal UTF-8 identically.
 - [ ] Make tool name detection handle shell tool names without relying on a generic substring.
 - [x] Make tool category classification reusable by the CLI and viewer.
