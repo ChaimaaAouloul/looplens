@@ -13,6 +13,11 @@ function canonical(value, depth = 0) {
 
 const retryFields = ["timeout", "timeout_ms", "yield_time_ms", "description"];
 
+function relaxedCommand(command) {
+  // In a multiline command, trailing whitespace can change a heredoc delimiter.
+  return /[\r\n]/.test(command) ? command : command.trim();
+}
+
 function retryMetadata(args) {
   if (!args || typeof args !== "object") return;
   const values = {};
@@ -21,7 +26,7 @@ function retryMetadata(args) {
   }
   for (const field of ["cmd","command"]) {
     const value = args[field];
-    if (typeof value === "string" && value !== value.trim()) {
+    if (typeof value === "string" && value !== relaxedCommand(value)) {
       values[field] = value;
     }
   }
@@ -33,7 +38,7 @@ function relaxedArgs(args) {
   const copy = {...args};
   for (const key of retryFields) delete copy[key];
   for (const key of ["cmd", "command"]) {
-    if (typeof copy[key] === "string") copy[key] = copy[key].trim();
+    if (typeof copy[key] === "string") copy[key] = relaxedCommand(copy[key]);
   }
   return copy;
 }

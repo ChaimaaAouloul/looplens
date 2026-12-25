@@ -33,7 +33,7 @@ Read one UTF-8 JSONL event per line. Use - for standard input in either
 position, at most once. Add a baseline to compare repeat counts and rates.
 The repeat delta is the current count minus the baseline count.
 
-  --near  Ignore timeout settings, descriptions and outer command whitespace.
+  --near  Ignore timeout settings, descriptions and outer whitespace on single-line commands.
   --loops Include per-loop positions and estimates. Implies --json.
   --json  Print aggregate results as JSON. Repeat rates are fractions.
   --      Treat remaining arguments as paths, including names like --near.

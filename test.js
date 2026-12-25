@@ -129,6 +129,13 @@ test("stream handles 100 MiB of generated tool outputs and split Unicode records
   assert.equal(await parseChunks(chunks(), () => false),null);
 });
 
+test("near matches preserve whitespace in multiline shell commands", () => {
+  const run = cmd => codex({type:"function_call", name:"exec_command", arguments:{cmd}});
+  const command = "cat <<EOF\nexample\nEOF";
+  const {calls} = parseSession(lines(run(command),run(command + " "),run(command),run(command + " ")));
+  assert.deepEqual(findLoops(calls,true),[{start:0,width:2,count:2,length:4}]);
+});
+
 test("relaxed matches preserve command content, file paths and user turns", () => {
   const command = (cmd,timeout) => codex({type:"function_call", name:"exec_command", arguments:{cmd,timeout}});
   const {calls,loops} = parseSession(lines(command(" ls ",1), command("ls",2),

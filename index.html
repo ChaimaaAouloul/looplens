@@ -124,7 +124,7 @@ input[type=checkbox]{accent-color:var(--lime)}
 <p>Look under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. Select one .jsonl file up to 256 MiB. The details pane can show private commands. The PNG shows totals, matching mode and a labeled timeline for the whole session, even when zoomed.</p>
 <p>For Gemini CLI, export JSONL with <code>--output-format stream-json</code>.</p>
 <p>For OpenAI Chat Completions and Anthropic Messages, use one message per line. For OpenAI Responses, use one response or stream event per line. Keep user messages to separate prompts.</p>
-<p>LoopLens looks for consecutive blocks of 1–12 identical tool calls within a user turn. Repeated calls exclude the first copy. Polling and rerunning tests can be intentional.</p><p>Near matches ignore timeout controls, descriptions and surrounding command whitespace. Estimated repeat cost counts four characters per argument token and intervals before repeats, including waits.</p></details>
+<p>LoopLens looks for consecutive blocks of 1–12 identical tool calls within a user turn. Repeated calls exclude the first copy. Polling and rerunning tests can be intentional.</p><p>Near matches ignore timeout controls, descriptions and surrounding whitespace on single-line commands. Estimated repeat cost counts four characters per argument token and intervals before repeats, including waits.</p></details>
 </main>
 <script src="analyze.js"></script>
 <script src="locale.js"></script>

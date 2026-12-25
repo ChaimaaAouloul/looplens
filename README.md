@@ -61,7 +61,7 @@ Run `node cli.js --loops examples/claude-code.jsonl` for JSON with a `loopDetail
 
 When comparing two files, check the repeat rate to account for different session lengths. The rate divides repeated calls by all calls in each session. The browser and CLI display percentages. In JSON comparison output, each `repeatRate` is a fraction between 0 and 1. The `repeatDelta`, `tokenDelta` and `secondsDelta` fields subtract the baseline from the current session. If either timing estimate is unavailable, `secondsDelta` is null.
 
-Relaxed mode ignores top-level descriptions, timeout, timeout_ms, yield_time_ms and outer whitespace in command or cmd. It can group intentional variations. Estimated tokens cover repeated serialized arguments at four UTF-16 units per token, rounded up per call. Estimated seconds sum the time from each preceding call to a repeat. Missing or reversed timestamps make that estimate unavailable. Both measures can include useful work.
+Relaxed mode ignores top-level descriptions, timeout, timeout_ms, yield_time_ms and outer whitespace in single-line command or cmd values. It can group intentional variations. Estimated tokens cover repeated serialized arguments at four UTF-16 units per token, rounded up per call. Estimated seconds sum the time from each preceding call to a repeat. Missing or reversed timestamps make that estimate unavailable. Both measures can include useful work.
 
 ### Supported input formats
 
