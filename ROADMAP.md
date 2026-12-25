@@ -82,7 +82,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Inspection and comparison audit
 
 - [x] Keep loop search usable at tablet widths and when French labels are longer.
-- [ ] Avoid displaying a fraction with a zero denominator for empty results.
+- [x] Avoid displaying a fraction with a zero denominator for empty results.
 - [ ] Make keyboard controls discoverable in the viewer.
 - [ ] Make scrolling long sequences possible without a pointing device.
 - [ ] Keep the current loop when a changed filter still includes it.

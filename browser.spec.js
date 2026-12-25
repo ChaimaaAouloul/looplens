@@ -136,7 +136,7 @@ test("filter, search and paginate without changing totals", async ({page}) => {
   await page.locator("#search").fill("absent");
   await expect(page.locator("#list button")).toHaveCount(0);
   await expect(page.locator("#count")).toHaveText("3");
-  await expect(page.locator("#limited")).toHaveText("Matching loops · 0 / 0");
+  await expect(page.locator("#limited")).toHaveText("Matching loops · 0");
   await expect(page.locator("#note")).toHaveText("No loops match these filters.");
   await page.locator("#language").click();
   await expect(page.locator("#note")).toContainText("Aucune boucle");
@@ -148,10 +148,11 @@ test("filter, search and paginate without changing totals", async ({page}) => {
     role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:String(Math.floor(index/2))}}]
   }));
   await upload(page,rows.join("\n"));
+  await expect(page.locator("#limited")).toHaveText("Boucles correspondantes · 1–100 / 101");
   await page.locator("#next").click();
   await expect(page.locator("#list button")).toHaveCount(1);
   await expect(page.locator("#detail")).toContainText("100");
-  await expect(page.locator("#limited")).toHaveText("Boucles correspondantes · 101–101 / 101");
+  await expect(page.locator("#limited")).toHaveText("Boucles correspondantes · 101 / 101");
   const buttons = page.locator("#list button");
   await expect(buttons.first()).toBeFocused();
   await page.locator("#previous").click();

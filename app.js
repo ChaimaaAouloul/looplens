@@ -298,8 +298,9 @@ function renderPage(offset, position = 0) {
   byId("pages").hidden = loops.length <= 100;
   byId("previous").disabled = offset === 0;
   byId("next").disabled = end === loops.length;
-  const range = loops.length ? (offset + 1) + "–" + end : "0";
-  byId("limited").textContent = translate("Matching loops · ") + range + " / " + loops.length;
+  const range = session.visible.length === 1 ? String(end) : (offset + 1) + "–" + end;
+  const count = loops.length > 100 ? range + " / " + loops.length : String(loops.length);
+  byId("limited").textContent = translate("Matching loops · ") + count;
   const list = byId("list");
   list.scrollTop = 0;
   select(session.visible[position]);
