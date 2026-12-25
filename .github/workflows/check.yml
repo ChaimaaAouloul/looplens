@@ -5,10 +5,6 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    # Keep the image version aligned with @playwright/test.
-    container:
-      image: mcr.microsoft.com/playwright:v1.56.1-noble
-      options: --shm-size=1g
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +19,15 @@ jobs:
       - run: npm test
       - run: npm run build:site
       - run: npm run check:assets
-      - run: npm run browser
-      - run: npx playwright test --browser=firefox
-      - run: npx playwright test --browser=webkit
+      # Run the pinned browsers with their native container home directory.
+      # Firefox rejects the runner-owned mount used by Actions job containers.
+      - name: Check Chromium, Firefox and WebKit
+        run: |
+          docker run --rm --shm-size=1g \
+            --volume "$GITHUB_WORKSPACE:/workspace" --workdir /workspace \
+            mcr.microsoft.com/playwright:v1.56.1-noble \
+            sh -ec '
+              npm run browser
+              npx playwright test --browser=firefox
+              npx playwright test --browser=webkit
+            '
