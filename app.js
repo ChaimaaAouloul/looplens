@@ -37,7 +37,20 @@ function formatFraction(value) {
   return percent.format(value);
 }
 
+function inputSummary(data, label) {
+  if (!data || data.demo) return "";
+  const {lines,blankLines,duplicateCalls} = data.diagnostics;
+  return translate(label) + translate("Input lines: ") + lines +
+    translate(" · Blank lines: ") + blankLines +
+    translate(" · Duplicate calls skipped: ") + duplicateCalls;
+}
+
 function compare() {
+  const details = byId("diagnostics");
+  details.hidden = session.demo && !baseline;
+  if (details.hidden) details.open = false;
+  byId("session-input").textContent = inputSummary(session,"Session · ");
+  byId("baseline-input").textContent = inputSummary(baseline,"Baseline · ");
   byId("clear").hidden = !baseline;
   if (!baseline) {
     byId("comparison").textContent = "";
