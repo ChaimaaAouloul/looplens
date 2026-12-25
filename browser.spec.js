@@ -1867,3 +1867,19 @@ test("source lookup stays responsive after token filtering and a language switch
   await expect(page.locator("#next")).toBeDisabled();
   await expect(page.locator("#filtered-cost")).toContainText("Répétitions filtrées · 1200");
 });
+
+test("translated filter labels survive a new import during a pending baseline", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/mixed-timing.jsonl");
+  await expect(page.locator("#total")).toHaveText("5");
+  await page.locator("#language").click();
+  await page.evaluate(() => {
+    window.load({size:20,stream:() => new ReadableStream()},true);
+  });
+  await expect(page.locator("#status")).toHaveText("Lecture de la session de référence…");
+  await page.locator("#file").setInputFiles("examples/copilot-sdk.jsonl");
+  await expect(page.locator("#total")).toHaveText("4");
+  await expect(page.locator("#category")).toHaveAttribute("aria-label","Type d’outil");
+  await expect(page.locator("#timing")).toHaveAttribute("aria-label","Durée des répétitions");
+  await expect(page.locator("#comparison")).toBeEmpty();
+});

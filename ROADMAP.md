@@ -431,7 +431,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify keyboard scroll and focus when clearing a timing filter on the last results page.
 - [x] Measure the first render and filter changes for a session with many long distinct arguments.
 - [x] Verify selecting a source line remains responsive after filtering and changing to French.
-- [ ] Audit automated translations of controls that stay visible after switching files mid-import.
+- [x] Audit automated translations of controls that stay visible after switching files mid-import.
 
 ## Follow-up checks
 
