@@ -45,7 +45,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Let users sort loop results by repeats, time or call position.
 - [x] Add accessible import progress and cancellation feedback.
 - [x] Improve comparison with repeat rates when file sizes differ.
-- [ ] Speed up filtering high-call-count sessions.
+- [x] Reuse loop estimates across sorts and limit category filters to one pass.
 - [x] Verify offline demos and documentation under a project URL subpath.
 - [ ] Add regression coverage for cancellation at end-of-input and corrupt UTF-8.
 - [ ] Audit deep nesting and long tool fields for bounded display.

@@ -151,6 +151,29 @@ test("sort loops by repeated calls or measured time without changing the totals"
   await expect(buttons.first()).toContainText("Appels 1–2");
 });
 
+test("time sorting computes each loop estimate at most once across filter changes", async ({page}) => {
+  await open(page);
+  const rows = Array.from({length:600}, (_, i) => JSON.stringify({
+    role:"assistant", content:[{type:"tool_use",name:"Read",input:{path:"page-" + Math.floor(i/2)}}]
+  }));
+  await upload(page, rows.join("\n"));
+  await expect(page.locator("#count")).toHaveText("300");
+  await page.evaluate(() => {
+    const original = window.summarize;
+    window.estimateCount = 0;
+    window.summarize = (calls, loops) => {
+      if (loops.length === 1) window.estimateCount++;
+      return original(calls, loops);
+    };
+  });
+  await page.locator("#sort").selectOption("time");
+  await page.locator("#search").fill("page-2");
+  await page.locator("#search").clear();
+  await page.locator("#next").click();
+  await expect(page.locator("#detail")).toContainText("page-100");
+  expect(await page.evaluate(() => window.estimateCount)).toBeLessThanOrEqual(300);
+});
+
 test("baseline comparison keeps current session and clears on request", async ({page}) => {
   await open(page);
   await upload(page, JSON.stringify({role:"assistant", content:[

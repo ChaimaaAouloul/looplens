@@ -131,6 +131,14 @@ function showChanges(target, loop, index) {
   target.append(details);
 }
 
+// Loop objects belong to one parsed session and one matching mode.
+// Reuse their estimates across filtering, sorting and keyboard selection.
+const loopEstimates = new WeakMap();
+function estimateLoop(loop) {
+  if (!loopEstimates.has(loop)) loopEstimates.set(loop, summarize(session.calls, [loop]));
+  return loopEstimates.get(loop);
+}
+
 function select(loop) {
   selected = loop;
   Array.from(byId("list").children).forEach((button,i) => {
@@ -141,7 +149,7 @@ function select(loop) {
   byId("detail").replaceChildren();
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
     (loop.length - loop.width) + translate(" calls after the first pass") : translate("No consecutive patterns found.");
-  const cost = loop ? summarize(session.calls, [loop]) : null;
+  const cost = loop ? estimateLoop(loop) : null;
   byId("loop-estimate").textContent = cost
     ? translate("This loop · ~") + cost.tokens + translate(" argument tokens · ") +
       (cost.seconds === null ? translate("time unavailable") : "~" + cost.seconds + " s")
@@ -217,7 +225,10 @@ function filterLoops(previous = null) {
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
   const category = byId("category").value;
   session.filtered = session.active.filter(loop => {
-    for (let i = loop.start; i < loop.start + loop.length; i++) {
+    if (!query && !category) return true;
+    // Tool names repeat every pass. Search all passes for argument variations.
+    const end = loop.start + (query ? loop.length : loop.width);
+    for (let i = loop.start; i < end; i++) {
       const call = session.calls[i];
       if (category && group(call.name) !== category) continue;
       if (!query) return true;
@@ -232,7 +243,7 @@ function filterLoops(previous = null) {
   }
   if (byId("sort").value === "time") {
     session.filtered.sort((a,b) =>
-      (summarize(session.calls,[b]).seconds ?? -1) - (summarize(session.calls,[a]).seconds ?? -1) || a.start - b.start);
+      (estimateLoop(b).seconds ?? -1) - (estimateLoop(a).seconds ?? -1) || a.start - b.start);
   }
   const index = previous ? session.filtered.findIndex(loop => loop.start === previous.start) : -1;
   renderPage(index < 0 ? 0 : Math.floor(index / 100) * 100);
