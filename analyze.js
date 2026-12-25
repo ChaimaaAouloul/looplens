@@ -347,14 +347,20 @@ function repeatRate(report) {
 }
 
 function compareReports(current, baseline) {
-  return {
-    session: {...current, repeatRate:repeatRate(current)},
-    baseline: {...baseline, repeatRate:repeatRate(baseline)},
+  const currentRate = repeatRate(current);
+  const baselineRate = repeatRate(baseline);
+  const comparison = {
+    session: {...current, repeatRate:currentRate},
+    baseline: {...baseline, repeatRate:baselineRate},
     repeatDelta: current.repeats - baseline.repeats,
     tokenDelta: current.tokens - baseline.tokens,
     secondsDelta: current.seconds === null || baseline.seconds === null
       ? null : Math.round((current.seconds - baseline.seconds) * 1000) / 1000
   };
+  if (current.loopDetails && baseline.loopDetails) {
+    comparison.repeatRateDeltaPoints = Math.round((currentRate - baselineRate) * 100000) / 1000;
+  }
+  return comparison;
 }
 
 if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, detailedReport, repeatRate, compareReports };

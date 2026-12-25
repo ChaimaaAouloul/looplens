@@ -281,6 +281,9 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
     assert.equal(comparison.tokenDelta,6);
     assert.equal(comparison.session.repeatRate,0.5);
     assert.equal(comparison.baseline.repeatRate,0);
+    assert.equal(comparison.repeatRateDeltaPoints,undefined);
+    assert.equal(JSON.parse(run(input,"--loops","-",path).stdout).repeatRateDeltaPoints,50);
+    assert.equal(JSON.parse(run(input,"--loops",path,"-").stdout).repeatRateDeltaPoints,-50);
   } finally {
     fs.rmSync(dir,{recursive:true});
   }

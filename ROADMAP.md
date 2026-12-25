@@ -210,7 +210,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Allow CI to detect a repeat budget violation with a distinct CLI exit code.
 - [x] Add a comparison exit status when repeat count exceeds the baseline by a given threshold.
-- [ ] Expose the percentage-point repeat-rate change in detailed reports.
+- [x] Expose the percentage-point repeat-rate change in detailed reports.
 - [ ] Include an argument-free category breakdown in detailed reports.
 - [ ] Include the approximate token share of all arguments that came from repeats.
 - [ ] Add one synthetic example showing a budget violation and how to inspect it offline.
