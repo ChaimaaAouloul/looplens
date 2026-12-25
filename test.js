@@ -723,3 +723,19 @@ test("the CLI repeat budget reports counts even when a run exceeds the threshold
   }
   assert.equal(run("--max-repeats=0","examples/missing.jsonl").status,1);
 });
+
+test("the comparison budget requires a baseline and ignores unchanged or improved counts", () => {
+  const {spawnSync} = require("node:child_process");
+  const cli = (limit, baseline, repeats = 2) => spawnSync(process.execPath,[
+    "cli.js","--json","--max-repeat-increase=" + limit,"-",...(baseline ? [baseline] : [])
+  ],{encoding:"utf8",input:lines(...Array.from({length:repeats + 1},() => claude(null,{})))});
+  const sample = "examples/codex.jsonl";
+  assert.equal(cli(0,sample,1).status,0);
+  assert.equal(cli(0,sample).status,0);
+  assert.equal(cli(1,sample,3).status,0);
+  const regression = cli(0,sample,3);
+  assert.equal(regression.status,2);
+  assert.equal(JSON.parse(regression.stdout).repeatDelta,1);
+  assert.match(cli(0).stderr,/requires a baseline/);
+  assert.equal(cli(-1,sample).status,1);
+});
