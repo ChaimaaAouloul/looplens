@@ -137,8 +137,9 @@ function createParser() {
     if (row.type === "event_msg" && row.payload?.type === "user_message") turn++;
     if (row.role === "user" && (!Array.isArray(row.content) ||
         row.content.some(block => block?.type !== "tool_result"))) turn++;
-    if (row.type === "tool_use" && typeof row.tool_id === "string") {
-      add("Gemini CLI", row.tool_id, row.tool_name, row.parameters);
+    if (row.type === "tool_use" && (typeof row.tool_id === "string" || Number.isFinite(timestamp))) {
+      const id = typeof row.tool_id === "string" ? row.tool_id : undefined;
+      add("Gemini CLI", id, row.tool_name, row.parameters);
     }
     if (row.type === "response.output_item.done") addResponseTool(row.item);
     if (row.type !== "response.created" && response?.object === "response" && Array.isArray(response.output)) {

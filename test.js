@@ -99,6 +99,17 @@ test("Codex metadata and event_msg prompts separate sessions and turns", () => {
   assert.deepEqual(result.loops, [{start:2, width:1, count:2, length:2}]);
 });
 
+test("Gemini CLI counts separate timestamped calls without IDs", () => {
+  const tool = {
+    type:"tool_use",tool_name:"read_file",parameters:{file_path:"demo.txt"},
+    timestamp:"2026-01-01T00:00:01Z"
+  };
+  const identified = {...tool,tool_id:"read-1"};
+  const result = parseSession(lines(tool,tool,identified,identified,{...tool,timestamp:undefined}));
+  assert.equal(result.calls.length,3);
+  assert.deepEqual(result.loops,[{start:0,width:1,count:3,length:3}]);
+});
+
 test("Claude sessions can reuse ids, with multiple calls per assistant message", () => {
   const row = claude("a", {file_path:"é.ts"});
   row.message.content.unshift({type:"text", text:"Synthetic example"});
