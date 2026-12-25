@@ -1640,3 +1640,20 @@ test("filtered totals span all pages while detailed downloads include excluded l
   expect(session.repeats).toBe(102);
   expect(session.tokens).toBe(408);
 });
+
+test("Escape in source lookup clears pending feedback and preserves search and focus", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/reversed-time.jsonl");
+  const input = page.locator("#source-line");
+  await expect(input).toBeVisible();
+  await page.locator("#search").fill("Read");
+  await input.fill("5");
+  await input.press("Enter");
+  await expect(page.locator("#line-feedback")).toContainText("Change the filters");
+  await input.press("Escape");
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("");
+  await expect(page.locator("#line-feedback")).toBeEmpty();
+  await expect(page.locator("#search")).toHaveValue("Read");
+  await expect(page.locator("#list button")).toHaveCount(1);
+});

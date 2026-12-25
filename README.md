@@ -77,7 +77,7 @@ The synthetic Claude Code sample repeats two calls. This command prints a report
 node cli.js --max-repeats=1 --json examples/claude-code.jsonl
 ```
 
-Open the same sample in the offline viewer and select the detected loop to inspect the repeated steps and their original line range. When you have a line number from your editor, enter it in **Source line** and choose **Find loop**. This searches the current filtered list for a loop spanning the line, including tool-result lines between calls. If multiple loops span that line, the earliest one in the session wins.
+Open the same sample in the offline viewer and select the detected loop to inspect the repeated steps and their original line range. When you have a line number from your editor, enter it in **Source line** and choose **Find loop**. This searches the current filtered list for a loop spanning the line, including tool-result lines between calls. Press Escape in the line field to clear the number and its feedback while keeping your filters. If multiple loops span that line, the earliest one in the session wins.
 
 When comparing two files, check the repeat rate to account for different session lengths. The rate divides repeated calls by all calls in each session. The browser and CLI display percentages. In JSON comparison output, each `repeatRate` is a fraction between 0 and 1. The `repeatDelta`, `tokenDelta` and `secondsDelta` fields subtract the baseline from the current session. If either timing estimate is unavailable, `secondsDelta` is null. Detailed comparisons also include `repeatRateDeltaPoints` in percentage points.
 

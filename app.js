@@ -756,6 +756,12 @@ byId("line-lookup").onsubmit = event => {
   locateSourceLine(true);
 };
 byId("source-line").oninput = () => { byId("line-feedback").textContent = ""; };
+byId("source-line").onkeydown = event => {
+  if (event.key !== "Escape" || event.isComposing) return;
+  event.preventDefault();
+  event.target.value = "";
+  byId("line-feedback").textContent = "";
+};
 byId("skip-results").onclick = () => {
   byId("loop-title").scrollIntoView();
   byId("search").focus({preventScroll:true});
