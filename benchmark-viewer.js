@@ -35,10 +35,40 @@ async function measure(browser, rows) {
   console.log(JSON.stringify(result));
 }
 
+async function measureLookup(browser) {
+  const page = await browser.newPage({offline:true});
+  await page.goto(pathToFileURL("index.html").href);
+  const result = await page.evaluate(async () => {
+    const pairs = Array.from({length:50000},(_,index) => {
+      const row = JSON.stringify({role:"assistant",content:[
+        {type:"tool_use",name:"Read",input:{path:"file-" + index}}
+      ]}) + "\n";
+      return row + row;
+    });
+    const file = new File([pairs.join("")],"pairs.jsonl");
+    const start = performance.now();
+    await load(file);
+    const field = document.getElementById("source-line");
+    field.value = "100000";
+    const ready = performance.now();
+    field.form.requestSubmit();
+    const selected = document.activeElement.textContent;
+    const end = performance.now();
+    return {
+      bytes:file.size,expectedLoops:pairs.length,selected,
+      importMs:Math.round(ready-start),lookupMs:Math.round(end-ready)
+    };
+  });
+  await page.close();
+  assert.match(result.selected,/Calls 99999–100000/);
+  console.log(JSON.stringify(result));
+}
+
 async function main() {
   const browser = await chromium.launch();
   try {
     for (const rows of [65536,8]) await measure(browser,rows);
+    await measureLookup(browser);
   } finally {
     await browser.close();
   }

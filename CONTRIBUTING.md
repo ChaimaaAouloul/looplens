@@ -106,4 +106,6 @@ Run `npm run benchmark` with Node 22. The first case streams 100,000 synthetic c
 
 Run `npm run benchmark:viewer` with Playwright Chromium installed. Two offline pages process 8 MiB each, one with 65,536 short calls and one with eight long calls. Each creates one loop. The first timer covers reading, UTF-8 decoding, parsing and exact matching. The second covers initial viewer updates and synchronous layout through the first height read. Browser startup, file generation and painting are outside the timers. Compare repeated runs on the same machine.
 
+A third page imports 50,000 pairs of calls with distinct paths. The lookup timer covers submission, rendering the final page and moving focus to calls 99,999–100,000. The benchmark checks the focused result.
+
 Each JSON line reports elapsed milliseconds for generating and decoding the stream, parsing, detecting loops and summarizing the result. Compare several runs on the same machine and Node version. Check counts before interpreting timing differences.
