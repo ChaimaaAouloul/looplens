@@ -148,6 +148,15 @@ test("Claude sessions can reuse ids, with multiple calls per assistant message",
   assert.deepEqual(result.loops.map(item => item.start), [0,2]);
 });
 
+test("overflowing numbers never collapse into null in argument signatures", () => {
+  const valid = lines(claude(null,{offset:null}));
+  const overflow = valid.replace('"offset":null','"offset":1e400');
+  const result = parseSession([valid,overflow,valid].join("\n"));
+  assert.equal(result.calls.length,2);
+  assert.equal(result.firstMalformedLine,2);
+  assert.deepEqual(result.loops,[]);
+});
+
 test("extreme nesting and non-event JSON are skipped without joining adjacent calls", () => {
   const nested = JSON.stringify(claude("deep", "placeholder"))
     .replace('"placeholder"', "[".repeat(20000) + "]".repeat(20000));

@@ -4,6 +4,9 @@ const maxArgumentDepth = 128;
 
 function canonical(value, depth = 0) {
   if (depth > maxArgumentDepth) throw new RangeError("Tool argument depth exceeded");
+  if (typeof value === "number" && !Number.isFinite(value)) {
+    throw new RangeError("Tool argument exceeds the numeric range");
+  }
   if (Array.isArray(value)) return value.map(item => canonical(item, depth + 1));
   if (value && typeof value === "object") {
     return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key], depth + 1)]));

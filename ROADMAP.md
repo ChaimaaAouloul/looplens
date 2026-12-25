@@ -138,7 +138,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Isolate ZIP verification from a developer’s existing site build and release archive.
 - [x] Keep Python packaging checks separate from the dependency-free Node suite.
 - [x] Flag malformed encoded function arguments without conflating them with JSON string literals.
-- [ ] Avoid converting out-of-range numeric tool arguments to null during normalization.
+- [x] Avoid converting out-of-range numeric tool arguments to null during normalization.
 - [ ] Recognize completed tool calls inside OpenAI Chat completion response envelopes.
 - [ ] Prevent branching Chat completion choices from forming false loops.
 - [ ] Test prompt boundaries for Codex image-only message events.
