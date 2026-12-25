@@ -337,7 +337,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Keep the source-line lookup’s value and pending feedback synchronized when switching language or matching mode.
 - [x] Restore each matching mode’s previous loop selection when switching between exact and near.
 - [x] Preserve the viewer’s scroll position when changing locale with a loop selected on a later page.
-- [ ] Check whether export filenames and report totals stay correct after clearing a failed comparison.
+- [x] Check export filenames and report totals after clearing a failed comparison.
 - [ ] Include baseline-relative percentage-point budgets in the CLI for comparing sessions of different lengths.
 - [ ] Document integer precision, negative deltas and exact threshold equality for percentage-point budgets.
 - [ ] Add a locally runnable CI budget example for logs piped from stdin and a file baseline.

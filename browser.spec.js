@@ -1258,6 +1258,30 @@ test("failed or cancelled baseline replacements preserve the last successful dia
   await expect(details).toBeEmpty();
 });
 
+test("clearing a failed baseline removes comparison exports and preserves session totals", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/claude-code.jsonl");
+  await expect(page.locator("#total")).toHaveText("5");
+  await page.locator("#baseline").setInputFiles("examples/gemini-cli.jsonl");
+  await expect(page.locator("#comparison")).toContainText("Gemini CLI");
+  await upload(page,"{","#baseline");
+  await expect(page.locator("#status")).toContainText("Baseline import failed");
+  await page.locator("#clear").click();
+  await expect(page.locator("#comparison")).toBeEmpty();
+  await expect(page.locator("#status")).not.toContainText("Baseline import failed");
+  for (const [button,filename] of [["save-json","looplens.json"],["save-loops","looplens-loops.json"]]) {
+    const ready = page.waitForEvent("download");
+    await page.locator("#" + button).click();
+    const download = await ready;
+    expect(download.suggestedFilename()).toBe(filename);
+    const result = JSON.parse(await readFile(await download.path(),"utf8"));
+    expect(result.baseline).toBeUndefined();
+    expect(result.session.calls).toBe(5);
+    expect(result.session.repeats).toBe(2);
+  }
+  await expect(page.locator("#total")).toHaveText("5");
+});
+
 test("selected loop explains unavailable timing in both languages", async ({page}) => {
   await open(page);
   const rows = ["2026-01-01T00:00:02Z","2026-01-01T00:00:01Z",null].map(timestamp =>
