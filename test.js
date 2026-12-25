@@ -1265,3 +1265,21 @@ test("every supported source retains its own copy of a shared tool ID", () => {
   assert.deepEqual(result.loops,[]);
   assert.deepEqual(findLoops(result.calls,true),[]);
 });
+
+test("deep property names retain their JSON values in exact and near comparisons", () => {
+  function nested(entries) {
+    let input = Object.fromEntries(entries);
+    for (let depth = 0; depth < 125; depth++) input = {child:input};
+    return input;
+  }
+  const entries = [["__proto__",1],["constructor",2],["toString",3],["hasOwnProperty",4]];
+  for (const [name] of entries) {
+    const changed = entries.map(([key,value]) => [key,key === name ? 0 : value]);
+    const result = parseSession(lines(
+      claude("a",nested(entries)),claude("b",nested([...entries].reverse())),claude("c",nested(changed))
+    ));
+    assert.equal(result.malformed,0);
+    assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}],name);
+    assert.deepEqual(findLoops(result.calls,true),result.loops,name);
+  }
+});
