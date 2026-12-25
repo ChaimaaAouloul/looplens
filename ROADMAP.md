@@ -346,7 +346,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Include estimates of elapsed time in minutes and seconds when the selected loop spans more than a minute.
 - [x] Review Realtime-style OpenAI Responses request envelopes for nested user input boundaries and test a documented envelope shape.
 - [x] Validate Codex session metadata transitions when appending several independently captured rollouts.
-- [ ] Verify same tool IDs from different source formats never deduplicate in a mixed file.
+- [x] Verify same tool IDs from different source formats never deduplicate in a mixed file.
 - [ ] Check argument normalization with deeply nested object keys that resemble inherited JavaScript properties.
 - [ ] Measure parse and initial render costs for many short rows versus a few very long rows with equivalent total input size.
 - [ ] Verify large-argument previews truncate before adding ellipses without retaining generated display strings across filters.

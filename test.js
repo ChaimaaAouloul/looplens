@@ -1246,3 +1246,22 @@ test("concatenated Codex rollouts isolate reused IDs and skip replays when resum
   assert.deepEqual(result.loops.map(loop => [loop.start,loop.length]),[[0,2],[2,2],[5,2]]);
   assert.deepEqual(findLoops(result.calls,true),result.loops);
 });
+
+test("every supported source retains its own copy of a shared tool ID", () => {
+  const id = "shared";
+  const tool = {type:"function_call",call_id:id,name:"Read",arguments:"{}"};
+  const rows = [
+    claude(id,{}),codex(tool),
+    {type:"tool_use",tool_id:id,tool_name:"Read",parameters:{}},
+    {role:"assistant",content:claude(id,{}).message.content},
+    {role:"assistant",tool_calls:[{type:"function",id,function:{name:"Read",arguments:"{}"}}]},
+    {type:"response.output_item.done",item:tool}
+  ];
+  const result = parseSession(lines(...rows,...rows));
+  assert.deepEqual(result.calls.map(call => call.source),[
+    "Claude Code","Codex","Gemini CLI","Anthropic Messages","OpenAI Chat","OpenAI Responses"
+  ]);
+  assert.equal(result.diagnostics.duplicateCalls,6);
+  assert.deepEqual(result.loops,[]);
+  assert.deepEqual(findLoops(result.calls,true),[]);
+});
