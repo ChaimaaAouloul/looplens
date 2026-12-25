@@ -180,6 +180,9 @@ function createParser() {
     if (row.role === "user" && (!Array.isArray(row.content) ||
         row.content.some(block => block?.type !== "tool_result"))) turn++;
     if (row.type === "tool_use" && (typeof row.tool_id === "string" || Number.isFinite(timestamp))) {
+      if (typeof row.tool_name !== "string" || !row.tool_name.trim()) {
+        throw new TypeError("Expected a Gemini tool name");
+      }
       const parameters = row.parameters;
       if (!parameters || typeof parameters !== "object" || Array.isArray(parameters)) {
         throw new TypeError("Expected Gemini tool parameters");

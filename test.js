@@ -873,3 +873,16 @@ test("strict CLI exit status distinguishes skipped input from unreadable logs an
   assert.equal(invalid.status,1);
   assert.equal(invalid.stdout,"");
 });
+
+test("unnamed Gemini invocations interrupt both matching modes without consuming IDs", () => {
+  const call = (tool_id,tool_name) => ({type:"tool_use",tool_id,tool_name,parameters:{}});
+  for (const name of [undefined, null, "", "  ", 42]) {
+    const result = parseSession(lines(
+      call("one","list"),call("two",name),call("two","list"),call("three","list")
+    ));
+    assert.equal(result.firstMalformedLine,2);
+    assert.equal(result.malformed,1);
+    assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+    assert.deepEqual(findLoops(result.calls,true),result.loops);
+  }
+});
