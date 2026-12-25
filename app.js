@@ -457,6 +457,12 @@ function renderPage(offset, position = 0) {
   }
 }
 
+function spansSourceLine(loop,line) {
+  const first = session.calls[loop.start].lineNumber;
+  const last = session.calls[loop.start + loop.length - 1].lineNumber;
+  return first <= line && line <= last;
+}
+
 function locateSourceLine(event) {
   event.preventDefault();
   const input = byId("source-line");
@@ -467,15 +473,21 @@ function locateSourceLine(event) {
     feedback.textContent = translate("Enter a positive whole line number.");
     return;
   }
+  if (line > session.diagnostics.lines) {
+    feedback.textContent = translate("That line is outside this file.");
+    return;
+  }
   let match = -1;
   session.filtered.forEach((loop,index) => {
     if (match !== -1 && session.filtered[match].start < loop.start) return;
-    const first = session.calls[loop.start].lineNumber;
-    const last = session.calls[loop.start + loop.length - 1].lineNumber;
-    if (first <= line && line <= last) match = index;
+    if (spansSourceLine(loop,line)) match = index;
   });
   if (match === -1) {
-    feedback.textContent = translate("No matching loop spans that line.");
+    const hidden = session.filtered.length < session.active.length &&
+      session.active.some(loop => spansSourceLine(loop,line));
+    feedback.textContent = translate(hidden
+      ? "A loop spans that line. Change the filters to see it."
+      : "No loop spans that line.");
     return;
   }
   feedback.textContent = "";

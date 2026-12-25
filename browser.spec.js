@@ -1301,13 +1301,31 @@ test("source lookup follows filtered results across pages and keeps the chosen s
   await page.locator("#language").click();
   await input.press("Enter");
   await expect(input).toBeFocused();
-  await expect(page.locator("#line-feedback")).toHaveText("Aucune boucle correspondant aux filtres ne couvre cette ligne.");
+  await expect(page.locator("#line-feedback")).toHaveText("Une boucle couvre cette ligne. Modifiez les filtres pour l’afficher.");
   await input.fill("2.5");
   await input.press("Enter");
   await expect(page.locator("#line-feedback")).toHaveText("Saisissez un numéro de ligne entier positif.");
   await page.locator("#reset").click();
   await expect(input).toBeHidden();
   await expect(input).toHaveValue("");
+});
+
+test("source lookup distinguishes lines beyond the file from lines outside any loop", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/malformed-recovery.jsonl");
+  const input = page.getByLabel("Source line");
+  const status = page.locator("#line-feedback");
+  await input.fill("6");
+  await input.press("Enter");
+  await expect(status).toHaveText("That line is outside this file.");
+  await input.fill("2");
+  await input.press("Enter");
+  await expect(status).toHaveText("No loop spans that line.");
+  await expect(input).toBeFocused();
+  await input.fill("4");
+  await input.press("Enter");
+  await expect(status).toBeEmpty();
+  await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
 });
 
 test("source lookup selects the earliest matching loop when two share a line", async ({page}) => {
