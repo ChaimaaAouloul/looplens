@@ -129,7 +129,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Keep the selected loop's timeline accessible on high-contrast displays.
 - [x] Verify the offline controls and export actions wrap at 320 pixels in both languages.
 - [x] Describe the comparison deltas, timing requirements and JSON export in both website guides.
-- [ ] Test ZIP entry paths, deterministic metadata and file contents in CI.
+- [x] Test ZIP entry paths, deterministic metadata and file contents in CI.
 
 ## Follow-up checks
 
