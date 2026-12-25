@@ -59,6 +59,14 @@ test("Codex detects complete cycles and preserves a partial tail", () => {
   assert.deepEqual(result.loops, [{ start:0, width:2, count:3, length:6 }]);
 });
 
+test("Codex response items keep namespaces and count only completed calls", () => {
+  const call = (namespace,status) => codex({type:"function_call",name:"read",namespace,status,arguments:"{}"});
+  const result = parseSession(lines(call("files"),call("docs","in_progress"),call("docs"),call("docs","completed")));
+  assert.deepEqual(result.calls.map(call => call.name),["files.read","docs.read","docs.read"]);
+  assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+  assert.deepEqual(findLoops(result.calls,true),result.loops);
+});
+
 test("Codex keeps custom calls distinct from same-name function calls", () => {
   const run = codex({type:"function_call", name:"example", arguments:'"value"'});
   const custom = codex({type:"custom_tool_call", name:"example", input:"value"});

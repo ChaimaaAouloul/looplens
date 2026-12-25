@@ -109,14 +109,14 @@ function createParser() {
     return typeof value === "string" ? JSON.parse(value) : value;
   }
 
-  function addResponseTool(item) {
+  function addResponseTool(item, source = "OpenAI Responses") {
     if (item?.type !== "function_call" && item?.type !== "custom_tool_call") return;
     if (item.status && item.status !== "completed") return;
     if (typeof item.name !== "string" || !item.name) return;
     const namespace = typeof item.namespace === "string" ? item.namespace : "";
     const name = namespace ? namespace + "." + item.name : item.name;
     const args = item.type === "function_call" ? decodeArguments(item.arguments) : item.input;
-    add("OpenAI Responses", item.call_id ?? item.id, name, args, [item.type, namespace]);
+    add(source, item.call_id ?? item.id, name, args, [item.type, namespace]);
   }
 
   function addChatMessage(message) {
@@ -181,10 +181,7 @@ function createParser() {
     }
     if (row?.type !== "response_item") return;
     if (event?.type === "message" && event.role === "user") turn++;
-    if (event?.type === "function_call") {
-      add("Codex", event.call_id, event.name, decodeArguments(event.arguments), event.type);
-    }
-    if (event?.type === "custom_tool_call") add("Codex", event.call_id, event.name, event.input, event.type);
+    addResponseTool(event,"Codex");
   }
   function line(text) {
     lineNumber++;
