@@ -345,6 +345,12 @@ function categoryBreakdown(calls) {
   return totals;
 }
 
+function sessionSources(calls) {
+  const sources = new Set();
+  for (const call of calls) sources.add(call.source);
+  return Array.from(sources);
+}
+
 function detailedReport(report, calls, loops, near) {
   const loopDetails = loops.map(loop => {
     const {repeats,tokens,seconds} = summarize(calls,[loop]);
@@ -356,7 +362,10 @@ function detailedReport(report, calls, loops, near) {
   });
   const totalArgumentTokens = calls.reduce((total,call) => total + call.tokens,0);
   const repeatedArgumentTokenShare = totalArgumentTokens ? report.tokens / totalArgumentTokens : null;
-  return {...report, totalArgumentTokens, repeatedArgumentTokenShare, matchingMode:near ? "near" : "exact", categories:categoryBreakdown(calls), loopDetails};
+  return {
+    ...report, totalArgumentTokens, repeatedArgumentTokenShare, matchingMode:near ? "near" : "exact",
+    categories:categoryBreakdown(calls), sources:sessionSources(calls), loopDetails
+  };
 }
 
 function repeatRate(report) {
@@ -380,4 +389,4 @@ function compareReports(current, baseline) {
   return comparison;
 }
 
-if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, toolCategory, categoryBreakdown, detailedReport, repeatRate, compareReports };
+if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, toolCategory, categoryBreakdown, sessionSources, detailedReport, repeatRate, compareReports };

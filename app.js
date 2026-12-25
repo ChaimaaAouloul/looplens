@@ -12,11 +12,7 @@ let zoomed = false;
 let baseline;
 
 function sourceLabel(data) {
-  if (!data.sourceLabel) {
-    const sources = new Set();
-    for (const call of data.calls) sources.add(call.source);
-    data.sourceLabel = Array.from(sources).join(" + ");
-  }
+  data.sourceLabel ??= sessionSources(data.calls).join(" + ");
   return data.sourceLabel;
 }
 

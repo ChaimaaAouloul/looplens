@@ -258,6 +258,12 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   const detailed = run("\r\n" + input.replace("\n","\r\n{}\r\n"),"--loops","-").stdout;
   assert.equal(detailed.includes("secret"),false);
   assert.equal(JSON.parse(detailed).session.matchingMode,"exact");
+  const mixed = run(lines({...claude(null,{}),sessionId:"private-session"},codex({
+    type:"function_call",name:"Read",arguments:"{}"
+  }),claude(null,{})), "--loops","-");
+  assert.equal(mixed.status,0);
+  assert.deepEqual(JSON.parse(mixed.stdout).session.sources,["Claude Code","Codex"]);
+  assert.equal(mixed.stdout.includes("private-session"),false);
   assert.equal(JSON.parse(detailed).session.totalArgumentTokens,12);
   assert.equal(JSON.parse(detailed).session.repeatedArgumentTokenShare,0.5);
   const noArgs = lines(claude(null,undefined),claude(null,undefined));
