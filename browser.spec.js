@@ -250,9 +250,9 @@ test("time sorting computes each loop estimate at most once across filter change
   await page.evaluate(() => {
     const original = window.summarize;
     window.estimateCount = 0;
-    window.summarize = (calls, loops) => {
+    window.summarize = (calls, loops, ...options) => {
       if (loops.length === 1) window.estimateCount++;
-      return original(calls, loops);
+      return original(calls, loops, ...options);
     };
   });
   await page.locator("#sort").selectOption("time");
@@ -1256,4 +1256,15 @@ test("failed or cancelled baseline replacements preserve the last successful dia
   await page.locator("#clear").click();
   await expect(page.locator("#diagnostics")).toBeHidden();
   await expect(details).toBeEmpty();
+});
+
+test("selected loop explains unavailable timing in both languages", async ({page}) => {
+  await open(page);
+  const rows = ["2026-01-01T00:00:02Z","2026-01-01T00:00:01Z",null].map(timestamp =>
+    JSON.stringify({role:"assistant",timestamp,content:[{type:"tool_use",name:"Read",input:{}}]}));
+  await upload(page,rows.join("\n"));
+  const estimate = page.locator("#loop-estimate");
+  await expect(estimate).toContainText("time unavailable (missing timestamps, reversed timestamps)");
+  await page.locator("#language").click();
+  await expect(estimate).toContainText("durée indisponible (horodatages manquants, horodatages inversés)");
 });

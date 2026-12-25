@@ -28,6 +28,8 @@ const french = {
   "Loops":"Boucles",
   "Repeated calls":"Appels répétés",
   "Include near matches":"Inclure les appels similaires",
+  "missing timestamps":"horodatages manquants",
+  "reversed timestamps":"horodatages inversés",
   "Changed arguments only":"Arguments modifiés uniquement",
   " · Exact repeats: ":" · Répétitions identiques : ",
   " · Changed repeats: ":" · Répétitions modifiées : ",

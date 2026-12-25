@@ -199,7 +199,7 @@ function countChanges(loop) {
 }
 
 function estimateLoop(loop) {
-  if (!loopEstimates.has(loop)) loopEstimates.set(loop, summarize(session.calls, [loop]));
+  if (!loopEstimates.has(loop)) loopEstimates.set(loop, summarize(session.calls, [loop], true));
   return loopEstimates.get(loop);
 }
 
@@ -252,6 +252,11 @@ function select(loop) {
     ? translate("This loop · ~") + cost.tokens + translate(" argument tokens · ") +
       (cost.seconds === null ? translate("time unavailable") : "~" + cost.seconds + " s")
     : "";
+  if (cost?.timingIssues.length) {
+    const issues = cost.timingIssues.map(issue =>
+      translate(issue === "missing" ? "missing timestamps" : "reversed timestamps"));
+    byId("loop-estimate").append(" (" + issues.join(", ") + ")");
+  }
   if (loop) {
     for (let i = loop.start; i < loop.start + loop.width; i++) {
       const call = session.calls[i];

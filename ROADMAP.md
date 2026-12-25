@@ -316,7 +316,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Explain skipped replays versus malformed lines in both guides.
 - [x] Track calls with valid timestamp coverage for timing diagnostics.
 - [x] Distinguish missing from reversed timestamps in detailed duration estimates.
-- [ ] Explain unavailable duration for the selected loop in both languages.
+- [x] Explain unavailable duration for the selected loop in both languages.
 - [ ] Add a bounded list of malformed line numbers to detailed reports.
 - [ ] Verify large malformed inputs keep bounded diagnostics and omit raw content.
 - [ ] Show the original line of each first-pass step in imported loop details.
