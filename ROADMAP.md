@@ -280,6 +280,31 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Test keyboard navigation after filtering removes the selected loop on a later page.
 - [x] Measure the large-log cost of near matching on changing retry metadata.
 
+## Loop inspection and diagnostics
+
+- [ ] Filter single-step retries separately from multi-step sequences in both languages.
+- [ ] Verify shape filters survive mode changes and reset when importing another session.
+- [ ] Sort by pass count to surface persistent retries independently of pattern width.
+- [ ] Sort by pattern width to find the most complex repeated sequences.
+- [ ] Verify tie ordering and retained selection when switching between structural sorts.
+- [ ] Explain passes, repeated calls and steps with a worked example in both guides.
+- [ ] Show a per-loop source format in mixed-session details.
+- [ ] Show a per-loop source format in the detailed JSON export.
+- [ ] Verify detailed output never includes user-defined tool namespaces or server labels.
+- [ ] Count single-step and multi-step loops in detailed reports.
+- [ ] Report how many calls match exactly inside each near-mode loop.
+- [ ] Test a near loop whose later passes return to the first arguments.
+- [ ] Surface exact versus changed calls beside near-mode details in the viewer.
+- [ ] Explain how near mode can merge several shorter exact loops.
+- [ ] Offer a filter for near loops with changed arguments.
+- [ ] Keep the changed-argument filter coherent when leaving near mode.
+- [ ] Add an example with a repeated multi-step sequence to the bilingual sample library.
+- [ ] Check detailed source ranges against a multi-step fixture with interleaved tool output.
+- [ ] Show the widest repeated sequence in the plain CLI report.
+- [ ] Expose the maximum supported pattern width in CLI help and both guides.
+- [ ] Verify detection at the 12-step limit with repeated output events across chunk boundaries.
+- [ ] Verify a 13-step unique pattern does not create a false shorter loop.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
