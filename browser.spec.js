@@ -1609,12 +1609,13 @@ test("token minimum counts repeated arguments and includes equality in near mode
   await page.locator("#file").setInputFiles("examples/near-match.jsonl");
   await expect(page.locator("#total")).toHaveText("2");
   const minimum = page.locator("#token-minimum");
-  await minimum.selectOption("0");
+  await minimum.selectOption("10");
   const results = page.locator("#list button");
   await expect(results).toHaveCount(0);
   await page.locator("#near").check();
   await expect(results).toHaveCount(1);
   await expect(page.locator("#loop-estimate")).toContainText("~10 argument tokens");
+  await expect(minimum).toHaveValue("10");
   await minimum.selectOption("100");
   await expect(results).toHaveCount(0);
   await page.locator("#language").click();
