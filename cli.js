@@ -11,7 +11,22 @@ async function inspect(path, near) {
 }
 
 async function main(args) {
-  if (args.includes("--help")) return console.log(usage);
+  if (args.includes("--help")) {
+    console.log(usage + `
+
+Read one UTF-8 JSONL event per line. Use - for standard input in either
+position, at most once. Add a baseline to compare repeat counts and rates.
+The repeat delta is the current count minus the baseline count.
+
+  --near  Ignore timeout settings, descriptions and outer command whitespace.
+  --json  Print aggregate results as JSON. Repeat rates are fractions.
+  --help  Show these instructions.
+
+Examples
+  node cli.js examples/claude-code.jsonl
+  node cli.js --near --json - examples/codex.jsonl < examples/gemini-cli.jsonl`);
+    return;
+  }
   const paths = args.filter(arg => !["--near","--json"].includes(arg));
   if (!paths.length || paths.length > 2 || paths.some(path => path.startsWith("--")) ||
       paths.every(path => path === "-") && paths.length > 1) {

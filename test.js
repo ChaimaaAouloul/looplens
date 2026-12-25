@@ -176,7 +176,10 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   } finally {
     fs.rmSync(dir,{recursive:true});
   }
-  assert.equal(run(input,"--help").status,0);
+  const help = run(input,"--help");
+  assert.equal(help.status,0);
+  assert.match(help.stdout,/standard input/);
+  assert.match(help.stdout,/current count minus the baseline count/);
 });
 
 test("OpenAI Chat and Anthropic message streams keep tool results inside the turn", () => {
