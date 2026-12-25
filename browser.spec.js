@@ -1750,3 +1750,14 @@ test("French timing filters and summaries remain keyboard accessible at 320px", 
   await expect(timing).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test("comparison shows usable intervals in each file even when a total is unavailable", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/mixed-timing.jsonl");
+  await expect(page.locator("#total")).toHaveText("5");
+  await page.locator("#baseline").setInputFiles("examples/copilot-sdk.jsonl");
+  const comparison = page.locator("#comparison");
+  await expect(comparison).toContainText("Timed repeats (current, baseline): 1 / 4, 2 / 2");
+  await page.locator("#language").click();
+  await expect(comparison).toContainText("Répétitions chronométrées (session, référence) : 1 / 4, 2 / 2");
+});

@@ -30,6 +30,7 @@ const french = {
   "Loops":"Boucles",
   "Repeated calls":"Appels répétés",
   "Include near matches":"Inclure les appels similaires",
+  " · Timed repeats (current, baseline): ":" · Répétitions chronométrées (session, référence) : ",
   " · Timed intervals: ":" · Intervalles mesurés : ",
   "missing timestamps":"horodatages manquants",
   "reversed timestamps":"horodatages inversés",

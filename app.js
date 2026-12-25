@@ -28,9 +28,11 @@ function aggregateReport(data) {
   const loops = activeLoops(data);
   if (!reports.has(loops)) {
     const {malformed,firstMalformedLine} = data;
-    reports.set(loops,{...summarize(data.calls,loops),malformed,firstMalformedLine});
+    const {timedIntervals,timingIssues,...totals} = summarize(data.calls,loops,true);
+    const summary = {...totals,malformed,firstMalformedLine};
+    reports.set(loops,{summary,timedIntervals,timingIssues});
   }
-  return reports.get(loops);
+  return reports.get(loops).summary;
 }
 
 function formatFraction(value) {
@@ -69,6 +71,10 @@ function compare() {
     byId("comparison").textContent = "";
     return;
   }
+  function coverage(data,report) {
+    const {timedIntervals} = reports.get(activeLoops(data));
+    return timedIntervals + " / " + report.repeats;
+  }
   const current = aggregateReport(session);
   const previous = aggregateReport(baseline);
   const {repeatDelta,tokenDelta,secondsDelta} = compareReports(current,previous);
@@ -80,7 +86,8 @@ function compare() {
     signed.format(repeatDelta) + translate(" · Repeat rate (current / baseline) ") +
     formatFraction(repeatRate(current)) + " / " + formatFraction(repeatRate(previous)) +
     translate(" · Rate change (percentage points) ") + signed.format(points) +
-    translate(" · Estimated change: ") + signed.format(tokenDelta) + translate(" argument tokens · ") + time;
+    translate(" · Estimated change: ") + signed.format(tokenDelta) + translate(" argument tokens · ") + time +
+    translate(" · Timed repeats (current, baseline): ") + coverage(session,current) + ", " + coverage(baseline,previous);
 }
 
 function sample() {
