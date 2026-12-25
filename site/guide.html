@@ -47,6 +47,7 @@
   <section id="interpret">
     <h2>Read the results</h2>
     <p>Select a loop to see one pass through the tools and their arguments. The repeat count excludes the first pass. <strong>Include near matches</strong> also groups calls that differ in selected metadata. Expand <strong>Changed arguments</strong> to review those differences.</p>
+    <p>In the multi-step sample, <strong>Calls 1–4</strong> counts tool calls in session order. <strong>Lines 1–7</strong> covers the corresponding rows in the original file, including results between calls. Enter 2 in <strong>Source line</strong> and choose <strong>Find loop</strong> to select the loop that spans the result on line 2. The search respects your filters and chooses the earliest loop when several share a line.</p>
     <p>Choose <strong>5+ repeated calls</strong> to hide shorter repeats. A sequence of three steps repeated over three passes qualifies because the two passes after the first contribute six calls. Filters change the list only. Both JSON downloads include all loops in the session totals.</p>
     <p>LoopLens checks consecutive patterns of 1 to 12 calls per pass. The number of passes can exceed 12. A tool result does not add a step.</p>
     <p>Choose <strong>Multiple steps</strong> to isolate sequences like Read → Test → Read → Test. This pattern has two steps per pass, two passes and two repeated calls. Use <strong>Most steps per pass</strong> to find longer patterns. Choose <strong>One step</strong> and <strong>Most passes</strong> to find the most persistent single-tool retries.</p>

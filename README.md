@@ -57,7 +57,7 @@ node cli.js --near --json session.jsonl baseline.jsonl
 node cli.js --json - < session.jsonl
 ```
 
-Run `node cli.js --loops examples/claude-code.jsonl` for JSON with a `matchingMode` (`exact` or `near`), `categories` totals, detected `sources`, `singleStepLoops` and `multiStepLoops` counts, and a `loopDetails` array per session. Each entry lists its own `sources` in encounter order and gives one-based inclusive call positions, JSONL source lines (`firstLine` and `lastLine`), pattern width, passes, repeats, estimated tokens and seconds. Within each loop, `exactRepeats` and `changedRepeats` compare each repeated call with the same step in the first pass. The report includes `totalArgumentTokens` and `repeatedArgumentTokenShare`, a fraction from 0 to 1 or null when there are no argument tokens. It omits tool names and arguments.
+Run `node cli.js --loops examples/claude-code.jsonl` for JSON with a `matchingMode` (`exact` or `near`), `categories` totals, detected `sources`, `singleStepLoops` and `multiStepLoops` counts, and a `loopDetails` array per session. Each entry lists its own `sources` in encounter order and gives one-based inclusive call positions, JSONL source lines (`firstLine`, `firstRepeatLine` and `lastLine`), pattern width, passes, repeats, estimated tokens and seconds. Within each loop, `exactRepeats` and `changedRepeats` compare each repeated call with the same step in the first pass. When seconds are unavailable, `timingIssues` lists missing timestamps, reversed timestamps or both. The report includes `totalArgumentTokens` and `repeatedArgumentTokenShare`, a fraction from 0 to 1 or null when there are no argument tokens. It omits tool names and arguments.
 
 Detailed reports include `diagnostics.lines` (physical input lines), `blankLines` and `duplicateCalls` (replayed tool IDs skipped on valid lines). `timestampedCalls` counts calls with usable timestamps. `malformedLines` lists the first 20 malformed line numbers. The full count remains available as `malformed`. The OpenAI Responses sample has four lines and three skipped replays.
 
@@ -73,7 +73,7 @@ The synthetic Claude Code sample repeats two calls. This command prints a report
 node cli.js --max-repeats=1 --json examples/claude-code.jsonl
 ```
 
-Open the same sample in the offline viewer and select the detected loop to inspect the repeated steps and their original line range.
+Open the same sample in the offline viewer and select the detected loop to inspect the repeated steps and their original line range. When you have a line number from your editor, enter it in **Source line** and choose **Find loop**. This searches the current filtered list for a loop spanning the line, including tool-result lines between calls. If multiple loops span that line, the earliest one in the session wins.
 
 When comparing two files, check the repeat rate to account for different session lengths. The rate divides repeated calls by all calls in each session. The browser and CLI display percentages. In JSON comparison output, each `repeatRate` is a fraction between 0 and 1. The `repeatDelta`, `tokenDelta` and `secondsDelta` fields subtract the baseline from the current session. If either timing estimate is unavailable, `secondsDelta` is null. Detailed comparisons also include `repeatRateDeltaPoints` in percentage points.
 
