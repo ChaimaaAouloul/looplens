@@ -228,7 +228,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Add a first-run help link to the supported input formats from the viewer file chooser.
 - [x] Compare summary downloads under explicit and default language settings.
 - [x] Verify the standalone demo still starts in English with third-party requests disabled.
-- [ ] Add a French summary of the estimate caveats next to the site’s privacy explanation.
+- [x] Add a French summary of the estimate caveats next to the site’s privacy explanation.
 
 ## Follow-up checks
 
