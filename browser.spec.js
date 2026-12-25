@@ -73,6 +73,18 @@ test("portable build downloads a real PNG offline without embedding arguments", 
   expect(requests).toEqual([]);
 });
 
+test("selected loops report physical JSONL lines across blanks and tool results", async ({page}) => {
+  await open(page);
+  const tool = {type:"tool_use",name:"read",input:{path:"demo"}};
+  const row = JSON.stringify({role:"assistant",content:[tool]});
+  await upload(page,["{","",row,'{"role":"tool","content":"done"}',row].join("\r\n"));
+  await expect(page.locator("#note")).toContainText("Lines 3–5");
+  await page.locator("#language").click();
+  await expect(page.locator("#note")).toContainText("Lignes 3–5");
+  await upload(page,JSON.stringify({role:"assistant",content:[tool,tool]}));
+  await expect(page.locator("#note")).toContainText("Ligne 1");
+});
+
 test("bad imports preserve the demo and Codex recovery works", async ({page}) => {
   await open(page);
   await upload(page,"{");

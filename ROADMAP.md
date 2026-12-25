@@ -143,9 +143,9 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Prevent branching Chat completion choices from forming false loops.
 - [x] Test prompt boundaries for Codex image-only message events.
 - [x] Handle Codex namespaces consistently with OpenAI Responses tools.
-- [ ] Show the raw JSONL source line range for a selected loop.
+- [x] Show the raw JSONL source line range for a selected loop.
 - [ ] Include the same line range in CLI per-loop JSON.
-- [ ] Confirm source line numbers across blank lines, malformed rows and streamed CRLF.
+- [x] Confirm source line numbers across blank lines, malformed rows and streamed CRLF.
 - [ ] Sort loops by estimated argument tokens with stable ties.
 - [ ] Show a comparison-friendly repeat rate in single-session CLI text.
 - [ ] Document the argument-free per-loop output in the website guides.
