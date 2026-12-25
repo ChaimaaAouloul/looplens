@@ -341,6 +341,7 @@ function summarize(calls, loops, explainTime = false) {
   let repeats = 0;
   let tokens = 0;
   let milliseconds = 0;
+  let timedIntervals = 0;
   let missing = false;
   let reversed = false;
   for (const {start,width,length} of loops) {
@@ -351,7 +352,10 @@ function summarize(calls, loops, explainTime = false) {
       const delta = calls[i].timestamp - calls[i-1].timestamp;
       if (!Number.isFinite(delta)) missing = true;
       else if (delta < 0) reversed = true;
-      else milliseconds += delta;
+      else {
+        timedIntervals++;
+        milliseconds += delta;
+      }
     }
   }
   const report = {
@@ -359,6 +363,7 @@ function summarize(calls, loops, explainTime = false) {
     seconds: missing || reversed ? null : milliseconds / 1000
   };
   if (explainTime) {
+    report.timedIntervals = timedIntervals;
     report.timingIssues = [];
     if (missing) report.timingIssues.push("missing");
     if (reversed) report.timingIssues.push("reversed");
@@ -413,14 +418,14 @@ function changedRepeats(calls, loop) {
 
 function detailedReport(report, calls, loops, near, diagnostics) {
   const loopDetails = loops.map(loop => {
-    const {repeats,tokens,seconds,timingIssues} = summarize(calls,[loop],true);
+    const {repeats,tokens,seconds,timingIssues,timedIntervals} = summarize(calls,[loop],true);
     const changed = near ? changedRepeats(calls,loop) : 0;
     return {
       sources:loopSources(calls,loop), exactRepeats:repeats - changed, changedRepeats:changed,
       firstCall:loop.start + 1, lastCall:loop.start + loop.length,
       firstLine:calls[loop.start].lineNumber, lastLine:calls[loop.start + loop.length - 1].lineNumber,
       firstRepeatLine:calls[loop.start + loop.width].lineNumber,
-      width:loop.width, passes:loop.count, repeats, tokens, seconds, timingIssues
+      width:loop.width, passes:loop.count, repeats, tokens, seconds, timingIssues, timedIntervals
     };
   });
   const totalArgumentTokens = argumentTokenTotal(calls);

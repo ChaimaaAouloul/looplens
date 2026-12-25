@@ -262,7 +262,8 @@ function select(loop) {
   if (cost?.timingIssues.length) {
     const issues = cost.timingIssues.map(issue =>
       translate(issue === "missing" ? "missing timestamps" : "reversed timestamps"));
-    byId("loop-estimate").append(" (" + issues.join(", ") + ")");
+    byId("loop-estimate").append(" (" + issues.join(", ") + ")" +
+      translate(" · Timed intervals: ") + cost.timedIntervals + " / " + cost.repeats);
   }
   if (loop) {
     for (let i = loop.start; i < loop.start + loop.width; i++) {

@@ -288,7 +288,7 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   assert.deepEqual(JSON.parse(detailed).session.categories,{Read:2,Search:0,Edit:0,Run:0,Other:0});
   assert.equal(JSON.parse(run(input,"--near","--loops","-").stdout).session.matchingMode,"near");
   assert.deepEqual(JSON.parse(detailed).session.loopDetails,[{
-    sources:["Claude Code"],exactRepeats:1,changedRepeats:0,firstCall:1,lastCall:2,firstLine:2,lastLine:4,firstRepeatLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null,timingIssues:["missing"]
+    sources:["Claude Code"],exactRepeats:1,changedRepeats:0,firstCall:1,lastCall:2,firstLine:2,lastLine:4,firstRepeatLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null,timingIssues:["missing"],timedIntervals:0
   }]);
   assert.equal(JSON.parse(json.stdout).session.firstMalformedLine,null);
   const broken = input + "\r\n\r\n{private\n{";
@@ -1128,6 +1128,7 @@ test("duration diagnostics identify only issues affecting repeat intervals", () 
     const {calls,loops} = parseSession(lines(...times.map(call)));
     const report = summarize(calls,loops,true);
     assert.deepEqual(report.timingIssues,issues);
+    assert.equal(report.timedIntervals,issues.length ? 0 : 1);
     assert.equal(report.seconds,issues.length ? null : times[1] - times[0]);
     assert.equal(summarize(calls,loops).timingIssues,undefined);
   }
