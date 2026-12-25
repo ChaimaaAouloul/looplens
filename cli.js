@@ -3,7 +3,7 @@
 const {createReadStream} = require("node:fs");
 const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate} = require("./analyze");
 
-const usage = "Usage: node cli.js [--near] [--json] [--loops] [--max-repeats=N] [--max-repeat-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
+const usage = "Usage: node cli.js [--near] [--strict] [--json] [--loops] [--max-repeats=N] [--max-repeat-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, {near, details}, role) {
   let session;
   try {
@@ -29,6 +29,7 @@ Read one UTF-8 JSONL event per line. Use - for standard input in either
 position, at most once. Add a baseline to compare repeat counts and rates.
 The repeat delta is the current count minus the baseline count.
 
+  --strict  Exit with status 3 if either report skipped malformed lines. Takes priority over budgets.
   --near  Ignore timeout settings, descriptions and outer whitespace on single-line commands.
   --loops Include matching mode, loop positions and estimates. Implies --json.
   --max-repeats=N  Exit with status 2 if current repeats exceed N. Still print the report.
@@ -54,7 +55,7 @@ Examples
   }
   const limit = threshold("--max-repeats");
   const increase = threshold("--max-repeat-increase");
-  const paths = options.filter(arg => !["--near","--json","--loops"].includes(arg) &&
+  const paths = options.filter(arg => !["--near","--json","--loops","--strict"].includes(arg) &&
     !arg.startsWith("--max-repeats=") && !arg.startsWith("--max-repeat-increase="));
   if (paths.some(path => path.startsWith("--"))) throw new Error(usage);
   paths.push(...filenames);
@@ -66,7 +67,11 @@ Examples
   const settings = {near:options.includes("--near"),details:options.includes("--loops")};
   const session = await inspect(paths[0],settings,"session");
   const result = paths[1] ? compareReports(session,await inspect(paths[1],settings,"baseline")) : {session};
-  if (session.repeats > limit || result.repeatDelta > increase) process.exitCode = 2;
+  if (options.includes("--strict") && (session.malformed || result.baseline?.malformed)) {
+    process.exitCode = 3;
+  } else if (session.repeats > limit || result.repeatDelta > increase) {
+    process.exitCode = 2;
+  }
   if (settings.details || options.includes("--json")) return console.log(JSON.stringify(result));
   for (const key of ["session","baseline"]) {
     const report = result[key];

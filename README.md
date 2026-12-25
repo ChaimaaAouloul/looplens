@@ -61,6 +61,8 @@ Run `node cli.js --loops examples/claude-code.jsonl` for JSON with a `matchingMo
 
 Use `--max-repeats=N` in CI to enforce a maximum repeat count for the current session. The CLI prints the report and returns status 2 when the repeat count exceeds the threshold. With a baseline, use `--max-repeat-increase=N` to allow at most N additional repeats in the current session. Use 0 to reject any increase. Input errors return status 1.
 
+Use `--strict` to detect incomplete reports. If either log contains malformed lines and both inputs can be analyzed, the CLI still prints the report and exits with status 3. This takes priority over a repeat budget violation. Unreadable input, invalid UTF-8 or a log with no supported calls still returns status 1.
+
 The synthetic Claude Code sample repeats two calls. This command prints a report and exits with status 2 because the budget allows one repeat.
 
 ```sh

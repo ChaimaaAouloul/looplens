@@ -853,3 +853,23 @@ test("combined thresholds use the selected matching mode for the stdin baseline"
   assert.equal(compare(1,1,"--near"),2);
   assert.equal(compare(1,0),2);
 });
+
+test("strict CLI exit status distinguishes skipped input from unreadable logs and exceeded budgets", () => {
+  const {spawnSync} = require("node:child_process");
+  const run = (input,...args) => spawnSync(process.execPath,["cli.js","--json",...args],{input,encoding:"utf8"});
+  const valid = lines(claude("one",{}),claude("two",{}));
+  const partial = "{synthetic-invalid\n" + valid;
+  assert.equal(run(partial,"-").status,0);
+  assert.equal(run(valid,"--strict","-").status,0);
+  assert.equal(run(valid,"--strict","--max-repeats=0","-").status,2);
+  const current = run(partial,"--strict","--max-repeats=0","-");
+  assert.equal(current.status,3);
+  assert.equal(JSON.parse(current.stdout).session.firstMalformedLine,1);
+  assert.equal(current.stdout.includes("synthetic-invalid"),false);
+  const baseline = run(partial,"--strict","--loops","examples/codex.jsonl","-");
+  assert.equal(baseline.status,3);
+  assert.equal(JSON.parse(baseline.stdout).baseline.malformed,1);
+  const invalid = run("{","--strict","-");
+  assert.equal(invalid.status,1);
+  assert.equal(invalid.stdout,"");
+});
