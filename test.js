@@ -689,3 +689,17 @@ test("multilingual JSONL imports match whole-file parsing across byte boundaries
     assert.deepEqual(await parseChunks(decodeUtf8(chunks)),expected,"chunk limit " + limit);
   }
 });
+
+test("benchmark scenarios preserve expected loop counts without timing thresholds", () => {
+  const {execFileSync} = require("node:child_process");
+  const output = execFileSync(process.execPath,["benchmark.js"],{encoding:"utf8"});
+  const reports = output.trim().split("\n").map(line => JSON.parse(line));
+  for (const report of reports) {
+    assert.ok(Number.isFinite(report.elapsedMs) && report.elapsedMs >= 0);
+    delete report.elapsedMs;
+  }
+  assert.deepEqual(reports,[
+    {scenario:"repeated pairs",calls:100000,loops:1,repeats:99998,malformed:0},
+    {scenario:"32 MiB result",calls:2,loops:1,repeats:1,malformed:0}
+  ]);
+});
