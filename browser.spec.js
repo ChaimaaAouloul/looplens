@@ -1566,10 +1566,15 @@ test("reversed and missing timestamp filters follow changes in matching mode", a
     row("two",1),row("two",1)].join("\n"));
   await expect(page.locator("#total")).toHaveText("4");
   const timing = page.locator("#timing");
+  const sort = page.locator("#sort");
+  await sort.selectOption("span");
   const buttons = page.locator("#list button");
   await timing.selectOption("reversed");
   await expect(buttons).toHaveCount(0);
   await page.locator("#near").check();
+  await expect(sort).toHaveValue("span");
+  await expect(timing).toHaveValue("reversed");
+  await expect(buttons.first().locator("small")).toHaveText("Lines 1–2");
   await expect(buttons).toHaveText([/Calls 1–2/]);
   await timing.selectOption("missing");
   await expect(buttons).toHaveText([/Calls 3–4/]);
