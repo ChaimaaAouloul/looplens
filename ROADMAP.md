@@ -109,7 +109,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Parser and viewer audit
 
 - [x] Distinguish Codex custom calls from function calls with the same name and input.
-- [ ] Detect Codex and Claude prompt records containing image-only input.
+- [x] Detect Claude prompt records containing image-only or document-only input.
 - [ ] Preserve outer whitespace in multiline shell commands, where trailing spaces can change a heredoc terminator.
 - [ ] Treat user input embedded in OpenAI Responses request records as a prompt boundary.
 - [ ] Accept timestamped Gemini CLI tool calls that omit an ID, and deduplicate the IDs that are present.

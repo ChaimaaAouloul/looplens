@@ -152,7 +152,7 @@ function createParser() {
     const content = row?.message?.content;
     const event = row?.payload;
     if (row?.type === "user" && (typeof content === "string" ||
-        (Array.isArray(content) && content.some(item => item?.type === "text")))) turn++;
+        (Array.isArray(content) && content.some(item => ["text","image","document"].includes(item?.type))))) turn++;
     if (row?.type === "assistant" && Array.isArray(content)) {
       for (const item of content) {
         if (item?.type === "tool_use") add("Claude Code", item.id, item.name, item.input);

@@ -14,6 +14,16 @@ test("Claude normalizes key order, ignores duplicate ids and respects prompts", 
   assert.deepEqual(result.loops, [{ start:0, width:1, count:2, length:2 }]);
 });
 
+test("Claude image and document prompts separate repetitions", () => {
+  for (const type of ["image","document"]) {
+    const prompt = {type:"user",message:{content:[{type,source:{type:"url",url:"https://example.invalid/attachment"}}]}};
+    const result = parseSession(lines(claude("1",{}),prompt,claude("2",{})));
+    assert.equal(result.calls.length,2);
+    assert.deepEqual(result.loops,[]);
+    assert.deepEqual(findLoops(result.calls,true),[]);
+  }
+});
+
 test("the downloadable session samples match the guide", () => {
   const {readFileSync} = require("node:fs");
   const {summarize} = require("./analyze");
