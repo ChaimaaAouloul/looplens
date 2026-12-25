@@ -70,3 +70,9 @@ After building the site, run `npm run check:assets` to verify both the standalon
 To build `looplens-site.zip` for a release, run `python3 package-site.py` with Node.js 22 or later on your path. It rebuilds the site and archives its contents with fixed timestamps and permissions. Use the same `LOOPLENS_SITE_URL` setting when rebuilding an archive for comparison. Leave this variable unset for the portable release ZIP.
 
 Run `python3 test_package.py` to verify archive contents, entry metadata and byte-for-byte reproducibility. The test builds in a temporary directory and runs separately from the Node suite in CI.
+
+## Measure parser performance
+
+Run `npm run benchmark` with Node 22. The first case streams 100,000 synthetic calls in a two-call pattern. The second places a 32 MiB tool result between two identical calls in 64 KiB chunks. Both run entirely in memory.
+
+Each JSON line reports elapsed milliseconds for generating and decoding the stream, parsing, detecting loops and summarizing the result. Compare several runs on the same machine and Node version. Check counts before interpreting timing differences.

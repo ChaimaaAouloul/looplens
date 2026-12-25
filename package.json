@@ -2,6 +2,7 @@
   "name": "looplens",
   "private": true,
   "scripts": {
+    "benchmark": "node benchmark.js",
     "test": "node --test test.js",
     "build": "node build.mjs",
     "build:site": "node build-site.mjs",
