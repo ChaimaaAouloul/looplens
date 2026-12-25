@@ -209,7 +209,7 @@ let importError = "";
 let reading = null;
 let cancelled = false;
 function stopReading() {
-  reading?.abort();
+  reading?.controller.abort();
   reading = null;
 }
 
@@ -361,8 +361,9 @@ async function* readFileChunks(file, signal) {
 async function load(file, comparing = false) {
   if (!file) return;
   stopReading();
-  reading = new AbortController();
-  const {signal} = reading;
+  const controller = new AbortController();
+  const {signal} = controller;
+  reading = {controller,comparing};
   importError = "";
   cancelled = false;
   byId("import-progress").max = file.size || 1;
@@ -518,7 +519,7 @@ byId("baseline").onchange = event => {
   event.target.value = "";
 };
 byId("clear").onclick = () => {
-  stopReading();
+  if (reading?.comparing) stopReading();
   baseline = null;
   cancelled = false;
   importError = "";

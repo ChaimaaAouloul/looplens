@@ -498,6 +498,30 @@ test("a delayed first import cannot replace the latest selected session", async 
   await expect(page.locator("#import-progress")).toBeHidden();
 });
 
+test("clearing a baseline leaves the current import running", async ({page}) => {
+  await open(page);
+  await page.locator("#baseline").setInputFiles("examples/gemini-cli.jsonl");
+  await expect(page.locator("#comparison")).toContainText("Gemini CLI");
+  await page.evaluate(() => {
+    const stream = new ReadableStream({
+      start(controller) {
+        window.finishImport = () => {
+          const row = {type:"assistant",message:{content:[{type:"tool_use",name:"Read",input:{}}]}};
+          controller.enqueue(new TextEncoder().encode(JSON.stringify(row)));
+          controller.close();
+        };
+      }
+    });
+    window.load({size:100,stream:() => stream});
+  });
+  await page.locator("#clear").click();
+  await expect(page.locator("#comparison")).toBeEmpty();
+  await expect(page.locator("#import-progress")).toBeVisible();
+  await page.evaluate(() => window.finishImport());
+  await expect(page.locator("#total")).toHaveText("1");
+  await expect(page.locator("#import-progress")).toBeHidden();
+});
+
 test("search and sort remain usable on tablets in both languages", async ({page}) => {
   await open(page);
   for (const width of [701,900,1200]) {
