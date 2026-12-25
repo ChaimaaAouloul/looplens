@@ -470,8 +470,8 @@ byId("clear-filters").onclick = () => {
   filterLoops(selected);
   byId("search").focus();
 };
-byId("search").oninput = () => filterLoops();
-byId("category").onchange = () => filterLoops();
+byId("search").oninput = () => filterLoops(selected);
+byId("category").onchange = () => filterLoops(selected);
 byId("sort").onchange = () => filterLoops(selected);
 byId("near").onchange = () => show(session, session.demo);
 byId("baseline").onchange = event => {

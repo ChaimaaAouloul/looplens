@@ -529,3 +529,16 @@ test("keyboard users can scroll long loop details and new selections start at th
   await expect(detail).toContainText("last");
   expect(await detail.evaluate(el => el.scrollTop)).toBe(0);
 });
+
+test("broadening a search or changing category keeps a matching selection", async ({page}) => {
+  await open(page);
+  await page.locator("#search").fill("git status");
+  const details = page.locator("#detail");
+  await expect(details).toContainText("git status");
+  await page.locator("#search").clear();
+  await expect(details).toContainText("git status");
+  await page.locator("#category").selectOption("Run");
+  await expect(details).toContainText("git status");
+  await page.locator("#category").selectOption("Search");
+  await expect(details).toContainText("npm test -- session");
+});
