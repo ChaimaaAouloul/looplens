@@ -398,3 +398,11 @@ test("argument depth limit counts object and array edges consistently", () => {
   assert.equal(result.calls.length,2);
   assert.equal(result.loops.length,0);
 });
+
+test("missing tool inputs remain distinct from explicit null in both modes", () => {
+  const {calls,loops} = parseSession(lines(
+    claude("missing"),claude("null",null),claude("another",null)
+  ));
+  assert.deepEqual(loops,[{start:1,width:1,count:2,length:2}]);
+  assert.deepEqual(findLoops(calls,true),loops);
+});

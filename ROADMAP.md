@@ -90,7 +90,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Indicate truncation on long retry metadata.
 - [x] Make near-match descriptions searchable alongside paths and commands.
 - [x] Bound argument nesting consistently across browser engines.
-- [ ] Distinguish missing tool input from an explicit JSON null.
+- [x] Distinguish missing tool input from an explicit JSON null.
 - [ ] Reject ambiguous multi-file drops with localized recovery instructions.
 - [ ] Show how to import API log formats in the offline viewer.
 - [ ] Add an OpenAI Responses example with final-event deduplication.

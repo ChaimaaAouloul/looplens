@@ -76,10 +76,12 @@ function createParser() {
     const identity = JSON.stringify([sessionId, source, id]);
     if (id && seen.has(identity)) return;
     const normalized = canonical(args);
-    const signature = JSON.stringify([turn, source, scope, name, normalized]);
+    // Array serialization alone maps both missing inputs and JSON null to null.
+    const prefix = [turn, source, scope, name, args !== undefined];
+    const signature = JSON.stringify([...prefix, normalized]);
     const argumentText = JSON.stringify(normalized) ?? "";
     // Keep file paths and edit content exact. Relax retry metadata only.
-    const approximate = JSON.stringify([turn, source, scope, name, relaxedArgs(normalized)]);
+    const approximate = JSON.stringify([...prefix, relaxedArgs(normalized)]);
     const path = args?.file_path ?? args?.path;
     const target = path ?? args?.command ?? args?.cmd ?? args?.pattern;
     if (id) {
