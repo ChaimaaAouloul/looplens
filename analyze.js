@@ -336,11 +336,16 @@ function summarize(calls, loops) {
 }
 
 function toolCategory(name) {
-  if (/(^|\.)local_shell$/i.test(name)) return "Run";
-  if (/read|view/i.test(name)) return "Read";
-  if (/grep|glob|search/i.test(name)) return "Search";
-  if (/edit|write|patch/i.test(name)) return "Edit";
-  if (/bash|exec|shell/i.test(name)) return "Run";
+  const tool = name.split(/\.|__/).at(-1);
+  const words = tool.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z0-9]+/);
+  for (const word of words) {
+    if (word === "read" || word === "view") return "Read";
+    if (word === "grep" || word === "glob" || word === "search") return "Search";
+    if (word === "edit" || word === "write" || word === "patch") return "Edit";
+    if (word === "bash" || word === "exec" || word === "execute" || word === "shell" || word === "terminal") {
+      return "Run";
+    }
+  }
   return "Other";
 }
 

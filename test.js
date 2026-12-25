@@ -814,3 +814,12 @@ test("JSON Unicode escapes and literal UTF-8 produce identical exact arguments",
     {start:0,width:1,count:2,length:2}, {start:2,width:1,count:2,length:2}
   ]);
 });
+
+test("tool categories recognize action words without matching namespaces or unrelated substrings", () => {
+  const {toolCategory} = require("./analyze");
+  for (const [name,category] of [
+    ["Bash","Run"], ["exec_command","Run"], ["run_shell_command","Run"], ["reader.local_shell","Run"],
+    ["mcp__terminal__read_file","Read"], ["readShellHistory","Read"], ["list_shellfish","Other"],
+    ["executive_report","Other"], ["thread","Other"], ["search_readme","Search"], ["apply_patch","Edit"]
+  ]) assert.equal(toolCategory(name),category,name);
+});
