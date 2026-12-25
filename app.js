@@ -275,11 +275,13 @@ function show(result, demo) {
   byId("count").textContent = loops.length;
   byId("repeats").textContent = report.repeats;
   byId("rate").textContent = translate("Repeat rate · ") + formatRate(report);
-  const counts = Object.fromEntries(Object.keys(colors).map(key => [key,0]));
-  for (const call of calls) counts[group(call.name)]++;
+  if (!session.categoryCounts) {
+    session.categoryCounts = Object.fromEntries(Object.keys(colors).map(key => [key,0]));
+    for (const call of calls) session.categoryCounts[group(call.name)]++;
+  }
   Array.from(byId("legend").children).forEach((item,i) => {
     const key = Object.keys(colors)[i];
-    item.textContent = translate(key) + " " + counts[key];
+    item.textContent = translate(key) + " " + session.categoryCounts[key];
   });
   session.active = loops;
   filterLoops(previous);

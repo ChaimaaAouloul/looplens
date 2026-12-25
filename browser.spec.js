@@ -274,6 +274,13 @@ test("timeline exposes category counts and selection as accessible text", async 
   const counts = await page.locator("#legend span").allTextContents();
   expect(counts.reduce((n,text) => n + Number(text.split(" ")[1]),0)).toBe(80);
   await expect(page.getByRole("img")).toHaveAccessibleDescription(/Read.*Selected/);
+  /* global session */
+  const original = await page.evaluateHandle(() => session.categoryCounts);
+  await page.locator("#language").click();
+  expect(await page.evaluate(counts => !!counts && counts === session.categoryCounts,original)).toBe(true);
+  await upload(page,JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"read",input:{}}]}));
+  await expect(page.locator("#total")).toHaveText("1");
+  await expect(page.locator("#legend span").first()).toHaveText(/ 1$/);
 });
 
 test("forced colors use system ink and highlight while preserving PNG exports", async ({page,browserName}) => {
