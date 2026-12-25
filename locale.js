@@ -29,6 +29,7 @@ const french = {
   "Tool category":"Type d’outil",
   "Sort loops":"Trier les boucles",
   "Session order":"Ordre de la session",
+  "Most argument tokens":"Plus de jetons d’arguments",
   "Most repeated calls":"Plus d’appels répétés",
   "Longest repeated time":"Durée répétée la plus longue",
   "All tools":"Tous les outils",

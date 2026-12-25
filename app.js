@@ -310,6 +310,9 @@ function filterLoops(previous = null) {
   if (byId("sort").value === "repeats") {
     session.filtered.sort((a,b) => (b.length - b.width) - (a.length - a.width) || a.start - b.start);
   }
+  if (byId("sort").value === "tokens") {
+    session.filtered.sort((a,b) => estimateLoop(b).tokens - estimateLoop(a).tokens || a.start - b.start);
+  }
   if (byId("sort").value === "time") {
     session.filtered.sort((a,b) =>
       (estimateLoop(b).seconds ?? -1) - (estimateLoop(a).seconds ?? -1) || a.start - b.start);

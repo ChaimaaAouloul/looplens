@@ -745,3 +745,17 @@ test("localization and JSON exports reuse the active comparison summaries", asyn
   await ready;
   expect(await page.evaluate(() => window.summaryCalls)).toBe(0);
 });
+
+test("token sorting ranks large repeated arguments first and keeps tied loops in order", async ({page}) => {
+  await open(page);
+  const rows = ["a","large".repeat(30),"b"].flatMap(path => {
+    const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"read",input:{path}}]});
+    return [row,row];
+  });
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("6");
+  await page.locator("#sort").selectOption("tokens");
+  await expect(page.locator("#list button")).toHaveText(["Calls 3–42×","Calls 1–22×","Calls 5–62×"]);
+  await page.locator("#language").click();
+  await expect(page.locator("#sort option:checked")).toHaveText("Plus de jetons d’arguments");
+});

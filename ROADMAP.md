@@ -146,7 +146,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show the raw JSONL source line range for a selected loop.
 - [x] Include the same line range in CLI per-loop JSON.
 - [x] Confirm source line numbers across blank lines, malformed rows and streamed CRLF.
-- [ ] Sort loops by estimated argument tokens with stable ties.
+- [x] Sort loops by estimated argument tokens with stable ties.
 - [ ] Show a comparison-friendly repeat rate in single-session CLI text.
 - [ ] Document the argument-free per-loop output in the website guides.
 - [ ] Cache category counts across language changes on large sessions.
