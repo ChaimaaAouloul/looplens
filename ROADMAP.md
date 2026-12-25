@@ -9,7 +9,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Interface — responsive navigation, keyboard operation, contrast, light and dark themes.
 - [x] Localization — English default and French switch, including dynamic states.
 - [x] Documentation — English quick start, demo GIF, screenshots and GitHub rendering checks.
-- [x] Community — templates, first issues, changelog and tagged release. Metadata blocked on GitHub Administration permission.
+- [x] Community — templates, first issues, changelog and tagged release. Description and topics verified on GitHub.
 - [x] Launch — five local drafts for owner review.
 - [x] Validate downloaded release, CLI and offline behavior against generated large traces.
 - [x] Bound parser memory for huge tool arguments and handle line-level rollback.
@@ -131,10 +131,35 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Describe the comparison deltas, timing requirements and JSON export in both website guides.
 - [x] Test ZIP entry paths, deterministic metadata and file contents in CI.
 
+## Release and import audit
+
+- [ ] Prepare v0.4.0 release notes for the comparison and JSON tools.
+- [ ] Verify both v0.4.0 downloads against a fresh build and synthetic imports.
+- [ ] Isolate ZIP verification from a developer’s existing site build and release archive.
+- [ ] Keep Python packaging checks separate from the dependency-free Node suite.
+- [ ] Flag malformed encoded function arguments without conflating them with JSON string literals.
+- [ ] Avoid converting out-of-range numeric tool arguments to null during normalization.
+- [ ] Recognize completed tool calls inside OpenAI Chat completion response envelopes.
+- [ ] Prevent branching Chat completion choices from forming false loops.
+- [ ] Test prompt boundaries for Codex image-only message events.
+- [ ] Handle Codex namespaces consistently with OpenAI Responses tools.
+- [ ] Show the raw JSONL source line range for a selected loop.
+- [ ] Include the same line range in CLI per-loop JSON.
+- [ ] Confirm source line numbers across blank lines, malformed rows and streamed CRLF.
+- [ ] Sort loops by estimated argument tokens with stable ties.
+- [ ] Show a comparison-friendly repeat rate in single-session CLI text.
+- [ ] Document the argument-free per-loop output in the website guides.
+- [ ] Cache category counts across language changes on large sessions.
+- [ ] Make the viewer show the correct translated text for unknown file read errors.
+- [ ] Keep both website FAQs aligned with the supported input formats.
+- [ ] Check all example downloads and their published MIME types under a project prefix.
+- [ ] Validate website metadata against built image dimensions.
+- [ ] Test CLI help examples as executable commands on synthetic data.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
 - [x] Review new reproducible reports in this repository. Keep starter tasks available for contributors.
 - [ ] Watch main for CI regressions, rerun the full local suite hourly and update the progress log every four hours.
-- [ ] Retry description and topic updates if GitHub grants repository Administration write access.
+- [x] Confirm the repository description and topics are visible on GitHub.
 - [ ] Record closing counts and outstanding issues at the end of the work window.

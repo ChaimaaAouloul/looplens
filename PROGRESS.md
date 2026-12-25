@@ -34,3 +34,12 @@ At fe46fba, main had 58 commits (57 since the initial build) and 0 stars. The bi
 - The standalone shipping script missed the managed shell's author attribution on 47 commits. The new local check compares author, committer and co-author with ba03eea before pushing and checks both account logins on GitHub afterward.
 - Repository description and topic updates still require Administration write access. The static build is ready for hosting.
 - Next work covers accessible import progress, repeat rates and filtering performance.
+
+## 2026-12-25 06:24 — offline comparison and release checks
+
+At 316ff26, main had 134 commits (133 since the initial build) and 0 stars. The repository description and ten topics are visible. GitHub confirmed the author and committer on all 43 commits queued during the earlier API quota limit.
+
+- Published v0.3.0 with the bilingual site. Main now reads OpenAI Responses streams, downloads JSON reports matching CLI output and compares estimated time and argument tokens. The CLI can include per-loop positions.
+- Local checks passed 36 Node tests and 44 Chromium tests. Firefox passed the site tests three times and the full applicable suite after a server teardown timeout. A WebKit test found nine pixels of horizontal overflow in French at 320 px. The targeted test passed after constraining the native file inputs.
+- The last recorded full run before resuming was incomplete. The hourly checks and 04:31 checkpoint were missed during the interruption. Next up are a fresh three-engine run and release verification.
+- Issue #1 tracks singular wording. Contributor PR #3 addresses the OpenAI Chat example in #2. The downloadable Chat fixture is deferred to avoid duplicating that work. The detector still limits patterns to 12 calls.
