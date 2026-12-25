@@ -437,6 +437,20 @@ function filterLoops(previous = null) {
     session.filtered.sort((a,b) =>
       (estimateLoop(b).seconds ?? -1) - (estimateLoop(a).seconds ?? -1) || a.start - b.start);
   }
+  const cost = byId("filtered-cost");
+  cost.hidden = allLoops;
+  cost.textContent = "";
+  if (!allLoops) {
+    let repeats = 0;
+    let tokens = 0;
+    for (const loop of session.filtered) {
+      const estimate = estimateLoop(loop);
+      repeats += estimate.repeats;
+      tokens += estimate.tokens;
+    }
+    cost.textContent = translate("Filtered repeats · ") + repeats + " · ~" +
+      tokens + translate(" argument tokens");
+  }
   const index = previous ? session.filtered.findIndex(loop => loop.start === previous.start) : -1;
   const position = Math.max(0, index);
   renderPage(Math.floor(position / 100) * 100, position % 100);

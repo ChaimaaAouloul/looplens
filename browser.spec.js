@@ -1602,3 +1602,17 @@ test("token minimum counts repeated arguments and includes equality in near mode
   await expect(minimum).toHaveValue("0");
   await expect(results).toHaveCount(1);
 });
+
+test("filtered costs change with the query while the session totals stay visible", async ({page}) => {
+  await open(page);
+  const cost = page.locator("#filtered-cost");
+  await expect(cost).toBeHidden();
+  await page.locator("#search").fill("session");
+  await expect(cost).toHaveText("Filtered repeats · 12 · ~96 argument tokens");
+  await expect(page.locator("#repeats")).toHaveText("19");
+  await page.locator("#search").fill("absent");
+  await expect(cost).toHaveText("Filtered repeats · 0 · ~0 argument tokens");
+  await page.locator("#clear-filters").click();
+  await expect(cost).toBeHidden();
+  await expect(cost).toBeEmpty();
+});
