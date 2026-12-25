@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.8.0 — 2026-12-25
+
+### Jump from a loop to the original log
+
+Enter a JSONL line number in **Source line** and choose **Find loop**. The viewer selects the earliest matching loop, even across pages. Open **Import details** to check blank lines, skipped duplicate calls, timestamp coverage and up to 20 malformed line numbers.
+
+### Inspect recording gaps
+
+The new reversed-time sample has two loops. Only one of the first loop’s two repeat intervals is measurable. The second loop still shows 1 min 15.25 s. Detailed JSON includes timing issues, measured interval counts and the first repeated line. The malformed recovery sample shows how processing resumes after a broken line.
+
+### Catch repeat-rate regressions in CI
+
+Run this comparison from the source directory. The repeat rate increases from 40% to 66⅔%, so a 26-point budget returns exit code 2. A 27-point budget passes.
+
+```sh
+node cli.js --max-rate-increase=26 examples/codex.jsonl examples/claude-code.jsonl
+```
+
+Realtime user messages inside response requests now separate turns. The viewer also remembers the selected loop independently for exact and near matches.
+
+Download **looplens.html** for the offline viewer or **looplens-site.zip** for the bilingual website with nine synthetic logs. The source archives include the CLI.
+
 ## 0.7.0 — 2026-12-25
 
 ### Inspect multi-step loops and changed retries
