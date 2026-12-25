@@ -51,6 +51,7 @@ const french = {
   "This loop · ~":"Cette boucle · ~",
   " argument tokens · ":" jetons d’arguments · ","time unavailable":"durée indisponible",
   "Skipped malformed lines: ":"Lignes invalides ignorées : ","Demo · ":"Démo · ",
+  "Matching loops · ":"Boucles correspondantes · ",
   "Clear filters":"Effacer les filtres",
   "No loops match these filters.":"Aucune boucle ne correspond à ces filtres.",
   "None":"Aucune","Calls ":"Appels ","Reading session…":"Lecture de la session…",

@@ -60,10 +60,10 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Keep the selected result visible after sorting a long list.
 - [x] Support Page Up and Page Down across result pages with keyboard focus.
 - [x] Avoid losing focus when the next or previous page button becomes disabled.
-- [ ] Announce filtered result counts without reading the entire list.
+- [x] Announce filtered result counts without reading the entire list.
 - [ ] Show the active matching mode on exported summaries.
 - [ ] Add a category key to the exported timeline in both languages.
-- [ ] Preserve full-session export scope when zoomed and test pixel parity.
+- [x] Preserve full-session export scope when zoomed and test pixel parity.
 - [ ] Explain sorting, zoom and rate comparisons in both website guides.
 - [ ] Run axe against the guide pages and check small-screen code blocks.
 - [ ] Document UTF-8 troubleshooting and malformed-line recovery.
