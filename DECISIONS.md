@@ -50,3 +50,5 @@
 - Look up physical lines within the current matching mode and filters. Include all lines in a loop’s source range. If several loops span the requested line, select the one that starts earliest in the session, even when the list is sorted differently.
 
 - Treat explicit user messages in Realtime response input and conversation item creation as turn boundaries. References alone carry no role, so keep them in the current turn alongside tool results.
+
+- Report every failed CLI limit in a stable order on stderr. Keep stdout suitable for pipelines and omit paths and tool inputs from diagnostics. Strict failures take priority because skipped rows can affect budget calculations.

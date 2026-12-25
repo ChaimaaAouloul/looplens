@@ -29,6 +29,7 @@ async function main(args) {
 Read one UTF-8 JSONL event per line. Use - for standard input in either
 position, at most once. Add a baseline to compare repeat counts and rates.
 The repeat delta is the current count minus the baseline count.
+Exceeded budgets are listed on stderr. Reports go to stdout.
 LoopLens looks for adjacent patterns of 1 to 12 calls per pass.
 Argument tokens are estimated per repeated call by dividing the serialized
 argument length in UTF-16 code units by four and rounding up.
@@ -86,13 +87,25 @@ Examples
   const result = paths[1] ? compareReports(session,await inspect(paths[1],settings,"baseline")) : {session};
   if (options.includes("--strict") && (session.malformed || result.baseline?.malformed)) {
     process.exitCode = 3;
-  } else if (session.repeats > limit || result.repeatDelta > increase ||
-      session.repeats * 100 > percentLimit * session.calls ||
-      result.baseline && Number.isFinite(rateIncrease) &&
-      (BigInt(session.repeats) * BigInt(result.baseline.calls) -
-        BigInt(result.baseline.repeats) * BigInt(session.calls)) * 100n >
-        BigInt(rateIncrease) * BigInt(session.calls) * BigInt(result.baseline.calls)) {
-    process.exitCode = 2;
+  } else {
+    const exceeded = [];
+    if (session.repeats > limit) exceeded.push("--max-repeats=" + limit);
+    if (session.repeats * 100 > percentLimit * session.calls) {
+      exceeded.push("--max-repeat-percent=" + percentLimit);
+    }
+    if (result.repeatDelta > increase) exceeded.push("--max-repeat-increase=" + increase);
+    if (result.baseline && Number.isFinite(rateIncrease)) {
+      const baseline = result.baseline;
+      const difference = BigInt(session.repeats) * BigInt(baseline.calls) -
+        BigInt(baseline.repeats) * BigInt(session.calls);
+      if (difference * 100n > BigInt(rateIncrease) * BigInt(session.calls) * BigInt(baseline.calls)) {
+        exceeded.push("--max-rate-increase=" + rateIncrease);
+      }
+    }
+    if (exceeded.length) {
+      process.exitCode = 2;
+      console.error("Exceeded budgets: " + exceeded.join(", "));
+    }
   }
   if (!settings.text) return console.log(JSON.stringify(result));
   console.log("Matching mode: " + (settings.near ? "near" : "exact"));

@@ -1283,3 +1283,18 @@ test("deep property names retain their JSON values in exact and near comparisons
     assert.deepEqual(findLoops(result.calls,true),result.loops,name);
   }
 });
+
+test("CLI reports each exceeded budget on stderr while preserving the requested report", () => {
+  const {spawnSync} = require("node:child_process");
+  for (const format of [[],["--json"],["--loops"]]) {
+    const run = (...flags) => spawnSync(process.execPath,["cli.js",...format,...flags,
+      "examples/codex.jsonl","examples/multi-step.jsonl"],{encoding:"utf8"});
+    const normal = run();
+    assert.equal(normal.status,0);
+    assert.equal(normal.stderr,"");
+    const failed = run("--max-repeat-increase=0","--max-repeats=1","--max-rate-increase=16","--max-repeat-percent=66");
+    assert.equal(failed.status,2);
+    assert.equal(failed.stdout,normal.stdout);
+    assert.equal(failed.stderr,"Exceeded budgets: --max-repeats=1, --max-repeat-percent=66, --max-rate-increase=16\n");
+  }
+});
