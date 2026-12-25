@@ -289,4 +289,15 @@ function repeatRate(report) {
   return report.calls ? report.repeats / report.calls : 0;
 }
 
-if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, repeatRate };
+function compareReports(current, baseline) {
+  return {
+    session: {...current, repeatRate:repeatRate(current)},
+    baseline: {...baseline, repeatRate:repeatRate(baseline)},
+    repeatDelta: current.repeats - baseline.repeats,
+    tokenDelta: current.tokens - baseline.tokens,
+    secondsDelta: current.seconds === null || baseline.seconds === null
+      ? null : Math.round((current.seconds - baseline.seconds) * 1000) / 1000
+  };
+}
+
+if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, repeatRate, compareReports };

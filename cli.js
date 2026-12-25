@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const {createReadStream} = require("node:fs");
-const {parseChunks,decodeUtf8,findLoops,summarize,repeatRate} = require("./analyze");
+const {parseChunks,decodeUtf8,findLoops,summarize,compareReports} = require("./analyze");
 
 const usage = "Usage: node cli.js [--near] [--json] [--loops] [--] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, {near, details}) {
@@ -52,13 +52,8 @@ Examples
     throw new Error(usage);
   }
   const settings = {near:options.includes("--near"),details:options.includes("--loops")};
-  const result = {session:await inspect(paths[0],settings)};
-  if (paths[1]) {
-    result.baseline = await inspect(paths[1],settings);
-    result.repeatDelta = result.session.repeats - result.baseline.repeats;
-    result.session.repeatRate = repeatRate(result.session);
-    result.baseline.repeatRate = repeatRate(result.baseline);
-  }
+  const session = await inspect(paths[0],settings);
+  const result = paths[1] ? compareReports(session,await inspect(paths[1],settings)) : {session};
   if (settings.details || options.includes("--json")) return console.log(JSON.stringify(result));
   for (const key of ["session","baseline"]) {
     const report = result[key];
@@ -71,6 +66,9 @@ Examples
   }
   if (result.baseline) {
     console.log("Repeat delta: " + result.repeatDelta);
+    console.log("Estimated argument token delta: " + result.tokenDelta);
+    console.log("Estimated time delta: " +
+      (result.secondsDelta === null ? "unavailable" : result.secondsDelta + "s"));
     const percent = new Intl.NumberFormat("en", {style:"percent", maximumFractionDigits:1});
     console.log("Repeat rate (current / baseline): " +
       percent.format(result.session.repeatRate) + " / " + percent.format(result.baseline.repeatRate));

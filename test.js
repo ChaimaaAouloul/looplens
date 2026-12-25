@@ -178,6 +178,8 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
     fs.writeFileSync(path,lines(claude(null,{})));
     const comparison = JSON.parse(run(input,"--json","-",path).stdout);
     assert.equal(comparison.repeatDelta,1);
+    assert.equal(comparison.secondsDelta,null);
+    assert.equal(comparison.tokenDelta,6);
     assert.equal(comparison.session.repeatRate,0.5);
     assert.equal(comparison.baseline.repeatRate,0);
   } finally {
@@ -406,4 +408,14 @@ test("missing tool inputs remain distinct from explicit null in both modes", () 
   ));
   assert.deepEqual(loops,[{start:1,width:1,count:2,length:2}]);
   assert.deepEqual(findLoops(calls,true),loops);
+});
+
+test("estimated comparison changes use current minus baseline to the millisecond", () => {
+  const {compareReports} = require("./analyze");
+  const current = {calls:2,repeats:1,tokens:8,seconds:0.2};
+  const baseline = {...current,tokens:11,seconds:0.301};
+  const comparison = compareReports(current,baseline);
+  assert.equal(comparison.tokenDelta,-3);
+  assert.equal(comparison.secondsDelta,-0.101);
+  assert.equal(compareReports(current,{...baseline,seconds:null}).secondsDelta,null);
 });

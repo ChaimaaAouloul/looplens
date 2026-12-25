@@ -222,6 +222,7 @@ test("baseline comparison keeps current session and clears on request", async ({
   ]}), "#baseline");
   await expect(page.locator("#comparison")).toContainText("Change +19");
   await expect(page.locator("#comparison")).toContainText("23.8% / 0%");
+  await expect(page.locator("#comparison")).toContainText(/Estimated change: \+\d+ argument tokens · time unavailable/);
   await page.locator("#language").click();
   await expect(page.locator("#comparison")).toContainText(/Taux de répétition.*23,8\s*%/);
   await expect(page.locator("#total")).toHaveText("80");

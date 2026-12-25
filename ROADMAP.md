@@ -99,8 +99,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Add keyboard links to skip directly to results on mobile.
 - [x] Keep light-theme comparison controls legible when hovered.
 - [x] Show repeat rate for a single session in the browser.
-- [ ] Compare estimated token usage for current and baseline repeats.
-- [ ] Compare elapsed intervals only when both sessions have valid timing.
+- [x] Compare estimated token usage for current and baseline repeats.
+- [x] Compare elapsed intervals only when both sessions have valid timing.
 - [ ] Provide a JSON summary download matching CLI aggregate output.
 - [ ] Exercise the static website directly from disk in a fresh directory.
 - [ ] Preserve the existing site when a build fails on a missing input.

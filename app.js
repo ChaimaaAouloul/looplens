@@ -39,11 +39,14 @@ function compare() {
   }
   const loops = activeLoops(baseline);
   const previous = summarize(baseline.calls,loops);
-  const delta = session.report.repeats - previous.repeats;
+  const {repeatDelta,tokenDelta,secondsDelta} = compareReports(session.report,previous);
+  const signed = new Intl.NumberFormat(document.documentElement.lang,{signDisplay:"exceptZero"});
+  const time = secondsDelta === null ? translate("time unavailable") : signed.format(secondsDelta) + " s";
   byId("comparison").textContent = translate("Baseline · ") + sourceLabel(baseline) + " · " +
     previous.calls + translate(" calls · ") + previous.repeats + translate(" repeats · Change ") +
-    (delta > 0 ? "+" : "") + delta + translate(" · Repeat rate (current / baseline) ") +
-    formatRate(session.report) + " / " + formatRate(previous);
+    signed.format(repeatDelta) + translate(" · Repeat rate (current / baseline) ") +
+    formatRate(session.report) + " / " + formatRate(previous) +
+    translate(" · Estimated change: ") + signed.format(tokenDelta) + translate(" argument tokens · ") + time;
 }
 
 function group(name) {
