@@ -113,7 +113,7 @@ test("both guides remain readable and accessible at narrow widths", async ({page
   for (const guide of ["guide.html","guide-fr.html"]) {
     await page.goto(site + guide);
     for (const selector of ["html","pre"]) {
-      const overflow = await page.locator(selector).evaluate(node => node.scrollWidth - node.clientWidth);
+      const overflow = await page.locator(selector).evaluateAll(nodes => Math.max(...nodes.map(node => node.scrollWidth - node.clientWidth)));
       expect(overflow, guide + " " + selector).toBeLessThanOrEqual(0);
     }
     const sample = await page.getByRole("link",{name:/OpenAI Responses/}).getAttribute("href");
@@ -142,6 +142,6 @@ test("an extracted static site opens directly from disk with no HTTP requests", 
   await expect(demo.locator("html")).toHaveAttribute("lang","fr");
   await expect(demo.locator("#repeats")).toHaveText("19");
   await page.getByRole("link",{name:"Lire le guide de prise en main"}).click();
-  await expect(page.locator("#cli pre")).toContainText("node cli.js");
+  await expect(page.locator("#cli pre")).toContainText(["node cli.js","node cli.js --loops"]);
   expect(requests).toEqual([]);
 });

@@ -53,6 +53,9 @@
     <pre><code>node cli.js session.jsonl
 node cli.js --near --json session.jsonl baseline.jsonl
 node cli.js --json - &lt; session.jsonl</code></pre>
+    <h3>Locate a loop in the source log</h3>
+    <p>Use <code>--loops</code> to add a <code>loopDetails</code> array to each JSON report. Open the original file at <code>firstLine</code> and read through <code>lastLine</code>. Both numbers start at one and include blank lines in the count. The report includes repeat estimates and omits tool names and arguments.</p>
+    <pre><code>node cli.js --loops examples/claude-code.jsonl</code></pre>
     <p>Use <code>--json</code> for aggregate output as JSON and <code>--near</code> to include near matches. A single hyphen reads the primary log from standard input.</p>
   </section>
 </main>
