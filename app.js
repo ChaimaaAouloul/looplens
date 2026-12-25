@@ -268,6 +268,12 @@ function select(loop) {
       target.textContent = preview(call.label, 500);
       if (byId("near").checked) showChanges(target,loop,i);
       row.append(name,target);
+      if (!session.demo) {
+        const line = document.createElement("small");
+        line.className = "step-line";
+        line.textContent = translate("Line ") + call.lineNumber;
+        row.append(" · ",line);
+      }
       detail.append(row);
     }
   }

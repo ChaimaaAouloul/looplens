@@ -1268,3 +1268,13 @@ test("selected loop explains unavailable timing in both languages", async ({page
   await page.locator("#language").click();
   await expect(estimate).toContainText("durée indisponible (horodatages manquants, horodatages inversés)");
 });
+
+test("multi-step details identify physical lines for the first pass", async ({page}) => {
+  await open(page);
+  const lines = page.locator("#detail .step-line");
+  await expect(lines).toHaveCount(0);
+  await page.locator("#file").setInputFiles("examples/multi-step.jsonl");
+  await expect(lines).toHaveText(["Line 1","Line 3"]);
+  await page.locator("#language").click();
+  await expect(lines).toHaveText(["Ligne 1","Ligne 3"]);
+});

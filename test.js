@@ -288,7 +288,7 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   assert.deepEqual(JSON.parse(detailed).session.categories,{Read:2,Search:0,Edit:0,Run:0,Other:0});
   assert.equal(JSON.parse(run(input,"--near","--loops","-").stdout).session.matchingMode,"near");
   assert.deepEqual(JSON.parse(detailed).session.loopDetails,[{
-    sources:["Claude Code"],exactRepeats:1,changedRepeats:0,firstCall:1,lastCall:2,firstLine:2,lastLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null,timingIssues:["missing"]
+    sources:["Claude Code"],exactRepeats:1,changedRepeats:0,firstCall:1,lastCall:2,firstLine:2,lastLine:4,firstRepeatLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null,timingIssues:["missing"]
   }]);
   assert.equal(JSON.parse(json.stdout).session.firstMalformedLine,null);
   const broken = input + "\r\n\r\n{private\n{";
@@ -1040,7 +1040,7 @@ test("multi-step example spans tool results and ends on the last invocation", ()
   assert.equal(session.multiStepLoops,1);
   assert.equal(session.repeats,2);
   const [loop] = session.loopDetails;
-  assert.deepEqual([loop.width,loop.passes,loop.firstLine,loop.lastLine],[2,2,1,7]);
+  assert.deepEqual([loop.width,loop.passes,loop.firstLine,loop.lastLine,loop.firstRepeatLine],[2,2,1,7,5]);
 });
 
 test("plain CLI labels widest patterns separately and excludes them from aggregate JSON", () => {
