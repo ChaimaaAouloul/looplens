@@ -784,17 +784,23 @@ test("downloaded session and comparison JSON match aggregate and detailed CLI ou
 test("English and French switches preserve aggregate and detailed JSON bytes", async ({page}) => {
   await open(page);
   await page.locator("#baseline").setInputFiles("examples/gemini-cli.jsonl");
-  async function download(id) {
-    const ready = page.waitForEvent("download");
-    await page.locator("#" + id).click();
-    return readFile(await (await ready).path(),"utf8");
+  await expect(page.locator("#comparison")).toContainText("Gemini CLI");
+  async function reports() {
+    const files = [];
+    for (const [id,filename] of [["save-json","looplens.json"],["save-loops","looplens-loops.json"]]) {
+      const ready = page.waitForEvent("download");
+      await page.locator("#" + id).click();
+      const download = await ready;
+      expect(download.suggestedFilename()).toBe(filename);
+      files.push(await readFile(await download.path(),"utf8"));
+    }
+    return files;
   }
-  const english = await Promise.all(["save-json","save-loops"].map(download));
+  const english = await reports();
   await page.locator("#language").click();
-  const french = await Promise.all(["save-json","save-loops"].map(download));
-  expect(french).toEqual(english);
+  expect(await reports()).toEqual(english);
   await page.locator("#language").click();
-  expect(await Promise.all(["save-json","save-loops"].map(download))).toEqual(english);
+  expect(await reports()).toEqual(english);
 });
 
 test("localization and JSON exports reuse the active comparison summaries", async ({page}) => {
