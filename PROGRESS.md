@@ -75,3 +75,12 @@ At 83c0d92, main had 222 commits and 0 stars.
 - [Version 0.6.0](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.6.0) ships repeat budgets, strict input checks and comparison metrics. The viewer shows the estimated share of argument tokens spent on repeats. Both guides explain the new synthetic retry sample.
 - GitHub CI passed. Local checks passed lint, 59 Node tests, ZIP reproducibility and 184 browser checks (62 Chromium, 61 Firefox, 61 WebKit). The release tag points to 83c0d92. Both downloaded assets matched the tested builds byte for byte.
 - Issue #1 tracks singular wording and #2 remains open for the Chat example. Next, audit malformed event recovery and session boundaries across formats.
+
+## 2026-12-25 13:09 UTC — multi-step loops and rate budgets
+
+At 6c6ff96, main had 256 commits and 0 stars.
+
+- [Version 0.7.0](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.7.0) adds structural filters, pass and width sorting, a changed-arguments filter, per-loop sources and a CLI percentage ceiling. The two guides include a multi-step tutorial.
+- GitHub CI passed. Local checks passed lint, 71 Node tests, ZIP reproducibility and 202 browser checks (68 Chromium, 67 Firefox, 67 WebKit). The tag resolves to 6c6ff96 and the downloaded HTML and ZIP matched local builds byte for byte.
+- The synthetic near-mode benchmark processed 100,000 calls with 99,999 repeats and no malformed records in 758 ms on this VM.
+- Issue #1 tracks singular wording. Issue #2 and its contribution #3 are still open. Next, review session diagnostics and improve offline navigation between detected loops and original log lines.
