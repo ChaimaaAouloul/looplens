@@ -37,7 +37,7 @@
     <p>If you see <strong>Invalid UTF-8</strong>, open the original file locally with its original encoding and save a copy as UTF-8. If the last record was cut short, export the log again. LoopLens stops on invalid bytes and keeps the previous session visible. It skips malformed JSON lines and starts a new sequence after each one.</p>
     <h3 id="formats">Supported log formats</h3>
     <ul>
-      <li>For Claude Code and Codex, use the original session JSONL. Keep the first session metadata record when joining excerpts from different sessions.</li>
+      <li>For Claude Code and Codex, use the original session JSONL. Keep the first session metadata record when joining excerpts from different sessions. Add a newline between files so each JSON record stays on its own line.</li>
       <li>For Gemini CLI, save <code>--output-format stream-json</code>. For the GitHub Copilot SDK, write each session event on its own line. Keep <code>session.start</code>, <code>user.message</code> and <code>tool.execution_start</code> events.</li>
       <li>For Chat Completions and Anthropic Messages, save one message per line with user turns preserved. For OpenAI Responses, save one response or streaming event per line.</li>
     </ul>
