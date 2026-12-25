@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-25
+
+Download **looplens.html** for offline analysis. Extract **looplens-site.zip** and open **index.html** for the bilingual website, guides and demo.
 
 ### Website and demo
 
@@ -15,6 +17,10 @@
 ### Loop inspection
 
 - Zoom the timeline to the selected loop, then use the arrow keys in the loop list to inspect the next sequence.
+- Sort by repeated calls or elapsed time and inspect estimated argument tokens and time for each loop.
+- Compare repeat rates across sessions of different lengths in the app or CLI.
+- Find file paths with either Windows or POSIX separators.
+- Track import progress in bytes. Invalid UTF-8 now produces a clear error and preserves the previous session.
 
 ### Verification
 
