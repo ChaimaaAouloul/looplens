@@ -297,6 +297,8 @@ function findLoops(calls, near = false) {
       const length = count * width;
       if (count >= 2 && (!best || length > best.length)) {
         best = { start, width, count, length };
+        // Widths increase, so a full suffix already wins every possible tie.
+        if (start + length === calls.length) break;
       }
     }
     if (best) loops.push(best);

@@ -371,6 +371,7 @@ test("generated streams agree with a full-history block comparison", () => {
     }
     const result = parseSession(lines(...values.map(path => claude(null,{path}))));
     assert.deepEqual(result.loops,reference(values),"trial " + trial);
+    assert.deepEqual(findLoops(result.calls,true),reference(values),"near trial " + trial);
   }
 });
 
