@@ -295,7 +295,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Report how many calls match exactly inside each near-mode loop.
 - [x] Test a near loop whose later passes return to the first arguments.
 - [x] Surface exact versus changed calls beside near-mode details in the viewer.
-- [ ] Explain how near mode can merge several shorter exact loops.
+- [x] Explain how near mode can merge several shorter exact loops.
 - [ ] Offer a filter for near loops with changed arguments.
 - [ ] Keep the changed-argument filter coherent when leaving near mode.
 - [ ] Add an example with a repeated multi-step sequence to the bilingual sample library.
