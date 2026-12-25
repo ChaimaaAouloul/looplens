@@ -394,7 +394,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Add a downloadable synthetic Copilot SDK example with a tool result, timestamps and a user boundary.
 - [x] Show the Copilot format in the viewer and both landing FAQs.
 - [x] Verify the new sample’s JSON downloads against CLI output for both matching modes.
-- [ ] Document filtered totals, token thresholds, timing filters and source-span sorting in both guides.
+- [x] Document filtered totals, token thresholds, timing filters and source-span sorting in both guides.
 - [ ] Explain first-pass line arrays and first repeated call indices with the multi-step example.
 - [ ] Verify all documented CLI token budget commands and return codes directly from both guides.
 - [ ] Exercise strict diagnostics with duplicate budget flags and paths after the option terminator.
