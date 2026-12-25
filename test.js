@@ -595,3 +595,12 @@ test("Chat custom tools keep raw text distinct from function arguments", () => {
   assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
   assert.deepEqual(findLoops(result.calls,true),result.loops);
 });
+
+test("alternative Chat choices may reuse call IDs while replayed completions stay deduplicated", () => {
+  const tool_calls = ["a","b"].map(id => ({id,type:"function",function:{name:"read",arguments:"{}"}}));
+  const choices = [0,1].map(index => ({index,finish_reason:"tool_calls",message:{role:"assistant",tool_calls}}));
+  const response = {object:"chat.completion",id:"synthetic",choices};
+  const result = parseSession(lines(response,{...response,choices:[...choices].reverse()}));
+  assert.equal(result.calls.length,4);
+  assert.deepEqual(result.loops.map(loop => loop.start),[0,2]);
+});

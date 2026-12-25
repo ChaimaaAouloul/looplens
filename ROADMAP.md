@@ -159,7 +159,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Parser and export audit
 
 - [x] Support OpenAI Chat custom tools with raw text inputs, keeping them distinct from functions.
-- [ ] Isolate tool IDs reused by alternative Chat completion choices.
+- [x] Isolate tool IDs reused by alternative Chat completion choices.
 - [ ] Read legacy Chat function_call messages without requiring tool IDs.
 - [ ] Treat legacy Chat completion finish reasons consistently with direct messages.
 - [ ] Recognize completed Codex local_shell_call actions.

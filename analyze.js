@@ -119,13 +119,14 @@ function createParser() {
     add(source, item.call_id ?? item.id, name, args, [item.type, namespace]);
   }
 
-  function addChatMessage(message) {
+  function addChatMessage(message, branch) {
     if (message?.role !== "assistant" || !Array.isArray(message.tool_calls)) return;
     for (const tool of message.tool_calls) {
+      const id = branch && tool?.id ? [...branch,tool.id] : tool?.id;
       if (tool?.type === "custom") {
-        add("OpenAI Chat", tool.id, tool.custom?.name, tool.custom?.input, "custom");
+        add("OpenAI Chat", id, tool.custom?.name, tool.custom?.input, "custom");
       } else if (tool?.type === "function") {
-        add("OpenAI Chat", tool.id, tool.function?.name, decodeArguments(tool.function?.arguments));
+        add("OpenAI Chat", id, tool.function?.name, decodeArguments(tool.function?.arguments));
       }
     }
   }
@@ -161,9 +162,12 @@ function createParser() {
     addChatMessage(row);
     if (row.object === "chat.completion" && Array.isArray(row.choices)) {
       const alternatives = row.choices.length > 1;
-      for (const choice of row.choices) {
+      for (const [position,choice] of row.choices.entries()) {
         if (alternatives) turn++;
-        if (choice?.finish_reason === "tool_calls") addChatMessage(choice.message);
+        if (choice?.finish_reason === "tool_calls") {
+          const branch = alternatives ? [row.id ?? lineNumber,choice.index ?? position] : null;
+          addChatMessage(choice.message,branch);
+        }
       }
       if (alternatives) turn++;
     }
