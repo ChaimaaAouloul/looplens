@@ -769,6 +769,22 @@ test("downloaded session and comparison JSON match aggregate and detailed CLI ou
   expect(requests).toEqual([]);
 });
 
+test("English and French switches preserve aggregate and detailed JSON bytes", async ({page}) => {
+  await open(page);
+  await page.locator("#baseline").setInputFiles("examples/gemini-cli.jsonl");
+  async function download(id) {
+    const ready = page.waitForEvent("download");
+    await page.locator("#" + id).click();
+    return readFile(await (await ready).path(),"utf8");
+  }
+  const english = await Promise.all(["save-json","save-loops"].map(download));
+  await page.locator("#language").click();
+  const french = await Promise.all(["save-json","save-loops"].map(download));
+  expect(french).toEqual(english);
+  await page.locator("#language").click();
+  expect(await Promise.all(["save-json","save-loops"].map(download))).toEqual(english);
+});
+
 test("localization and JSON exports reuse the active comparison summaries", async ({page}) => {
   await open(page);
   await page.locator("#baseline").setInputFiles("examples/gemini-cli.jsonl");

@@ -226,7 +226,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Export absolute byte counts and malformed counts in the benchmark without reading local logs.
 - [x] Include category counts in the viewer’s accessible timeline description after zooming.
 - [x] Add a first-run help link to the supported input formats from the viewer file chooser.
-- [ ] Compare summary downloads under explicit and default language settings.
+- [x] Compare summary downloads under explicit and default language settings.
 - [ ] Verify the standalone demo still starts in English with third-party requests disabled.
 - [ ] Add a French summary of the estimate caveats next to the site’s privacy explanation.
 
