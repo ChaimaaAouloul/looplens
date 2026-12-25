@@ -55,6 +55,7 @@ node cli.js --near --json session.jsonl baseline.jsonl
 node cli.js --json - &lt; session.jsonl</code></pre>
     <h3>Retrouver une boucle dans le journal</h3>
     <p>Utilisez <code>--loops</code> pour ajouter un tableau <code>loopDetails</code> à chaque rapport JSON. Ouvrez le fichier d’origine à la ligne <code>firstLine</code> et lisez jusqu’à <code>lastLine</code> incluse. La numérotation commence à un et tient compte des lignes vides. Le rapport fournit les estimations des répétitions et exclut les noms et les arguments des outils.</p>
+    <p>Choisissez <strong>Enregistrer les boucles JSON</strong> pour inclure toutes les boucles des deux fichiers. Consultez <code>session.loopDetails</code> pour le fichier actuel et <code>baseline.loopDetails</code> pour le fichier de référence. Une boucle située aux lignes 8 à 12 du premier fichier peut commencer ailleurs dans le second. Comparez les étapes répétées dans les journaux d’origine avec le même mode de détection (<code>matchingMode</code>).</p>
     <pre><code>node cli.js --loops examples/claude-code.jsonl</code></pre>
     <p>Utilisez <code>--json</code> pour produire les totaux au format JSON et <code>--near</code> pour inclure les appels similaires. Un tiret seul lit le journal principal depuis l’entrée standard.</p>
   </section>
