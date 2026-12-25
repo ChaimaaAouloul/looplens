@@ -133,7 +133,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Release and import audit
 
-- [ ] Prepare v0.4.0 release notes for the comparison and JSON tools.
+- [x] Prepare v0.4.0 release notes for the comparison and JSON tools.
 - [ ] Verify both v0.4.0 downloads against a fresh build and synthetic imports.
 - [x] Isolate ZIP verification from a developer’s existing site build and release archive.
 - [x] Keep Python packaging checks separate from the dependency-free Node suite.

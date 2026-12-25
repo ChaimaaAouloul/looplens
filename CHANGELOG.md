@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.0 — 2026-12-25
+
+Download **looplens.html** to analyze a session offline or extract **looplens-site.zip** to open the bilingual website and guides.
+
+### Compare repeated work
+
+- See the repeat rate for one session or compare two sessions by repeated calls, estimated argument tokens and elapsed intervals. Each change subtracts the baseline from the current session.
+- Choose **Save JSON** for the same aggregate output as the CLI’s `--json` option. Use `--loops` in the CLI to include call positions and estimates without tool names or arguments.
+- Export a PNG with the matching mode and category key. It covers the current session even while zoomed or filtered.
+
+### Import and inspect logs
+
+- Read OpenAI Responses objects and completed stream events. Try the synthetic OpenAI Responses and Anthropic Messages examples in either guide.
+- Locate the first malformed line and recover from invalid UTF-8 without losing the displayed session.
+- Search retry descriptions, move between result pages with the keyboard and inspect the timeline in high-contrast mode.
+- Cancel a pending read immediately and keep the current import running when clearing a baseline.
+
 ## 0.3.0 — 2026-12-25
 
 Download **looplens.html** for offline analysis. Extract **looplens-site.zip** and open **index.html** for the bilingual website, guides and demo.
