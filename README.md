@@ -63,6 +63,8 @@ Detailed reports include `diagnostics.lines` (physical input lines), `blankLines
 
 Use `--max-repeats=N` in CI to enforce a maximum repeat count for the current session. The CLI prints the report and returns status 2 when the repeat count exceeds the threshold. With a baseline, use `--max-repeat-increase=N` to allow at most N additional repeats in the current session. Use 0 to reject any increase. Input errors return status 1.
 
+Use `--max-repeat-tokens=N` to cap estimated repeated argument tokens in the current session. The Claude Code sample passes at 19 and returns status 2 at 18.
+
 For sessions of different lengths, use `--max-repeat-percent=N` with a whole percentage from 0 to 100. The current session passes at exactly N percent. For example, `node cli.js --max-repeat-percent=40 examples/claude-code.jsonl` passes with two repeats in five calls. Any exceeded budget returns status 2. The CLI lists exceeded limits on stderr and writes the report to stdout.
 
 Compare a baseline’s repeat rate with `--max-rate-increase=N`, where N is a whole number of percentage points from 0 to 100. For example, `node cli.js --max-rate-increase=26 examples/codex.jsonl examples/claude-code.jsonl` returns status 2. Codex has two repeats in three calls and Claude Code has two in five, an increase of 26⅔ points. Set the limit to 27 to pass, or use 0 to reject any increase. The CLI compares the original call counts without rounding the displayed rate change. It accepts standard input in either file position.

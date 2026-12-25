@@ -1312,3 +1312,17 @@ test("strict diagnostics identify each affected input and suppress budget failur
     assert.ok(JSON.parse(result.stdout).session.calls);
   }
 });
+
+test("estimated repeated token budgets use the active matching mode and accept equality", () => {
+  const {spawnSync} = require("node:child_process");
+  const run = (limit,...options) => spawnSync(process.execPath,["cli.js","--loops",
+    "--max-repeat-tokens=" + limit,...options,"examples/near-match.jsonl"],{encoding:"utf8"});
+  assert.equal(run(0).status,0);
+  assert.equal(run(10,"--near").status,0);
+  const failed = run(9,"--near");
+  assert.equal(failed.status,2);
+  assert.equal(JSON.parse(failed.stdout).session.tokens,10);
+  assert.equal(failed.stderr,"Exceeded budgets: --max-repeat-tokens=9\n");
+  for (const value of ["","-1","0.5","9007199254740992"]) assert.equal(run(value).status,1);
+  assert.equal(run(1,"--max-repeat-tokens=2").status,1);
+});

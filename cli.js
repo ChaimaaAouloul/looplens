@@ -3,7 +3,7 @@
 const {createReadStream} = require("node:fs");
 const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate,rateDeltaPoints} = require("./analyze");
 
-const usage = "Usage: node cli.js [--near] [--strict] [--json] [--loops] [--max-repeats=N] [--max-repeat-percent=N] [--max-repeat-increase=N] [--max-rate-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
+const usage = "Usage: node cli.js [--near] [--strict] [--json] [--loops] [--max-repeats=N] [--max-repeat-tokens=N] [--max-repeat-percent=N] [--max-repeat-increase=N] [--max-rate-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, {near, details, text}, role) {
   let session;
   try {
@@ -38,6 +38,7 @@ argument length in UTF-16 code units by four and rounding up.
   --near  Ignore timeout settings, descriptions and outer whitespace on single-line commands.
   --loops Include matching mode, loop positions and estimates. Implies --json.
   --max-repeats=N  Exit with status 2 if current repeats exceed N. Still print the report.
+  --max-repeat-tokens=N  Exit with status 2 if estimated repeated argument tokens exceed N.
   --max-repeat-percent=N  Exit with status 2 above N percent repeated calls (whole number, 0 to 100).
   --max-repeat-increase=N  Exit with status 2 if repeats grow by more than N over the baseline.
   --max-rate-increase=N  Exit with status 2 if the repeat rate rises by more than N percentage points (0 to 100).
@@ -50,6 +51,7 @@ Examples
   node cli.js --near --json - examples/codex.jsonl < examples/gemini-cli.jsonl`);
     return;
   }
+  const budgetOptions = new Set();
   function threshold(flag) {
     const prefix = flag + "=";
     const matches = options.filter(arg => arg.startsWith(prefix));
@@ -58,9 +60,11 @@ Examples
     if (matches.length > 1 || !/^\d+$/.test(value) || !Number.isSafeInteger(Number(value))) {
       throw new Error(flag + " requires one non-negative integer.");
     }
+    budgetOptions.add(matches[0]);
     return Number(value);
   }
   const limit = threshold("--max-repeats");
+  const tokenLimit = threshold("--max-repeat-tokens");
   const percentLimit = threshold("--max-repeat-percent");
   if (Number.isFinite(percentLimit) && percentLimit > 100) {
     throw new Error("--max-repeat-percent must be between 0 and 100.");
@@ -71,8 +75,7 @@ Examples
     throw new Error("--max-rate-increase must be between 0 and 100.");
   }
   const paths = options.filter(arg => !["--near","--json","--loops","--strict"].includes(arg) &&
-    !arg.startsWith("--max-repeats=") && !arg.startsWith("--max-repeat-percent=") &&
-    !arg.startsWith("--max-repeat-increase=") && !arg.startsWith("--max-rate-increase="));
+    !budgetOptions.has(arg));
   if (paths.some(path => path.startsWith("--"))) throw new Error(usage);
   paths.push(...filenames);
   if (!paths.length || paths.length > 2 || paths.includes("") ||
@@ -96,6 +99,7 @@ Examples
   } else {
     const exceeded = [];
     if (session.repeats > limit) exceeded.push("--max-repeats=" + limit);
+    if (session.tokens > tokenLimit) exceeded.push("--max-repeat-tokens=" + tokenLimit);
     if (session.repeats * 100 > percentLimit * session.calls) {
       exceeded.push("--max-repeat-percent=" + percentLimit);
     }
