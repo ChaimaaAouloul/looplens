@@ -298,8 +298,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Explain how near mode can merge several shorter exact loops.
 - [x] Offer a filter for near loops with changed arguments.
 - [x] Keep the changed-argument filter coherent when leaving near mode.
-- [ ] Add an example with a repeated multi-step sequence to the bilingual sample library.
-- [ ] Check detailed source ranges against a multi-step fixture with interleaved tool output.
+- [x] Add an example with a repeated multi-step sequence to the bilingual sample library.
+- [x] Check detailed source ranges against a multi-step fixture with interleaved tool output.
 - [ ] Show the widest repeated sequence in the plain CLI report.
 - [ ] Expose the maximum supported pattern width in CLI help and both guides.
 - [ ] Verify detection at the 12-step limit with repeated output events across chunk boundaries.

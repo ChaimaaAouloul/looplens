@@ -1031,3 +1031,14 @@ test("near-loop counts compare each step with its original even after rolling ke
   assert.equal(loop.exactRepeats,16);
   assert.equal(loop.repeats,loop.changedRepeats + loop.exactRepeats);
 });
+
+test("multi-step example spans tool results and ends on the last invocation", () => {
+  const {execFileSync} = require("node:child_process");
+  const report = execFileSync(process.execPath,["cli.js","--strict","--loops","examples/multi-step.jsonl"]);
+  const {session} = JSON.parse(report);
+  assert.equal(session.calls,4);
+  assert.equal(session.multiStepLoops,1);
+  assert.equal(session.repeats,2);
+  const [loop] = session.loopDetails;
+  assert.deepEqual([loop.width,loop.passes,loop.firstLine,loop.lastLine],[2,2,1,7]);
+});

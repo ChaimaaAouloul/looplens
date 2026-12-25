@@ -1,0 +1,8 @@
+{"type":"assistant","message":{"content":[{"type":"tool_use","id":"sample-0","name":"Read","input":{"file_path":"src/example.ts"}}]}}
+{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"sample-0","content":"Example source"}]}}
+{"type":"assistant","message":{"content":[{"type":"tool_use","id":"sample-1","name":"Bash","input":{"command":"npm test"}}]}}
+{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"sample-1","content":"Tests passed"}]}}
+{"type":"assistant","message":{"content":[{"type":"tool_use","id":"sample-2","name":"Read","input":{"file_path":"src/example.ts"}}]}}
+{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"sample-2","content":"Example source"}]}}
+{"type":"assistant","message":{"content":[{"type":"tool_use","id":"sample-3","name":"Bash","input":{"command":"npm test"}}]}}
+{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"sample-3","content":"Tests passed"}]}}
