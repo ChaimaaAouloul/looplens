@@ -525,6 +525,7 @@ byId("clear").onclick = () => {
   importError = "";
   updateStatus();
   compare();
+  byId("baseline").focus();
 };
 byId("file").onchange = event => {
   load(event.target.files[0]);
@@ -548,11 +549,12 @@ window.ondrop = event => {
   load(files[0]);
 };
 byId("cancel").onclick = () => {
+  const chooser = reading?.comparing ? "baseline" : "file";
   stopReading();
   cancelled = true;
   importError = "";
   updateStatus();
-  byId("file").focus();
+  byId(chooser).focus();
 };
 
 byId("reset").onclick = () => {

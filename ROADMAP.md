@@ -120,8 +120,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Add a downloadable synthetic Anthropic Messages example.
 - [x] Release the active stream reader immediately when the user cancels a pending read.
 - [x] Keep the current-file import running when clearing an unrelated comparison.
-- [ ] Restore keyboard focus to the comparison chooser when clearing the baseline.
-- [ ] Return keyboard focus to the relevant chooser when a comparison import is cancelled.
+- [x] Restore keyboard focus to the comparison chooser when clearing the baseline.
+- [x] Return keyboard focus to the relevant chooser when a comparison import is cancelled.
 - [ ] Keep expanded argument changes visible when switching the theme.
 - [ ] Skip rescanning repeated passes for exact-match searches with identical arguments.
 - [ ] Reuse session summaries when changing language or downloading JSON.

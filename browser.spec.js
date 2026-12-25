@@ -517,9 +517,20 @@ test("clearing a baseline leaves the current import running", async ({page}) => 
   await page.locator("#clear").click();
   await expect(page.locator("#comparison")).toBeEmpty();
   await expect(page.locator("#import-progress")).toBeVisible();
+  await expect(page.locator("#baseline")).toBeFocused();
   await page.evaluate(() => window.finishImport());
   await expect(page.locator("#total")).toHaveText("1");
   await expect(page.locator("#import-progress")).toBeHidden();
+});
+
+test("cancelling a comparison focuses the comparison file control", async ({page}) => {
+  await open(page);
+  await page.evaluate(() => {
+    window.load({size:20,stream:() => new ReadableStream()},true);
+  });
+  await page.locator("#cancel").click();
+  await expect(page.locator("#baseline")).toBeFocused();
+  await expect(page.locator("#comparison")).toBeEmpty();
 });
 
 test("search and sort remain usable on tablets in both languages", async ({page}) => {
