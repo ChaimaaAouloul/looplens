@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.9.0 — 2026-12-25
+
+### Analyze GitHub Copilot SDK session events
+
+Import a JSONL file containing Copilot tool execution starts. LoopLens keeps agents and sessions separate and recognizes MCP tools by their configured server. The synthetic sample in both guides shows how a user message ends a run of repeated calls.
+
+### Check repeated argument tokens in CI
+
+```sh
+node cli.js --json --max-repeat-tokens=19 --max-token-increase=1 examples/claude-code.jsonl examples/codex.jsonl
+```
+
+The examples estimate 19 repeated argument tokens in the current file and 18 in the baseline. Lower either allowance to get exit code 2 with the exceeded budget on stderr.
+
+### Inspect timing coverage and filtered results
+
+Filter loops by timing availability and minimum repeat tokens. Filter totals sum repeats and estimated argument tokens across all result pages. Compare the number of measurable repeat intervals for the current and baseline files. Sort imported loops by their source-line span.
+
+Realtime logs can now reconcile a completed snapshot with earlier output items when their response IDs match, even if the capture starts midway through the first response.
+
+Download **looplens.html** for the offline viewer or **looplens-site.zip** for the bilingual site and 11 synthetic sessions. The source archives include the CLI.
+
 ## 0.8.0 — 2026-12-25
 
 ### Jump from a loop to the original log
