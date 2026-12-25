@@ -142,7 +142,9 @@ function createParser() {
       return;
     }
     if (item.type !== "function_call" && item.type !== "custom_tool_call") return;
-    if (typeof item.name !== "string" || !item.name) return;
+    if (typeof item.name !== "string" || !item.name.trim()) {
+      throw new TypeError("Expected a completed tool name");
+    }
     const namespace = typeof item.namespace === "string" ? item.namespace : "";
     const name = namespace ? namespace + "." + item.name : item.name;
     const args = item.type === "function_call" ? decodeArguments(item.arguments) : customInput(item.input);

@@ -1404,3 +1404,17 @@ test("Realtime conversation echoes split the turn only once per user item ID", (
   assert.equal(result.diagnostics.duplicateCalls,0);
   assert.equal(result.calls.length,7);
 });
+
+test("unnamed completed Responses and Codex tools interrupt exact and near matching", () => {
+  for (const wrap of [codex,item => ({type:"response.output_item.done",item})]) {
+    const tool = call_id => ({type:"function_call",call_id,name:"read",arguments:"{}"});
+    for (const name of [undefined,"",42,"   "]) {
+      const invalid = {...tool("b"),name,status:"completed"};
+      const result = parseSession(lines(wrap(tool("a")),wrap(invalid),wrap(tool("b")),
+        wrap({...invalid,status:"in_progress"}),wrap(tool("c"))));
+      assert.deepEqual(result.diagnostics.malformedLines,[2]);
+      assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+      assert.deepEqual(findLoops(result.calls,true),result.loops);
+    }
+  }
+});
