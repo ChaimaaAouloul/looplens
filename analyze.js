@@ -114,8 +114,10 @@ function createParser() {
     timestamp = typeof row.timestamp === "string" ? Date.parse(row.timestamp) : NaN;
     const codexId = row.type === "session_meta" ? row.payload?.id : undefined;
     const geminiId = row.type === "init" ? row.session_id : undefined;
-    const responseId = row.object === "response" ? row.conversation?.id : undefined;
-    const nextId = row.sessionId ?? codexId ?? geminiId ?? responseId;
+    const response = row.type === "response.created" || row.type === "response.completed"
+      ? row.response : row;
+    const conversationId = response?.object === "response" ? response.conversation?.id : undefined;
+    const nextId = row.sessionId ?? codexId ?? geminiId ?? conversationId;
     if (typeof nextId === "string" && sessionId !== nextId) {
       sessionId = nextId;
       turn++;
@@ -126,8 +128,9 @@ function createParser() {
     if (row.type === "tool_use" && typeof row.tool_id === "string") {
       add("Gemini CLI", row.tool_id, row.tool_name, row.parameters);
     }
-    if (row.object === "response" && Array.isArray(row.output)) {
-      for (const item of row.output) addResponseTool(item);
+    if (row.type === "response.output_item.done") addResponseTool(row.item);
+    if (row.type !== "response.created" && response?.object === "response" && Array.isArray(response.output)) {
+      for (const item of response.output) addResponseTool(item);
     }
     if (row.role === "assistant" && Array.isArray(row.tool_calls)) {
       for (const tool of row.tool_calls) {

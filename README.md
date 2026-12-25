@@ -65,7 +65,7 @@ Relaxed mode ignores top-level descriptions, timeout, timeout_ms, yield_time_ms 
 - **Claude Code** session JSONL from `~/.claude/projects/`, with assistant `tool_use` blocks.
 - **Codex** session JSONL from `~/.codex/sessions/`, with `response_item` function calls and custom tool calls.
 - **Gemini CLI** headless JSONL from [`--output-format stream-json`](https://geminicli.com/docs/cli/headless/#streaming-json-output).
-- **[OpenAI Responses](https://platform.openai.com/docs/api-reference/responses)** objects with function or custom tool calls in the output array. Save one response per line and retain user messages between turns.
+- **[OpenAI Responses](https://platform.openai.com/docs/api-reference/responses)** objects with function or custom tool calls in the output array. Save one response per line or one streaming event per line. LoopLens reads `response.output_item.done` and `response.completed` and deduplicates call IDs. Keep user messages between turns.
 - **OpenAI Chat Completions** or **Anthropic Messages** with one message object per JSONL line. Keep user messages to mark prompt boundaries and use one conversation per file.
 
 Tool results can occur between calls in a repeated sequence.

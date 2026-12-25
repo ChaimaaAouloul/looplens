@@ -308,3 +308,20 @@ test("OpenAI Responses arrays keep completed calls, scopes and conversation boun
   assert.equal(result.calls[0].label,"demo.ts");
   assert.deepEqual(result.loops.map(loop => loop.start),[0,4]);
 });
+
+test("Responses streams ignore argument deltas and deduplicate final output", () => {
+  const tool = call_id => ({type:"function_call",call_id,name:"read",arguments:'{"path":"a"}'});
+  const response = (id,output) => ({object:"response",conversation:{id},output});
+  const done = item => ({type:"response.output_item.done",item});
+  const result = parseSession(lines(
+    {type:"response.created",response:response("one",[])},
+    {type:"response.output_item.added",item:tool("pending")},
+    {type:"response.function_call_arguments.delta",delta:"a"},
+    done(tool("a")),done({type:"message"}),
+    {type:"response.completed",response:response("one",[tool("a"),tool("b")])},
+    {type:"response.created",response:response("two",[])},
+    done(tool("a"))
+  ));
+  assert.equal(result.calls.length,3);
+  assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}]);
+});
