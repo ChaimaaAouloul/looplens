@@ -448,3 +448,26 @@ test("mixed-source titles include every format once in encounter order", async (
   await page.locator("#language").click();
   await expect(page.locator("#comparison")).toContainText("Référence · Codex + Claude Code");
 });
+
+test("near matches are computed once per import across view changes", async ({page}) => {
+  await open(page);
+  const row = JSON.stringify({type:"tool_use",tool_id:"a",tool_name:"read",parameters:{}});
+  await upload(page,row,"#baseline");
+  await expect(page.locator("#comparison")).toContainText("Gemini CLI");
+  await page.evaluate(() => {
+    const detect = window.findLoops;
+    window.nearScans = 0;
+    window.findLoops = (calls, near) => {
+      if (near) window.nearScans++;
+      return detect(calls,near);
+    };
+  });
+  await page.locator("#near").check();
+  await page.locator("#language").click();
+  await page.locator("#near").uncheck();
+  await page.locator("#near").check();
+  expect(await page.evaluate(() => window.nearScans)).toBe(2);
+  await upload(page,row);
+  await expect(page.locator("#total")).toHaveText("1");
+  expect(await page.evaluate(() => window.nearScans)).toBe(3);
+});

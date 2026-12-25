@@ -20,13 +20,19 @@ function sourceLabel(data) {
   return data.sourceLabel;
 }
 
+function activeLoops(data) {
+  if (!byId("near").checked) return data.loops;
+  data.nearLoops ??= findLoops(data.calls, true);
+  return data.nearLoops;
+}
+
 function compare() {
   byId("clear").hidden = !baseline;
   if (!baseline) {
     byId("comparison").textContent = "";
     return;
   }
-  const loops = byId("near").checked ? findLoops(baseline.calls,true) : baseline.loops;
+  const loops = activeLoops(baseline);
   const previous = summarize(baseline.calls,loops);
   const delta = session.report.repeats - previous.repeats;
   const percent = new Intl.NumberFormat(document.documentElement.lang, {style:"percent", maximumFractionDigits:1});
@@ -220,7 +226,7 @@ function show(result, demo) {
   session = result;
   session.demo = demo;
   const {calls} = session;
-  const loops = byId("near").checked ? findLoops(calls,true) : session.loops;
+  const loops = activeLoops(session);
   const report = summarize(calls,loops);
   session.report = report;
   compare();
