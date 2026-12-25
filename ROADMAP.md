@@ -141,7 +141,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Avoid converting out-of-range numeric tool arguments to null during normalization.
 - [x] Recognize completed tool calls inside OpenAI Chat completion response envelopes.
 - [x] Prevent branching Chat completion choices from forming false loops.
-- [ ] Test prompt boundaries for Codex image-only message events.
+- [x] Test prompt boundaries for Codex image-only message events.
 - [ ] Handle Codex namespaces consistently with OpenAI Responses tools.
 - [ ] Show the raw JSONL source line range for a selected loop.
 - [ ] Include the same line range in CLI per-loop JSON.

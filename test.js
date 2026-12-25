@@ -129,6 +129,18 @@ test("Codex metadata and event_msg prompts separate sessions and turns", () => {
   assert.deepEqual(result.loops, [{start:2, width:1, count:2, length:2}]);
 });
 
+test("Codex image-only prompts split runs while image tool output stays in the turn", () => {
+  const image = {type:"input_image",image_url:"https://example.invalid/chart.png"};
+  const run = call_id => codex({type:"function_call",name:"read",arguments:"{}",call_id});
+  const result = parseSession(lines(
+    run("a"),codex({type:"function_call_output",call_id:"a",output:[image]}),run("b"),
+    codex({type:"message",role:"user",content:[image]}),run("c")
+  ));
+  assert.equal(result.calls.length,3);
+  assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}]);
+  assert.deepEqual(findLoops(result.calls,true),result.loops);
+});
+
 test("Gemini CLI counts separate timestamped calls without IDs", () => {
   const tool = {
     type:"tool_use",tool_name:"read_file",parameters:{file_path:"demo.txt"},
