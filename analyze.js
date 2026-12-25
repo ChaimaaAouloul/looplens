@@ -132,6 +132,8 @@ function createParser() {
       sessionId = nextId;
       turn++;
     }
+    if (row.type === "response.create" && (typeof row.input === "string" ||
+        (Array.isArray(row.input) && row.input.some(item => item?.role === "user")))) turn++;
     if (row.type === "event_msg" && row.payload?.type === "user_message") turn++;
     if (row.role === "user" && (!Array.isArray(row.content) ||
         row.content.some(block => block?.type !== "tool_result"))) turn++;

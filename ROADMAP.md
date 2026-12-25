@@ -111,7 +111,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Distinguish Codex custom calls from function calls with the same name and input.
 - [x] Detect Claude prompt records containing image-only or document-only input.
 - [x] Preserve outer whitespace in multiline shell commands, where trailing spaces can change a heredoc terminator.
-- [ ] Treat user input embedded in OpenAI Responses request records as a prompt boundary.
+- [x] Treat user input embedded in OpenAI Responses request records as a prompt boundary.
 - [ ] Accept timestamped Gemini CLI tool calls that omit an ID, and deduplicate the IDs that are present.
 - [ ] Include the input role when reporting CLI errors so users can identify a broken baseline.
 - [ ] Test CLI exit status for a missing path and a directory passed as input.

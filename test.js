@@ -328,6 +328,22 @@ test("documentation links, image paths and local heading fragments resolve", () 
   }
 });
 
+test("OpenAI Responses request prompts split loops while tool outputs keep them intact", () => {
+  const done = call_id => ({
+    type:"response.output_item.done",
+    item:{type:"function_call",name:"read_file",arguments:'{"path":"demo.txt"}',call_id}
+  });
+  const request = input => ({type:"response.create",input});
+  const result = parseSession(lines(
+    request("Read the example"),done("a"),
+    request([{type:"function_call_output",call_id:"a",output:"Example"}]),done("b"),
+    request([{role:"user",content:"Try again"}]),done("c"),
+    request("Try again"),done("d")
+  ));
+  assert.equal(result.calls.length,4);
+  assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}]);
+});
+
 test("OpenAI Responses arrays keep completed calls, scopes and conversation boundaries", () => {
   const response = (id,...output) => ({object:"response",conversation:{id},output});
   const tool = (call_id,namespace = "files") => ({
