@@ -1034,3 +1034,22 @@ test("selecting the same file after a transient read failure retries the import"
   await expect(page.locator("#status")).toBeEmpty();
   await expect(page.locator("#total")).toHaveText("3");
 });
+
+test("search shortcuts preserve active filters and respect focused controls", async ({page}) => {
+  await open(page);
+  const search = page.locator("#search");
+  await page.locator("#category").selectOption("Run");
+  await page.locator("#minimum").selectOption("2");
+  await page.locator("#minimum").press("Control+/");
+  await expect(page.locator("#minimum")).toBeFocused();
+  await page.locator("#list button").first().press("Control+/");
+  await expect(search).toBeFocused();
+  await search.fill("missing term");
+  await expect(page.locator("#list button")).toHaveCount(0);
+  await search.press("Escape");
+  await expect(search).toHaveValue("");
+  await expect(search).toBeFocused();
+  await expect(page.locator("#category")).toHaveValue("Run");
+  await expect(page.locator("#minimum")).toHaveValue("2");
+  await expect(page.locator("#list button")).toHaveCount(3);
+});

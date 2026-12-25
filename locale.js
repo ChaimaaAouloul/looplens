@@ -70,6 +70,7 @@ const french = {
   "Includes near matches":"Correspondances approximatives incluses",
   "Exact matches only":"Correspondances exactes uniquement",
   "Skip to loop results":"Aller aux boucles détectées",
+  "Press Ctrl+/ or Command+/ to focus search. Escape in the search field clears only the search text.":"Utilisez Ctrl+/ ou Commande+/ pour accéder à la recherche. Dans ce champ, Échap efface uniquement le texte recherché.",
   "Keyboard shortcuts":"Raccourcis clavier",
   "Use ↑ and ↓ to select a loop, Home and End to jump to the first and last results on this page, and Page Up and Page Down to switch pages. Use Ctrl+Home or Ctrl+End to jump across all pages.":"Utilisez ↑ et ↓ pour sélectionner une boucle, Début et Fin pour atteindre le premier et le dernier résultat de la page, et Page précédente et Page suivante pour changer de page. Utilisez Ctrl+Début ou Ctrl+Fin pour parcourir toutes les pages d’un seul saut.",
   "Matching loops · ":"Boucles correspondantes · ",

@@ -112,7 +112,7 @@ input[type=checkbox]{accent-color:var(--lime)}
 </section>
 <div class="grid">
 <article><h2 id="loop-title">Detected loops</h2><div class="controls">
-<input type="search" id="search" aria-label="Search tool or target" placeholder="Search tool or target">
+<input type="search" id="search" aria-keyshortcuts="Control+/ Meta+/" aria-label="Search tool or target" placeholder="Search tool or target">
 <select id="category" aria-label="Tool category"><option value="">All tools</option></select>
 <select id="minimum" aria-label="Minimum repeated calls">
   <option value="1">Any repeat count</option>
@@ -124,6 +124,7 @@ input[type=checkbox]{accent-color:var(--lime)}
 <button id="clear-filters" disabled>Clear filters</button>
 </div><small id="limited" role="status"></small><div id="list" role="toolbar" aria-orientation="vertical" aria-labelledby="loop-title" aria-describedby="loop-keys"></div>
 <details id="shortcuts"><summary>Keyboard shortcuts</summary>
+<p>Press Ctrl+/ or Command+/ to focus search. Escape in the search field clears only the search text.</p>
 <p id="loop-keys">Use ↑ and ↓ to select a loop, Home and End to jump to the first and last results on this page, and Page Up and Page Down to switch pages. Use Ctrl+Home or Ctrl+End to jump across all pages.</p></details>
 <div class="row" id="pages" hidden><button id="previous">Previous</button><button id="next">Next</button></div></article>
 <article><h2 id="pattern">Repeated sequence</h2><p id="note" role="status"></p><p id="loop-estimate" class="mono"></p><div id="detail" class="mono" role="region" aria-labelledby="pattern"></div></article>

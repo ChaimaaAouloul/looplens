@@ -592,6 +592,19 @@ byId("clear-filters").onclick = () => {
   filterLoops(selected);
   byId("search").focus();
 };
+document.addEventListener("keydown", event => {
+  if (event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey) return;
+  if (event.key !== "/" || !(event.ctrlKey || event.metaKey)) return;
+  if (event.target.isContentEditable || event.target.matches("input, textarea, select")) return;
+  event.preventDefault();
+  byId("search").focus();
+});
+byId("search").onkeydown = event => {
+  if (event.key !== "Escape" || event.isComposing || !event.target.value) return;
+  event.preventDefault();
+  event.target.value = "";
+  filterLoops(selected);
+};
 byId("search").oninput = () => filterLoops(selected);
 byId("category").onchange = () => filterLoops(selected);
 byId("minimum").onchange = () => filterLoops(selected);
