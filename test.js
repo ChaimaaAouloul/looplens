@@ -267,6 +267,24 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   assert.match(help.stdout,/current count minus the baseline count/);
 });
 
+test("Chat completion envelopes isolate alternative choices and ignore partial events", () => {
+  const choice = id => ({
+    finish_reason:"tool_calls",message:{role:"assistant",tool_calls:[
+      {id,type:"function",function:{name:"read",arguments:'{"path":"a"}'}}
+    ]}
+  });
+  const completion = (...choices) => ({object:"chat.completion",choices});
+  const result = parseSession(lines(
+    completion(choice("a")),choice("a").message,completion(choice("b")),
+    completion(choice("c"),choice("d")),completion(choice("e")),
+    completion({...choice("f"),finish_reason:"length"}),
+    {object:"chat.completion.chunk",choices:[choice("g")]}
+  ));
+  assert.equal(result.calls.length,5);
+  assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}]);
+  assert.deepEqual(findLoops(result.calls,true),result.loops);
+});
+
 test("OpenAI Chat and Anthropic message streams keep tool results inside the turn", () => {
   const openAI = id => ({role:"assistant", tool_calls:[
     {type:"function",id,function:{name:"read",arguments:'{"path":"README.md"}'}}

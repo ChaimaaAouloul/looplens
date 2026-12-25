@@ -139,8 +139,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Keep Python packaging checks separate from the dependency-free Node suite.
 - [x] Flag malformed encoded function arguments without conflating them with JSON string literals.
 - [x] Avoid converting out-of-range numeric tool arguments to null during normalization.
-- [ ] Recognize completed tool calls inside OpenAI Chat completion response envelopes.
-- [ ] Prevent branching Chat completion choices from forming false loops.
+- [x] Recognize completed tool calls inside OpenAI Chat completion response envelopes.
+- [x] Prevent branching Chat completion choices from forming false loops.
 - [ ] Test prompt boundaries for Codex image-only message events.
 - [ ] Handle Codex namespaces consistently with OpenAI Responses tools.
 - [ ] Show the raw JSONL source line range for a selected loop.

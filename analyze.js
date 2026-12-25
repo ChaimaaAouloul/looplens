@@ -119,6 +119,15 @@ function createParser() {
     add("OpenAI Responses", item.call_id ?? item.id, name, args, [item.type, namespace]);
   }
 
+  function addChatMessage(message) {
+    if (message?.role !== "assistant" || !Array.isArray(message.tool_calls)) return;
+    for (const tool of message.tool_calls) {
+      if (tool?.type === "function") {
+        add("OpenAI Chat", tool.id, tool.function?.name, decodeArguments(tool.function?.arguments));
+      }
+    }
+  }
+
   function consume(row) {
     if (!row || typeof row !== "object" || Array.isArray(row)) {
       throw new TypeError("Expected a session event");
@@ -147,12 +156,14 @@ function createParser() {
     if (row.type !== "response.created" && response?.object === "response" && Array.isArray(response.output)) {
       for (const item of response.output) addResponseTool(item);
     }
-    if (row.role === "assistant" && Array.isArray(row.tool_calls)) {
-      for (const tool of row.tool_calls) {
-        if (tool?.type === "function") {
-          add("OpenAI Chat", tool.id, tool.function?.name, decodeArguments(tool.function?.arguments));
-        }
+    addChatMessage(row);
+    if (row.object === "chat.completion" && Array.isArray(row.choices)) {
+      const alternatives = row.choices.length > 1;
+      for (const choice of row.choices) {
+        if (alternatives) turn++;
+        if (choice?.finish_reason === "tool_calls") addChatMessage(choice.message);
       }
+      if (alternatives) turn++;
     }
     if (row.role === "assistant" && Array.isArray(row.content)) {
       for (const item of row.content) {
