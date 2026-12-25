@@ -76,7 +76,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Support CLI filenames beginning with dashes via the option terminator.
 - [x] Offer per-loop CLI JSON with positions and estimates but no arguments.
 - [x] Cache near-match detection when switching languages on large inputs.
-- [ ] Test replacement imports while another read is pending.
+- [x] Test replacement imports while another read is pending.
 - [ ] Check canonical and alternate language URLs in a configured static build.
 
 ## Follow-up checks

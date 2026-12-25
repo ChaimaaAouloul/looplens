@@ -471,3 +471,31 @@ test("near matches are computed once per import across view changes", async ({pa
   await expect(page.locator("#total")).toHaveText("1");
   expect(await page.evaluate(() => window.nearScans)).toBe(3);
 });
+
+test("a delayed first import cannot replace the latest selected session", async ({page}) => {
+  await open(page);
+  await page.evaluate(() => {
+    const delayed = new ReadableStream({
+      start(controller) {
+        window.finishOldImport = () => {
+          const row = {type:"tool_use",tool_id:"old",tool_name:"read",parameters:{}};
+          controller.enqueue(new TextEncoder().encode(JSON.stringify(row)));
+          controller.close();
+        };
+      }
+    });
+    window.oldImport = window.load({size:123,stream:() => delayed});
+  });
+  await expect(page.locator("#import-progress")).toBeVisible();
+  const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:"current"}}]});
+  await upload(page,[row,row].join("\n"));
+  await expect(page.locator("#detail")).toContainText("current");
+  await page.evaluate(async () => {
+    window.finishOldImport();
+    await window.oldImport;
+  });
+  await expect(page.locator("#total")).toHaveText("2");
+  await expect(page.locator("#detail")).toContainText("current");
+  await expect(page.locator("#status")).toBeEmpty();
+  await expect(page.locator("#import-progress")).toBeHidden();
+});
