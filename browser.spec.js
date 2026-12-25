@@ -1704,3 +1704,25 @@ test("200% CSS zoom preserves keyboard access through empty and filtered results
   await expect(page.locator("#list button")).toBeFocused();
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(680);
 });
+
+test("offline Copilot SDK downloads match CLI timing and source locations in both modes", async ({page}) => {
+  const {execFileSync} = require("node:child_process");
+  const requests = await open(page,"looplens.html");
+  const sample = "examples/copilot-sdk.jsonl";
+  await page.locator("#file").setInputFiles(sample);
+  await expect(page.locator("#name")).toHaveText("GitHub Copilot");
+  for (const near of [false,true]) {
+    await page.locator("#near").setChecked(near);
+    const ready = page.waitForEvent("download");
+    await page.locator("#save-loops").click();
+    const content = await readFile(await (await ready).path(),"utf8");
+    const args = ["cli.js","--loops",sample];
+    if (near) args.push("--near");
+    expect(content).toBe(execFileSync(process.execPath,args,{encoding:"utf8"}));
+    const {session} = JSON.parse(content);
+    expect(session.seconds).toBe(4);
+    expect(session.loopDetails[0]).toMatchObject({firstLine:2,firstRepeatLine:4,lastLine:6});
+    expect(content).not.toContain("src/demo.ts");
+  }
+  expect(requests).toEqual([]);
+});
