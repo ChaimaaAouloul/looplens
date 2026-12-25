@@ -149,6 +149,7 @@ test("relaxed mode updates estimates and returns to exact matching",async ({page
   await page.locator("#near").check();
   await expect(page.locator("#rate")).toHaveText("Repeat rate · 50%");
   await expect(page.locator("#estimate")).toContainText("~1 s");
+  await expect(page.locator("#estimate")).toContainText("Share of argument tokens: 50%");
   await expect(page.locator("#loop-estimate")).toContainText("~1 s");
   await expect(page.locator("#loop-estimate")).toContainText("7 argument tokens");
   await page.locator("#detail summary").click();
@@ -158,6 +159,10 @@ test("relaxed mode updates estimates and returns to exact matching",async ({page
   await expect(page.locator("#count")).toHaveText("0");
   await expect(page.locator("#loop-estimate")).toBeEmpty();
   await expect(page.locator("#rate")).toHaveText("Repeat rate · 0%");
+  await expect(page.locator("#estimate")).toContainText("Share of argument tokens: 0%");
+  await page.locator("#language").click();
+  await upload(page,JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read"}]}));
+  await expect(page.locator("#estimate")).toContainText("Part des jetons d’arguments : indisponible");
 });
 
 test("selected loop estimates update across loops and language changes", async ({page}) => {

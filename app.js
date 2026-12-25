@@ -32,9 +32,9 @@ function aggregateReport(data) {
   return reports.get(loops);
 }
 
-function formatRate(report) {
+function formatFraction(value) {
   const percent = new Intl.NumberFormat(document.documentElement.lang, {style:"percent", maximumFractionDigits:1});
-  return percent.format(repeatRate(report));
+  return percent.format(value);
 }
 
 function compare() {
@@ -52,7 +52,7 @@ function compare() {
   byId("comparison").textContent = translate("Baseline · ") + sourceLabel(baseline) + " · " +
     previous.calls + translate(" calls · ") + previous.repeats + translate(" repeats · Change ") +
     signed.format(repeatDelta) + translate(" · Repeat rate (current / baseline) ") +
-    formatRate(current) + " / " + formatRate(previous) +
+    formatFraction(repeatRate(current)) + " / " + formatFraction(repeatRate(previous)) +
     translate(" · Rate change (percentage points) ") + signed.format(points) +
     translate(" · Estimated change: ") + signed.format(tokenDelta) + translate(" argument tokens · ") + time;
 }
@@ -286,14 +286,18 @@ function show(result, demo) {
   const loops = activeLoops(session);
   const report = aggregateReport(session);
   compare();
+  session.totalArgumentTokens ??= argumentTokenTotal(calls);
+  const share = session.totalArgumentTokens
+    ? formatFraction(report.tokens / session.totalArgumentTokens) : translate("unavailable");
   byId("estimate").textContent = translate("Estimated repeat cost · ~") + report.tokens +
-    translate(" argument tokens · ") + (report.seconds === null ? translate("time unavailable") : "~" + report.seconds + " s");
+    translate(" argument tokens · ") + (report.seconds === null ? translate("time unavailable") : "~" + report.seconds + " s") +
+    translate(" · Share of argument tokens: ") + share;
   updateStatus();
   byId("name").textContent = (demo ? translate("Demo · ") : "") + sourceLabel(session);
   byId("total").textContent = calls.length;
   byId("count").textContent = loops.length;
   byId("repeats").textContent = report.repeats;
-  byId("rate").textContent = translate("Repeat rate · ") + formatRate(report);
+  byId("rate").textContent = translate("Repeat rate · ") + formatFraction(repeatRate(report));
   session.categoryCounts ??= categoryBreakdown(calls);
   session.active = loops;
   filterLoops(previous);

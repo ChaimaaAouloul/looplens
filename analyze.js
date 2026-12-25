@@ -361,6 +361,10 @@ function sessionSources(calls) {
   return Array.from(sources);
 }
 
+function argumentTokenTotal(calls) {
+  return calls.reduce((total,call) => total + call.tokens,0);
+}
+
 function detailedReport(report, calls, loops, near) {
   const loopDetails = loops.map(loop => {
     const {repeats,tokens,seconds} = summarize(calls,[loop]);
@@ -370,7 +374,7 @@ function detailedReport(report, calls, loops, near) {
       width:loop.width, passes:loop.count, repeats, tokens, seconds
     };
   });
-  const totalArgumentTokens = calls.reduce((total,call) => total + call.tokens,0);
+  const totalArgumentTokens = argumentTokenTotal(calls);
   const repeatedArgumentTokenShare = totalArgumentTokens ? report.tokens / totalArgumentTokens : null;
   return {
     ...report, totalArgumentTokens, repeatedArgumentTokenShare, matchingMode:near ? "near" : "exact",
@@ -403,4 +407,4 @@ function compareReports(current, baseline) {
   return comparison;
 }
 
-if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, toolCategory, categoryBreakdown, sessionSources, detailedReport, repeatRate, rateDeltaPoints, compareReports };
+if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, toolCategory, categoryBreakdown, sessionSources, argumentTokenTotal, detailedReport, repeatRate, rateDeltaPoints, compareReports };

@@ -62,6 +62,8 @@ const french = {
   " step × ":" étape × "," steps × ":" étapes × "," passes · ":" passages · ",
   " calls after the first pass":" appels après le premier passage",
   "No consecutive patterns found.":"Aucune séquence consécutive trouvée.",
+  " · Share of argument tokens: ":" · Part des jetons d’arguments : ",
+  "unavailable":"indisponible",
   "Estimated repeat cost · ~":"Coût estimé des répétitions · ~",
   "This loop · ~":"Cette boucle · ~",
   "Line ":"Ligne ","Lines ":"Lignes ",

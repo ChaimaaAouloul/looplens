@@ -10,7 +10,7 @@ export default [
   {
     files: ["app.js", "browser.spec.js", "locale.js"],
     languageOptions: {
-      globals: { ...globals.browser, translate: "readonly", switchLanguage: "readonly", parseSession: "readonly", parseChunks: "readonly", decodeUtf8: "readonly", summarize: "readonly", detailedReport: "readonly", toolCategory: "readonly", categoryBreakdown: "readonly", sessionSources: "readonly", findLoops: "readonly", repeatRate: "readonly", rateDeltaPoints: "readonly", compareReports: "readonly" }
+      globals: { ...globals.browser, translate: "readonly", switchLanguage: "readonly", parseSession: "readonly", parseChunks: "readonly", decodeUtf8: "readonly", summarize: "readonly", detailedReport: "readonly", toolCategory: "readonly", categoryBreakdown: "readonly", sessionSources: "readonly", argumentTokenTotal: "readonly", findLoops: "readonly", repeatRate: "readonly", rateDeltaPoints: "readonly", compareReports: "readonly" }
     }
   }
 ];
