@@ -1581,3 +1581,17 @@ test("interleaved Copilot agents can deliver completion replays without adding c
   assert.equal(result.diagnostics.duplicateCalls,1);
   assert.deepEqual(result.loops,[{start:1,width:1,length:2,count:2}]);
 });
+
+test("a corrected Realtime snapshot recovers the response identity after a malformed snapshot", () => {
+  const item = call_id => ({type:"function_call",call_id,name:"Read",arguments:"{}"});
+  const done = (...output) => ({type:"response.done",response:{id:"r",conversation_id:"c",output}});
+  const result = parseSession(lines(
+    {type:"response.output_item.done",response_id:"r",item:item("a")},
+    done(item("a"),item("b"),{...item("c"),name:null}),
+    done(item("a"),item("b"),item("c"))
+  ));
+  assert.deepEqual(result.calls.map(call => call.lineNumber),[1,3,3]);
+  assert.equal(result.diagnostics.duplicateCalls,1);
+  assert.deepEqual(result.diagnostics.malformedLines,[2]);
+  assert.deepEqual(result.loops,[{start:1,width:1,length:2,count:2}]);
+});
