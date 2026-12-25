@@ -1062,3 +1062,15 @@ test("search shortcuts preserve active filters and respect focused controls", as
   await expect(page.locator("#minimum")).toHaveValue("2");
   await expect(page.locator("#list button")).toHaveCount(3);
 });
+
+test("the downloadable near-match sample exposes the changed timeout in French", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/near-match.jsonl");
+  await expect(page.locator("#total")).toHaveText("2");
+  await expect(page.locator("#repeats")).toHaveText("0");
+  await page.locator("#language").click();
+  await page.getByLabel("Inclure les appels similaires").check();
+  await expect(page.locator("#repeats")).toHaveText("1");
+  await page.getByText("Arguments modifiés",{exact:false}).click();
+  await expect(page.locator("#detail details p")).toHaveText(['#1  {"timeout":1000}','#2  {"timeout":5000}']);
+});
