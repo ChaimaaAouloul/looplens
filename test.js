@@ -1042,3 +1042,15 @@ test("multi-step example spans tool results and ends on the last invocation", ()
   const [loop] = session.loopDetails;
   assert.deepEqual([loop.width,loop.passes,loop.firstLine,loop.lastLine],[2,2,1,7]);
 });
+
+test("plain CLI labels widest patterns separately and excludes them from aggregate JSON", () => {
+  const {execFileSync} = require("node:child_process");
+  const run = (...args) => execFileSync(process.execPath,["cli.js",...args],{encoding:"utf8"});
+  const multi = "examples/multi-step.jsonl";
+  const retry = "examples/near-match.jsonl";
+  const comparison = run(multi,retry);
+  assert.match(comparison,/Widest pattern \(session\): 2 steps/);
+  assert.match(comparison,/Widest pattern \(baseline\): none/);
+  assert.match(run("--near",retry),/Widest pattern \(session\): 1 step$/m);
+  assert.equal(JSON.parse(run("--json",multi)).session.widest,undefined);
+});

@@ -4,7 +4,7 @@ const {createReadStream} = require("node:fs");
 const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate,rateDeltaPoints} = require("./analyze");
 
 const usage = "Usage: node cli.js [--near] [--strict] [--json] [--loops] [--max-repeats=N] [--max-repeat-percent=N] [--max-repeat-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
-async function inspect(path, {near, details}, role) {
+async function inspect(path, {near, details, text}, role) {
   let session;
   try {
     const input = path === "-" ? process.stdin : createReadStream(path);
@@ -15,6 +15,7 @@ async function inspect(path, {near, details}, role) {
   const {calls,malformed,firstMalformedLine} = session;
   const loops = near ? findLoops(calls,true) : session.loops;
   const report = {...summarize(calls,loops),malformed,firstMalformedLine};
+  if (text) report.widest = loops.reduce((width,loop) => Math.max(width,loop.width),0);
   return details ? detailedReport(report,calls,loops,near) : report;
 }
 
@@ -71,7 +72,8 @@ Examples
     throw new Error(usage);
   }
   if (Number.isFinite(increase) && paths.length !== 2) throw new Error("--max-repeat-increase requires a baseline.");
-  const settings = {near:options.includes("--near"),details:options.includes("--loops")};
+  const details = options.includes("--loops");
+  const settings = {near:options.includes("--near"),details,text:!details && !options.includes("--json")};
   const session = await inspect(paths[0],settings,"session");
   const result = paths[1] ? compareReports(session,await inspect(paths[1],settings,"baseline")) : {session};
   if (options.includes("--strict") && (session.malformed || result.baseline?.malformed)) {
@@ -80,16 +82,18 @@ Examples
       session.repeats * 100 > percentLimit * session.calls) {
     process.exitCode = 2;
   }
-  if (settings.details || options.includes("--json")) return console.log(JSON.stringify(result));
+  if (!settings.text) return console.log(JSON.stringify(result));
   console.log("Matching mode: " + (settings.near ? "near" : "exact"));
   for (const key of ["session","baseline"]) {
     const report = result[key];
     if (!report) continue;
+    const width = report.widest ? report.widest + (report.widest === 1 ? " step" : " steps") : "none";
     console.log(key + ": " + report.calls + " calls, " + report.loops + " loops, " +
       report.repeats + " repeats, ~" + report.tokens + " argument tokens, " +
       (report.seconds === null ? "time unavailable" : "~" + report.seconds + "s") +
       ", " + report.malformed + " malformed lines" +
       (report.malformed ? " (first at line " + report.firstMalformedLine + ")" : ""));
+    console.log("Widest pattern (" + key + "): " + width);
   }
   const percent = new Intl.NumberFormat("en", {style:"percent", maximumFractionDigits:1});
   if (result.baseline) {
