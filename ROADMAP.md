@@ -355,6 +355,34 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Regenerate the README and landing screenshots with the source-line lookup visible on real synthetic results.
 - [x] Add a maintainer checklist for verifying the release HTML and website archive against the tagged source.
 
+## After 0.8 — actionable reports and faster navigation
+
+- [ ] Explain which CLI budgets failed on stderr without changing stdout or strict priority.
+- [ ] Identify the file role when strict mode rejects malformed lines from one or both inputs.
+- [ ] Document budget failures and exit status handling in both guides with a combined example.
+- [ ] Add an absolute repeated argument token budget for CI.
+- [ ] Add a baseline token increase budget and verify it with stdin in either position.
+- [ ] Document how to calibrate a token budget against a synthetic trace and avoid treating it as billed usage.
+- [ ] Show usable interval totals and timing issues per file in detailed JSON, including sessions with no repeats.
+- [ ] Include first repeated call positions alongside first repeated lines in detailed JSON.
+- [ ] Provide source ranges for the individual steps of a loop’s first pass in detailed JSON.
+- [ ] Add a filter for loops with unavailable time estimates.
+- [ ] Add a filter for loops whose timing goes backwards and cover interaction with near matches.
+- [ ] Let readers sort loops by physical line span, breaking ties by occurrence.
+- [ ] Add filterable repeat-token minimums to the viewer.
+- [ ] Show repeat and token totals for filtered results separately from the complete session.
+- [ ] Verify filtered totals and unfiltered downloads on paginated lists in both languages.
+- [ ] Add an accessible way to clear a pending line lookup with Escape.
+- [ ] Speed up source line lookup in session order using ordered, non-overlapping loop ranges.
+- [ ] Benchmark a large number of distinct short loops, including lookup on the final page.
+- [ ] Check Realtime final response snapshots and item replay behavior using documented synthetic envelopes.
+- [ ] Exercise user prompts in Realtime conversation item server events and deduplicate echoed items.
+- [ ] Check how missing names in completed Responses and Codex calls affect sequence boundaries.
+- [ ] Verify tool call replay behavior when snapshots are repeated after a malformed row.
+- [ ] Add a synthetic trace with mixed timing issues and document expected coverage in both guides.
+- [ ] Check keyboard traversal of filtered and empty states at 200% zoom.
+- [ ] Verify the standalone viewer at a local path containing spaces, accents and a hash.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
