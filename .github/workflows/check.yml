@@ -5,6 +5,10 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
+    # Keep the image version aligned with @playwright/test.
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --shm-size=1g
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -19,15 +23,6 @@ jobs:
       - run: npm test
       - run: npm run build:site
       - run: npm run check:assets
-      - name: Install browser dependencies
-        run: |
-          for attempt in 1 2; do
-            if timeout --kill-after=10s 180s npx playwright install --with-deps --only-shell chromium firefox webkit; then
-              exit 0
-            fi
-            echo "Browser setup attempt $attempt failed"
-          done
-          exit 1
       - run: npm run browser
       - run: npx playwright test --browser=firefox
       - run: npx playwright test --browser=webkit
