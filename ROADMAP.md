@@ -365,7 +365,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Document how to calibrate a token budget against a synthetic trace and avoid treating it as billed usage.
 - [x] Show usable interval totals and timing issues per file in detailed JSON, including sessions with no repeats.
 - [x] Include first repeated call positions alongside first repeated lines in detailed JSON.
-- [ ] Provide source ranges for the individual steps of a loop’s first pass in detailed JSON.
+- [x] Provide source ranges for the individual steps of a loop’s first pass in detailed JSON.
 - [ ] Add a filter for loops with unavailable time estimates.
 - [ ] Add a filter for loops whose timing goes backwards and cover interaction with near matches.
 - [ ] Let readers sort loops by physical line span, breaking ties by occurrence.

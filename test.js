@@ -288,7 +288,7 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   assert.deepEqual(JSON.parse(detailed).session.categories,{Read:2,Search:0,Edit:0,Run:0,Other:0});
   assert.equal(JSON.parse(run(input,"--near","--loops","-").stdout).session.matchingMode,"near");
   assert.deepEqual(JSON.parse(detailed).session.loopDetails,[{
-    sources:["Claude Code"],exactRepeats:1,changedRepeats:0,firstCall:1,firstRepeatCall:2,lastCall:2,firstLine:2,lastLine:4,firstRepeatLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null,timingIssues:["missing"],timedIntervals:0
+    sources:["Claude Code"],exactRepeats:1,changedRepeats:0,firstCall:1,firstRepeatCall:2,lastCall:2,firstLine:2,lastLine:4,firstPassLines:[2],firstRepeatLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null,timingIssues:["missing"],timedIntervals:0
   }]);
   assert.equal(JSON.parse(json.stdout).session.firstMalformedLine,null);
   const broken = input + "\r\n\r\n{private\n{";
@@ -1364,4 +1364,15 @@ test("first repeated call counts tool invocations while its line includes result
   const result = execFileSync(process.execPath,["cli.js","--loops","examples/multi-step.jsonl"]);
   const [loop] = JSON.parse(result).session.loopDetails;
   assert.deepEqual([loop.firstRepeatCall,loop.firstRepeatLine],[3,5]);
+  assert.deepEqual(loop.firstPassLines,[1,3]);
+});
+
+test("first-pass source lines keep shared rows and nonzero loop offsets", () => {
+  const {execFileSync} = require("node:child_process");
+  const pair = {role:"assistant",content:["Read","Edit"].map(name => ({type:"tool_use",name,input:{}}))};
+  const input = lines(claude("start",{}),pair,pair);
+  const result = execFileSync(process.execPath,["cli.js","--loops","-"],{input});
+  const [loop] = JSON.parse(result).session.loopDetails;
+  assert.deepEqual(loop.firstPassLines,[2,2]);
+  assert.deepEqual([loop.firstRepeatCall,loop.firstRepeatLine],[4,3]);
 });
