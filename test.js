@@ -904,3 +904,20 @@ test("user text and images alongside tool results break Claude and Anthropic run
     }
   }
 });
+
+test("invalid local shell commands roll back their line and allow corrected calls", () => {
+  const read = call_id => ({type:"function_call",call_id,name:"read",arguments:"{}"});
+  const response = (...output) => ({object:"response",output});
+  for (const command of [undefined, [], ["cat",42], "pwd"]) {
+    const invalid = {type:"local_shell_call",status:"completed",action:{type:"exec",command}};
+    const parsed = parseSession(lines(
+      response(read("a")),response(read("b"),invalid),response(read("b")),
+      response({...invalid,status:"in_progress"}),response(read("c"))
+    ));
+    assert.equal(parsed.malformed,1);
+    assert.equal(parsed.firstMalformedLine,2);
+    assert.deepEqual(parsed.calls.map(call => call.lineNumber),[1,3,5]);
+    assert.deepEqual(parsed.loops,[{start:1,width:1,count:2,length:2}]);
+    assert.deepEqual(findLoops(parsed.calls,true),parsed.loops);
+  }
+});

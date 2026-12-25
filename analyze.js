@@ -121,7 +121,9 @@ function createParser() {
     if (item.type === "local_shell_call") {
       const action = item.action;
       if (action?.type !== "exec" || !Array.isArray(action.command) || !action.command.length ||
-          !action.command.every(arg => typeof arg === "string")) return;
+          !action.command.every(arg => typeof arg === "string")) {
+        throw new TypeError("Expected a local shell command");
+      }
       add(source, item.call_id ?? item.id, "local_shell", action, item.type);
       return;
     }

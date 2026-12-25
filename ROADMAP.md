@@ -260,8 +260,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Flag identified Gemini calls with missing or blank names before they join unrelated runs.
 - [x] Handle Claude Code user content containing bare strings alongside tool results.
 - [x] Verify tool-result-only prompts and mixed image prompts in Anthropic Messages.
-- [ ] Break runs on malformed completed local shell actions while ignoring in-progress events.
-- [ ] Exercise full-line rollback when a malformed shell action follows a valid Responses call.
+- [x] Break runs on malformed completed local shell actions while ignoring in-progress events.
+- [x] Exercise full-line rollback when a malformed shell action follows a valid Responses call.
 - [ ] Check custom tool text validation in Chat, Codex and Responses.
 - [ ] Preserve separate scopes for namespaced and unqualified tool names that render alike.
 - [ ] Verify valid UTF-8 across every byte split of an emoji and CRLF boundary.

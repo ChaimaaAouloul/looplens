@@ -40,3 +40,5 @@
 - Use status 2 for a CLI repeat-budget violation and still emit the requested report. Keep status 1 for invalid inputs so CI can distinguish a measurement from a failure to load the logs.
 
 - Keep OpenAI Responses turn boundaries tied to user input and explicit conversation IDs. A new response ID may continue the same turn after tool output. Ordered streams remain supported. The README asks users to split concurrent streams into separate files until individual events carry stream attribution.
+
+- Treat malformed completed local shell actions as malformed JSONL records, including in a Responses snapshot with several calls. Roll back every call and ID from that line so a corrected snapshot can be imported. Continue ignoring failed and in-progress actions.
