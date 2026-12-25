@@ -1328,6 +1328,25 @@ test("source lookup distinguishes lines beyond the file from lines outside any l
   await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
 });
 
+test("pending source line feedback updates across language and matching mode changes", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/near-match.jsonl");
+  const input = page.locator("#source-line");
+  const feedback = page.locator("#line-feedback");
+  await input.fill("3");
+  await input.press("Enter");
+  await expect(feedback).toHaveText("No loop spans that line.");
+  await page.locator("#language").click();
+  await expect(feedback).toHaveText("Aucune boucle ne couvre cette ligne.");
+  await page.locator("#near").check();
+  await expect(feedback).toContainText("Une boucle couvre cette ligne.");
+  await expect(page.locator("#near")).toBeFocused();
+  await expect(input).toHaveValue("3");
+  await input.press("Enter");
+  await expect(feedback).toBeEmpty();
+  await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
+});
+
 test("source lookup selects the earliest matching loop when two share a line", async ({page}) => {
   await open(page);
   const content = ["first","first","second","second","second"].map(path =>

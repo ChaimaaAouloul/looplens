@@ -334,6 +334,7 @@ function show(result, demo) {
     resetFilters();
     byId("sort").value = "position";
     byId("source-line").value = "";
+    byId("line-feedback").textContent = "";
   }
   session = result;
   session.demo = demo;
@@ -361,7 +362,6 @@ function show(result, demo) {
 }
 
 function filterLoops(previous = null) {
-  byId("line-feedback").textContent = "";
   const query = byId("search").value.trim().toLowerCase().normalize();
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
   const category = byId("category").value;
@@ -412,6 +412,7 @@ function filterLoops(previous = null) {
   const index = previous ? session.filtered.findIndex(loop => loop.start === previous.start) : -1;
   const position = Math.max(0, index);
   renderPage(Math.floor(position / 100) * 100, position % 100);
+  if (byId("line-feedback").textContent) locateSourceLine(false);
 }
 
 function renderPage(offset, position = 0) {
@@ -463,8 +464,7 @@ function spansSourceLine(loop,line) {
   return first <= line && line <= last;
 }
 
-function locateSourceLine(event) {
-  event.preventDefault();
+function locateSourceLine(navigate) {
   const input = byId("source-line");
   const feedback = byId("line-feedback");
   const digits = input.value.trim();
@@ -488,6 +488,10 @@ function locateSourceLine(event) {
     feedback.textContent = translate(hidden
       ? "A loop spans that line. Change the filters to see it."
       : "No loop spans that line.");
+    return;
+  }
+  if (!navigate) {
+    feedback.textContent = translate("A loop spans that line. Choose Find loop to select it.");
     return;
   }
   feedback.textContent = "";
@@ -694,7 +698,10 @@ byId("list").onkeydown = event => {
 };
 byId("previous").onclick = () => movePage(-1);
 byId("next").onclick = () => movePage(1);
-byId("line-lookup").onsubmit = locateSourceLine;
+byId("line-lookup").onsubmit = event => {
+  event.preventDefault();
+  locateSourceLine(true);
+};
 byId("source-line").oninput = () => { byId("line-feedback").textContent = ""; };
 byId("skip-results").onclick = () => {
   byId("loop-title").scrollIntoView();

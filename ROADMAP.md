@@ -334,7 +334,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Show the first malformed line numbers in the viewer’s import details for the session and baseline, with the number of omitted entries when the list is truncated.
 - [x] Distinguish a line outside the imported file from one excluded by active filters or outside any loop.
-- [ ] Keep the source-line lookup’s value and pending feedback synchronized when switching language or matching mode.
+- [x] Keep the source-line lookup’s value and pending feedback synchronized when switching language or matching mode.
 - [ ] Restore the previous loop’s first retry position when switching away from near mode and back.
 - [ ] Preserve the viewer’s scroll position when changing locale with a loop selected on a later page.
 - [ ] Check whether export filenames and report totals stay correct after clearing a failed comparison.
