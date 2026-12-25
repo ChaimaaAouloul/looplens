@@ -264,8 +264,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Exercise full-line rollback when a malformed shell action follows a valid Responses call.
 - [x] Check custom tool text validation in Chat, Codex and Responses.
 - [x] Preserve separate scopes for namespaced and unqualified tool names that render alike.
-- [ ] Verify valid UTF-8 across every byte split of an emoji and CRLF boundary.
-- [ ] Test truncated UTF-8 at EOF after otherwise valid session data in both CLI input positions.
+- [x] Verify valid UTF-8 across every byte split of an emoji and CRLF boundary.
+- [x] Test truncated UTF-8 at EOF after otherwise valid session data in both CLI input positions.
 - [ ] Add an absolute CLI repeat-rate ceiling for sessions of different lengths.
 - [ ] Check rate budget equality, invalid percentages and combined strict status.
 - [ ] Document the rate ceiling with synthetic passing and failing examples in both site guides.

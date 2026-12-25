@@ -948,3 +948,25 @@ test("identical display names retain distinct function namespaces", () => {
     assert.deepEqual(findLoops(result.calls,true),result.loops);
   }
 });
+
+test("UTF-8 stream decoding handles every two-chunk split and rejects truncated CLI input", async () => {
+  const {decodeUtf8,parseChunks} = require("./analyze");
+  const {spawnSync} = require("node:child_process");
+  const path = "demo/\u{1F4C4}.txt";
+  const log = lines(claude("a",{path}),claude("b",{path})).replace("\n","\r\n");
+  const expected = parseSession(log);
+  const bytes = Buffer.from(log);
+  for (let split = 1; split < bytes.length; split++) {
+    const chunks = [bytes.subarray(0,split),bytes.subarray(split)];
+    assert.deepEqual(await parseChunks(decodeUtf8(chunks)),expected,"split at " + split);
+  }
+
+  const input = Buffer.concat([bytes,Buffer.from([10,0xf0,0x9f,0x93])]);
+  for (const role of ["session","baseline"]) {
+    const args = role === "session" ? ["-"] : ["examples/codex.jsonl","-"];
+    const cli = spawnSync(process.execPath,["cli.js","--loops","--strict",...args],{input,encoding:"utf8"});
+    assert.equal(cli.status,1);
+    assert.equal(cli.stdout,"");
+    assert.ok(cli.stderr.startsWith(role + ": Invalid UTF-8"));
+  }
+});
