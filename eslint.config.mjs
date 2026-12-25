@@ -4,6 +4,10 @@ import globals from "globals";
 export default [
   js.configs.recommended,
   {
+    files: ["benchmark-viewer.js"],
+    languageOptions: {globals: {...globals.browser, show:"readonly", readFileChunks:"readonly", parseChunks:"readonly", decodeUtf8:"readonly"}}
+  },
+  {
     files: ["*.js", "*.mjs"],
     languageOptions: { globals: globals.node }
   },

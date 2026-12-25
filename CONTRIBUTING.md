@@ -75,4 +75,6 @@ Run `python3 test_package.py` to verify archive contents, entry metadata and byt
 
 Run `npm run benchmark` with Node 22. The first case streams 100,000 synthetic calls in a two-call pattern. The second places a 32 MiB tool result between two identical calls in 64 KiB chunks. The third streams 100,000 calls with changing timeouts and measures parsing plus near matching. All three run entirely in memory and report bytes consumed, malformed event counts and elapsed milliseconds.
 
+Run `npm run benchmark:viewer` with Playwright Chromium installed. Two offline pages process 8 MiB each, one with 65,536 short calls and one with eight long calls. Each creates one loop. The first timer covers reading, UTF-8 decoding, parsing and exact matching. The second covers initial viewer updates and synchronous layout through the first height read. Browser startup, file generation and painting are outside the timers. Compare repeated runs on the same machine.
+
 Each JSON line reports elapsed milliseconds for generating and decoding the stream, parsing, detecting loops and summarizing the result. Compare several runs on the same machine and Node version. Check counts before interpreting timing differences.
