@@ -380,7 +380,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check how missing names in completed Responses and Codex calls affect sequence boundaries.
 - [x] Verify tool call replay behavior when snapshots are repeated after a malformed row.
 - [x] Add a synthetic trace with mixed timing issues and document expected coverage in both guides.
-- [ ] Check keyboard traversal of filtered and empty states at 200% zoom.
+- [x] Check keyboard traversal of filtered and empty states at 200% zoom.
 - [ ] Verify the standalone viewer at a local path containing spaces, accents and a hash.
 
 ## Follow-up checks

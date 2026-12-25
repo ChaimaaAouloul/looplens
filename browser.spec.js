@@ -1680,3 +1680,27 @@ test("ordered lookup reaches the last filtered loop and distinguishes gaps from 
   await expect(page.locator("#list button").last()).toBeFocused();
   await expect(page.locator("#detail")).toContainText("odd409");
 });
+
+test("200% CSS zoom preserves keyboard access through empty and filtered results", async ({page}) => {
+  await page.setViewportSize({width:680,height:800});
+  await open(page);
+  await page.addStyleTag({content:"body { zoom: 200% }"});
+  await page.locator("#file").setInputFiles("examples/reversed-time.jsonl");
+  await expect(page.locator("#line-lookup")).toBeVisible();
+  await page.locator("#language").press("Enter");
+  await page.keyboard.press("Control+/");
+  const search = page.locator("#search");
+  await expect(search).toBeFocused();
+  await page.keyboard.type("absent");
+  await expect(page.locator("#list button")).toHaveCount(0);
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#category")).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Escape");
+  await page.keyboard.type("Bash");
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await page.locator("#source-line").pressSequentially("5");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#list button")).toBeFocused();
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(680);
+});
