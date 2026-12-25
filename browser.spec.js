@@ -316,11 +316,11 @@ test("keyboard zoom follows loop selection and leaves the summary PNG unchanged"
   const chart = page.getByRole("img");
   await zoom.press("Space");
   await expect(zoom).toHaveAttribute("aria-pressed", "true");
-  await expect(chart).toHaveAccessibleDescription(/Zoomed · calls 19–33/);
+  await expect(chart).toHaveAccessibleDescription(/Zoomed · calls 19–33.*Read [0-9]+.*Run [0-9]+/);
   await expect(page.getByRole("toolbar")).toHaveAccessibleDescription(/Page Up and Page Down/);
   const loops = page.getByRole("toolbar").getByRole("button");
   await loops.first().press("ArrowDown");
-  await expect(chart).toHaveAccessibleDescription(/Zoomed · calls 49–52/);
+  await expect(chart).toHaveAccessibleDescription(/Zoomed · calls 49–52.*Read [0-9]+.*Run [0-9]+/);
   expect((await exportImage(page)).equals(original)).toBe(true);
   await zoom.press("Space");
   await expect(chart).toHaveAccessibleDescription(/Selected · calls 49–52/);

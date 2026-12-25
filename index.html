@@ -75,6 +75,7 @@ input[type=checkbox]{accent-color:var(--lime)}
 }
 #skip-results{position:absolute;top:12px;transform:translateY(-180%);background:var(--card);color:var(--lime);z-index:1}
 #skip-results:focus{transform:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #cancel,#reset{margin-bottom:14px}
 </style>
 <main>
@@ -106,8 +107,8 @@ input[type=checkbox]{accent-color:var(--lime)}
 <button id="clear" hidden>Clear comparison</button>
 </div>
 <div class="row"><h2>Call timeline</h2><small class="push" id="range"></small><button id="zoom" aria-pressed="false">Zoom to selected loop</button></div>
-<canvas role="img" aria-describedby="legend range" aria-label="Tool calls in order"></canvas>
-<div id="legend" class="legend"></div>
+<canvas role="img" aria-describedby="legend range timeline-counts" aria-label="Tool calls in order"></canvas>
+<div id="legend" class="legend"></div><span id="timeline-counts" class="sr-only"></span>
 </section>
 <div class="grid">
 <article><h2 id="loop-title">Detected loops</h2><div class="controls">

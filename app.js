@@ -127,6 +127,11 @@ function updateTimeline() {
   byId("range").textContent = selected
     ? translate(zoomed ? "Zoomed · calls " : "Selected · calls ") + (selected.start + 1) + "–" + (selected.start + selected.length)
     : translate("All calls");
+  const visibleCalls = zoomed && selected
+    ? session.calls.slice(selected.start,selected.start + selected.length) : session.calls;
+  const totals = categoryBreakdown(visibleCalls);
+  byId("timeline-counts").textContent = Object.entries(totals)
+    .map(([kind,count]) => translate(kind) + " " + count).join(", ");
   redraw();
 }
 
