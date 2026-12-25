@@ -3,7 +3,7 @@
 const {createReadStream} = require("node:fs");
 const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate,rateDeltaPoints} = require("./analyze");
 
-const usage = "Usage: node cli.js [--near] [--strict] [--json] [--loops] [--max-repeats=N] [--max-repeat-percent=N] [--max-repeat-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
+const usage = "Usage: node cli.js [--near] [--strict] [--json] [--loops] [--max-repeats=N] [--max-repeat-percent=N] [--max-repeat-increase=N] [--max-rate-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, {near, details, text}, role) {
   let session;
   try {
@@ -39,6 +39,7 @@ argument length in UTF-16 code units by four and rounding up.
   --max-repeats=N  Exit with status 2 if current repeats exceed N. Still print the report.
   --max-repeat-percent=N  Exit with status 2 above N percent repeated calls (whole number, 0 to 100).
   --max-repeat-increase=N  Exit with status 2 if repeats grow by more than N over the baseline.
+  --max-rate-increase=N  Exit with status 2 if the repeat rate rises by more than N percentage points (0 to 100).
   --json  Print aggregate results as JSON. Repeat rates are fractions.
   --      Treat remaining arguments as paths, including names like --near.
   --help  Show these instructions.
@@ -64,8 +65,13 @@ Examples
     throw new Error("--max-repeat-percent must be between 0 and 100.");
   }
   const increase = threshold("--max-repeat-increase");
+  const rateIncrease = threshold("--max-rate-increase");
+  if (Number.isFinite(rateIncrease) && rateIncrease > 100) {
+    throw new Error("--max-rate-increase must be between 0 and 100.");
+  }
   const paths = options.filter(arg => !["--near","--json","--loops","--strict"].includes(arg) &&
-    !arg.startsWith("--max-repeats=") && !arg.startsWith("--max-repeat-percent=") && !arg.startsWith("--max-repeat-increase="));
+    !arg.startsWith("--max-repeats=") && !arg.startsWith("--max-repeat-percent=") &&
+    !arg.startsWith("--max-repeat-increase=") && !arg.startsWith("--max-rate-increase="));
   if (paths.some(path => path.startsWith("--"))) throw new Error(usage);
   paths.push(...filenames);
   if (!paths.length || paths.length > 2 || paths.includes("") ||
@@ -73,6 +79,7 @@ Examples
     throw new Error(usage);
   }
   if (Number.isFinite(increase) && paths.length !== 2) throw new Error("--max-repeat-increase requires a baseline.");
+  if (Number.isFinite(rateIncrease) && paths.length !== 2) throw new Error("--max-rate-increase requires a baseline.");
   const details = options.includes("--loops");
   const settings = {near:options.includes("--near"),details,text:!details && !options.includes("--json")};
   const session = await inspect(paths[0],settings,"session");
@@ -80,7 +87,11 @@ Examples
   if (options.includes("--strict") && (session.malformed || result.baseline?.malformed)) {
     process.exitCode = 3;
   } else if (session.repeats > limit || result.repeatDelta > increase ||
-      session.repeats * 100 > percentLimit * session.calls) {
+      session.repeats * 100 > percentLimit * session.calls ||
+      result.baseline && Number.isFinite(rateIncrease) &&
+      (BigInt(session.repeats) * BigInt(result.baseline.calls) -
+        BigInt(result.baseline.repeats) * BigInt(session.calls)) * 100n >
+        BigInt(rateIncrease) * BigInt(session.calls) * BigInt(result.baseline.calls)) {
     process.exitCode = 2;
   }
   if (!settings.text) return console.log(JSON.stringify(result));

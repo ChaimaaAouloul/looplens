@@ -1157,3 +1157,31 @@ test("the malformed recovery sample reports the later loop and returns strict st
   const [loop] = session.loopDetails;
   assert.deepEqual([loop.firstLine,loop.lastLine],[4,5]);
 });
+
+test("baseline rate budget compares exact fractions before rounding displayed points", () => {
+  const {spawnSync} = require("node:child_process");
+  const current = "examples/claude-code.jsonl";
+  const baseline = "examples/codex.jsonl";
+  const run = (...args) => spawnSync(process.execPath,["cli.js","--json",...args],
+    {encoding:"utf8"});
+  assert.equal(run("--max-rate-increase=0",current,baseline).status,0);
+  assert.equal(run("--max-rate-increase=26",baseline,current).status,2);
+  assert.equal(run("--max-rate-increase=27",baseline,current).status,0);
+  assert.equal(run("--max-rate-increase=0",current).status,1);
+  assert.equal(run("--max-rate-increase=101",current,baseline).status,1);
+  assert.equal(run("--max-rate-increase=-1",current,baseline).status,1);
+  assert.equal(run("--max-rate-increase=0","--max-rate-increase=0",current,baseline).status,1);
+  assert.equal(run("--max-rate-increase=26","--strict","examples/malformed-recovery.jsonl",current).status,3);
+
+  const row = name => JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:name}}]});
+  const make = (repeats,calls) =>
+    Array.from({length:calls},(_,i) => row(i < repeats + 1 ? "same" : String(i))).join("\n");
+  const input = make(1,10001);
+  const almost = make(1,10000);
+  const low = spawnSync(process.execPath,["cli.js","--max-rate-increase=0","-","examples/claude-code.jsonl"],
+    {input,encoding:"utf8"});
+  assert.equal(low.status,0);
+  const equal = spawnSync(process.execPath,["cli.js","--max-rate-increase=0","-","-"],
+    {input:almost,encoding:"utf8"});
+  assert.equal(equal.status,1);
+});
