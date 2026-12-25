@@ -535,6 +535,13 @@ function movePage(direction, position = 0) {
 byId("list").onkeydown = event => {
   const current = session.visible.indexOf(selected);
   const last = session.visible.length - 1;
+  if (last >= 0 && (event.ctrlKey || event.metaKey) && (event.key === "Home" || event.key === "End")) {
+    event.preventDefault();
+    const destination = event.key === "Home" ? 0 : session.filtered.length - 1;
+    renderPage(Math.floor(destination / 100) * 100,destination % 100);
+    byId("list").children[destination % 100].focus();
+    return;
+  }
   if (event.key === "PageUp" || event.key === "PageDown") {
     event.preventDefault();
     movePage(event.key === "PageUp" ? -1 : 1, current);

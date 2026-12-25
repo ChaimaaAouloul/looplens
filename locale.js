@@ -68,7 +68,7 @@ const french = {
   "Exact matches only":"Correspondances exactes uniquement",
   "Skip to loop results":"Aller aux boucles détectées",
   "Keyboard shortcuts":"Raccourcis clavier",
-  "Use ↑ and ↓ to select a loop, Home and End to jump to the first and last results on this page, and Page Up and Page Down to switch pages.":"Utilisez ↑ et ↓ pour sélectionner une boucle, Début et Fin pour atteindre le premier et le dernier résultat de la page, et Page précédente et Page suivante pour changer de page.",
+  "Use ↑ and ↓ to select a loop, Home and End to jump to the first and last results on this page, and Page Up and Page Down to switch pages. Use Ctrl+Home or Ctrl+End to jump across all pages.":"Utilisez ↑ et ↓ pour sélectionner une boucle, Début et Fin pour atteindre le premier et le dernier résultat de la page, et Page précédente et Page suivante pour changer de page. Utilisez Ctrl+Début ou Ctrl+Fin pour parcourir toutes les pages d’un seul saut.",
   "Matching loops · ":"Boucles correspondantes · ",
   "Clear filters":"Effacer les filtres",
   "No loops match these filters.":"Aucune boucle ne correspond à ces filtres.",

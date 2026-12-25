@@ -856,3 +856,23 @@ test("minimum repeat filter excludes the first pass and resets with new imports"
   await minimum.selectOption("5");
   await expect(page.locator("#list button")).toHaveCount(0);
 });
+
+test("Ctrl+Home and Ctrl+End focus the first and last filtered loop across pages", async ({page}) => {
+  await open(page);
+  const rows = Array.from({length:211},(_,i) => {
+    const path = (i % 2 ? "odd" : "even") + i;
+    const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path}}]});
+    return [row,row];
+  });
+  await upload(page,rows.flat().join("\n"));
+  await expect(page.locator("#count")).toHaveText("211");
+  await page.locator("#search").fill("even");
+  await page.locator("#language").click();
+  await expect(page.locator("#loop-keys")).toContainText("Ctrl+Fin");
+  await page.locator("#list button").first().press("Control+End");
+  await expect(page.locator("#list button").last()).toBeFocused();
+  await expect(page.locator("#detail")).toContainText("even210");
+  await page.keyboard.press("Control+Home");
+  await expect(page.locator("#list button").first()).toBeFocused();
+  await expect(page.locator("#detail")).toContainText("even0");
+});
