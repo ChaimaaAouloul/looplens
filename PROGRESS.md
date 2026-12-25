@@ -25,3 +25,12 @@ At 89837e8, main had 38 new commits, 39 total and 0 stars. Published v0.1.0, v0.
 - An older CI job stalled during browser installation. Setup now times out and retries once. Metadata remains blocked by repository permissions.
 - Known limitations include estimated token and time costs, a 12-call pattern limit and memory proportional to retained calls and the longest input line. Real private logs were excluded.
 - Next checks cover CI stability and new feedback from contributors. No launch draft has been posted.
+
+## 2026-12-25 01:23 — website and analysis checkpoint
+
+At fe46fba, main had 58 commits (57 since the initial build) and 0 stars. The bilingual site includes a working demo, first-run guides, synthetic downloads and localized preview cards. The analyzer now reads Gemini CLI streams, matches either path separator in search, zooms to a loop and sorts results by position, repeats or time.
+
+- Main CI passed. The local suite passed 18 Node tests and 21 browser tests in each of Chromium, Firefox and WebKit.
+- The standalone shipping script missed the managed shell's author attribution on 47 commits. The new local check compares author, committer and co-author with ba03eea before pushing and checks both account logins on GitHub afterward.
+- Repository description and topic updates still require Administration write access. The static build is ready for hosting.
+- Next work covers accessible import progress, repeat rates and filtering performance.
