@@ -784,3 +784,24 @@ test("file read failures keep local error details out of both languages", async 
   await expect(status).toHaveText("Impossible de lire le fichier. Sélectionnez-le à nouveau. La session précédente reste affichée.");
   await expect(page.locator("#total")).toHaveText("80");
 });
+
+test("detailed exports include hidden loops and baseline positions while zoomed", async ({page}) => {
+  await open(page);
+  const paths = ["first.txt","first.txt","second.txt","second.txt"];
+  const rows = paths.map(path => JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"read",input:{path}}]}));
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#count")).toHaveText("2");
+  await upload(page,"\n" + rows.slice(0,2).join("\n"),"#baseline");
+  await expect(page.locator("#comparison")).toContainText("Anthropic Messages");
+  await page.locator("#search").fill("second.txt");
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await page.locator("#zoom").click();
+  await expect(page.locator("#zoom")).toHaveAttribute("aria-pressed","true");
+  const ready = page.waitForEvent("download");
+  await page.locator("#save-loops").click();
+  const text = await readFile(await (await ready).path(),"utf8");
+  expect(text).not.toContain(".txt");
+  const {session,baseline} = JSON.parse(text);
+  expect(session.loopDetails.map(loop => loop.firstLine)).toEqual([1,3]);
+  expect(baseline.loopDetails.map(loop => loop.firstLine)).toEqual([2]);
+});

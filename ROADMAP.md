@@ -175,7 +175,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check detection against a simple reference implementation for overlapping patterns.
 - [x] Include the matching mode in an optional detailed CLI export.
 - [x] Offer detailed JSON downloads with the same loop locations in the viewer.
-- [ ] Verify detailed exports across baseline imports, filtering and zoom.
+- [x] Verify detailed exports across baseline imports, filtering and zoom.
 - [ ] Explain how to compare two exported loop ranges in both guides.
 - [ ] Add a synthetic benchmark command for call-heavy files and long result records.
 - [ ] Verify benchmark counts against known synthetic loop lengths in CI.
