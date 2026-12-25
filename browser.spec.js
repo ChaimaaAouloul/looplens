@@ -674,6 +674,7 @@ test("long near-match runs compare every retry to the original metadata", async 
   await page.locator("#near").check();
   const summary = page.locator("#detail summary");
   await expect(summary).toHaveText("Changed arguments · 13");
+  await expect(page.locator("#note")).toContainText("Exact repeats: 1 · Changed repeats: 13");
   await summary.click();
   await expect(page.locator("#detail details p")).toHaveCount(14);
   await expect(page.locator("#detail details p").last()).toHaveText(/^#14 .*…$/);
@@ -683,6 +684,7 @@ test("long near-match runs compare every retry to the original metadata", async 
   await page.locator("#language").click();
   await expect(page.locator("#detail details p").last()).toBeVisible();
   await expect(summary).not.toContainText("Changed arguments");
+  await expect(page.locator("#note")).toContainText("Répétitions identiques : 1 · Répétitions modifiées : 13");
   const detail = page.locator("#detail");
   const scroll = await detail.evaluate(node => {
     node.scrollTop = node.scrollHeight;

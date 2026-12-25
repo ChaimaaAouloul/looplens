@@ -178,6 +178,12 @@ function showChanges(target, loop, index) {
 // Loop objects belong to one parsed session and one matching mode.
 // Reuse their estimates across filtering, sorting and keyboard selection.
 const loopEstimates = new WeakMap();
+const changeCounts = new WeakMap();
+function countChanges(loop) {
+  if (!changeCounts.has(loop)) changeCounts.set(loop,changedRepeats(session.calls,loop));
+  return changeCounts.get(loop);
+}
+
 function estimateLoop(loop) {
   if (!loopEstimates.has(loop)) loopEstimates.set(loop, summarize(session.calls, [loop]));
   return loopEstimates.get(loop);
@@ -216,6 +222,11 @@ function select(loop) {
   const empty = session.active.length ? "No loops match these filters." : "No consecutive patterns found.";
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
     (loop.length - loop.width) + translate(" calls after the first pass") : translate(empty);
+  if (loop && byId("near").checked) {
+    const changed = countChanges(loop);
+    byId("note").append(translate(" · Exact repeats: ") + (loop.length - loop.width - changed) +
+      translate(" · Changed repeats: ") + changed);
+  }
   if (loop && !session.demo) {
     byId("note").append(" · " + sourceLines(loop));
     if (session.sources.length > 1) {

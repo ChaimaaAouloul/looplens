@@ -22,6 +22,8 @@ const french = {
   "Loops":"Boucles",
   "Repeated calls":"Appels répétés",
   "Include near matches":"Inclure les appels similaires",
+  " · Exact repeats: ":" · Répétitions identiques : ",
+  " · Changed repeats: ":" · Répétitions modifiées : ",
   "Compare file":"Comparer un fichier",
   "Clear comparison":"Effacer la comparaison",
   "Call timeline":"Chronologie des appels",
