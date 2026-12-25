@@ -161,9 +161,9 @@ function createParser() {
     if (row?.type !== "response_item") return;
     if (event?.type === "message" && event.role === "user") turn++;
     if (event?.type === "function_call") {
-      add("Codex", event.call_id, event.name, decodeArguments(event.arguments));
+      add("Codex", event.call_id, event.name, decodeArguments(event.arguments), event.type);
     }
-    if (event?.type === "custom_tool_call") add("Codex", event.call_id, event.name, event.input);
+    if (event?.type === "custom_tool_call") add("Codex", event.call_id, event.name, event.input, event.type);
   }
   function line(text) {
     lineNumber++;

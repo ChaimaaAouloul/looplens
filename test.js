@@ -35,6 +35,15 @@ test("Codex detects complete cycles and preserves a partial tail", () => {
   assert.deepEqual(result.loops, [{ start:0, width:2, count:3, length:6 }]);
 });
 
+test("Codex keeps custom calls distinct from same-name function calls", () => {
+  const run = codex({type:"function_call", name:"example", arguments:'"value"'});
+  const custom = codex({type:"custom_tool_call", name:"example", input:"value"});
+  const result = parseSession(lines(run,custom,run,custom));
+  const expected = [{start:0,width:2,count:2,length:4}];
+  assert.deepEqual(result.loops,expected);
+  assert.deepEqual(findLoops(result.calls,true),expected);
+});
+
 test("malformed lines break runs and unsupported sessions fail clearly", () => {
   const row = lines(claude(null, {}));
   const result = parseSession(row + "\n{\n" + row);
