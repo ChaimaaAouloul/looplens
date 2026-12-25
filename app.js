@@ -194,7 +194,7 @@ function select(loop) {
       const row = document.createElement("div");
       const name = document.createElement("b");
       name.textContent = preview(call.name, 100);
-      name.style.color = palette[group(call.name)];
+      name.style.color = "var(--tool-" + group(call.name) + ")";
       const target = document.createElement("span");
       target.textContent = preview(call.label, 500);
       if (byId("near").checked) showChanges(target,loop,i);
@@ -447,9 +447,10 @@ byId("save").onclick = () => {
 };
 
 for (const [kind,color] of Object.entries(colors)) {
+  document.documentElement.style.setProperty("--tool-" + kind,color);
   byId("category").add(new Option(kind,kind));
   const item = document.createElement("span");
-  item.style.setProperty("--color",color);
+  item.style.setProperty("--color","var(--tool-" + kind + ")");
   item.textContent = kind;
   byId("legend").append(item);
 }
@@ -464,9 +465,10 @@ byId("theme").onclick = () => {
   const light = document.documentElement.classList.toggle("light");
   byId("theme").setAttribute("aria-pressed", String(light));
   palette = light ? lightColors : colors;
-  Array.from(byId("legend").children).forEach((item,i) =>
-    item.style.setProperty("--color", Object.values(palette)[i]));
-  select(selected);
+  for (const [kind,color] of Object.entries(palette)) {
+    document.documentElement.style.setProperty("--tool-" + kind,color);
+  }
+  redraw();
 };
 byId("zoom").onclick = () => {
   zoomed = !zoomed;
