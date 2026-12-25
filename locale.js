@@ -54,6 +54,7 @@ const french = {
   "None":"Aucune","Calls ":"Appels ","Reading session…":"Lecture de la session…",
   "Skipped baseline lines: ":"Lignes de référence ignorées : ",
   "Choose a file up to 256 MiB.":"Choisissez un fichier de 256 Mio maximum.",
+  "Invalid UTF-8. Choose a UTF-8 JSONL file.":"Encodage UTF-8 invalide. Choisissez un fichier JSONL en UTF-8.",
   "No supported tool calls found. Choose a supported session JSONL file.":"Aucun appel reconnu. Choisissez un fichier JSONL compatible.",
   " Previous session still displayed.":" La session précédente reste affichée.",
   "LoopLens   /   Agent session":"LoopLens   /   Session d’agent"

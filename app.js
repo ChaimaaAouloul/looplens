@@ -277,21 +277,16 @@ function renderPage(offset) {
 // Use a reader because some browsers have streams without async iteration.
 async function* readFileChunks(file, current) {
   const reader = file.stream().getReader();
-  const decoder = new TextDecoder();
   let bytes = 0;
   let lastYield = performance.now();
   try {
     while (true) {
       const {value,done} = await reader.read();
       if (current !== request) return;
-      if (done) {
-        const final = decoder.decode();
-        if (final) yield final;
-        return;
-      }
+      if (done) return;
       bytes += value.byteLength;
       byId("import-progress").value = bytes;
-      yield decoder.decode(value, {stream:true});
+      yield value;
       if (performance.now() - lastYield >= 32) {
         await new Promise(resolve => setTimeout(resolve,0));
         lastYield = performance.now();
@@ -315,7 +310,7 @@ async function load(file, comparing = false) {
   try {
     if (file.size > 256 * 1024 * 1024) throw new Error("Choose a file up to 256 MiB.");
     const chunks = readFileChunks(file, current);
-    const result = await parseChunks(chunks, () => current === request);
+    const result = await parseChunks(decodeUtf8(chunks), () => current === request);
     if (current !== request || !result) return;
     if (comparing) {
       baseline = result;

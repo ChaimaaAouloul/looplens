@@ -78,6 +78,15 @@ test("bad imports preserve the demo and Codex recovery works", async ({page}) =>
   await expect(page.locator("#repeats")).toHaveText("1");
 });
 
+test("corrupt input preserves the previous session and identifies the encoding problem", async ({page}) => {
+  await open(page);
+  await upload(page,Buffer.from([0x7b, 0x22, 0xff, 0x22, 0x7d]));
+  await expect(page.locator("#status")).toContainText("Invalid UTF-8");
+  await expect(page.locator("#total")).toHaveText("80");
+  await page.locator("#language").click();
+  await expect(page.locator("#status")).toContainText("Encodage UTF-8 invalide");
+});
+
 test("relaxed mode updates estimates and returns to exact matching",async ({page}) => {
   await open(page);
   const rows = [1,2].map(timeout => JSON.stringify({

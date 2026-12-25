@@ -117,6 +117,29 @@ test("relaxed matches preserve command content, file paths and user turns", () =
   assert.deepEqual(findLoops(calls,true), [{start:0,width:1,count:2,length:2}]);
 });
 
+test("stream decoding keeps split UTF-8 and rejects incomplete characters at EOF", async () => {
+  const {parseChunks,decodeUtf8} = require("./analyze");
+  const bytes = Buffer.from(lines(claude("a",{path:"雪.ts"})));
+  const split = bytes.indexOf("雪") + 1;
+  const result = await parseChunks(decodeUtf8([bytes.subarray(0,split),bytes.subarray(split)]));
+  assert.equal(result.calls[0].label,"雪.ts");
+  await assert.rejects(parseChunks(decodeUtf8([bytes,Buffer.from([0xe2,0x82])])), /Invalid UTF-8/);
+  const {spawnSync} = require("node:child_process");
+  const cli = spawnSync(process.execPath,["cli.js","-"],{input:Buffer.concat([bytes,Buffer.from([0xff])])});
+  assert.equal(cli.status,1);
+  assert.match(cli.stderr.toString(),/Invalid UTF-8/);
+});
+
+test("a cancelled final read discards even a complete unterminated event", async () => {
+  const {parseChunks} = require("./analyze");
+  let active = true;
+  async function* lastChunk() {
+    yield lines(claude("last", {path:"example.ts"}));
+    active = false;
+  }
+  assert.equal(await parseChunks(lastChunk(), () => active), null);
+});
+
 test("estimates count repeated argument text and only complete monotonic intervals", () => {
   const {summarize} = require("./analyze");
   const row = timestamp => ({...claude(null,{path:"a"}),timestamp});

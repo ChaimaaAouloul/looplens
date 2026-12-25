@@ -172,6 +172,22 @@ function parseSession(raw) {
   return parser.finish();
 }
 
+// Replacement characters could turn different invalid paths into the same signature.
+async function* decodeUtf8(chunks) {
+  const decoder = new TextDecoder("utf-8", {fatal:true});
+  function decode(bytes, stream) {
+    try {
+      return decoder.decode(bytes, {stream});
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error;
+      throw new Error("Invalid UTF-8. Choose a UTF-8 JSONL file.");
+    }
+  }
+  for await (const bytes of chunks) yield decode(bytes, true);
+  const final = decode(undefined, false);
+  if (final) yield final;
+}
+
 async function parseChunks(chunks, isCurrent = () => true) {
   const parser = createParser();
   const fragments = [];
@@ -247,4 +263,4 @@ function repeatRate(report) {
   return report.calls ? report.repeats / report.calls : 0;
 }
 
-if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, summarize, repeatRate };
+if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, repeatRate };

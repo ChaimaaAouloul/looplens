@@ -1,13 +1,12 @@
 #!/usr/bin/env node
 "use strict";
 const {createReadStream} = require("node:fs");
-const {parseChunks,findLoops,summarize,repeatRate} = require("./analyze");
+const {parseChunks,decodeUtf8,findLoops,summarize,repeatRate} = require("./analyze");
 
 const usage = "Usage: node cli.js [--near] [--json] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, near) {
   const input = path === "-" ? process.stdin : createReadStream(path);
-  input.setEncoding("utf8");
-  const {calls,loops,malformed} = await parseChunks(input);
+  const {calls,loops,malformed} = await parseChunks(decodeUtf8(input));
   return {...summarize(calls,near ? findLoops(calls,true) : loops),malformed};
 }
 
