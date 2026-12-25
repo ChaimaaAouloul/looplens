@@ -100,6 +100,23 @@ unzip -p "$downloads/looplens-site.zip" looplens.html | cmp looplens.html -
 
 - [ ] Open the downloaded HTML offline and import `examples/multi-step.jsonl`. Expect four calls, one loop and two repeats. Extract the ZIP and open both guides to check the sample links.
 
+## Compare offline and CLI reports
+
+From the repository root, run the following commands with Node 22.
+
+```sh
+node build.mjs
+node cli.js --loops examples/copilot-sdk.jsonl
+```
+
+Open the built **looplens.html** from disk, import **examples/copilot-sdk.jsonl** and choose **Save loops JSON**. Compare the download with the command output. The four calls produce one loop with two repeats, four seconds and source lines 2, 4 and 6. The user message on line 8 separates the final call.
+
+For an automated byte comparison with Playwright Chromium installed, run the following test. It also covers near matching and checks that the download omits the sample path.
+
+```sh
+npx playwright test -g "offline Copilot SDK downloads"
+```
+
 ## Measure parser performance
 
 Run `npm run benchmark` with Node 22. The first case streams 100,000 synthetic calls in a two-call pattern. The second places a 32 MiB tool result between two identical calls in 64 KiB chunks. The third streams 100,000 calls with changing timeouts and measures parsing plus near matching. All three run entirely in memory and report bytes consumed, malformed event counts and elapsed milliseconds.
