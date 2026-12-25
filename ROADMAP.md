@@ -266,8 +266,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Preserve separate scopes for namespaced and unqualified tool names that render alike.
 - [x] Verify valid UTF-8 across every byte split of an emoji and CRLF boundary.
 - [x] Test truncated UTF-8 at EOF after otherwise valid session data in both CLI input positions.
-- [ ] Add an absolute CLI repeat-rate ceiling for sessions of different lengths.
-- [ ] Check rate budget equality, invalid percentages and combined strict status.
+- [x] Add an absolute CLI repeat-rate ceiling for sessions of different lengths.
+- [x] Check rate budget equality, invalid percentages and combined strict status.
 - [ ] Document the rate ceiling with synthetic passing and failing examples in both site guides.
 - [ ] Show the signed rate change in the CLI text comparison.
 - [ ] Include matching mode in plain text reports to distinguish saved near-mode results.

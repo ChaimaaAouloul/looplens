@@ -3,7 +3,7 @@
 const {createReadStream} = require("node:fs");
 const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate} = require("./analyze");
 
-const usage = "Usage: node cli.js [--near] [--strict] [--json] [--loops] [--max-repeats=N] [--max-repeat-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
+const usage = "Usage: node cli.js [--near] [--strict] [--json] [--loops] [--max-repeats=N] [--max-repeat-percent=N] [--max-repeat-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
 async function inspect(path, {near, details}, role) {
   let session;
   try {
@@ -33,6 +33,7 @@ The repeat delta is the current count minus the baseline count.
   --near  Ignore timeout settings, descriptions and outer whitespace on single-line commands.
   --loops Include matching mode, loop positions and estimates. Implies --json.
   --max-repeats=N  Exit with status 2 if current repeats exceed N. Still print the report.
+  --max-repeat-percent=N  Exit with status 2 above N percent repeated calls (whole number, 0 to 100).
   --max-repeat-increase=N  Exit with status 2 if repeats grow by more than N over the baseline.
   --json  Print aggregate results as JSON. Repeat rates are fractions.
   --      Treat remaining arguments as paths, including names like --near.
@@ -54,9 +55,13 @@ Examples
     return Number(value);
   }
   const limit = threshold("--max-repeats");
+  const percentLimit = threshold("--max-repeat-percent");
+  if (Number.isFinite(percentLimit) && percentLimit > 100) {
+    throw new Error("--max-repeat-percent must be between 0 and 100.");
+  }
   const increase = threshold("--max-repeat-increase");
   const paths = options.filter(arg => !["--near","--json","--loops","--strict"].includes(arg) &&
-    !arg.startsWith("--max-repeats=") && !arg.startsWith("--max-repeat-increase="));
+    !arg.startsWith("--max-repeats=") && !arg.startsWith("--max-repeat-percent=") && !arg.startsWith("--max-repeat-increase="));
   if (paths.some(path => path.startsWith("--"))) throw new Error(usage);
   paths.push(...filenames);
   if (!paths.length || paths.length > 2 || paths.includes("") ||
@@ -69,7 +74,8 @@ Examples
   const result = paths[1] ? compareReports(session,await inspect(paths[1],settings,"baseline")) : {session};
   if (options.includes("--strict") && (session.malformed || result.baseline?.malformed)) {
     process.exitCode = 3;
-  } else if (session.repeats > limit || result.repeatDelta > increase) {
+  } else if (session.repeats > limit || result.repeatDelta > increase ||
+      session.repeats * 100 > percentLimit * session.calls) {
     process.exitCode = 2;
   }
   if (settings.details || options.includes("--json")) return console.log(JSON.stringify(result));

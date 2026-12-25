@@ -970,3 +970,23 @@ test("UTF-8 stream decoding handles every two-chunk split and rejects truncated 
     assert.ok(cli.stderr.startsWith(role + ": Invalid UTF-8"));
   }
 });
+
+test("CLI percent budgets compare unrounded session rates and honor strict precedence", () => {
+  const {spawnSync} = require("node:child_process");
+  const sample = "examples/claude-code.jsonl";
+  const run = (limit,...args) => spawnSync(process.execPath,[
+    "cli.js","--json","--max-repeat-percent=" + limit,...args
+  ],{encoding:"utf8",input:lines(claude("a",{}),claude("b",{})) + "\n{"});
+  assert.equal(run(40,sample,"examples/codex.jsonl").status,0);
+  assert.equal(run(100,sample).status,0);
+  assert.equal(run(0,"examples/near-match.jsonl").status,0);
+  assert.equal(run(0,"--near","examples/near-match.jsonl").status,2);
+  const exceeded = run(39,"--max-repeats=2",sample);
+  assert.equal(exceeded.status,2);
+  assert.equal(JSON.parse(exceeded.stdout).session.repeats,2);
+  assert.equal(run(0,"--strict","-").status,3);
+  for (const invalid of [-1,101,"", "40%", "2.5"]) {
+    assert.equal(run(invalid,sample).status,1);
+  }
+  assert.equal(run(40,"--max-repeat-percent=40",sample).status,1);
+});
