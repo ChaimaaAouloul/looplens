@@ -33,7 +33,9 @@ async function main() {
     throw new Error("Usage: node verify-package.js <extracted website directory>");
   }
   const root = resolve(process.argv[2]);
-  const viewer = pathToFileURL(join(root, "looplens.html")).href;
+  const packagedViewer = join(root, "looplens.html");
+  execFileSync(process.execPath, ["build.mjs", "--check", "looplens.html", packagedViewer]);
+  const viewer = pathToFileURL(packagedViewer).href;
   const names = (await readdir(join(root, "examples"))).filter(name => name.endsWith(".jsonl")).sort();
   const sourceNames = (await readdir("examples")).filter(name => name.endsWith(".jsonl")).sort();
   assert.ok(sourceNames.length, "Source examples are missing");
