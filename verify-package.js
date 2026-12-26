@@ -5,6 +5,29 @@ const { readdir, readFile } = require("node:fs/promises");
 const { join, resolve } = require("node:path");
 const { pathToFileURL } = require("node:url");
 
+async function checkFragments(page, root, viewer) {
+  const targets = new Map();
+  const links = [];
+  for (const file of ["index.html", "fr.html", "guide.html", "guide-fr.html"]) {
+    const url = pathToFileURL(join(root, file)).href;
+    await page.goto(url);
+    const ids = await page.locator("[id]").evaluateAll(nodes => nodes.map(node => node.id));
+    targets.set(url, new Set(ids));
+    const anchors = await page.locator("a[href]").evaluateAll(nodes =>
+      nodes.filter(node => node.protocol === "file:" && node.hash).map(node => node.href)
+    );
+    for (const href of anchors) links.push({file, href});
+  }
+  for (const {file, href} of links) {
+    // The standalone viewer interprets #fr as a language setting.
+    if (href === viewer + "#fr") continue;
+    const url = new URL(href);
+    const id = decodeURIComponent(url.hash.slice(1));
+    url.hash = "";
+    assert.ok(targets.get(url.href)?.has(id), file + " has a broken link to " + href);
+  }
+}
+
 async function main() {
   if (process.argv.length !== 3) {
     throw new Error("Usage: node verify-package.js <extracted website directory>");
@@ -24,6 +47,7 @@ async function main() {
       requests.push(route.request().url());
       return route.abort();
     });
+    await checkFragments(page, root, viewer);
     for (const [home, language] of [["index.html", "en"], ["fr.html", "fr"]]) {
       await page.goto(pathToFileURL(join(root, home)).href);
       const screenshots = page.locator("#screenshots img");

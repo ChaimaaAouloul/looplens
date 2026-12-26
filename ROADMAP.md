@@ -461,7 +461,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Release and onboarding checks
 
 - [x] Verify offline guide downloads by clicking the links and comparing the saved bytes.
-- [ ] Detect dangling local fragment links on all four packaged pages.
+- [x] Detect dangling local fragment links on all four packaged pages.
 - [ ] Compare the packaged viewer with the built viewer before checking sample exports.
 - [ ] Check that both packaged landing pages display the correct localized social image by content.
 - [ ] Verify localized full-screen demo links from the extracted archive.
