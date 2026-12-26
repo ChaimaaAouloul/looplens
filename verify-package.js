@@ -73,7 +73,18 @@ async function main() {
       await demo.locator("#file").setInputFiles(join(root, "examples", "copilot-sdk.jsonl"));
       await expect(demo.locator("#total")).toHaveText("4");
       await expect(demo.locator("#repeats")).toHaveText("2");
-      console.log(home + " embedded demo imported the Copilot sample offline");
+      const guide = language === "fr" ? "guide-fr.html" : "guide.html";
+      const destination = language === "fr" ? viewer + "#fr" : viewer;
+      for (const [file, selector] of [[home, ".demo-bar a"], [home, "header a.button"], [guide, "header a.button"]]) {
+        await page.goto(pathToFileURL(join(root, file)).href);
+        const link = page.locator(selector);
+        assert.equal(await link.evaluate(node => node.href), destination, file + " " + selector);
+        await link.click();
+        await expect(page).toHaveURL(destination);
+        await expect(page.locator("html")).toHaveAttribute("lang", language);
+        await expect(page.locator("#total")).toHaveText("80");
+      }
+      console.log(home + " verified embedded import and localized demo links offline");
     }
     for (const guide of ["guide.html", "guide-fr.html"]) {
       // Isolate clicks so Chromium's rapid-download limit cannot hide a broken link.
