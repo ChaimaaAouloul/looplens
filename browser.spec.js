@@ -1945,3 +1945,23 @@ test("two identical calls use singular wording in English and French", async ({p
   await page.locator("#list button").first().click();
   await expect(page.locator("#note")).toContainText("1 appel après le premier passage");
 });
+
+test("a zero-repeat baseline clears previous timing coverage and exports zero seconds", async ({page}) => {
+  await open(page,"looplens.html");
+  await page.locator("#file").setInputFiles("examples/copilot-sdk.jsonl");
+  await expect(page.locator("#total")).toHaveText("4");
+  const baseline = page.locator("#baseline");
+  const comparison = page.locator("#comparison");
+  await baseline.setInputFiles("examples/reversed-time.jsonl");
+  await expect(comparison).toContainText("Timed repeats (current, baseline): 2 / 2, 2 / 3");
+  await baseline.setInputFiles("examples/near-match.jsonl");
+  await expect(comparison).toContainText("Timed repeats (current, baseline): 2 / 2, 0 / 0");
+  await expect(comparison).toContainText("argument tokens · +4 s");
+  const pending = page.waitForEvent("download");
+  await page.locator("#save-loops").click();
+  const report = JSON.parse(await readFile(await (await pending).path(),"utf8"));
+  expect(report.baseline).toMatchObject({
+    repeats:0, timedIntervals:0, seconds:0, firstUntimedRepeatLine:null, timingIssues:[], loopDetails:[]
+  });
+  expect(report.secondsDelta).toBe(4);
+});
