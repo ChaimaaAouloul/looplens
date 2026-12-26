@@ -197,3 +197,15 @@ test("guide navigation and release downloads resolve at the domain root and proj
     }
   }
 });
+
+test("guide skip links move focus past navigation to the guide contents", async ({page}) => {
+  for (const guide of ["guide.html","guide-fr.html"]) {
+    await page.goto(site + guide);
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".skip")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("main")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.locator('.guide-links a[href="#import"]')).toBeFocused();
+  }
+});

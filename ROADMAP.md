@@ -467,7 +467,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify localized full-screen demo links from the extracted archive.
 - [x] Test offline CLI parity for comparison exports using two packaged samples.
 - [ ] Exercise keyboard access to every FAQ disclosure in both languages.
-- [ ] Verify the site skip links land focus in main content on both guides.
+- [x] Verify the site skip links land focus in main content on both guides.
 - [ ] Test the language switch from the guide at a narrow viewport with large text.
 - [ ] Check the print layout for clipped CLI examples in both guides.
 - [ ] Verify that a hosted build with a percent-encoded project path resolves all canonical URLs.
