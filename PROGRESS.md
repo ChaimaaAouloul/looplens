@@ -142,3 +142,13 @@ At b95277c, main had 402 commits (401 since baseline), 0 stars and 2 forks.
 ### Keyboard navigation follow-up
 
 At e133765, main had 404 commits (403 since baseline), 0 stars and 2 forks. In Chromium, Firefox and WebKit, Tab from the last demo control reached the guide link and Enter opened the correct translation. In a separate local Firefox check, the first Shift+Tab from the guide link focused the frame and the second reached session help. Next, check the French header at tablet widths with doubled text. The v0.9.0 download issue and single-repeat wording remain outstanding.
+
+## 2026-12-26 15:21 UTC
+
+At 65f58ba, main had 417 commits (416 since baseline), 0 stars and 1 fork. GitHub showed no open issues or pull requests.
+
+- Published the [bilingual website](https://chaimaaaouloul.github.io/looplens/) and linked the interactive demo from the README. Verified both live demos and fixed enlarged French navigation at tablet widths.
+- Merged #3 and #4. Both guides now offer the contributed OpenAI Chat example. Single-repeat labels passed in English and French. Both public downloads matched the example bytes.
+- CLI text reports now explain missing and reversed timestamps. Offline package checks covered all 24 guide downloads and compared reports from both embedded demos with the CLI.
+- GitHub CI, 110 Node tests, 337 browser checks and ZIP reproducibility passed. There was a gap in hourly local runs after the 10:08 UTC push.
+- The v0.9.0 offline guides still have the sample download issue. Next, verify a portable release with the corrected downloads and explain how an untimed session affects comparisons.
