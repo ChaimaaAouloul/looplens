@@ -1765,3 +1765,24 @@ test("CLI explains invalid input combinations without echoing filenames or optio
     assert.doesNotMatch(result.stderr,/private|ENOENT/);
   }
 });
+
+test("required timing checks both inputs and preserves reports and strict precedence", () => {
+  const {spawnSync} = require("node:child_process");
+  const run = (...args) => spawnSync(process.execPath,["cli.js",...args],{encoding:"utf8"});
+  const mixed = "examples/mixed-timing.jsonl";
+  const reversed = "examples/reversed-time.jsonl";
+  const timed = "examples/claude-code.jsonl";
+  assert.equal(run("--require-timing",timed,"examples/near-match.jsonl").status,0);
+  for (const output of ["--json","--loops"]) {
+    const result = run("--require-timing",output,mixed,reversed);
+    assert.equal(result.status,2);
+    assert.equal(result.stdout,run(output,mixed,reversed).stdout);
+    assert.equal(result.stderr,"Exceeded budgets: --require-timing (session), --require-timing (baseline)\n");
+  }
+  const baseline = run("--require-timing",timed,reversed);
+  assert.equal(baseline.status,2);
+  assert.equal(baseline.stderr,"Exceeded budgets: --require-timing (baseline)\n");
+  const strict = run("--require-timing","--strict",mixed,"examples/malformed-recovery.jsonl");
+  assert.equal(strict.status,3);
+  assert.doesNotMatch(strict.stderr,/Exceeded/);
+});

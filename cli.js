@@ -44,6 +44,7 @@ Matching and output
             and outer whitespace on single-line commands.
   --json    Print aggregate JSON. Repeat rates are fractions.
   --loops   Print detailed JSON with source lines and timing diagnostics.
+  --require-timing  Require measurable repeat intervals in both inputs.
   --strict  Reject skipped malformed lines in either file.
   --        Treat remaining arguments as paths, including names like --near.
   --help    Show these instructions.
@@ -102,7 +103,7 @@ Examples
   if (Number.isFinite(rateIncrease) && rateIncrease > 100) {
     throw new Error("--max-rate-increase must be between 0 and 100.");
   }
-  const paths = options.filter(arg => !["--near","--json","--loops","--strict"].includes(arg) &&
+  const paths = options.filter(arg => !["--near","--json","--loops","--strict","--require-timing"].includes(arg) &&
     !budgetOptions.has(arg));
   if (paths.some(path => path.startsWith("--"))) {
     throw usageError("Unknown option. Put -- before filenames beginning with --.");
@@ -141,6 +142,11 @@ Examples
         BigInt(baseline.repeats) * BigInt(session.calls);
       if (difference * 100n > BigInt(rateIncrease) * BigInt(session.calls) * BigInt(baseline.calls)) {
         exceeded.push("--max-rate-increase=" + rateIncrease);
+      }
+    }
+    if (options.includes("--require-timing")) {
+      for (const role of ["session","baseline"]) {
+        if (result[role]?.seconds === null) exceeded.push("--require-timing (" + role + ")");
       }
     }
     if (exceeded.length) {

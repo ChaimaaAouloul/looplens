@@ -123,7 +123,7 @@ node cli.js --strict --max-rate-increase=5 --json session.jsonl baseline.jsonl
 | --- | --- |
 | 0 | Analysis succeeded within budget. |
 | 1 | Check the arguments, file encoding or input format. |
-| 2 | A budget was exceeded. Read the report on stdout and the exceeded limits on stderr. |
+| 2 | A budget was exceeded or required timing was unavailable. Read the report on stdout and the exceeded limits on stderr. |
 | 3 | Strict mode found malformed records. The partial report is still available. |
 
 <details>
@@ -136,6 +136,8 @@ Use `--max-repeat-tokens=N` to cap estimated repeated argument tokens in the cur
 For sessions of different lengths, use `--max-repeat-percent=N` with a whole percentage from 0 to 100. The current session passes at exactly N percent. For example, `node cli.js --max-repeat-percent=40 examples/claude-code.jsonl` passes with two repeats in five calls. Any exceeded budget returns status 2. The CLI lists exceeded limits on stderr and writes the report to stdout.
 
 Compare a baseline’s repeat rate with `--max-rate-increase=N`, where N is a whole number of percentage points from 0 to 100. For example, `node cli.js --max-rate-increase=26 examples/codex.jsonl examples/claude-code.jsonl` returns status 2. Codex has two repeats in three calls and Claude Code has two in five, an increase of 26⅔ points. Set the limit to 27 to pass, or use 0 to reject any increase. The CLI compares the original call counts without rounding the displayed rate change. It accepts standard input in either file position.
+
+Use `--require-timing` when you need a duration for every repeat. A missing or reversed interval in either input triggers exit 2. Sessions with zero repeats pass. Run `node cli.js --require-timing --loops examples/mixed-timing.jsonl` to locate the first gap on line 2.
 
 Use `--strict` to detect incomplete reports. If either log contains malformed lines and both inputs can be analyzed, the CLI still prints the report and exits with status 3. The CLI identifies each affected input and its first malformed line on stderr. This takes priority over a repeat budget violation. Unreadable input, invalid UTF-8 or a log with no supported calls still returns status 1.
 

@@ -538,6 +538,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Fit CLI help in 80 columns and show runnable timing and budget examples.
 - [x] Explain missing budget values and repeated stdin inputs before reading files.
 - [x] Document terminal help and option-like filenames in the quick start.
+- [x] Let CI require complete repeat timing across both inputs while preserving JSON output.
 
 ## Follow-up checks
 
