@@ -95,6 +95,28 @@ Relaxed mode ignores top-level descriptions, timeout, timeout_ms, yield_time_ms 
 
 Tool results can occur between calls in a repeated sequence.
 
+### OpenAI Chat Completions example
+
+For example, save these lines as `openai-chat.jsonl` (using fictional paths):
+
+```jsonl
+{"role":"assistant","tool_calls":[{"id":"call_1","type":"function","function":{"name":"read","arguments":"{\"path\":\"src/example.js\"}"}}]}
+{"role":"tool","tool_call_id":"call_1","content":"ok"}
+{"role":"assistant","tool_calls":[{"id":"call_2","type":"function","function":{"name":"read","arguments":"{\"path\":\"src/example.js\"}"}}]}
+```
+
+Then run the CLI:
+
+```sh
+node cli.js openai-chat.jsonl
+```
+
+The session summary should include this line.
+
+```text
+session: 2 calls, 1 loops, 1 repeats, ~7 argument tokens, time unavailable, 0 malformed lines
+```
+
 ## Preview or host the website
 
 Run the site build with Node.js 22 or later. It needs no dependencies.
