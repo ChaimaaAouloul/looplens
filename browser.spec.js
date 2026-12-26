@@ -1965,3 +1965,24 @@ test("a zero-repeat baseline clears previous timing coverage and exports zero se
   });
   expect(report.secondsDelta).toBe(4);
 });
+
+test("measured filter follows near matches while comparison covers both full files", async ({page}) => {
+  await open(page,"looplens.html");
+  const retry = await readFile("examples/near-match.jsonl","utf8");
+  const mixed = await readFile("examples/mixed-timing.jsonl","utf8");
+  await upload(page,mixed.trimEnd() + "\n" + retry);
+  await expect(page.locator("#total")).toHaveText("7");
+  await page.locator("#baseline").setInputFiles("examples/near-match.jsonl");
+  const comparison = page.locator("#comparison");
+  await expect(comparison).toContainText("Timed repeats (current, baseline): 1 / 4, 0 / 0");
+  const timing = page.locator("#timing");
+  await timing.selectOption("measured");
+  for (const near of [true,false]) {
+    await page.locator("#near").setChecked(near);
+    await expect(timing).toHaveValue("measured");
+    await expect(comparison).toContainText(near ? "2 / 5, 1 / 1" : "1 / 4, 0 / 0");
+    await expect(page.locator("#list button")).toHaveCount(near ? 1 : 0);
+    await expect(page.locator("#filtered-cost")).toContainText(
+      near ? "Timed intervals: 1 / 1" : "Filtered repeats · 0 · ~0 argument tokens");
+  }
+});
