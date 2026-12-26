@@ -56,6 +56,7 @@
       <li>For Chat Completions and Anthropic Messages, save one message per line with user turns preserved. For OpenAI Responses, save one response or streaming event per line.</li>
     </ul>
     <h3 id="examples">Try synthetic logs</h3>
+    <p>Download the <a href="../examples/openai-chat.jsonl" download>OpenAI Chat Completions sample</a> from the README. The file read on line 3 repeats line 1. The tool result between them keeps the same turn. Expect two calls and one repeat.</p>
     <p>For OpenAI Responses, save one response or stream event per line. The <a href="../examples/openai-responses.jsonl" download>OpenAI Responses sample</a> shows how three completed tool calls also appear in the final event. LoopLens uses their call IDs to count each once.</p>
     <p>Open <strong>Import details</strong> to check the line and duplicate counts. The Responses sample has four lines and three skipped replays. A replay uses an existing call ID and keeps the sequence intact. A malformed record interrupts the sequence and triggers a warning.</p>
     <p>The <a href="../examples/anthropic-messages.jsonl" download>Anthropic Messages sample</a> shows that tool results stay within the same turn. Four calls produce two repeats because a new prompt precedes the last call.</p>

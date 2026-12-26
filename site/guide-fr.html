@@ -56,6 +56,7 @@
       <li>Pour Chat Completions et Anthropic Messages, enregistrez un message par ligne en conservant les tours utilisateur. Pour OpenAI Responses, enregistrez une réponse ou un événement de flux par ligne.</li>
     </ul>
     <h3 id="examples">Essayer des journaux fictifs</h3>
+    <p>Téléchargez l’<a href="../examples/openai-chat.jsonl" download>exemple OpenAI Chat Completions</a> du README. La lecture du fichier à la ligne 3 répète celle de la ligne 1. Le résultat intermédiaire reste dans le même tour. Vous obtenez deux appels et une répétition.</p>
     <p>Pour OpenAI Responses, enregistrez une réponse ou un événement du flux par ligne. Dans l’<a href="../examples/openai-responses.jsonl" download>exemple OpenAI Responses</a>, les trois appels terminés figurent aussi dans l’événement final. LoopLens utilise leurs identifiants pour ne compter chaque appel qu’une fois.</p>
     <p>Ouvrez <strong>Détails de l’importation</strong> pour vérifier les compteurs. L’exemple Responses contient quatre lignes et trois doublons ignorés. Un doublon reprend un identifiant d’appel déjà rencontré et conserve la séquence. Une ligne invalide interrompt la séquence et déclenche un avertissement.</p>
     <p>Dans l’<a href="../examples/anthropic-messages.jsonl" download>exemple Anthropic Messages</a>, les résultats d’outils restent dans le même échange. Les quatre appels comptent deux répétitions, car un nouveau message utilisateur précède le dernier appel.</p>

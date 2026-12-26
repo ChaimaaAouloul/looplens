@@ -63,7 +63,7 @@ try {
   for (const image of ["overview.png", "mobile.png", "social.png", "social-fr.png"]) {
     copyFileSync(`docs/${image}`, `${staging}/images/${image}`);
   }
-  for (const sample of ["claude-code.jsonl", "codex.jsonl", "gemini-cli.jsonl", "openai-responses.jsonl", "anthropic-messages.jsonl", "near-match.jsonl", "multi-step.jsonl", "malformed-recovery.jsonl", "reversed-time.jsonl", "mixed-timing.jsonl", "copilot-sdk.jsonl"]) {
+  for (const sample of ["claude-code.jsonl", "codex.jsonl", "gemini-cli.jsonl", "openai-chat.jsonl", "openai-responses.jsonl", "anthropic-messages.jsonl", "near-match.jsonl", "multi-step.jsonl", "malformed-recovery.jsonl", "reversed-time.jsonl", "mixed-timing.jsonl", "copilot-sdk.jsonl"]) {
     copyFileSync(`examples/${sample}`, `${staging}/examples/${sample}`);
   }
 

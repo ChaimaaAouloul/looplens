@@ -13,7 +13,7 @@ const files = new Set([
   "index.html", "fr.html", "guide.html", "guide-fr.html", "looplens.html",
   "styles.css", "images/overview.png", "images/mobile.png",
   "images/social.png", "images/social-fr.png", "examples/claude-code.jsonl", "examples/codex.jsonl", "examples/gemini-cli.jsonl",
-  "examples/openai-responses.jsonl", "examples/anthropic-messages.jsonl", "examples/near-match.jsonl",
+  "examples/openai-chat.jsonl", "examples/openai-responses.jsonl", "examples/anthropic-messages.jsonl", "examples/near-match.jsonl",
   "examples/multi-step.jsonl", "examples/malformed-recovery.jsonl", "examples/reversed-time.jsonl", "examples/mixed-timing.jsonl", "examples/copilot-sdk.jsonl"
 ]);
 let site;
@@ -176,7 +176,7 @@ test("both format FAQs link directly to localized sample downloads", async ({pag
     await link.click();
     await expect(page).toHaveURL(site + guide + "#examples");
     await expect(page.locator("#examples")).toBeInViewport();
-  await expect(page.locator("#examples ~ p a[download]")).toHaveCount(11);
+  await expect(page.locator("#examples ~ p a[download]")).toHaveCount(12);
   }
 });
 
