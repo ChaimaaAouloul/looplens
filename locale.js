@@ -62,6 +62,8 @@ const french = {
   "All timings":"Toutes les durées",
   "Measured time":"Durée mesurée",
   "Time unavailable":"Durée indisponible",
+  "Some intervals measured":"Intervalles partiellement mesurés",
+  "No intervals measured":"Aucun intervalle mesuré",
   "Minimum estimated repeated argument tokens":"Minimum estimé de jetons d’arguments répétés",
   "Any token count":"Tous les nombres de jetons",
   "10+ repeat tokens":"10 jetons répétés ou plus",

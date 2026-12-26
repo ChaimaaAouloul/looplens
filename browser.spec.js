@@ -1884,3 +1884,26 @@ test("translated filter labels survive a new import during a pending baseline", 
   await expect(page.locator("#timing")).toHaveAttribute("aria-label","Durée des répétitions");
   await expect(page.locator("#comparison")).toBeEmpty();
 });
+
+test("timing coverage filters separate partial, absent and zero-duration measurements", async ({page}) => {
+  await open(page);
+  const stamp = "2026-01-01T00:00:00Z";
+  const row = (path,timestamp) => JSON.stringify({
+    timestamp,role:"assistant",content:[{type:"tool_use",name:"Read",input:{path}}]
+  });
+  await upload(page,[row("partial",stamp),row("partial",stamp),row("partial"),
+    row("none"),row("none"),row("full",stamp),row("full",stamp)].join("\n"));
+  await expect(page.locator("#total")).toHaveText("7");
+  const timing = page.locator("#timing");
+  const results = page.locator("#list button");
+  await timing.selectOption("unavailable");
+  await expect(results).toHaveText([/Calls 1–3/,/Calls 4–5/]);
+  await timing.selectOption("measured");
+  await expect(results).toHaveText([/Calls 6–7/]);
+  await timing.selectOption("partial");
+  await expect(results).toHaveText([/Calls 1–3/]);
+  await page.locator("#language").click();
+  await expect(timing.locator("option:checked")).toHaveText("Intervalles partiellement mesurés");
+  await timing.selectOption({label:"Aucun intervalle mesuré"});
+  await expect(results).toHaveText([/Appels 4–5/]);
+});

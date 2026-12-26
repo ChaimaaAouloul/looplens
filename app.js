@@ -390,6 +390,14 @@ function show(result, demo) {
 
 }
 
+function matchesTiming({timedIntervals, repeats, timingIssues}, timing) {
+  if (timing === "measured") return timedIntervals === repeats;
+  if (timing === "unavailable") return timedIntervals < repeats;
+  if (timing === "partial") return timedIntervals > 0 && timedIntervals < repeats;
+  if (timing === "none") return timedIntervals === 0;
+  return timingIssues.includes(timing);
+}
+
 function filterLoops(previous = null) {
   const query = byId("search").value.trim().toLowerCase().normalize();
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
@@ -411,9 +419,7 @@ function filterLoops(previous = null) {
     if (loop.length - loop.width < minimum) return false;
     if (changesOnly && !countChanges(loop)) return false;
     if (tokenMinimum && estimateLoop(loop).tokens < tokenMinimum) return false;
-    if (timing === "measured" && estimateLoop(loop).seconds === null) return false;
-    if (timing === "unavailable" && estimateLoop(loop).seconds !== null) return false;
-    if ((timing === "missing" || timing === "reversed") && !estimateLoop(loop).timingIssues.includes(timing)) return false;
+    if (timing && !matchesTiming(estimateLoop(loop), timing)) return false;
     if (!query && !category) return true;
     // Only near matches can vary in their searchable arguments across passes.
     const end = loop.start + (query && includeMetadata ? loop.length : loop.width);

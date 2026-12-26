@@ -58,3 +58,5 @@
 - Treat null Copilot agent and MCP identifiers as absent. Reject blank or non-string effective identifiers before deduplication so a corrected replay can still supply the call.
 
 - Apply partial-stream recovery to Responses and Realtime when the snapshot supplies the first conversation ID and matches the pending response ID. A different response starts a fresh sequence.
+
+- Count a zero-second gap as a measured interval. Keep the broad unavailable-time filter for every incomplete loop and offer separate choices for partial coverage and zero measured intervals.

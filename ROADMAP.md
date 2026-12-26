@@ -449,10 +449,10 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Investigating incomplete timing
 
-- [ ] Filter partially measured loops separately from loops with zero usable intervals.
+- [x] Filter partially measured loops separately from loops with zero usable intervals.
 - [ ] Show measured intervals across all filtered results, including off-page loops.
 - [ ] Walk through partial timing and zero coverage in both localized guides.
-- [ ] Check that a zero-second gap counts as measured when filtering.
+- [x] Check that a zero-second gap counts as measured when filtering.
 - [ ] Expose the number of untimed repeats in detailed CLI text.
 - [ ] Document how simultaneous calls and clock reversals affect elapsed time.
 - [ ] Benchmark timing filters on mixed timestamp coverage at 100,000 calls.
