@@ -23,6 +23,17 @@ async function main() {
       requests.push(route.request().url());
       return route.abort();
     });
+    for (const [home, language] of [["index.html", "en"], ["fr.html", "fr"]]) {
+      await page.goto(pathToFileURL(join(root, home)).href);
+      await page.locator("iframe").scrollIntoViewIfNeeded();
+      const demo = page.frameLocator("iframe");
+      await expect(demo.locator("html")).toHaveAttribute("lang", language);
+      await expect(demo.locator("#total")).toHaveText("80");
+      await demo.locator("#file").setInputFiles(join(root, "examples", "copilot-sdk.jsonl"));
+      await expect(demo.locator("#total")).toHaveText("4");
+      await expect(demo.locator("#repeats")).toHaveText("2");
+      console.log(home + " embedded demo imported the Copilot sample offline");
+    }
     for (const guide of ["guide.html", "guide-fr.html"]) {
       await page.goto(pathToFileURL(join(root, guide)).href);
       const links = await page.locator('a[download][href^="examples/"]').evaluateAll(

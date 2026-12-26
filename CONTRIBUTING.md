@@ -98,7 +98,7 @@ cmp looplens-site.zip "$downloads/looplens-site.zip"
 unzip -p "$downloads/looplens-site.zip" looplens.html | cmp looplens.html -
 ```
 
-- [ ] Extract the downloaded ZIP and run the offline package verification from the tagged source checkout. It opens both guides and compares every sample’s offline viewer export with the CLI in exact and near modes.
+- [ ] Extract the downloaded ZIP and run the offline package verification from the tagged source checkout. It imports the Copilot sample in both embedded demos, opens both guides and compares every sample’s offline viewer export with the CLI in exact and near modes.
 
 ```sh
 site_check="$(mktemp -d)/LoopLens hors ligne # démo"
