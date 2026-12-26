@@ -310,3 +310,15 @@ test("Tab leaves the embedded demo and Enter opens the localized guide", async (
     await expect(page).toHaveURL(site + (home === "fr.html" ? "guide-fr.html" : "guide.html"));
   }
 });
+
+test("French navigation fits tablet screens with doubled text", async ({page}) => {
+  await page.goto(site + "fr.html");
+  await page.addStyleTag({content:"html { font-size: 200%; }"});
+  for (const width of [761,768,820,1024]) {
+    await page.setViewportSize({width,height:1024});
+    for (const link of await page.locator("header nav a").all()) {
+      await expect(link).toBeInViewport({ratio:1});
+    }
+    expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(width);
+  }
+});
