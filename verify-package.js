@@ -25,6 +25,20 @@ async function main() {
     });
     for (const [home, language] of [["index.html", "en"], ["fr.html", "fr"]]) {
       await page.goto(pathToFileURL(join(root, home)).href);
+      const screenshots = page.locator("#screenshots img");
+      await expect(screenshots).toHaveCount(2);
+      for (const image of await screenshots.all()) {
+        await image.scrollIntoViewIfNeeded();
+        const dimensions = await image.evaluate(async img => {
+          await img.decode();
+          return {
+            src: img.src,
+            actual: [img.naturalWidth, img.naturalHeight],
+            declared: [Number(img.getAttribute("width")), Number(img.getAttribute("height"))]
+          };
+        });
+        assert.deepEqual(dimensions.actual, dimensions.declared, dimensions.src);
+      }
       await page.locator("iframe").scrollIntoViewIfNeeded();
       const demo = page.frameLocator("iframe");
       await expect(demo.locator("html")).toHaveAttribute("lang", language);

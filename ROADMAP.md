@@ -445,7 +445,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Link directly to formats, samples and CLI exit codes from each guide menu.
 
 - [x] Import a packaged sample from both sandboxed landing demos without a web server.
-- [ ] Check that packaged screenshots decode at their declared dimensions in both locales.
+- [x] Check that packaged screenshots decode at their declared dimensions in both locales.
 
 ## Follow-up checks
 
