@@ -1679,3 +1679,27 @@ test("untimed repeat lines identify the interval end when either endpoint is mis
     }
   }
 });
+
+test("impossible ISO calendar dates leave calls intact without inventing a duration", () => {
+  const {summarize} = require("./analyze");
+  for (const day of ["2026-02-29","2026-02-30","2024-02-30","2026-04-31","1900-02-29"]) {
+    const input = lines(
+      {...claude("a",{}),timestamp:day + "T00:00:00Z"},
+      {...claude("b",{}),timestamp:"2026-03-02T00:00:01Z"}
+    );
+    const {calls,loops,malformed,diagnostics} = parseSession(input);
+    assert.equal(malformed,0);
+    assert.equal(diagnostics.timestampedCalls,1,day);
+    const report = summarize(calls,loops,true);
+    assert.equal(report.repeats,1);
+    assert.equal(report.seconds,null);
+    assert.deepEqual(report.timingIssues,["missing"]);
+  }
+});
+
+test("Copilot falls back to a valid leap day when the forwarded date is impossible", () => {
+  const timestamp = "2000-02-29T00:30:00+02:00";
+  const event = {...copilot("a",{}),timestamp,occurredAt:"2000-02-30T00:00:00Z"};
+  const {calls} = parseSession(lines(event));
+  assert.equal(calls[0].timestamp,Date.parse("2000-02-28T22:30:00Z"));
+});

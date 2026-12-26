@@ -493,7 +493,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Distinguish missing start and end timestamps in regression fixtures.
 - [ ] Verify comparison coverage when the baseline has zero repeats.
 - [ ] Test timestamp equality across UTC offsets and daylight saving transitions.
-- [ ] Check malformed timestamp strings that JavaScript normalizes into valid dates.
+- [x] Check malformed timestamp strings that JavaScript normalizes into valid dates.
 - [ ] Benchmark comparison export for two large synthetic logs.
 - [ ] Test filtered coverage when switching between exact and near comparison modes.
 - [ ] Confirm detailed exports remain deterministic across host time zones for offset timestamps.

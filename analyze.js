@@ -2,6 +2,17 @@
 
 const maxArgumentDepth = 128;
 
+function parseTimestamp(value) {
+  if (typeof value !== "string") return NaN;
+  // Date.parse can roll February 30 into March. Check the local calendar
+  // date separately so a valid UTC offset can still cross midnight.
+  const date = /^\s*(\d{4}-\d{2}-(?:29|30|31))/.exec(value);
+  if (date && new Date(date[1] + "T00:00:00Z").getUTCDate() !== Number(date[1].slice(-2))) {
+    return NaN;
+  }
+  return Date.parse(value);
+}
+
 function canonical(value, depth = 0) {
   if (depth > maxArgumentDepth) throw new RangeError("Tool argument depth exceeded");
   if (typeof value === "number" && !Number.isFinite(value)) {
@@ -186,7 +197,7 @@ function createParser() {
         typeof data.toolCallId !== "string" || !data.toolCallId.trim()) {
       throw new TypeError("Expected a Copilot tool name and call ID");
     }
-    const occurredAt = typeof row.occurredAt === "string" ? Date.parse(row.occurredAt) : NaN;
+    const occurredAt = parseTimestamp(row.occurredAt);
     if (Number.isFinite(occurredAt)) timestamp = occurredAt;
     const agent = row.agentId ?? null;
     const server = data.mcpConfigServerName ?? data.mcpServerName;
@@ -204,7 +215,7 @@ function createParser() {
     if (!row || typeof row !== "object" || Array.isArray(row)) {
       throw new TypeError("Expected a session event");
     }
-    timestamp = typeof row.timestamp === "string" ? Date.parse(row.timestamp) : NaN;
+    timestamp = parseTimestamp(row.timestamp);
     const codexId = row.type === "session_meta" ? row.payload?.id : undefined;
     const copilotId = row.type === "session.start" ? row.data?.sessionId : undefined;
     const geminiId = row.type === "init" ? row.session_id : undefined;
