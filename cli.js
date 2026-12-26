@@ -14,7 +14,7 @@ async function inspect(path, {near, details, text}, role) {
   }
   const {calls,malformed,firstMalformedLine} = session;
   const loops = near ? findLoops(calls,true) : session.loops;
-  const report = {...summarize(calls,loops),malformed,firstMalformedLine};
+  const report = {...summarize(calls,loops,text),malformed,firstMalformedLine};
   if (text) report.widest = loops.reduce((width,loop) => Math.max(width,loop.width),0);
   return details ? detailedReport(report,calls,loops,near,session.diagnostics) : report;
 }
@@ -132,6 +132,8 @@ Examples
       (report.seconds === null ? "time unavailable" : "~" + report.seconds + "s") +
       ", " + report.malformed + " malformed lines" +
       (report.malformed ? " (first at line " + report.firstMalformedLine + ")" : ""));
+    const untimed = report.repeats - report.timedIntervals;
+    console.log("Untimed repeats (" + key + "): " + untimed + " of " + report.repeats);
     console.log("Widest pattern (" + key + "): " + width);
   }
   const percent = new Intl.NumberFormat("en", {style:"percent", maximumFractionDigits:1});
