@@ -2079,3 +2079,31 @@ test("empty exact results offer confirmed near matches without changing mode unt
   await expect(page.locator("#total")).toHaveText("3");
   await expect(action).toBeHidden();
 });
+
+test("near suggestion preserves filters and exports both files in the chosen mode", async ({page}) => {
+  const {execFileSync} = require("node:child_process");
+  await open(page,"looplens.html");
+  const current = "examples/near-match.jsonl";
+  const baseline = "examples/mixed-timing.jsonl";
+  await page.locator("#file").setInputFiles(current);
+  await expect(page.locator("#show-near")).toBeVisible();
+  await page.locator("#baseline").setInputFiles(baseline);
+  await expect(page.locator("#comparison")).toContainText("0 / 0, 1 / 4");
+  await page.locator("#minimum").selectOption("2");
+  async function verifyExport(...flags) {
+    const pending = page.waitForEvent("download");
+    await page.locator("#save-loops").click();
+    const actual = await readFile(await (await pending).path(),"utf8");
+    const expected = execFileSync(process.execPath,["cli.js","--loops",...flags,current,baseline],{encoding:"utf8"});
+    expect(actual).toBe(expected);
+  }
+  await verifyExport();
+  await page.locator("#show-near").press("Space");
+  await expect(page.locator("#clear-filters")).toBeFocused();
+  await expect(page.locator("#minimum")).toHaveValue("2");
+  await expect(page.locator("#note")).toHaveText("No loops match these filters.");
+  await expect(page.locator("#comparison")).toContainText("1 / 1, 1 / 4");
+  await verifyExport("--near");
+  await page.locator("#clear-filters").click();
+  await expect(page.locator("#list button")).toHaveCount(1);
+});
