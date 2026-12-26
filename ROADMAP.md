@@ -460,7 +460,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Release and onboarding checks
 
-- [ ] Verify offline guide downloads by clicking the links and comparing the saved bytes.
+- [x] Verify offline guide downloads by clicking the links and comparing the saved bytes.
 - [ ] Detect dangling local fragment links on all four packaged pages.
 - [ ] Compare the packaged viewer with the built viewer before checking sample exports.
 - [ ] Check that both packaged landing pages display the correct localized social image by content.
@@ -471,7 +471,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [ ] Test the language switch from the guide at a narrow viewport with large text.
 - [ ] Check the print layout for clipped CLI examples in both guides.
 - [ ] Verify that a hosted build with a percent-encoded project path resolves all canonical URLs.
-- [ ] Validate archived guide links when the extraction path contains a literal percent sign.
+- [x] Validate archived guide links when the extraction path contains a literal percent sign.
 
 ## Follow-up checks
 

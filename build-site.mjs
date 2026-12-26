@@ -28,16 +28,33 @@ function addSiteUrls(page, html) {
     .replace("</head>", tags.join("\n") + "\n</head>");
 }
 
+// Chromium treats separate file URLs as different origins and ignores download.
+function enableOfflineDownloads(html) {
+  const links = html.replace(/href="examples\/([a-z0-9-]+\.jsonl)" download/g, (link, name) => {
+    const bytes = readFileSync(`examples/${name}`, "base64");
+    return `${link}="${name}" data-sample="${bytes}"`;
+  });
+  return links.replace("</body>", `<script>
+if (location.protocol === "file:") {
+  for (const link of document.querySelectorAll("a[data-sample]")) {
+    link.href = "data:application/x-ndjson;base64," + link.dataset.sample;
+  }
+}
+</script>
+</body>`);
+}
+
 const staging = mkdtempSync(".site-dist-");
 try {
   mkdirSync(`${staging}/images`, {recursive: true});
   mkdirSync(`${staging}/examples`);
 
   for (const page of pages) {
-    const html = readFileSync(`site/${page}`, "utf8")
+    let html = readFileSync(`site/${page}`, "utf8")
       .replaceAll("../looplens.html", "looplens.html")
       .replaceAll("../docs/", "images/")
       .replaceAll("../examples/", "examples/");
+    if (page.startsWith("guide")) html = enableOfflineDownloads(html);
     writeFileSync(`${staging}/${page}`, siteUrl ? addSiteUrls(page, html) : html);
   }
 

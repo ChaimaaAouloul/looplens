@@ -60,3 +60,5 @@
 - Apply partial-stream recovery to Responses and Realtime when the snapshot supplies the first conversation ID and matches the pending response ID. A different response starts a fresh sequence.
 
 - Count a zero-second gap as a measured interval. Keep the broad unavailable-time filter for every incomplete loop and offer separate choices for partial coverage and zero measured intervals.
+
+- Chromium opens local JSONL links as documents because separate file URLs have opaque origins. Embed the small synthetic samples at build time and use data URLs for downloads from disk. Hosted guides and browsers with scripting disabled keep ordinary relative file links.

@@ -17,9 +17,10 @@ async function main() {
   assert.deepEqual(names, sourceNames, "Packaged examples differ from the source checkout");
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage();
+    const context = await browser.newContext();
+    const page = await context.newPage();
     const requests = [];
-    await page.route(/^https?:/, route => {
+    await context.route(/^https?:/, route => {
       requests.push(route.request().url());
       return route.abort();
     });
@@ -49,11 +50,20 @@ async function main() {
       console.log(home + " embedded demo imported the Copilot sample offline");
     }
     for (const guide of ["guide.html", "guide-fr.html"]) {
-      await page.goto(pathToFileURL(join(root, guide)).href);
-      const links = await page.locator('a[download][href^="examples/"]').evaluateAll(
-        nodes => nodes.map(node => node.href.split("/").pop()).sort()
-      );
-      assert.deepEqual(links, names);
+      // Isolate clicks so Chromium's rapid-download limit cannot hide a broken link.
+      for (const name of names) {
+        const tab = await context.newPage();
+        await tab.goto(pathToFileURL(join(root, guide)).href);
+        await expect(tab.locator("a[download]")).toHaveCount(names.length);
+        const pending = tab.waitForEvent("download");
+        await tab.locator(`a[download="${name}"]`).click();
+        const download = await pending;
+        assert.equal(download.suggestedFilename(), name, guide);
+        const saved = await readFile(await download.path());
+        assert.deepEqual(saved, await readFile(join("examples", name)), guide + " " + name);
+        await tab.close();
+      }
+      console.log(guide + " verified " + names.length + " offline downloads");
     }
     await page.goto(viewer);
     for (const name of names) {
