@@ -25,7 +25,7 @@ function addSiteUrls(page, html) {
       prefix + absoluteUrl(target) + '"')
     .replace(/https:\/\/raw\.githubusercontent\.com\/ChaimaaAouloul\/looplens\/main\/docs\/(social(?:-fr)?\.png)/g,
       (_, image) => absoluteUrl(`images/${image}`))
-    .replace("</head>", tags.join("\n") + "\n</head>");
+    .replace("</head>", () => tags.join("\n") + "\n</head>");
 }
 
 // Chromium treats separate file URLs as different origins and ignores download.

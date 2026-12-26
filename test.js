@@ -544,29 +544,34 @@ test("configured website builds use canonical project URLs for each locale", t =
   for (const file of ["index.html","analyze.js","app.js","locale.js","site","docs","examples"]) {
     fs.cpSync(file,resolve(cwd,file),{recursive:true});
   }
-  const base = "https://example.org/apps/looplens";
-  execFileSync(process.execPath,[resolve("build-site.mjs")],{
-    cwd,env:{...process.env, LOOPLENS_SITE_URL:base}
-  });
-  for (const page of ["index.html","fr.html","guide.html","guide-fr.html"]) {
-    const html = fs.readFileSync(resolve(cwd,"site-dist",page),"utf8");
-    const url = base + "/" + (page === "index.html" ? "" : page);
-    const guide = page.startsWith("guide");
-    assert.ok(html.includes(`rel="canonical" href="${url}"`),page);
-    const en = base + "/" + (guide ? "guide.html" : "");
-    const fr = base + "/" + (guide ? "guide-fr.html" : "fr.html");
-    for (const [lang,href] of [["en",en],["fr",fr],["x-default",en]]) {
-      assert.ok(html.includes(`hreflang="${lang}" href="${href}"`),page + " " + lang);
+  for (const [address,base] of [
+    ["https://example.org/apps/looplens","https://example.org/apps/looplens"],
+    ["https://example.org/d%C3%A9mo%20%23%201/price$&sale/",
+      "https://example.org/d%C3%A9mo%20%23%201/price$&amp;sale"]
+  ]) {
+    execFileSync(process.execPath,[resolve("build-site.mjs")],{
+      cwd,env:{...process.env, LOOPLENS_SITE_URL:address}
+    });
+    for (const page of ["index.html","fr.html","guide.html","guide-fr.html"]) {
+      const html = fs.readFileSync(resolve(cwd,"site-dist",page),"utf8");
+      const url = base + "/" + (page === "index.html" ? "" : page);
+      const guide = page.startsWith("guide");
+      assert.ok(html.includes(`rel="canonical" href="${url}"`),page);
+      const en = base + "/" + (guide ? "guide.html" : "");
+      const fr = base + "/" + (guide ? "guide-fr.html" : "fr.html");
+      for (const [lang,href] of [["en",en],["fr",fr],["x-default",en]]) {
+        assert.ok(html.includes(`hreflang="${lang}" href="${href}"`),page + " " + lang);
+      }
+      const card = page.endsWith("fr.html") ? "social-fr.png" : "social.png";
+      assert.ok(html.includes(`property="og:url" content="${url}"`));
+      assert.ok(html.includes(`property="og:image" content="${base}/images/${card}"`));
+      const png = fs.readFileSync(resolve(cwd,"site-dist/images",card));
+      // PNG stores width and height in the first eight bytes of IHDR data.
+      const width = png.readUInt32BE(16);
+      const height = png.readUInt32BE(20);
+      assert.ok(html.includes(`property="og:image:width" content="${width}"`),page);
+      assert.ok(html.includes(`property="og:image:height" content="${height}"`),page);
     }
-    const card = page.endsWith("fr.html") ? "social-fr.png" : "social.png";
-    assert.ok(html.includes(`property="og:url" content="${url}"`));
-    assert.ok(html.includes(`property="og:image" content="${base}/images/${card}"`));
-    const png = fs.readFileSync(resolve(cwd,"site-dist/images",card));
-    // PNG stores width and height in the first eight bytes of IHDR data.
-    const width = png.readUInt32BE(16);
-    const height = png.readUInt32BE(20);
-    assert.ok(html.includes(`property="og:image:width" content="${width}"`),page);
-    assert.ok(html.includes(`property="og:image:height" content="${height}"`),page);
   }
 
   const index = resolve(cwd,"site-dist/index.html");
