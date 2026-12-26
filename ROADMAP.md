@@ -539,6 +539,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Explain missing budget values and repeated stdin inputs before reading files.
 - [x] Document terminal help and option-like filenames in the quick start.
 - [x] Let CI require complete repeat timing across both inputs while preserving JSON output.
+- [x] Walk through a failed timing comparison in both localized CLI guides.
 
 ## Follow-up checks
 
