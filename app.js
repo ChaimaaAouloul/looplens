@@ -28,8 +28,8 @@ function aggregateReport(data) {
   const loops = activeLoops(data);
   if (!reports.has(loops)) {
     const {malformed,firstMalformedLine} = data;
-    const {timedIntervals,timingIssues,...totals} = summarize(data.calls,loops,true);
-    const summary = {...totals,malformed,firstMalformedLine};
+    const {calls,loops:count,repeats,tokens,seconds,timedIntervals,timingIssues} = summarize(data.calls,loops,true);
+    const summary = {calls,loops:count,repeats,tokens,seconds,malformed,firstMalformedLine};
     reports.set(loops,{summary,timedIntervals,timingIssues});
   }
   return reports.get(loops).summary;

@@ -413,6 +413,7 @@ function summarize(calls, loops, explainTime = false) {
   let tokens = 0;
   let milliseconds = 0;
   let timedIntervals = 0;
+  let firstUntimedRepeatLine = null;
   let missing = false;
   let reversed = false;
   for (const {start,width,length} of loops) {
@@ -421,9 +422,11 @@ function summarize(calls, loops, explainTime = false) {
       repeats++;
       tokens += calls[i].tokens;
       const delta = calls[i].timestamp - calls[i-1].timestamp;
-      if (!Number.isFinite(delta)) missing = true;
-      else if (delta < 0) reversed = true;
-      else {
+      if (!Number.isFinite(delta) || delta < 0) {
+        firstUntimedRepeatLine ??= calls[i].lineNumber;
+        if (Number.isFinite(delta)) reversed = true;
+        else missing = true;
+      } else {
         timedIntervals++;
         milliseconds += delta;
       }
@@ -435,6 +438,7 @@ function summarize(calls, loops, explainTime = false) {
   };
   if (explainTime) {
     report.timedIntervals = timedIntervals;
+    report.firstUntimedRepeatLine = firstUntimedRepeatLine;
     report.timingIssues = [];
     if (missing) report.timingIssues.push("missing");
     if (reversed) report.timingIssues.push("reversed");
@@ -489,9 +493,12 @@ function changedRepeats(calls, loop) {
 
 function detailedReport(report, calls, loops, near, diagnostics) {
   let measured = 0;
+  let firstUntimedRepeatLine = null;
   const issues = new Set();
   const loopDetails = loops.map(loop => {
-    const {repeats,tokens,seconds,timingIssues,timedIntervals} = summarize(calls,[loop],true);
+    const timing = summarize(calls,[loop],true);
+    const {repeats,tokens,seconds,timingIssues,timedIntervals} = timing;
+    firstUntimedRepeatLine ??= timing.firstUntimedRepeatLine;
     measured += timedIntervals;
     for (const issue of timingIssues) issues.add(issue);
     const changed = near ? changedRepeats(calls,loop) : 0;
@@ -501,6 +508,7 @@ function detailedReport(report, calls, loops, near, diagnostics) {
       firstLine:calls[loop.start].lineNumber, lastLine:calls[loop.start + loop.length - 1].lineNumber,
       firstPassLines:Array.from({length:loop.width},(_, step) => calls[loop.start + step].lineNumber),
       firstRepeatLine:calls[loop.start + loop.width].lineNumber,
+      firstUntimedRepeatLine:timing.firstUntimedRepeatLine,
       width:loop.width, passes:loop.count, repeats, tokens, seconds, timingIssues, timedIntervals
     };
   });
@@ -508,7 +516,7 @@ function detailedReport(report, calls, loops, near, diagnostics) {
   const singleStepLoops = loops.filter(loop => loop.width === 1).length;
   const repeatedArgumentTokenShare = totalArgumentTokens ? report.tokens / totalArgumentTokens : null;
   return {
-    ...report, diagnostics, timedIntervals:measured, timingIssues:[...issues].sort(),
+    ...report, diagnostics, firstUntimedRepeatLine, timedIntervals:measured, timingIssues:[...issues].sort(),
     totalArgumentTokens, repeatedArgumentTokenShare, matchingMode:near ? "near" : "exact",
     singleStepLoops, multiStepLoops:loops.length - singleStepLoops,
     categories:categoryBreakdown(calls), sources:sessionSources(calls), loopDetails
