@@ -85,6 +85,8 @@ node cli.js examples/multi-step.jsonl
 
 The [sample](examples/multi-step.jsonl) reads a file and runs a test twice. LoopLens finds one two-step loop, with **2 repeats out of 4 calls**.
 
+Run `node cli.js --help` for examples, limits and exit codes. Use `-` for standard input once, in either position. If a filename starts with `--`, put all options first and use `--` before the paths, as in `node cli.js --json -- --session.jsonl baseline.jsonl`.
+
 ```sh
 # Inspect call positions and source lines in a detailed report
 node cli.js --loops examples/multi-step.jsonl
