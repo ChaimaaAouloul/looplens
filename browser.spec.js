@@ -1910,3 +1910,25 @@ test("timing coverage filters separate partial, absent and zero-duration measure
   await timing.selectOption({label:"Aucun intervalle mesuré"});
   await expect(results).toHaveText([/Appels 4–5/]);
 });
+
+test("French timing coverage spans pages at 200% CSS zoom", async ({page}) => {
+  await page.setViewportSize({width:680,height:800});
+  await open(page);
+  await page.addStyleTag({content:"body { zoom: 200% }"});
+  const rows = Array.from({length:101},(_,index) => {
+    const content = [{type:"tool_use",name:"Read",input:{path:"sample-" + index}}];
+    const timed = JSON.stringify({role:"assistant",timestamp:"2026-01-01T00:00:00Z",content});
+    return [timed,timed,JSON.stringify({role:"assistant",content})].join("\n");
+  });
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("303");
+  await page.locator("#language").press("Enter");
+  await page.locator("#timing").selectOption("partial");
+  const summary = page.locator("#filtered-cost");
+  await expect(summary).toContainText("Intervalles mesurés : 101 / 202");
+  await page.locator("#next").press("Enter");
+  await expect(page.locator("#list button")).toHaveText([/Appels 301–303/]);
+  await expect(summary).toContainText("Intervalles mesurés : 101 / 202");
+  expect(await summary.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(0);
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(680);
+});
