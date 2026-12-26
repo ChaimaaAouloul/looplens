@@ -37,6 +37,36 @@ async function measure(browser, rows) {
   console.log(JSON.stringify(result));
 }
 
+async function measureNearSuggestion(browser, retries) {
+  const page = await browser.newPage({offline:true});
+  await page.goto(pathToFileURL("index.html").href);
+  const result = await page.evaluate(withRetries => {
+    const rows = Array.from({length:100000},(_,index) => {
+      const input = withRetries
+        ? {path:String(Math.floor(index / 2)),timeout:index % 2 + 1}
+        : {path:String(index)};
+      return JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input}]});
+    }).join("\n");
+    const start = performance.now();
+    const parsed = window.parseSession(rows);
+    const ready = performance.now();
+    const matches = window.nearLoops(parsed);
+    const scanned = performance.now();
+    show(parsed,false);
+    return {
+      calls:parsed.calls.length,exact:parsed.loops.length,near:matches.length,
+      suggested:!document.getElementById("show-near").hidden,
+      parseMs:Math.round(ready-start),scanMs:Math.round(scanned-ready)
+    };
+  },retries);
+  await page.close();
+  assert.equal(result.calls,100000);
+  assert.equal(result.exact,0);
+  assert.equal(result.near,retries ? 50000 : 0);
+  assert.equal(result.suggested,retries);
+  console.log(JSON.stringify(result));
+}
+
 async function measureLookup(browser) {
   const page = await browser.newPage({offline:true});
   await page.goto(pathToFileURL("index.html").href);
@@ -190,6 +220,7 @@ async function main() {
   const browser = await chromium.launch();
   try {
     for (const rows of [65536,8]) await measure(browser,rows);
+    for (const retries of [false,true]) await measureNearSuggestion(browser,retries);
     await measureLookup(browser);
     await measureFilter(browser);
     await measureTimingFilters(browser);

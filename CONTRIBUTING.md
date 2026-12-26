@@ -141,6 +141,8 @@ Run `npm run benchmark:viewer` with Playwright Chromium installed. Two offline p
 
 A third page imports 50,000 pairs of calls with distinct paths. The lookup timer covers submission, rendering the final page and moving focus to calls 99,999–100,000. After returning to the first loop, the benchmark times the jump to the only untimed repeat and checks that both paths focus the same final result.
 
+The near-match benchmark measures parsing and the subsequent near-match scan separately on two 100,000-call logs with zero exact repeats. Distinct paths should produce no suggestion. Pairs with changing timeouts should produce 50,000 near matches and reveal the suggestion. Input generation and rendering are outside both timers.
+
 The timing benchmark generates 25,000 four-call loops split evenly between complete, partial, reversed and absent timestamps. Each timer includes changing the filter and forcing layout. The first filter populates the estimate cache. Later filters reuse it. The benchmark checks the result count for each choice and after clearing the filter.
 
 The comparison benchmark loads 100,000 calls and a 50,000-call baseline. It times the Save loops JSON click through download completion, including browser automation overhead. It then checks both loop counts and the repeat delta outside the timer.

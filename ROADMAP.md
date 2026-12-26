@@ -523,6 +523,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Discovering near matches
 
 - [x] Offer a keyboard-accessible switch when a log has near matches and zero exact repeats.
+- [x] Measure near-match scans on 100,000 distinct calls and 50,000 changing-timeout pairs.
 - [x] Check filtered comparisons and export mode before and after switching.
 - [x] Connect the timeout walkthrough to the new action in both languages.
 
