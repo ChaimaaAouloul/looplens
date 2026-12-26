@@ -494,7 +494,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify comparison coverage when the baseline has zero repeats.
 - [x] Test timestamp equality across UTC offsets and daylight saving transitions.
 - [x] Check malformed timestamp strings that JavaScript normalizes into valid dates.
-- [ ] Benchmark comparison export for two large synthetic logs.
+- [x] Benchmark comparison export for two large synthetic logs.
 - [x] Test filtered coverage when switching between exact and near comparison modes.
 - [x] Confirm detailed exports remain deterministic across host time zones for offset timestamps.
 - [x] Document how to read a time delta when either session contains untimed repeats.

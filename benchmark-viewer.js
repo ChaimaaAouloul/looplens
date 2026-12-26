@@ -1,6 +1,8 @@
 "use strict";
 const assert = require("node:assert/strict");
 const {pathToFileURL} = require("node:url");
+const {readFile} = require("node:fs/promises");
+const {performance} = require("node:perf_hooks");
 const {chromium} = require("@playwright/test");
 
 async function measure(browser, rows) {
@@ -142,6 +144,39 @@ async function measureTimingFilters(browser) {
   console.log(JSON.stringify(result));
 }
 
+async function measureComparisonExport(browser) {
+  const page = await browser.newPage({offline:true});
+  await page.goto(pathToFileURL("index.html").href);
+  async function importPairs(selector, pairs) {
+    const rows = Array.from({length:pairs},(_,index) => {
+      const row = JSON.stringify({role:"assistant",content:[
+        {type:"tool_use",name:"Read",input:{path:"sample-" + index}}
+      ]}) + "\n";
+      return row + row;
+    });
+    await page.locator(selector).setInputFiles({
+      name:"pairs.jsonl",mimeType:"application/json",buffer:Buffer.from(rows.join(""))
+    });
+  }
+  await importPairs("#file",50000);
+  await page.locator("#total").filter({hasText:"100000"}).waitFor();
+  await importPairs("#baseline",25000);
+  await page.locator("#comparison").filter({hasText:"50000 calls"}).waitFor();
+
+  const pending = page.waitForEvent("download");
+  const start = performance.now();
+  await page.locator("#save-loops").click();
+  const path = await (await pending).path();
+  const exportMs = Math.round(performance.now() - start);
+  const bytes = await readFile(path);
+  const {session,baseline,repeatDelta} = JSON.parse(bytes);
+  assert.equal(session.loopDetails.length,50000);
+  assert.equal(baseline.loopDetails.length,25000);
+  assert.equal(repeatDelta,25000);
+  console.log(JSON.stringify({calls:session.calls,baselineCalls:baseline.calls,bytes:bytes.length,exportMs}));
+  await page.close();
+}
+
 async function main() {
   const browser = await chromium.launch();
   try {
@@ -149,6 +184,7 @@ async function main() {
     await measureLookup(browser);
     await measureFilter(browser);
     await measureTimingFilters(browser);
+    await measureComparisonExport(browser);
   } finally {
     await browser.close();
   }

@@ -143,4 +143,6 @@ A third page imports 50,000 pairs of calls with distinct paths. The lookup timer
 
 The timing benchmark generates 25,000 four-call loops split evenly between complete, partial, reversed and absent timestamps. Each timer includes changing the filter and forcing layout. The first filter populates the estimate cache. Later filters reuse it. The benchmark checks the result count for each choice and after clearing the filter.
 
+The comparison benchmark loads 100,000 calls and a 50,000-call baseline. It times the Save loops JSON click through download completion, including browser automation overhead. It then checks both loop counts and the repeat delta outside the timer.
+
 Each JSON line reports elapsed milliseconds for generating and decoding the stream, parsing, detecting loops and summarizing the result. Compare several runs on the same machine and Node version. Check counts before interpreting timing differences.
