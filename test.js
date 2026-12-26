@@ -1651,8 +1651,8 @@ test("plain CLI counts untimed repeats independently for each session", () => {
   const run = (...args) => execFileSync(process.execPath,["cli.js",...args],{encoding:"utf8"});
   const mixed = "examples/mixed-timing.jsonl";
   const comparison = run(mixed,"examples/reversed-time.jsonl");
-  assert.ok(comparison.includes("Untimed repeats (session): 3 of 4"));
-  assert.ok(comparison.includes("Untimed repeats (baseline): 1 of 3"));
+  assert.ok(comparison.includes("Untimed repeats (session): 3 of 4 (missing timestamps, reversed timestamps)"));
+  assert.ok(comparison.includes("Untimed repeats (baseline): 1 of 3 (reversed timestamps)"));
   assert.ok(run("examples/copilot-sdk.jsonl").includes("Untimed repeats (session): 0 of 2"));
   assert.ok(run("examples/near-match.jsonl").includes("Untimed repeats (session): 0 of 0"));
   assert.equal(JSON.parse(run("--json",mixed)).session.timedIntervals,undefined);

@@ -133,7 +133,11 @@ Examples
       ", " + report.malformed + " malformed lines" +
       (report.malformed ? " (first at line " + report.firstMalformedLine + ")" : ""));
     const untimed = report.repeats - report.timedIntervals;
-    console.log("Untimed repeats (" + key + "): " + untimed + " of " + report.repeats);
+    const reasons = report.timingIssues.map(issue =>
+      issue === "missing" ? "missing timestamps" : "reversed timestamps"
+    );
+    const timingNote = reasons.length ? " (" + reasons.join(", ") + ")" : "";
+    console.log("Untimed repeats (" + key + "): " + untimed + " of " + report.repeats + timingNote);
     console.log("Widest pattern (" + key + "): " + width);
   }
   const percent = new Intl.NumberFormat("en", {style:"percent", maximumFractionDigits:1});
