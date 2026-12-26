@@ -546,6 +546,8 @@ test("configured website builds use canonical project URLs for each locale", t =
   }
   for (const [address,base] of [
     ["https://example.org/apps/looplens","https://example.org/apps/looplens"],
+    ["https://example.org/工具/عرض التجربة/",
+      "https://example.org/%E5%B7%A5%E5%85%B7/%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9"],
     ["https://example.org/d%C3%A9mo%20%23%201/price$&sale/",
       "https://example.org/d%C3%A9mo%20%23%201/price$&amp;sale"]
   ]) {
