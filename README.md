@@ -1,18 +1,42 @@
+<div align="center">
+
 # LoopLens
 
+**How many times did your AI agent run the same test?**
+
+Find repeated tool calls in Claude Code, Codex, Copilot and Gemini sessions.
+Open one HTML file. Your logs stay on your machine.
+
 [![Checks](https://github.com/ChaimaaAouloul/looplens/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/ChaimaaAouloul/looplens/actions/workflows/check.yml)
+[![Release](https://img.shields.io/github/v/release/ChaimaaAouloul/looplens?color=92cf79)](https://github.com/ChaimaaAouloul/looplens/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-93ded0)](LICENSE)
 
-**Find the moment your AI coding agent started repeating itself.** Drop a session log into LoopLens to see which commands ran again, how often and what changed between sessions. Runs offline in your browser with no installation, telemetry or API keys.
+**[Download the interactive demo](https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html)** · [Try the CLI](#try-the-cli) · [Supported logs](#supported-input-formats) · [Catch regressions in CI](#catch-regressions-in-ci)
 
-[Download LoopLens for offline use](https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html) · [Preview the website](#preview-or-host-the-website) · [Release notes](https://github.com/ChaimaaAouloul/looplens/releases/latest) · [Good first issues](https://github.com/ChaimaaAouloul/looplens/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
+</div>
 
-![Selecting a loop, searching for router and switching to French and light mode](docs/demo.gif)
+[![LoopLens replay showing the selected loop, a search for router and the French light theme](docs/demo.gif)](https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html)
 
-## Explore the built-in demo
+## The fifth test run is the clue
 
-Open the downloaded **looplens.html** in a modern browser. Everything you need for the demo is in that one file.
+Open the downloaded **looplens.html** and select **Calls 19–33**. The built-in demo uses synthetic data, so you can explore it before opening a private log.
 
-The demo starts in English. Select **Calls 19–33** to inspect a three-step sequence that ran five times. Search for `router` to find a different loop. Choose **Français** or **Light theme** to change the view.
+```text
+19–21   Read src/auth/session.ts  →  Grep src/auth  →  npm test -- session
+22–24   Same three calls
+25–27   Same three calls
+28–30   Same three calls
+31–33   Same three calls
+```
+
+**15 calls. 5 passes. 12 repeats.** There’s no edit between those test runs. Was the agent waiting for a change, or stuck? Zoom in on the loop, then search for `router` to see a different pattern.
+
+| Question | Where to look |
+| --- | --- |
+| Did the agent retry with a longer timeout? | Turn on **Include near matches** and inspect changed retries. |
+| Where did it start? | Jump from a JSONL **Source line** to the loop containing it. |
+| Did my prompt change help? | Load the new session first, then **Compare file** with the old one. Compare repeat rates when lengths differ. |
+| Can I share the result? | **Save summary PNG** exports the timeline and counts. Commands, file paths and patch contents stay out of the image. |
 
 <details>
 <summary>Desktop and mobile screenshots</summary>
@@ -47,19 +71,59 @@ The detector looks for adjacent blocks of 1–12 calls. Starting at the leftmost
 
 A repeated call can produce a different result. Review the context before interpreting repeats as wasted work. For very long sessions the timeline samples one call per pixel. Category totals still include every call.
 
-## Run LoopLens from the command line
+## Try the CLI
 
-[Download the source ZIP](https://github.com/ChaimaaAouloul/looplens/archive/refs/heads/main.zip) or clone the repository. Run the CLI with Node 22+ from the project directory. It streams JSONL from a file or standard input and prints aggregate metrics. An optional second file is the baseline. The repeat delta is current minus baseline.
+With Node.js 22+ and Git, run a complete example without installing dependencies.
 
 ```sh
-node cli.js session.jsonl
+git clone https://github.com/ChaimaaAouloul/looplens.git
+cd looplens
+node cli.js examples/multi-step.jsonl
+```
+
+The [sample](examples/multi-step.jsonl) reads a file and runs a test twice. LoopLens finds one two-step loop, with **2 repeats out of 4 calls**.
+
+```sh
+# Inspect call positions and source lines in a detailed report
+node cli.js --loops examples/multi-step.jsonl
+
+# Compare a new session with a baseline, allowing small retry variations
 node cli.js --near --json session.jsonl baseline.jsonl
+
+# Stream a log from standard input
 node cli.js --json - < session.jsonl
 ```
+
+<details>
+<summary>Read the JSON fields, timing coverage and import diagnostics</summary>
 
 Run `node cli.js --loops examples/claude-code.jsonl` for JSON with a `matchingMode` (`exact` or `near`), `categories` totals, detected `sources`, `singleStepLoops` and `multiStepLoops` counts, and a `loopDetails` array per session. Each entry lists its own `sources` in encounter order and gives one-based inclusive call positions (`firstCall`, `firstRepeatCall` and `lastCall`), JSONL source lines (`firstLine`, `firstRepeatLine` and `lastLine`), pattern width, passes, repeats, estimated tokens and seconds. `firstPassLines` lists each step’s physical line in order, including repeated numbers when multiple calls share a line. Within each loop, `exactRepeats` and `changedRepeats` compare each repeated call with the same step in the first pass. For a whole file or a single loop, compare `timedIntervals` with `repeats` to see how many repeat intervals have usable timing. When seconds are unavailable, `timingIssues` lists missing timestamps, reversed timestamps or both. The report includes `totalArgumentTokens` and `repeatedArgumentTokenShare`, a fraction from 0 to 1 or null when there are no argument tokens. It omits tool names and arguments.
 
 Detailed reports include `diagnostics.lines` (physical input lines), `blankLines` and `duplicateCalls` (replayed tool IDs skipped on valid lines). `timestampedCalls` counts calls with usable timestamps. `malformedLines` lists the first 20 malformed line numbers. The full count remains available as `malformed`. The OpenAI Responses sample has four lines and three skipped replays.
+
+When comparing two files, check the repeat rate to account for different session lengths. The rate divides repeated calls by all calls in each session. The browser and CLI display percentages. In JSON comparison output, each `repeatRate` is a fraction between 0 and 1. The `repeatDelta`, `tokenDelta` and `secondsDelta` fields subtract the baseline from the current session. If either timing estimate is unavailable, `secondsDelta` is null. Detailed comparisons also include `repeatRateDeltaPoints` in percentage points.
+
+Relaxed mode ignores top-level descriptions, timeout, timeout_ms, yield_time_ms and outer whitespace in single-line command or cmd values. It can group intentional variations. Estimated tokens cover repeated serialized arguments at four UTF-16 units per token, rounded up per call. Estimated seconds sum the time from each preceding call to a repeat. Missing or reversed timestamps make that estimate unavailable. Both measures can include useful work.
+
+</details>
+
+## Catch regressions in CI
+
+Set a budget for a new agent version. This command fails if its repeat rate exceeds the baseline by more than five percentage points.
+
+```sh
+node cli.js --strict --max-rate-increase=5 --json session.jsonl baseline.jsonl
+```
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | Analysis succeeded within budget. |
+| 1 | Check the arguments, file encoding or input format. |
+| 2 | A budget was exceeded. Read the report on stdout and the exceeded limits on stderr. |
+| 3 | Strict mode found malformed records. The partial report is still available. |
+
+<details>
+<summary>Set budgets for repeat counts, estimated tokens or percentages</summary>
 
 Use `--max-repeats=N` in CI to enforce a maximum repeat count for the current session. The CLI prints the report and returns status 2 when the repeat count exceeds the threshold. With a baseline, use `--max-repeat-increase=N` to allow at most N additional repeats in the current session. Use 0 to reject any increase. Input errors return status 1.
 
@@ -77,13 +141,9 @@ The synthetic Claude Code sample repeats two calls. This command prints a report
 node cli.js --max-repeats=1 --json examples/claude-code.jsonl
 ```
 
-Open the same sample in the offline viewer and select the detected loop to inspect the repeated steps and their original line range. When you have a line number from your editor, enter it in **Source line** and choose **Find loop**. This searches the current filtered list for a loop spanning the line, including tool-result lines between calls. Press Escape in the line field to clear the number and its feedback while keeping your filters. If multiple loops span that line, the earliest one in the session wins.
+</details>
 
-When comparing two files, check the repeat rate to account for different session lengths. The rate divides repeated calls by all calls in each session. The browser and CLI display percentages. In JSON comparison output, each `repeatRate` is a fraction between 0 and 1. The `repeatDelta`, `tokenDelta` and `secondsDelta` fields subtract the baseline from the current session. If either timing estimate is unavailable, `secondsDelta` is null. Detailed comparisons also include `repeatRateDeltaPoints` in percentage points.
-
-Relaxed mode ignores top-level descriptions, timeout, timeout_ms, yield_time_ms and outer whitespace in single-line command or cmd values. It can group intentional variations. Estimated tokens cover repeated serialized arguments at four UTF-16 units per token, rounded up per call. Estimated seconds sum the time from each preceding call to a repeat. Missing or reversed timestamps make that estimate unavailable. Both measures can include useful work.
-
-### Supported input formats
+## Supported input formats
 
 - **Claude Code** session JSONL from `~/.claude/projects/`, with assistant `tool_use` blocks.
 - **Codex** session JSONL from `~/.codex/sessions/`, with `response_item` function calls, custom tool calls and local shell actions.
