@@ -2001,6 +2001,7 @@ test("printing the standalone viewer expands all twelve steps of the selected lo
   expect(await clipped()).toBe(true);
   await page.emulateMedia({media:"print"});
   expect(await clipped()).toBe(false);
+  await expect(detail.locator("b").first()).toHaveCSS("color","rgb(0, 0, 0)");
   await page.emulateMedia({media:"screen"});
   expect(await clipped()).toBe(true);
 });

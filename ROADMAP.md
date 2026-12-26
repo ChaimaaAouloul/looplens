@@ -505,6 +505,10 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Identify each file’s first untimed repeat in plain CLI comparisons.
 - [ ] Walk through the affected line in both mixed timing guides.
 
+## Print accessibility
+
+- [x] Give tool names dark text on white paper even when the viewer uses its dark theme.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
