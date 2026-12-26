@@ -541,6 +541,10 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Let CI require complete repeat timing across both inputs while preserving JSON output.
 - [x] Walk through a failed timing comparison in both localized CLI guides.
 
+## Timing comparisons
+
+- [x] Show the first affected source line and timing problems for each file in import details.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

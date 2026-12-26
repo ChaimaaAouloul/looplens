@@ -35,11 +35,11 @@ function aggregateReport(data) {
   const loops = activeLoops(data);
   if (!reports.has(loops)) {
     const {malformed,firstMalformedLine} = data;
-    const {calls,loops:count,repeats,tokens,seconds,timedIntervals,firstUntimedRepeatLine} = summarize(data.calls,loops,true);
+    const {calls,loops:count,repeats,tokens,seconds,timedIntervals,firstUntimedRepeatLine,timingIssues} = summarize(data.calls,loops,true);
     const summary = {calls,loops:count,repeats,tokens,seconds,malformed,firstMalformedLine};
-    reports.set(loops,{summary,timedIntervals,firstUntimedRepeatLine});
+    reports.set(loops,{summary,timedIntervals,firstUntimedRepeatLine,timingIssues});
   }
-  return reports.get(loops).summary;
+  return reports.get(loops);
 }
 
 function formatFraction(value) {
@@ -54,13 +54,23 @@ function formatDuration(seconds) {
   return "~" + (minutes ? minutes + " min " : "") + remaining + " s";
 }
 
+function timingReasons(issues) {
+  return issues.map(issue =>
+    translate(issue === "missing" ? "missing timestamps" : "reversed timestamps")).join(", ");
+}
+
 function inputSummary(data, label) {
   if (!data || data.demo) return "";
   const {lines,blankLines,duplicateCalls,timestampedCalls,malformedLines} = data.diagnostics;
-  const summary = translate(label) + translate("Input lines: ") + lines +
+  let summary = translate(label) + translate("Input lines: ") + lines +
     translate(" · Blank lines: ") + blankLines +
     translate(" · Duplicate calls skipped: ") + duplicateCalls +
     translate(" · Calls with timestamps: ") + timestampedCalls + " / " + data.calls.length;
+  const {firstUntimedRepeatLine,timingIssues} = aggregateReport(data);
+  if (firstUntimedRepeatLine != null) {
+    summary += translate(" · First untimed repeat at line ") + firstUntimedRepeatLine +
+      translate(" · Timing issues: ") + timingReasons(timingIssues);
+  }
   if (!malformedLines.length) return summary;
   const remaining = data.malformed - malformedLines.length;
   return summary + translate(" · Malformed line numbers: ") + malformedLines.join(", ") +
@@ -82,8 +92,8 @@ function compare() {
     const {timedIntervals} = reports.get(activeLoops(data));
     return timedIntervals + " / " + report.repeats;
   }
-  const current = aggregateReport(session);
-  const previous = aggregateReport(baseline);
+  const current = aggregateReport(session).summary;
+  const previous = aggregateReport(baseline).summary;
   const {repeatDelta,tokenDelta,secondsDelta} = compareReports(current,previous);
   const signed = new Intl.NumberFormat(document.documentElement.lang,{signDisplay:"exceptZero"});
   const points = rateDeltaPoints(repeatRate(current),repeatRate(previous));
@@ -286,9 +296,7 @@ function select(loop) {
       formatDuration(cost.seconds)
     : "";
   if (cost?.timingIssues.length) {
-    const issues = cost.timingIssues.map(issue =>
-      translate(issue === "missing" ? "missing timestamps" : "reversed timestamps"));
-    byId("loop-estimate").append(" (" + issues.join(", ") + ")" +
+    byId("loop-estimate").append(" (" + timingReasons(cost.timingIssues) + ")" +
       translate(" · Timed intervals: ") + cost.timedIntervals + " / " + cost.repeats);
     if (!session.demo && cost.firstUntimedRepeatLine != null) {
       byId("loop-estimate").append(translate(" · First untimed repeat at line ") + cost.firstUntimedRepeatLine);
@@ -382,7 +390,7 @@ function show(result, demo) {
   const previous = sameSession
     ? (session.active === loops ? selected : loopSelections.get(loops) ?? selected)
     : null;
-  const report = aggregateReport(session);
+  const report = aggregateReport(session).summary;
   compare();
   session.totalArgumentTokens ??= argumentTokenTotal(calls);
   const share = session.totalArgumentTokens
@@ -674,7 +682,7 @@ async function load(file, comparing = false) {
 
 function saveJson(details) {
   function reportFor(data) {
-    const summary = aggregateReport(data);
+    const {summary} = aggregateReport(data);
     return details ? detailedReport(summary,data.calls,activeLoops(data),byId("near").checked,data.diagnostics) : summary;
   }
   const current = reportFor(session);

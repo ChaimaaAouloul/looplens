@@ -1786,7 +1786,14 @@ test("comparison shows usable intervals in each file even when a total is unavai
   await page.locator("#baseline").setInputFiles(baseline);
   const comparison = page.locator("#comparison");
   await expect(comparison).toContainText("Timed repeats (current, baseline): 1 / 4, 2 / 3");
+  await page.locator("#diagnostics summary").click();
+  await expect(page.locator("#session-input")).toContainText(
+    "First untimed repeat at line 2 · Timing issues: missing timestamps, reversed timestamps");
+  await expect(page.locator("#baseline-input")).toContainText(
+    "First untimed repeat at line 2 · Timing issues: reversed timestamps");
   await page.locator("#language").click();
+  await expect(page.locator("#baseline-input")).toContainText(
+    "Première répétition non chronométrée à la ligne 2 · Problèmes d’horodatage : horodatages inversés");
   await expect(comparison).toContainText("Répétitions chronométrées (session, référence) : 1 / 4, 2 / 3");
   const pending = page.waitForEvent("download");
   await page.locator("#save-loops").click();
@@ -1962,6 +1969,7 @@ test("a zero-repeat baseline clears previous timing coverage and exports zero se
   await baseline.setInputFiles("examples/near-match.jsonl");
   await expect(comparison).toContainText("Timed repeats (current, baseline): 2 / 2, 0 / 0");
   await expect(comparison).toContainText("argument tokens · +4 s");
+  await expect(page.locator("#baseline-input")).not.toContainText("First untimed repeat");
   const pending = page.waitForEvent("download");
   await page.locator("#save-loops").click();
   const report = JSON.parse(await readFile(await (await pending).path(),"utf8"));

@@ -34,6 +34,7 @@ const french = {
   "No exact repeats. Some consecutive calls differ only in retry details.":"Aucune répétition exacte. Certains appels consécutifs diffèrent uniquement par les paramètres de nouvelle tentative.",
   " · Timed repeats (current, baseline): ":" · Répétitions chronométrées (session, référence) : ",
   " · Timed intervals: ":" · Intervalles mesurés : ",
+  " · Timing issues: ":" · Problèmes d’horodatage : ",
   " · First untimed repeat at line ":" · Première répétition non chronométrée à la ligne ",
   "missing timestamps":"horodatages manquants",
   "reversed timestamps":"horodatages inversés",
