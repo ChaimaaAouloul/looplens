@@ -120,3 +120,12 @@ At d9a810c, main had 376 commits (375 since baseline), 0 stars and 2 forks.
 - Both guides explain Copilot replay counts and include localized social previews and shortcuts to formats, samples and exit codes.
 - GitHub CI, 109 Node tests, ZIP reproducibility and 304 browser checks passed (102 Chromium, 101 Firefox and 101 WebKit). All 11 packaged samples matched the CLI in exact and near modes.
 - Issue #1 still tracks plural wording for a single repeat. Contributions #4 and #3 remain open, as does Chat example issue #2. Next, verify both embedded demos and screenshot assets directly from the extracted archive.
+
+## 2026-12-26 04:33 UTC
+
+At ca236eb, main had 389 commits (388 since baseline), 0 stars and 2 forks.
+
+- Added filters for partial and absent timing and measured interval totals across filtered pages. Both guides now walk through the 1 / 4 and 0 / 2 examples.
+- Fixed Chromium navigating away from local guides on sample clicks. The fix is on main and awaits release. Verified all 22 downloads byte for byte, both embedded demos, six localized viewer links, screenshots, social images and local section links in the extracted site.
+- Comparison exports matched the CLI in both modes. GitHub CI, 109 Node tests, ZIP reproducibility and 307 browser checks passed (103 Chromium, 102 Firefox and 102 WebKit).
+- Issue #1 still tracks single-repeat wording. Issue #2 and contributions #3 and #4 remain open. Next, report untimed repeats in CLI text and measure timing filters on 100,000 synthetic calls.
