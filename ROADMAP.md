@@ -524,7 +524,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Offer a keyboard-accessible switch when a log has near matches and zero exact repeats.
 - [x] Check filtered comparisons and export mode before and after switching.
-- [ ] Connect the timeout walkthrough to the new action in both languages.
+- [x] Connect the timeout walkthrough to the new action in both languages.
 
 ## Follow-up checks
 
