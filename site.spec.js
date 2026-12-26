@@ -276,3 +276,23 @@ test("landing headings fit 320px with doubled text in both languages", async ({p
     expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
   }
 });
+
+test.describe("static guide downloads", () => {
+  test.use({javaScriptEnabled:false});
+
+  test("hosted samples match the source bytes without JavaScript", async ({page}) => {
+    for (const guide of ["guide.html","guide-fr.html"]) {
+      await page.goto(site + guide);
+      const links = page.locator("a[download]");
+      const examples = [...files].filter(file => file.endsWith(".jsonl"));
+      await expect(links).toHaveCount(examples.length);
+      for (const file of examples) {
+        const link = page.locator('a[download][href="' + file + '"]');
+        await expect(link).toBeVisible();
+        const response = await page.request.get(new URL(file,page.url()).href);
+        expect(response.ok()).toBe(true);
+        expect(await response.body()).toEqual(await readFile(file));
+      }
+    }
+  });
+});

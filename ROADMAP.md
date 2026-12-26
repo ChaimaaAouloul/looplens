@@ -480,7 +480,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [ ] Verify that a keyboard user can leave each embedded demo and reach the guide.
 - [ ] Check French navigation wrapping at tablet widths with enlarged text.
 - [ ] Validate links to both full-size screenshots when extracted locally.
-- [ ] Verify that hosted guides still serve sample bytes when scripts are disabled.
+- [x] Verify that hosted guides still serve sample bytes when scripts are disabled.
 - [ ] Check standalone viewer print output for clipped loop details.
 - [ ] Document how to verify downloaded viewer bytes from a source archive.
 - [ ] Exercise a hosted build under a path with non-Latin characters.
