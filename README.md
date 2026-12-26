@@ -5,21 +5,23 @@
 **How many times did your AI agent run the same test?**
 
 Find repeated tool calls in Claude Code, Codex, Copilot and Gemini sessions.
-Open one HTML file. Your logs stay on your machine.
+Try the demo in your browser. Your logs stay on your machine.
 
 [![Checks](https://github.com/ChaimaaAouloul/looplens/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/ChaimaaAouloul/looplens/actions/workflows/check.yml)
 [![Release](https://img.shields.io/github/v/release/ChaimaaAouloul/looplens?color=92cf79)](https://github.com/ChaimaaAouloul/looplens/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-93ded0)](LICENSE)
 
-**[Download the interactive demo](https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html)** · [Try the CLI](#try-the-cli) · [Supported logs](#supported-input-formats) · [Catch regressions in CI](#catch-regressions-in-ci)
+**[Try the live demo](https://chaimaaaouloul.github.io/looplens/#demo)** · [Démo en français](https://chaimaaaouloul.github.io/looplens/fr.html#demo) · [Download for offline use](https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html)
+
+[Website](https://chaimaaaouloul.github.io/looplens/) · [Guide](https://chaimaaaouloul.github.io/looplens/guide.html) · [Try the CLI](#try-the-cli) · [Supported logs](#supported-input-formats) · [Catch regressions in CI](#catch-regressions-in-ci)
 
 </div>
 
-[![LoopLens replay showing the selected loop, a search for router and the French light theme](docs/demo.gif)](https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html)
+[![LoopLens replay showing the selected loop, a search for router and the French light theme](docs/demo.gif)](https://chaimaaaouloul.github.io/looplens/#demo)
 
 ## The fifth test run is the clue
 
-Open the downloaded **looplens.html** and select **Calls 19–33**. The built-in demo uses synthetic data, so you can explore it before opening a private log.
+[Open the full-screen demo](https://chaimaaaouloul.github.io/looplens/looplens.html) and select **Calls 19–33**. The built-in demo uses synthetic data, so you can explore it before opening a private log.
 
 ```text
 19–21   Read src/auth/session.ts  →  Grep src/auth  →  npm test -- session
