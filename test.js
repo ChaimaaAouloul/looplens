@@ -1747,3 +1747,21 @@ test("plain CLI uses singular counts in the README Chat example and a partial ca
   const partial = execFileSync(process.execPath,["cli.js","-"],{input,encoding:"utf8"});
   assert.match(partial,/1 call, 0 loops, 0 repeats, .*1 malformed line \(first at line 2\)/);
 });
+
+test("CLI explains invalid input combinations without echoing filenames or option values", () => {
+  const {spawnSync} = require("node:child_process");
+  for (const [args,hint] of [
+    [["--max-repeat-percent","40","private.jsonl"],"--max-repeat-percent=N"],
+    [["-","-"],"standard input (-) only once"],
+    [["--unknown=private"],"Put -- before filenames"],
+    [["private.jsonl","a","b"],"at most one baseline"],
+    [[],"non-empty path"]
+  ]) {
+    const result = spawnSync(process.execPath,["cli.js","--json",...args],{encoding:"utf8"});
+    assert.equal(result.status,1);
+    assert.equal(result.stdout,"");
+    assert.ok(result.stderr.includes(hint),result.stderr);
+    assert.match(result.stderr,/node cli.js --help/);
+    assert.doesNotMatch(result.stderr,/private|ENOENT/);
+  }
+});

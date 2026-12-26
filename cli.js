@@ -4,6 +4,10 @@ const {createReadStream} = require("node:fs");
 const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate,rateDeltaPoints} = require("./analyze");
 
 const usage = "Usage: node cli.js [options] [--] <session.jsonl | -> [baseline.jsonl | -]";
+function usageError(reason) {
+  return new Error(reason + "\n" + usage + "\nRun node cli.js --help for options and examples.");
+}
+
 async function inspect(path, {near, details, text}, role) {
   let session;
   try {
@@ -74,6 +78,9 @@ Examples
   const budgetOptions = new Set();
   function threshold(flag) {
     const prefix = flag + "=";
+    if (options.includes(flag)) {
+      throw usageError("Supply a non-negative integer using " + prefix + "N with no spaces.");
+    }
     const matches = options.filter(arg => arg.startsWith(prefix));
     if (!matches.length) return Infinity;
     const value = matches[0].slice(prefix.length);
@@ -97,12 +104,13 @@ Examples
   }
   const paths = options.filter(arg => !["--near","--json","--loops","--strict"].includes(arg) &&
     !budgetOptions.has(arg));
-  if (paths.some(path => path.startsWith("--"))) throw new Error(usage + "\nRun node cli.js --help for options and examples.");
-  paths.push(...filenames);
-  if (!paths.length || paths.length > 2 || paths.includes("") ||
-      paths.every(path => path === "-") && paths.length > 1) {
-    throw new Error(usage + "\nRun node cli.js --help for options and examples.");
+  if (paths.some(path => path.startsWith("--"))) {
+    throw usageError("Unknown option. Put -- before filenames beginning with --.");
   }
+  paths.push(...filenames);
+  if (!paths.length || paths.includes("")) throw usageError("Provide a non-empty path or - for each input.");
+  if (paths.length > 2) throw usageError("Provide one session and at most one baseline.");
+  if (paths[0] === "-" && paths[1] === "-") throw usageError("Use standard input (-) only once.");
   if (Number.isFinite(increase) && paths.length !== 2) throw new Error("--max-repeat-increase requires a baseline.");
   if (Number.isFinite(tokenIncrease) && paths.length !== 2) throw new Error("--max-token-increase requires a baseline.");
   if (Number.isFinite(rateIncrease) && paths.length !== 2) throw new Error("--max-rate-increase requires a baseline.");
