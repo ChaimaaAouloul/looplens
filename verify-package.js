@@ -2,7 +2,7 @@ const { chromium, expect } = require("@playwright/test");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const { readdir, readFile } = require("node:fs/promises");
-const { join, resolve } = require("node:path");
+const { basename, join, resolve } = require("node:path");
 const { pathToFileURL } = require("node:url");
 
 async function checkFragments(page, root, viewer) {
@@ -26,6 +26,28 @@ async function checkFragments(page, root, viewer) {
     url.hash = "";
     assert.ok(targets.get(url.href)?.has(id), file + " has a broken link to " + href);
   }
+}
+
+async function checkReports(page, sample, baseline) {
+  const paths = baseline ? [sample, baseline] : [sample];
+  const label = paths.map(path => basename(path)).join(" vs ");
+  await page.locator("#file").setInputFiles(sample);
+  await expect(page.locator("#reset")).toBeVisible();
+  if (baseline) {
+    await page.locator("#baseline").setInputFiles(baseline);
+    await expect(page.locator("#comparison")).not.toBeEmpty();
+  }
+  for (const near of [false, true]) {
+    await page.locator("#near").setChecked(near);
+    const args = ["cli.js", "--loops", ...(near ? ["--near"] : []), ...paths];
+    const expected = execFileSync(process.execPath, args);
+    const pending = page.waitForEvent("download");
+    await page.locator("#save-loops").click();
+    const actual = await readFile(await (await pending).path());
+    assert.deepEqual(actual, expected, label + (near ? " near" : " exact"));
+  }
+  await page.locator("#reset").click();
+  console.log(label + " exact and near reports match CLI");
 }
 
 async function main() {
@@ -113,20 +135,10 @@ async function main() {
       const sample = join(root, "examples", name);
       const original = await readFile(join("examples", name));
       assert.deepEqual(await readFile(sample), original);
-      await page.locator("#file").setInputFiles(sample);
-      await expect(page.locator("#reset")).toBeVisible();
-      for (const near of [false, true]) {
-        await page.locator("#near").setChecked(near);
-        const args = ["cli.js", "--loops", ...(near ? ["--near"] : []), sample];
-        const expected = execFileSync(process.execPath, args);
-        const pending = page.waitForEvent("download");
-        await page.locator("#save-loops").click();
-        const actual = await readFile(await (await pending).path());
-        assert.deepEqual(actual, expected, name + (near ? " near" : " exact"));
-      }
-      await page.locator("#reset").click();
-      console.log(name + " exact and near reports match CLI");
+      await checkReports(page, sample);
     }
+    await checkReports(page, join(root, "examples", "near-match.jsonl"),
+      join(root, "examples", "mixed-timing.jsonl"));
     assert.deepEqual(requests, []);
   } finally {
     await browser.close();

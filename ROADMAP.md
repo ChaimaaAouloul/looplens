@@ -465,7 +465,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Compare the packaged viewer with the built viewer before checking sample exports.
 - [x] Check that both packaged landing pages display the correct localized social image by content.
 - [x] Verify localized full-screen demo links from the extracted archive.
-- [ ] Test offline CLI parity for comparison exports using two packaged samples.
+- [x] Test offline CLI parity for comparison exports using two packaged samples.
 - [ ] Exercise keyboard access to every FAQ disclosure in both languages.
 - [ ] Verify the site skip links land focus in main content on both guides.
 - [ ] Test the language switch from the guide at a narrow viewport with large text.
