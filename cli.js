@@ -19,6 +19,10 @@ async function inspect(path, {near, details, text}, role) {
   return details ? detailedReport(report,calls,loops,near,session.diagnostics) : report;
 }
 
+function quantity(count, noun) {
+  return count + " " + noun + (count === 1 ? "" : "s");
+}
+
 async function main(args) {
   const separator = args.indexOf("--");
   const options = separator < 0 ? args : args.slice(0,separator);
@@ -126,11 +130,11 @@ Examples
   for (const key of ["session","baseline"]) {
     const report = result[key];
     if (!report) continue;
-    const width = report.widest ? report.widest + (report.widest === 1 ? " step" : " steps") : "none";
-    console.log(key + ": " + report.calls + " calls, " + report.loops + " loops, " +
-      report.repeats + " repeats, ~" + report.tokens + " argument tokens, " +
+    const width = report.widest ? quantity(report.widest,"step") : "none";
+    console.log(key + ": " + quantity(report.calls,"call") + ", " + quantity(report.loops,"loop") + ", " +
+      quantity(report.repeats,"repeat") + ", ~" + quantity(report.tokens,"argument token") + ", " +
       (report.seconds === null ? "time unavailable" : "~" + report.seconds + "s") +
-      ", " + report.malformed + " malformed lines" +
+      ", " + quantity(report.malformed,"malformed line") +
       (report.malformed ? " (first at line " + report.firstMalformedLine + ")" : ""));
     const untimed = report.repeats - report.timedIntervals;
     const reasons = report.timingIssues.map(issue =>

@@ -509,6 +509,10 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Give tool names dark text on white paper even when the viewer uses its dark theme.
 
+## CLI onboarding
+
+- [x] Match singular CLI counts to the OpenAI Chat walkthrough and test its actual output.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

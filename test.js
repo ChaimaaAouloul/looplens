@@ -1732,3 +1732,15 @@ test("offset timestamps yield identical detailed reports across host time zones 
     assert.equal(run(zone),utc);
   }
 });
+
+test("plain CLI uses singular counts in the README Chat example and a partial capture", () => {
+  const {readFileSync} = require("node:fs");
+  const {execFileSync} = require("node:child_process");
+  const output = execFileSync(process.execPath,["cli.js","examples/openai-chat.jsonl"],{encoding:"utf8"});
+  const summary = output.split("\n").find(line => line.startsWith("session:"));
+  assert.match(summary,/2 calls, 1 loop, 1 repeat, ~7 argument tokens/);
+  assert.ok(readFileSync("README.md","utf8").includes(summary));
+  const input = lines(claude("one",{})) + "\n{";
+  const partial = execFileSync(process.execPath,["cli.js","-"],{input,encoding:"utf8"});
+  assert.match(partial,/1 call, 0 loops, 0 repeats, .*1 malformed line \(first at line 2\)/);
+});

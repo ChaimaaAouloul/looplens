@@ -176,7 +176,7 @@ node cli.js openai-chat.jsonl
 The session summary should include this line.
 
 ```text
-session: 2 calls, 1 loops, 1 repeats, ~7 argument tokens, time unavailable, 0 malformed lines
+session: 2 calls, 1 loop, 1 repeat, ~7 argument tokens, time unavailable, 0 malformed lines
 ```
 
 ## Preview or host the website
