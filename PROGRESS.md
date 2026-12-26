@@ -161,3 +161,13 @@ At b1362e2, main had 422 commits (421 since baseline), 0 stars and 1 fork. No is
 - Main and the public viewer now include the first untimed repeat line in detailed reports. Live summary and detailed comparison exports matched the CLI. The mixed sample reported line 2 and a baseline without repeats reported null.
 - Both pushes passed GitHub CI. Locally, 111 Node tests, 337 browser checks and ZIP reproducibility passed.
 - Reproduced an incorrect one-second duration between February 30 and March 2 in a synthetic 2026 session. Next, reject impossible ISO dates for timing while keeping the calls, then check UTC offsets across daylight saving transitions.
+
+## 2026-12-26 20:32 UTC
+
+At 8e88cd9, main had 442 commits (441 since baseline), 0 stars and 1 fork. No issues or pull requests were open.
+
+- Fixed the February 30 timing error and verified offset-aware reports across daylight saving changes. Both the CLI and viewer now identify the first untimed repeat line.
+- The viewer can jump to the first timing gap across filtered pages. With 50,000 synthetic loops and one gap at the end, single Chromium runs took 38 ms before indexing and 9 ms after. Print emulation also confirmed the full 12-step sequence fits without scroll clipping.
+- The timeout example now offers a switch from zero exact repeats to one near repeat. Comparison exports matched the CLI before and after switching. The published viewer matched the local build and both guides describe the switch.
+- GitHub CI passed. Local checks passed for 115 Node tests, 358 browser checks, ZIP reproducibility and all 24 offline sample downloads. Both matching modes agreed with the CLI on all 12 packaged logs and the comparison.
+- The v0.10.0 downloads still predate the timing and printing fixes. Next, measure the extra near-match scan for large logs with zero exact repeats and verify the next offline release.
