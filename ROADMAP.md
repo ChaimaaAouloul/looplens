@@ -531,7 +531,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Offline timing release
 
 - [x] Document source-line timing diagnostics, near-match discovery and printing in the 0.11.0 release notes.
-- [ ] Verify both published 0.11.0 downloads against the tagged source and update the source ZIP walkthrough.
+- [x] Verify both published 0.11.0 downloads against the tagged source and update the source ZIP walkthrough.
 
 ## Follow-up checks
 

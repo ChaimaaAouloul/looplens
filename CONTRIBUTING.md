@@ -59,14 +59,22 @@ npx playwright test --browser=webkit
 
 ## Verify a release download
 
-For a check without Git, open the [v0.10.0 release](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.10.0) and download both **Source code (zip)** and **looplens.html**. Extract the ZIP beside the HTML file. With Node.js 22 or later, run these commands from the download directory.
+For a check without Git, open the [v0.11.0 release](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.11.0) and download both **Source code (zip)** and **looplens.html**. Extract the ZIP beside the HTML file. With Node.js 22 or later, run these commands from the download directory.
 
 ```sh
-cd looplens-0.10.0
+cd looplens-0.11.0
 node build.mjs --check ../looplens.html
 ```
 
 A successful check exits silently with status 0. This checks that the viewer matches the source you downloaded. For other versions, use the source and viewer from the same release and adjust the folder name.
+
+To verify the entire portable website, download **looplens-site.zip** from the same release beside **looplens.html**. From the extracted source directory, use Python 3 and Node.js 22 or later. In a POSIX shell, run these commands to rebuild the ZIP with portable defaults and compare it byte for byte.
+
+```sh
+unset LOOPLENS_SITE_URL
+python3 package-site.py
+cmp looplens-site.zip ../looplens-site.zip
+```
 
 From the matching tag, run the following command with the path to the downloaded file. It compares every byte against the source build in memory and exits with an error if the download differs.
 
