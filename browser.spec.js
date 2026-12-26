@@ -2032,3 +2032,24 @@ test("jump to untimed repeats follows the filtered sort across pages", async ({p
   await expect(selected).toContainText("Calls 201–202");
   await expect(page.locator("#search")).toHaveValue("item-100");
 });
+
+test("French timing jump fits at 320px and follows near-only retries", async ({page}) => {
+  await page.setViewportSize({width:320,height:640});
+  await open(page,"looplens.html");
+  await page.locator("#language").click();
+  const sample = await readFile("examples/near-match.jsonl","utf8");
+  await upload(page,sample.replace('"2026-01-01T00:00:02Z"', 'null'));
+  await expect(page.locator("#total")).toHaveText("2");
+  const jump = page.getByRole("button",{name:"Aller à la première boucle avec des répétitions non chronométrées"});
+  await expect(page.locator("#first-gap")).toBeHidden();
+  const near = page.locator("#near");
+  await near.check();
+  await expect(jump).toBeVisible();
+  expect(await jump.evaluate(node => node.scrollWidth <= node.clientWidth &&
+    node.getBoundingClientRect().right <= node.ownerDocument.documentElement.clientWidth)).toBe(true);
+  await jump.press("Space");
+  await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
+  await expect(page.locator("#loop-estimate")).toContainText("Première répétition non chronométrée à la ligne 3");
+  await near.uncheck();
+  await expect(page.locator("#first-gap")).toBeHidden();
+});

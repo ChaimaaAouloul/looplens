@@ -516,7 +516,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Navigating timing gaps
 
 - [x] Jump to the first loop with untimed repeats across pages in the current filtered order.
-- [ ] Verify keyboard navigation in French at narrow widths and after changing matching modes.
+- [x] Verify keyboard navigation in French at narrow widths and after changing matching modes.
 - [ ] Explain the jump and how filters affect it in both guides.
 
 ## Follow-up checks
