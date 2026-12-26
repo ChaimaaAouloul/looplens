@@ -528,6 +528,11 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check filtered comparisons and export mode before and after switching.
 - [x] Connect the timeout walkthrough to the new action in both languages.
 
+## Offline timing release
+
+- [x] Document source-line timing diagnostics, near-match discovery and printing in the 0.11.0 release notes.
+- [ ] Verify both published 0.11.0 downloads against the tagged source and update the source ZIP walkthrough.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

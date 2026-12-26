@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.11.0 — 2026-12-26
+
+Download **looplens.html** to analyze a session offline. For the bilingual website and 12 synthetic logs, extract **looplens-site.zip** and open **index.html**.
+
+### Find the first repeat with missing or reversed timing
+
+Choose **Jump to first loop with untimed repeats** to move across pages in your current sort order. The viewer respects your filters and shows the affected source line. Check that call and the preceding call.
+
+```sh
+node cli.js examples/mixed-timing.jsonl examples/openai-chat.jsonl
+```
+
+The first untimed repeat is on line 2 in the session and line 3 in the baseline. Detailed JSON includes `firstUntimedRepeatLine` for each file and loop. Impossible ISO dates such as February 30 now leave the duration unavailable while keeping the calls.
+
+### See retries that exact matching misses
+
+Open the near-match sample and choose **Show near matches**. The timeout changes from 1,000 to 5,000 milliseconds. The viewer offers this shortcut when exact mode finds no repeats and near mode finds a loop. Switching updates both files in a comparison.
+
+### Print the full sequence
+
+The print layout expands the selected loop to show all 12 possible steps and uses dark tool names on white paper.
+
+[English guide](https://chaimaaaouloul.github.io/looplens/guide.html) · [Guide en français](https://chaimaaaouloul.github.io/looplens/guide-fr.html)
+
 ## 0.10.0 — 2026-12-26
 
 ### See which repeats lack timing
