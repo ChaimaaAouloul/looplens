@@ -81,6 +81,9 @@ async function main() {
       const sourceCard = await readFile(join("docs", card));
       assert.ok(packagedCard.equals(sourceCard), home + " has a mismatched preview image");
       const screenshots = page.locator("#screenshots img");
+      const expectedImages = new Set(["overview.png","mobile.png"].map(name =>
+        pathToFileURL(join(root, "images", name)).href
+      ));
       await expect(screenshots).toHaveCount(2);
       for (const image of await screenshots.all()) {
         await image.scrollIntoViewIfNeeded();
@@ -88,10 +91,13 @@ async function main() {
           await img.decode();
           return {
             src: img.src,
+            href: img.closest("a")?.href,
             actual: [img.naturalWidth, img.naturalHeight],
             declared: [Number(img.getAttribute("width")), Number(img.getAttribute("height"))]
           };
         });
+        assert.ok(expectedImages.delete(dimensions.src), home + " unexpected screenshot " + dimensions.src);
+        assert.equal(dimensions.href, dimensions.src, home + " full-size screenshot link");
         assert.deepEqual(dimensions.actual, dimensions.declared, dimensions.src);
       }
       await page.locator("iframe").scrollIntoViewIfNeeded();
