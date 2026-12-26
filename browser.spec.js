@@ -1427,6 +1427,7 @@ test("source lookup selects the earliest matching loop when two share a line", a
   const content = ["first","first","second","second","second"].map(path =>
     ({type:"tool_use",name:"Read",input:{path}}));
   await upload(page,JSON.stringify({role:"assistant",content}));
+  await expect(page.locator("#total")).toHaveText("5");
   await page.locator("#sort").selectOption("passes");
   const selected = page.locator("#list button[aria-pressed=true]");
   await expect(page.locator("#list button").first()).toContainText("Calls 3–5");
@@ -1437,6 +1438,7 @@ test("source lookup selects the earliest matching loop when two share a line", a
   await expect(selected).toBeFocused();
   await expect(selected).toContainText("Calls 1–2");
   await page.locator("#file").setInputFiles("examples/multi-step.jsonl");
+  await expect(page.locator("#total")).toHaveText("4");
   await page.getByLabel("Source line").fill("2");
   await page.getByRole("button",{name:"Find loop"}).click();
   await expect(selected).toHaveAttribute("aria-description","Lines 1–7");
