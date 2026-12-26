@@ -1703,3 +1703,26 @@ test("Copilot falls back to a valid leap day when the forwarded date is impossib
   const {calls} = parseSession(lines(event));
   assert.equal(calls[0].timestamp,Date.parse("2000-02-28T22:30:00Z"));
 });
+
+test("offset timestamps yield identical detailed reports across host time zones and DST changes", () => {
+  const {execFileSync} = require("node:child_process");
+  const timestamps = [
+    ["2026-03-08T01:59:59-05:00","2026-03-08T03:00:00-04:00"],
+    ["2026-11-01T01:59:59-04:00","2026-11-01T01:00:00-05:00"],
+    ["2026-11-01T01:00:00-05:00","2026-11-01T11:45:00+05:45"]
+  ];
+  const input = lines(...timestamps.flatMap((pair,index) =>
+    pair.map(timestamp => ({...claude(null,{path:String(index)}),timestamp}))
+  ));
+  const run = TZ => execFileSync(process.execPath,["cli.js","--loops","-"],{
+    input,encoding:"utf8",env:{...process.env,TZ}
+  });
+  const utc = run("UTC");
+  const {session} = JSON.parse(utc);
+  assert.deepEqual(session.loopDetails.map(loop => loop.seconds),[1,1,0]);
+  assert.equal(session.timedIntervals,3);
+  assert.equal(session.firstUntimedRepeatLine,null);
+  for (const zone of ["America/New_York","Asia/Kathmandu"]) {
+    assert.equal(run(zone),utc);
+  }
+});
