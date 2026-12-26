@@ -103,6 +103,7 @@ const french = {
   " · Repeat rate (current / baseline) ":" · Taux de répétition (session / référence) ",
   "Selected · calls ":"Sélection · appels ","Zoomed · calls ":"Agrandissement · appels ","All calls":"Tous les appels",
   " step × ":" étape × "," steps × ":" étapes × "," passes · ":" passages · ",
+  " call after the first pass":" appel après le premier passage",
   " calls after the first pass":" appels après le premier passage",
   "No consecutive patterns found.":"Aucune séquence consécutive trouvée.",
   " · Share of argument tokens: ":" · Part des jetons d’arguments : ",

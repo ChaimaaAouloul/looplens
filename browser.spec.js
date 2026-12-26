@@ -1932,3 +1932,16 @@ test("French timing coverage spans pages at 200% CSS zoom", async ({page}) => {
   expect(await summary.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(0);
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(680);
 });
+
+test("two identical calls use singular wording in English and French", async ({page}) => {
+  await open(page);
+  await expect(page.locator("#note")).toContainText("calls after the first pass");
+  const row = JSON.stringify({type:"assistant",message:{content:[
+    {type:"tool_use",name:"Read",input:{file_path:"invented.ts"}}
+  ]}});
+  await upload(page, [row,row].join("\n"));
+  await expect(page.locator("#note")).toContainText("1 call after the first pass");
+  await page.locator("#language").click();
+  await page.locator("#list button").first().click();
+  await expect(page.locator("#note")).toContainText("1 appel après le premier passage");
+});
