@@ -52,6 +52,12 @@ async function main() {
     await checkFragments(page, root, viewer);
     for (const [home, language] of [["index.html", "en"], ["fr.html", "fr"]]) {
       await page.goto(pathToFileURL(join(root, home)).href);
+      const card = language === "fr" ? "social-fr.png" : "social.png";
+      const preview = await page.locator('meta[property="og:image"]').getAttribute("content");
+      assert.ok(new URL(preview).pathname.endsWith("/" + card), home + " preview URL");
+      const packagedCard = await readFile(join(root, "images", card));
+      const sourceCard = await readFile(join("docs", card));
+      assert.ok(packagedCard.equals(sourceCard), home + " has a mismatched preview image");
       const screenshots = page.locator("#screenshots img");
       await expect(screenshots).toHaveCount(2);
       for (const image of await screenshots.all()) {

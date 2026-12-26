@@ -463,7 +463,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify offline guide downloads by clicking the links and comparing the saved bytes.
 - [x] Detect dangling local fragment links on all four packaged pages.
 - [x] Compare the packaged viewer with the built viewer before checking sample exports.
-- [ ] Check that both packaged landing pages display the correct localized social image by content.
+- [x] Check that both packaged landing pages display the correct localized social image by content.
 - [x] Verify localized full-screen demo links from the extracted archive.
 - [ ] Test offline CLI parity for comparison exports using two packaged samples.
 - [ ] Exercise keyboard access to every FAQ disclosure in both languages.
