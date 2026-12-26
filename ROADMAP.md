@@ -533,6 +533,12 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Document source-line timing diagnostics, near-match discovery and printing in the 0.11.0 release notes.
 - [x] Verify both published 0.11.0 downloads against the tagged source and update the source ZIP walkthrough.
 
+## Terminal onboarding
+
+- [x] Fit CLI help in 80 columns and show runnable timing and budget examples.
+- [ ] Explain missing budget values and repeated stdin inputs before reading files.
+- [ ] Document terminal help and option-like filenames in the quick start.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

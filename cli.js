@@ -3,7 +3,7 @@
 const {createReadStream} = require("node:fs");
 const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate,rateDeltaPoints} = require("./analyze");
 
-const usage = "Usage: node cli.js [--near] [--strict] [--json] [--loops] [--max-repeats=N] [--max-repeat-tokens=N] [--max-repeat-percent=N] [--max-repeat-increase=N] [--max-token-increase=N] [--max-rate-increase=N] [--] <session.jsonl | -> [baseline.jsonl]";
+const usage = "Usage: node cli.js [options] [--] <session.jsonl | -> [baseline.jsonl | -]";
 async function inspect(path, {near, details, text}, role) {
   let session;
   try {
@@ -33,27 +33,42 @@ async function main(args) {
 Read one UTF-8 JSONL event per line. Use - for standard input in either
 position, at most once. Add a baseline to compare repeat counts and rates.
 The repeat delta is the current count minus the baseline count.
-Exceeded budgets are listed on stderr. Reports go to stdout.
 LoopLens looks for adjacent patterns of 1 to 12 calls per pass.
+
+Matching and output
+  --near    Ignore timeout, timeout_ms, yield_time_ms and description fields
+            and outer whitespace on single-line commands.
+  --json    Print aggregate JSON. Repeat rates are fractions.
+  --loops   Print detailed JSON with source lines and timing diagnostics.
+  --strict  Reject skipped malformed lines in either file.
+  --        Treat remaining arguments as paths, including names like --near.
+  --help    Show these instructions.
+
+Current session limits (N is a non-negative integer)
+  --max-repeats=N         Repeated calls
+  --max-repeat-tokens=N   Estimated repeated argument tokens
+  --max-repeat-percent=N  Percentage of calls repeated (0 to 100)
+
+Allowed increases over a required baseline
+  --max-repeat-increase=N  Additional repeated calls
+  --max-token-increase=N   Additional estimated repeated argument tokens
+  --max-rate-increase=N    Repeat rate increase in percentage points (0 to 100)
+
 Argument tokens are estimated per repeated call by dividing the serialized
 argument length in UTF-16 code units by four and rounding up.
 
-  --strict  Exit with status 3 if either report skipped malformed lines. Takes priority over budgets.
-  --near  Ignore timeout settings, descriptions and outer whitespace on single-line commands.
-  --loops Include matching mode, loop positions and estimates. Implies --json.
-  --max-repeats=N  Exit with status 2 if current repeats exceed N. Still print the report.
-  --max-repeat-tokens=N  Exit with status 2 if estimated repeated argument tokens exceed N.
-  --max-repeat-percent=N  Exit with status 2 above N percent repeated calls (whole number, 0 to 100).
-  --max-repeat-increase=N  Exit with status 2 if repeats grow by more than N over the baseline.
-  --max-token-increase=N  Exit with status 2 if estimated repeat tokens grow by more than N over the baseline.
-  --max-rate-increase=N  Exit with status 2 if the repeat rate rises by more than N percentage points (0 to 100).
-  --json  Print aggregate results as JSON. Repeat rates are fractions.
-  --      Treat remaining arguments as paths, including names like --near.
-  --help  Show these instructions.
+Exit codes
+  0  Analysis succeeded within all limits.
+  1  Invalid arguments or unreadable input prevented analysis.
+  2  A limit was exceeded. Equality passes.
+  3  Strict mode found malformed lines. This takes priority over budgets.
+Reports go to stdout even on exit 2 or 3. Diagnostics go to stderr.
 
 Examples
   node cli.js examples/claude-code.jsonl
-  node cli.js --near --json - examples/codex.jsonl < examples/gemini-cli.jsonl`);
+  node cli.js --near --json - examples/codex.jsonl < examples/gemini-cli.jsonl
+  node cli.js --loops examples/mixed-timing.jsonl
+  node cli.js --max-repeat-percent=40 examples/claude-code.jsonl`);
     return;
   }
   const budgetOptions = new Set();
@@ -82,11 +97,11 @@ Examples
   }
   const paths = options.filter(arg => !["--near","--json","--loops","--strict"].includes(arg) &&
     !budgetOptions.has(arg));
-  if (paths.some(path => path.startsWith("--"))) throw new Error(usage);
+  if (paths.some(path => path.startsWith("--"))) throw new Error(usage + "\nRun node cli.js --help for options and examples.");
   paths.push(...filenames);
   if (!paths.length || paths.length > 2 || paths.includes("") ||
       paths.every(path => path === "-") && paths.length > 1) {
-    throw new Error(usage);
+    throw new Error(usage + "\nRun node cli.js --help for options and examples.");
   }
   if (Number.isFinite(increase) && paths.length !== 2) throw new Error("--max-repeat-increase requires a baseline.");
   if (Number.isFinite(tokenIncrease) && paths.length !== 2) throw new Error("--max-token-increase requires a baseline.");

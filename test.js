@@ -621,6 +621,7 @@ test("CLI help examples run on the bundled logs and report the expected sessions
   const {execFileSync} = require("node:child_process");
   const {readFileSync} = require("node:fs");
   const help = execFileSync(process.execPath,["cli.js","--help"],{encoding:"utf8"});
+  for (const line of help.split("\n")) assert.ok(line.length <= 80,line);
   const commands = help.split("Examples\n")[1].trim().split("\n");
   const outputs = commands.map(command => {
     const [invocation,stdin] = command.trim().split(" < ");
@@ -634,6 +635,8 @@ test("CLI help examples run on the bundled logs and report the expected sessions
   assert.equal(comparison.session.calls,4);
   assert.equal(comparison.baseline.calls,3);
   assert.equal(comparison.repeatDelta,0);
+  assert.equal(JSON.parse(outputs[2]).session.firstUntimedRepeatLine,2);
+  assert.match(outputs[3],/Repeat rate: 40%/);
 });
 
 test("Chat custom tools keep raw text distinct from function arguments", () => {
