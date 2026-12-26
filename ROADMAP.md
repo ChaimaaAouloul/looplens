@@ -473,6 +473,32 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify that a hosted build with a percent-encoded project path resolves all canonical URLs.
 - [x] Validate archived guide links when the extraction path contains a literal percent sign.
 
+## Portable releases and readable reports
+
+- [ ] Prevent landing headlines overflowing at 320px with doubled text.
+- [ ] Publish the timing filters and offline guide download fix with tested portable assets.
+- [ ] Verify that a keyboard user can leave each embedded demo and reach the guide.
+- [ ] Check French navigation wrapping at tablet widths with enlarged text.
+- [ ] Validate links to both full-size screenshots when extracted locally.
+- [ ] Verify that hosted guides still serve sample bytes when scripts are disabled.
+- [ ] Check standalone viewer print output for clipped loop details.
+- [ ] Document how to verify downloaded viewer bytes from a source archive.
+- [ ] Exercise a hosted build under a path with non-Latin characters.
+- [ ] Verify the embedded demo can save a report in both languages.
+
+## Timing and comparison diagnostics
+
+- [ ] List missing and reversed timestamp causes in plain CLI summaries.
+- [ ] Show the first affected repeat line in detailed timing diagnostics.
+- [ ] Distinguish missing start and end timestamps in regression fixtures.
+- [ ] Verify comparison coverage when the baseline has zero repeats.
+- [ ] Test timestamp equality across UTC offsets and daylight saving transitions.
+- [ ] Check malformed timestamp strings that JavaScript normalizes into valid dates.
+- [ ] Benchmark comparison export for two large synthetic logs.
+- [ ] Test filtered coverage when switching between exact and near comparison modes.
+- [ ] Confirm detailed exports remain deterministic across host time zones for offset timestamps.
+- [ ] Document how to read a time delta when either session contains untimed repeats.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
