@@ -537,7 +537,7 @@ test("mixed-source titles include every format once in encounter order", async (
 
 test("near matches are computed once per import across view changes", async ({page}) => {
   await open(page);
-  const row = JSON.stringify({type:"tool_use",tool_id:"a",tool_name:"read",parameters:{}});
+  const row = JSON.stringify({type:"tool_use",tool_id:"a",tool_name:"read",parameters:{timeout:1000}});
   await upload(page,row,"#baseline");
   await expect(page.locator("#comparison")).toContainText("Gemini CLI");
   await page.evaluate(() => {
@@ -555,6 +555,11 @@ test("near matches are computed once per import across view changes", async ({pa
   expect(await page.evaluate(() => window.nearScans)).toBe(2);
   await upload(page,row);
   await expect(page.locator("#total")).toHaveText("1");
+  expect(await page.evaluate(() => window.nearScans)).toBe(3);
+  const distinct = ["a","b"].map(path => JSON.stringify({type:"tool_use",tool_id:path,tool_name:"read",parameters:{path}}));
+  await upload(page,distinct.join("\n"));
+  await expect(page.locator("#total")).toHaveText("2");
+  await expect(page.locator("#repeats")).toHaveText("0");
   expect(await page.evaluate(() => window.nearScans)).toBe(3);
 });
 

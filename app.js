@@ -18,7 +18,11 @@ function sourceLabel(data) {
 }
 
 function nearLoops(data) {
-  data.nearLoops ??= findLoops(data.calls, true);
+  if (data.nearLoops) return data.nearLoops;
+  // Only calls with retry metadata can acquire a different match.
+  data.nearLoops = data.loops.length || data.calls.some(call => call.metadata)
+    ? findLoops(data.calls, true)
+    : data.loops;
   return data.nearLoops;
 }
 
