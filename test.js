@@ -1659,3 +1659,23 @@ test("plain CLI counts untimed repeats independently for each session", () => {
   assert.ok(run("examples/near-match.jsonl").includes("Untimed repeats (session): 0 of 0"));
   assert.equal(JSON.parse(run("--json",mixed)).session.timedIntervals,undefined);
 });
+
+test("untimed repeat lines identify the interval end when either endpoint is missing", () => {
+  const {execFileSync} = require("node:child_process");
+  const stamped = {...claude(null,{}),timestamp:"2026-01-01T00:00:01Z"};
+  const missing = claude(null,{});
+  const result = {type:"user",message:{content:[{type:"tool_result",content:"ok"}]}};
+  for (const [rows,firstLine] of [
+    [[missing,result,stamped,stamped],3],
+    [[stamped,result,stamped,missing],4],
+    [[stamped,result,stamped,stamped],null]
+  ]) {
+    const input = lines(...rows);
+    const {session} = JSON.parse(execFileSync(process.execPath,["cli.js","--loops","-"],{input}));
+    assert.equal(session.loopDetails[0].firstRepeatLine,3);
+    for (const report of [session,session.loopDetails[0]]) {
+      assert.equal(report.firstUntimedRepeatLine,firstLine);
+      assert.equal(report.timedIntervals,firstLine === null ? 2 : 1);
+    }
+  }
+});

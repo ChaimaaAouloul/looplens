@@ -490,7 +490,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] List missing and reversed timestamp causes in plain CLI summaries.
 - [x] Show the first affected repeat line in detailed timing diagnostics.
-- [ ] Distinguish missing start and end timestamps in regression fixtures.
+- [x] Distinguish missing start and end timestamps in regression fixtures.
 - [ ] Verify comparison coverage when the baseline has zero repeats.
 - [ ] Test timestamp equality across UTC offsets and daylight saving transitions.
 - [ ] Check malformed timestamp strings that JavaScript normalizes into valid dates.
