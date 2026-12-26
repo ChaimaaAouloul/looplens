@@ -152,3 +152,12 @@ At 65f58ba, main had 417 commits (416 since baseline), 0 stars and 1 fork. GitHu
 - CLI text reports now explain missing and reversed timestamps. Offline package checks covered all 24 guide downloads and compared reports from both embedded demos with the CLI.
 - GitHub CI, 110 Node tests, 337 browser checks and ZIP reproducibility passed. There was a gap in hourly local runs after the 10:08 UTC push.
 - The v0.9.0 offline guides still have the sample download issue. Next, verify a portable release with the corrected downloads and explain how an untimed session affects comparisons.
+
+## 2026-12-26 16:33 UTC
+
+At b1362e2, main had 422 commits (421 since baseline), 0 stars and 1 fork. No issues or pull requests were open.
+
+- Published [v0.10.0](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.10.0) with the offline download fix. Both assets matched the builds byte for byte. All 24 guide downloads passed. The viewer also matched a build from the tagged source ZIP.
+- Main and the public viewer now include the first untimed repeat line in detailed reports. Live summary and detailed comparison exports matched the CLI. The mixed sample reported line 2 and a baseline without repeats reported null.
+- Both pushes passed GitHub CI. Locally, 111 Node tests, 337 browser checks and ZIP reproducibility passed.
+- Reproduced an incorrect one-second duration between February 30 and March 2 in a synthetic 2026 session. Next, reject impossible ISO dates for timing while keeping the calls, then check UTC offsets across daylight saving transitions.
