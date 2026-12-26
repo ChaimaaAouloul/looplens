@@ -439,6 +439,11 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Reconcile partial OpenAI Responses streams with raw and wrapped conversation snapshots.
 
+## Guide navigation and sharing
+
+- [x] Give each guide localized social previews and check the hosted image size and URL.
+- [ ] Link directly to formats, samples and CLI exit codes from each guide menu.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
