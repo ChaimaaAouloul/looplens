@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.10.0 — 2026-12-26
+
+### See which repeats lack timing
+
+Filter for loops with partial timing or no measured intervals. The filtered totals show how many intervals you can measure across all matching pages. The CLI prints the causes for each file.
+
+```sh
+node cli.js examples/mixed-timing.jsonl examples/reversed-time.jsonl
+```
+
+The current session has three untimed repeats out of four. The baseline has one out of three. A missing or reversed timestamp prevents a complete duration estimate, so the time delta is unavailable. The repeat count still increases by one.
+
+### Try twelve synthetic logs offline
+
+Download **looplens.html** for the standalone viewer or extract **looplens-site.zip** and open **index.html** for the bilingual website. Both guides now save samples from disk without navigating away. The landing page and guides wrap enlarged text on narrow screens.
+
+[English demo](https://chaimaaaouloul.github.io/looplens/#demo) · [Démo en français](https://chaimaaaouloul.github.io/looplens/fr.html#demo)
+
+### Community contributions
+
+- @RealAkhlys supplied the OpenAI Chat Completions example in #3. Download it from either guide and inspect the repeated file read on line 3.
+- @haseemajaz fixed singular labels for a single repeated call in English and French in #4.
+
 ## 0.9.0 — 2026-12-25
 
 ### Analyze GitHub Copilot SDK session events

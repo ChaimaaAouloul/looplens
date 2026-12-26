@@ -497,7 +497,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [ ] Benchmark comparison export for two large synthetic logs.
 - [ ] Test filtered coverage when switching between exact and near comparison modes.
 - [ ] Confirm detailed exports remain deterministic across host time zones for offset timestamps.
-- [ ] Document how to read a time delta when either session contains untimed repeats.
+- [x] Document how to read a time delta when either session contains untimed repeats.
 
 ## Follow-up checks
 
