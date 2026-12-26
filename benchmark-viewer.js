@@ -107,12 +107,48 @@ async function measureFilter(browser) {
   console.log(JSON.stringify(result));
 }
 
+async function measureTimingFilters(browser) {
+  const page = await browser.newPage({offline:true});
+  await page.goto(pathToFileURL("index.html").href);
+  const result = await page.evaluate(async () => {
+    const patterns = [[0,1,2,3], [0,1,null,3], [3,2,1,0], [null,null,null,null]];
+    const groups = Array.from({length:25000}, (_,index) => {
+      const input = {path:"sample-" + index};
+      return patterns[index % patterns.length].map(second => JSON.stringify({
+        timestamp:second === null ? undefined : new Date(second * 1000).toISOString(),
+        role:"assistant",content:[{type:"tool_use",name:"Read",input}]
+      }) + "\n").join("");
+    });
+    const file = new File([groups.join("")],"timing.jsonl");
+    const signal = new AbortController().signal;
+    const parsed = await parseChunks(decodeUtf8(readFileChunks(file,signal)));
+    show(parsed,false);
+    const timing = document.getElementById("timing");
+    const filters = [];
+    for (const value of ["measured","partial","none","missing","reversed","unavailable",""]) {
+      const start = performance.now();
+      timing.value = value;
+      timing.dispatchEvent(new Event("change"));
+      const height = document.body.offsetHeight;
+      filters.push({value,loops:parsed.filtered.length,height,
+        milliseconds:Math.round(performance.now() - start)});
+    }
+    return {calls:parsed.calls.length,filters};
+  });
+  await page.close();
+  assert.equal(result.calls,100000);
+  assert.deepEqual(result.filters.map(filter => filter.loops),
+    [6250,6250,12500,12500,6250,18750,25000]);
+  console.log(JSON.stringify(result));
+}
+
 async function main() {
   const browser = await chromium.launch();
   try {
     for (const rows of [65536,8]) await measure(browser,rows);
     await measureLookup(browser);
     await measureFilter(browser);
+    await measureTimingFilters(browser);
   } finally {
     await browser.close();
   }

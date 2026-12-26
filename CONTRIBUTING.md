@@ -132,4 +132,6 @@ Run `npm run benchmark:viewer` with Playwright Chromium installed. Two offline p
 
 A third page imports 50,000 pairs of calls with distinct paths. The lookup timer covers submission, rendering the final page and moving focus to calls 99,999–100,000. The benchmark checks the focused result.
 
+The timing benchmark generates 25,000 four-call loops split evenly between complete, partial, reversed and absent timestamps. Each timer includes changing the filter and forcing layout. The first filter populates the estimate cache. Later filters reuse it. The benchmark checks the result count for each choice and after clearing the filter.
+
 Each JSON line reports elapsed milliseconds for generating and decoding the stream, parsing, detecting loops and summarizing the result. Compare several runs on the same machine and Node version. Check counts before interpreting timing differences.

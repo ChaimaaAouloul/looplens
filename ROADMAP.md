@@ -455,7 +455,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check that a zero-second gap counts as measured when filtering.
 - [x] Expose the number of untimed repeats in detailed CLI text.
 - [x] Document how simultaneous calls and clock reversals affect elapsed time.
-- [ ] Benchmark timing filters on mixed timestamp coverage at 100,000 calls.
+- [x] Benchmark timing filters on mixed timestamp coverage at 100,000 calls.
 - [ ] Test French timing coverage at 200% zoom with a multi-page result set.
 
 ## Release and onboarding checks
