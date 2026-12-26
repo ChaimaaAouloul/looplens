@@ -138,3 +138,7 @@ At b95277c, main had 402 commits (401 since baseline), 0 stars and 2 forks.
 - CLI text reports count untimed repeats per file. Six timing filters took 5–10 ms each in one offline Chromium benchmark with 100,000 synthetic calls.
 - GitHub CI, 110 Node tests, 328 browser checks (110 Chromium, 109 Firefox and 109 WebKit) and ZIP reproducibility passed. Both hosted guides served all 11 source samples with JavaScript disabled. The extracted ZIP passed offline downloads and CLI comparisons in both modes.
 - The v0.9.0 guides can open sample text instead of downloading it from disk. The fix awaits release. Issue #1 tracks single-repeat wording. Issue #2 and contributions #3 and #4 remain open. Next, check keyboard access out of embedded demos and prepare the portable release.
+
+### Keyboard navigation follow-up
+
+At e133765, main had 404 commits (403 since baseline), 0 stars and 2 forks. In Chromium, Firefox and WebKit, Tab from the last demo control reached the guide link and Enter opened the correct translation. In a separate local Firefox check, the first Shift+Tab from the guide link focused the frame and the second reached session help. Next, check the French header at tablet widths with doubled text. The v0.9.0 download issue and single-repeat wording remain outstanding.
