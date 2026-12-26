@@ -447,6 +447,32 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Import a packaged sample from both sandboxed landing demos without a web server.
 - [x] Check that packaged screenshots decode at their declared dimensions in both locales.
 
+## Investigating incomplete timing
+
+- [ ] Filter partially measured loops separately from loops with zero usable intervals.
+- [ ] Show measured intervals across all filtered results, including off-page loops.
+- [ ] Walk through partial timing and zero coverage in both localized guides.
+- [ ] Check that a zero-second gap counts as measured when filtering.
+- [ ] Expose the number of untimed repeats in detailed CLI text.
+- [ ] Document how simultaneous calls and clock reversals affect elapsed time.
+- [ ] Benchmark timing filters on mixed timestamp coverage at 100,000 calls.
+- [ ] Test French timing coverage at 200% zoom with a multi-page result set.
+
+## Release and onboarding checks
+
+- [ ] Verify offline guide downloads by clicking the links and comparing the saved bytes.
+- [ ] Detect dangling local fragment links on all four packaged pages.
+- [ ] Compare the packaged viewer with the built viewer before checking sample exports.
+- [ ] Check that both packaged landing pages display the correct localized social image by content.
+- [ ] Verify localized full-screen demo links from the extracted archive.
+- [ ] Test offline CLI parity for comparison exports using two packaged samples.
+- [ ] Exercise keyboard access to every FAQ disclosure in both languages.
+- [ ] Verify the site skip links land focus in main content on both guides.
+- [ ] Test the language switch from the guide at a narrow viewport with large text.
+- [ ] Check the print layout for clipped CLI examples in both guides.
+- [ ] Verify that a hosted build with a percent-encoded project path resolves all canonical URLs.
+- [ ] Validate archived guide links when the extraction path contains a literal percent sign.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
