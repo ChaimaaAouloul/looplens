@@ -459,13 +459,18 @@ function filterLoops(previous = null) {
   if (!allLoops) {
     let repeats = 0;
     let tokens = 0;
+    let timedIntervals = 0;
     for (const loop of session.filtered) {
       const estimate = estimateLoop(loop);
       repeats += estimate.repeats;
       tokens += estimate.tokens;
+      timedIntervals += estimate.timedIntervals;
     }
     cost.textContent = translate("Filtered repeats · ") + repeats + " · ~" +
       tokens + translate(" argument tokens");
+    if (repeats) {
+      cost.textContent += translate(" · Timed intervals: ") + timedIntervals + " / " + repeats;
+    }
   }
   const index = previous ? session.filtered.findIndex(loop => loop.start === previous.start) : -1;
   const position = Math.max(0, index);

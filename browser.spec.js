@@ -1630,7 +1630,7 @@ test("filtered costs change with the query while the session totals stay visible
   const cost = page.locator("#filtered-cost");
   await expect(cost).toBeHidden();
   await page.locator("#search").fill("session");
-  await expect(cost).toHaveText("Filtered repeats · 12 · ~96 argument tokens");
+  await expect(cost).toHaveText("Filtered repeats · 12 · ~96 argument tokens · Timed intervals: 0 / 12");
   await expect(page.locator("#repeats")).toHaveText("19");
   await page.locator("#search").fill("absent");
   await expect(cost).toHaveText("Filtered repeats · 0 · ~0 argument tokens");
@@ -1643,18 +1643,19 @@ test("filtered totals span all pages while detailed downloads include excluded l
   await open(page);
   const rows = Array.from({length:102},(_,index) => {
     const path = index ? "a" + String(index).padStart(3,"0") : "b000";
-    const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path}}]});
+    const timestamp = index === 101 ? "2026-01-01T00:00:00Z" : undefined;
+    const row = JSON.stringify({timestamp,role:"assistant",content:[{type:"tool_use",name:"Read",input:{path}}]});
     return row + "\n" + row;
   });
   await upload(page,rows.join("\n"));
   await expect(page.locator("#total")).toHaveText("204");
   await page.locator("#search").fill("read a");
   const cost = page.locator("#filtered-cost");
-  await expect(cost).toHaveText("Filtered repeats · 101 · ~404 argument tokens");
+  await expect(cost).toHaveText("Filtered repeats · 101 · ~404 argument tokens · Timed intervals: 1 / 101");
   await page.locator("#next").click();
   await expect(page.locator("#list button")).toHaveCount(1);
   await page.locator("#language").click();
-  await expect(cost).toHaveText("Répétitions filtrées · 101 · ~404 jetons d’arguments");
+  await expect(cost).toHaveText("Répétitions filtrées · 101 · ~404 jetons d’arguments · Intervalles mesurés : 1 / 101");
   const pending = page.waitForEvent("download");
   await page.locator("#save-loops").click();
   const {session} = JSON.parse(await readFile(await (await pending).path(),"utf8"));
