@@ -137,7 +137,8 @@ Examples
       issue === "missing" ? "missing timestamps" : "reversed timestamps"
     );
     const timingNote = reasons.length ? " (" + reasons.join(", ") + ")" : "";
-    console.log("Untimed repeats (" + key + "): " + untimed + " of " + report.repeats + timingNote);
+    const location = untimed ? " · first at line " + report.firstUntimedRepeatLine : "";
+    console.log("Untimed repeats (" + key + "): " + untimed + " of " + report.repeats + timingNote + location);
     console.log("Widest pattern (" + key + "): " + width);
   }
   const percent = new Intl.NumberFormat("en", {style:"percent", maximumFractionDigits:1});

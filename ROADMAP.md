@@ -502,7 +502,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Finding timing gaps
 
 - [x] Show the first untimed repeat’s physical line in the selected loop in English and French.
-- [ ] Identify each file’s first untimed repeat in plain CLI comparisons.
+- [x] Identify each file’s first untimed repeat in plain CLI comparisons.
 - [ ] Walk through the affected line in both mixed timing guides.
 
 ## Follow-up checks

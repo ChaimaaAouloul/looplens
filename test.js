@@ -1657,6 +1657,10 @@ test("plain CLI counts untimed repeats independently for each session", () => {
   const comparison = run(mixed,"examples/reversed-time.jsonl");
   assert.ok(comparison.includes("Untimed repeats (session): 3 of 4 (missing timestamps, reversed timestamps)"));
   assert.ok(comparison.includes("Untimed repeats (baseline): 1 of 3 (reversed timestamps)"));
+  const differentLines = run(mixed,"examples/openai-chat.jsonl");
+  assert.match(differentLines,/Untimed repeats \(session\): .*first at line 2$/m);
+  assert.match(differentLines,/Untimed repeats \(baseline\): .*first at line 3$/m);
+  assert.doesNotMatch(run("examples/copilot-sdk.jsonl"),/first at line/);
   assert.ok(run("examples/copilot-sdk.jsonl").includes("Untimed repeats (session): 0 of 2"));
   assert.ok(run("examples/near-match.jsonl").includes("Untimed repeats (session): 0 of 0"));
   assert.equal(JSON.parse(run("--json",mixed)).session.timedIntervals,undefined);
