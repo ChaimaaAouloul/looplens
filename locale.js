@@ -32,6 +32,7 @@ const french = {
   "Include near matches":"Inclure les appels similaires",
   " · Timed repeats (current, baseline): ":" · Répétitions chronométrées (session, référence) : ",
   " · Timed intervals: ":" · Intervalles mesurés : ",
+  " · First untimed repeat at line ":" · Première répétition non chronométrée à la ligne ",
   "missing timestamps":"horodatages manquants",
   "reversed timestamps":"horodatages inversés",
   "Changed arguments only":"Arguments modifiés uniquement",

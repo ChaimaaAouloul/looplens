@@ -1297,11 +1297,11 @@ test("selected loop explains unavailable timing in both languages", async ({page
   await open(page);
   const rows = ["2026-01-01T00:00:02Z","2026-01-01T00:00:01Z","2026-01-01T00:00:03Z",null].map(timestamp =>
     JSON.stringify({role:"assistant",timestamp,content:[{type:"tool_use",name:"Read",input:{}}]}));
-  await upload(page,rows.join("\n"));
+  await upload(page,"\n" + rows.join("\n"));
   const estimate = page.locator("#loop-estimate");
-  await expect(estimate).toContainText("time unavailable (missing timestamps, reversed timestamps) · Timed intervals: 1 / 3");
+  await expect(estimate).toContainText("time unavailable (missing timestamps, reversed timestamps) · Timed intervals: 1 / 3 · First untimed repeat at line 3");
   await page.locator("#language").click();
-  await expect(estimate).toContainText("durée indisponible (horodatages manquants, horodatages inversés) · Intervalles mesurés : 1 / 3");
+  await expect(estimate).toContainText("durée indisponible (horodatages manquants, horodatages inversés) · Intervalles mesurés : 1 / 3 · Première répétition non chronométrée à la ligne 3");
 });
 
 test("multi-step details identify physical lines for the first pass", async ({page}) => {

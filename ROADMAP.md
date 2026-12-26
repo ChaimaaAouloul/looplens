@@ -499,6 +499,12 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Confirm detailed exports remain deterministic across host time zones for offset timestamps.
 - [x] Document how to read a time delta when either session contains untimed repeats.
 
+## Finding timing gaps
+
+- [x] Show the first untimed repeat’s physical line in the selected loop in English and French.
+- [ ] Identify each file’s first untimed repeat in plain CLI comparisons.
+- [ ] Walk through the affected line in both mixed timing guides.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

@@ -282,6 +282,9 @@ function select(loop) {
       translate(issue === "missing" ? "missing timestamps" : "reversed timestamps"));
     byId("loop-estimate").append(" (" + issues.join(", ") + ")" +
       translate(" · Timed intervals: ") + cost.timedIntervals + " / " + cost.repeats);
+    if (!session.demo && cost.firstUntimedRepeatLine != null) {
+      byId("loop-estimate").append(translate(" · First untimed repeat at line ") + cost.firstUntimedRepeatLine);
+    }
   }
   if (loop) {
     for (let i = loop.start; i < loop.start + loop.width; i++) {
