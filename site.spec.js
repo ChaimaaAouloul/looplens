@@ -296,3 +296,17 @@ test.describe("static guide downloads", () => {
     }
   });
 });
+
+test("Tab leaves the embedded demo and Enter opens the localized guide", async ({page}) => {
+  for (const home of ["index.html","fr.html"]) {
+    await page.goto(site + home);
+    await page.locator("iframe").scrollIntoViewIfNeeded();
+    const help = page.frameLocator("iframe").locator("#session-help summary");
+    await help.focus();
+    await expect(help).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".guide-link a")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(site + (home === "fr.html" ? "guide-fr.html" : "guide.html"));
+  }
+});

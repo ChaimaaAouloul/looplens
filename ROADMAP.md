@@ -477,7 +477,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Prevent landing headlines overflowing at 320px with doubled text.
 - [ ] Publish the timing filters and offline guide download fix with tested portable assets.
-- [ ] Verify that a keyboard user can leave each embedded demo and reach the guide.
+- [x] Verify that a keyboard user can leave each embedded demo and reach the guide.
 - [ ] Check French navigation wrapping at tablet widths with enlarged text.
 - [ ] Validate links to both full-size screenshots when extracted locally.
 - [x] Verify that hosted guides still serve sample bytes when scripts are disabled.
