@@ -457,6 +457,8 @@ function filterLoops(previous = null) {
       (estimateLoop(b).seconds ?? -1) - (estimateLoop(a).seconds ?? -1) || a.start - b.start);
   }
   const cost = byId("filtered-cost");
+  const firstGap = byId("first-gap");
+  firstGap.hidden = session.demo || !reports.get(session.active).timingIssues.length;
   cost.hidden = allLoops;
   cost.textContent = "";
   if (!allLoops) {
@@ -469,6 +471,7 @@ function filterLoops(previous = null) {
       tokens += estimate.tokens;
       timedIntervals += estimate.timedIntervals;
     }
+    firstGap.hidden = session.demo || timedIntervals === repeats;
     cost.textContent = translate("Filtered repeats · ") + repeats + " · ~" +
       tokens + translate(" argument tokens");
     if (repeats) {
@@ -585,6 +588,10 @@ function locateSourceLine(navigate) {
     return;
   }
   feedback.textContent = "";
+  focusResult(match);
+}
+
+function focusResult(match) {
   renderPage(Math.floor(match / 100) * 100, match % 100);
   byId("list").children[match % 100].focus();
 }
@@ -771,8 +778,7 @@ byId("list").onkeydown = event => {
   if (last >= 0 && (event.ctrlKey || event.metaKey) && (event.key === "Home" || event.key === "End")) {
     event.preventDefault();
     const destination = event.key === "Home" ? 0 : session.filtered.length - 1;
-    renderPage(Math.floor(destination / 100) * 100,destination % 100);
-    byId("list").children[destination % 100].focus();
+    focusResult(destination);
     return;
   }
   if (event.key === "PageUp" || event.key === "PageDown") {
@@ -794,6 +800,10 @@ byId("list").onkeydown = event => {
 };
 byId("previous").onclick = () => movePage(-1);
 byId("next").onclick = () => movePage(1);
+byId("first-gap").onclick = () => {
+  const match = session.filtered.findIndex(loop => estimateLoop(loop).timingIssues.length);
+  if (match !== -1) focusResult(match);
+};
 byId("line-lookup").onsubmit = event => {
   event.preventDefault();
   locateSourceLine(true);

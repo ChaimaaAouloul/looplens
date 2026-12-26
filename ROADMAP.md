@@ -513,6 +513,12 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Match singular CLI counts to the OpenAI Chat walkthrough and test its actual output.
 
+## Navigating timing gaps
+
+- [x] Jump to the first loop with untimed repeats across pages in the current filtered order.
+- [ ] Verify keyboard navigation in French at narrow widths and after changing matching modes.
+- [ ] Explain the jump and how filters affect it in both guides.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

@@ -52,6 +52,7 @@ body.drag main{outline:2px dashed var(--lime)}
 .controls>*{padding:10px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;min-width:0}
 #search,#timing,#token-minimum,#sort,#changes-filter,#clear-filters{grid-column:1/-1}
 #pages{margin-top:10px}
+#first-gap{width:100%;margin-bottom:12px;overflow-wrap:anywhere}
 #line-lookup{margin:14px 0}
 #line-lookup label{display:block;margin-bottom:6px}
 #line-lookup .row{gap:8px}
@@ -167,6 +168,7 @@ input[type=checkbox]{accent-color:var(--lime)}
   <small id="line-feedback" role="status"></small>
 </form>
 <p id="filtered-cost" class="mono" hidden></p>
+<button id="first-gap" hidden>Jump to first loop with untimed repeats</button>
 <small id="limited" role="status"></small><div id="list" role="toolbar" aria-orientation="vertical" aria-labelledby="loop-title" aria-describedby="loop-keys"></div>
 <details id="shortcuts"><summary>Keyboard shortcuts</summary>
 <p>Press Ctrl+/ or Command+/ to focus search. Escape in the search field clears only the search text.</p>

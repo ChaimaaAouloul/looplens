@@ -2005,3 +2005,30 @@ test("printing the standalone viewer expands all twelve steps of the selected lo
   await page.emulateMedia({media:"screen"});
   expect(await clipped()).toBe(true);
 });
+
+test("jump to untimed repeats follows the filtered sort across pages", async ({page}) => {
+  await open(page,"looplens.html");
+  const jump = page.locator("#first-gap");
+  await expect(jump).toBeHidden();
+  const rows = Array.from({length:102},(_,index) => {
+    const row = JSON.stringify({role:"assistant",timestamp:index < 100 ? "2026-01-01T00:00:00Z" : null,
+      content:[{type:"tool_use",name:"Read",input:{path:"item-" + index}}]});
+    return Array(index === 101 ? 3 : 2).fill(row);
+  });
+  await upload(page,rows.flat().join("\n"));
+  await expect(page.locator("#total")).toHaveText("205");
+  await jump.press("Enter");
+  const selected = page.locator("#list button[aria-pressed=true]");
+  await expect(selected).toBeFocused();
+  await expect(selected).toContainText("Calls 201–202");
+  await page.locator("#sort").selectOption("repeats");
+  await jump.click();
+  await expect(selected).toContainText("Calls 203–205");
+  await page.locator("#timing").selectOption("measured");
+  await expect(jump).toBeHidden();
+  await page.locator("#timing").selectOption("missing");
+  await page.locator("#search").fill("item-100");
+  await jump.click();
+  await expect(selected).toContainText("Calls 201–202");
+  await expect(page.locator("#search")).toHaveValue("item-100");
+});

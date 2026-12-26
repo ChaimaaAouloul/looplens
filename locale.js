@@ -47,6 +47,7 @@ const french = {
   "Search tool or target":"Rechercher un outil ou une cible",
   "Source line":"Ligne du fichier",
   "Find loop":"Trouver la boucle",
+  "Jump to first loop with untimed repeats":"Aller à la première boucle avec des répétitions non chronométrées",
   "Enter a positive whole line number.":"Saisissez un numéro de ligne entier positif.",
   "That line is outside this file.":"Cette ligne se trouve en dehors du fichier.",
   "A loop spans that line. Change the filters to see it.":"Une boucle couvre cette ligne. Modifiez les filtres pour l’afficher.",
