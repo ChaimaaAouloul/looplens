@@ -520,6 +520,12 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify keyboard navigation in French at narrow widths and after changing matching modes.
 - [x] Explain the jump and how filters affect it in both guides.
 
+## Discovering near matches
+
+- [x] Offer a keyboard-accessible switch when a log has near matches and zero exact repeats.
+- [ ] Check filtered comparisons and export mode before and after switching.
+- [ ] Connect the timeout walkthrough to the new action in both languages.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

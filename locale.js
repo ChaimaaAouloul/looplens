@@ -30,6 +30,8 @@ const french = {
   "Loops":"Boucles",
   "Repeated calls":"Appels répétés",
   "Include near matches":"Inclure les appels similaires",
+  "Show near matches":"Afficher les appels similaires",
+  "No exact repeats. Some consecutive calls differ only in retry details.":"Aucune répétition exacte. Certains appels consécutifs diffèrent uniquement par les paramètres de nouvelle tentative.",
   " · Timed repeats (current, baseline): ":" · Répétitions chronométrées (session, référence) : ",
   " · Timed intervals: ":" · Intervalles mesurés : ",
   " · First untimed repeat at line ":" · Première répétition non chronométrée à la ligne ",

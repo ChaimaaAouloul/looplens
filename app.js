@@ -17,10 +17,13 @@ function sourceLabel(data) {
   return data.sources.join(" + ");
 }
 
-function activeLoops(data) {
-  if (!byId("near").checked) return data.loops;
+function nearLoops(data) {
   data.nearLoops ??= findLoops(data.calls, true);
   return data.nearLoops;
+}
+
+function activeLoops(data) {
+  return byId("near").checked ? nearLoops(data) : data.loops;
 }
 
 const reports = new WeakMap();
@@ -258,7 +261,8 @@ function select(loop) {
   detail.replaceChildren();
   detail.tabIndex = loop ? 0 : -1;
   detail.scrollTop = 0;
-  const empty = session.active.length ? "No loops match these filters." : "No consecutive patterns found.";
+  let empty = session.active.length ? "No loops match these filters." : "No consecutive patterns found.";
+  if (!byId("show-near").hidden) empty = "No exact repeats. Some consecutive calls differ only in retry details.";
   byId("note").textContent = loop ? loop.width + (loop.width === 1 ? translate(" step × ") : translate(" steps × ")) + loop.count + translate(" passes · ") +
     (loop.length - loop.width) + translate(loop.length - loop.width === 1 ? " call after the first pass" : " calls after the first pass") : translate(empty);
   if (loop && byId("near").checked) {
@@ -370,6 +374,7 @@ function show(result, demo) {
   spanSort.disabled = demo;
   const {calls} = session;
   const loops = activeLoops(session);
+  byId("show-near").hidden = demo || loops.length > 0 || byId("near").checked || !nearLoops(session).length;
   const previous = sameSession
     ? (session.active === loops ? selected : loopSelections.get(loops) ?? selected)
     : null;
@@ -855,6 +860,11 @@ byId("timing").onchange = () => filterLoops(selected);
 byId("token-minimum").onchange = () => filterLoops(selected);
 byId("minimum").onchange = () => filterLoops(selected);
 byId("sort").onchange = () => filterLoops(selected);
+byId("show-near").onclick = () => {
+  byId("near").click();
+  const result = byId("list").querySelector('[aria-pressed="true"]');
+  (result || byId("clear-filters")).focus();
+};
 byId("near").onchange = () => show(session, session.demo);
 byId("baseline").onchange = event => {
   load(event.target.files[0], true);

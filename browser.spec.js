@@ -2053,3 +2053,29 @@ test("French timing jump fits at 320px and follows near-only retries", async ({p
   await near.uncheck();
   await expect(page.locator("#first-gap")).toBeHidden();
 });
+
+test("empty exact results offer confirmed near matches without changing mode until requested", async ({page}) => {
+  await open(page,"looplens.html");
+  const action = page.locator("#show-near");
+  await expect(action).toBeHidden();
+  await page.locator("#file").setInputFiles("examples/near-match.jsonl");
+  await expect(action).toHaveText("Show near matches");
+  await expect(action).toBeVisible();
+  await expect(page.locator("#near")).not.toBeChecked();
+  await expect(page.locator("#repeats")).toHaveText("0");
+  await page.locator("#language").click();
+  await expect(action).toHaveText("Afficher les appels similaires");
+  await expect(page.locator("#note")).toContainText("Aucune répétition exacte.");
+  await action.press("Enter");
+  await expect(page.locator("#near")).toBeChecked();
+  await expect(action).toBeHidden();
+  await expect(page.locator("#repeats")).toHaveText("1");
+  await expect(page.locator("#list button")).toBeFocused();
+  await page.locator("#near").uncheck();
+  await expect(action).toBeVisible();
+  await upload(page,["a","b","c"].map(path => JSON.stringify({
+    role:"assistant",content:[{type:"tool_use",name:"Read",input:{path}}]
+  })).join("\n"));
+  await expect(page.locator("#total")).toHaveText("3");
+  await expect(action).toBeHidden();
+});
