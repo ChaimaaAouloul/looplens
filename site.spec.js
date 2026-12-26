@@ -232,3 +232,17 @@ test("keyboard users can reach, open and close every FAQ in both languages", asy
     }
   }
 });
+
+test("guide language links stay on screen at 320px with doubled text", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  await page.goto(site + "guide.html");
+  for (const language of ["fr","en"]) {
+    await page.addStyleTag({content:"html { font-size: 200%; }"});
+    await expect(page.locator("body")).toHaveCSS("font-size","32px");
+    const link = page.locator("header .language");
+    await expect(link).toBeInViewport({ratio:1});
+    expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+    await link.press("Enter");
+    await expect(page.locator("html")).toHaveAttribute("lang",language);
+  }
+});
