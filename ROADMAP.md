@@ -476,13 +476,13 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Portable releases and readable reports
 
 - [x] Prevent landing headlines overflowing at 320px with doubled text.
-- [ ] Publish the timing filters and offline guide download fix with tested portable assets.
+- [x] Publish the timing filters and offline guide download fix with tested portable assets.
 - [x] Verify that a keyboard user can leave each embedded demo and reach the guide.
 - [x] Check French navigation wrapping at tablet widths with enlarged text.
 - [x] Validate links to both full-size screenshots when extracted locally.
 - [x] Verify that hosted guides still serve sample bytes when scripts are disabled.
 - [ ] Check standalone viewer print output for clipped loop details.
-- [ ] Document how to verify downloaded viewer bytes from a source archive.
+- [x] Document how to verify downloaded viewer bytes from a source archive.
 - [ ] Exercise a hosted build under a path with non-Latin characters.
 - [x] Verify the embedded demo can save a report in both languages.
 
