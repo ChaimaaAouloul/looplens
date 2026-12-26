@@ -120,6 +120,10 @@ test("both guides remain readable and accessible at narrow widths", async ({page
       const overflow = await page.locator(selector).evaluateAll(nodes => Math.max(...nodes.map(node => node.scrollWidth - node.clientWidth)));
       expect(overflow, guide + " " + selector).toBeLessThanOrEqual(0);
     }
+    for (const id of ["formats","examples","exit-codes"]) {
+      await page.locator(`.guide-links a[href="#${id}"]`).click();
+      await expect(page.locator("h3#" + id)).toBeInViewport();
+    }
     const samples = await page.locator("a[download]").evaluateAll(links => links.map(link => link.href));
     const examples = [...files].filter(file => file.endsWith(".jsonl"));
     expect(samples.sort()).toEqual(examples.map(file => site + file).sort());
