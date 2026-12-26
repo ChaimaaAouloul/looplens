@@ -469,7 +469,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Exercise keyboard access to every FAQ disclosure in both languages.
 - [x] Verify the site skip links land focus in main content on both guides.
 - [x] Test the language switch from the guide at a narrow viewport with large text.
-- [ ] Check the print layout for clipped CLI examples in both guides.
+- [x] Check the print layout for clipped CLI examples in both guides.
 - [ ] Verify that a hosted build with a percent-encoded project path resolves all canonical URLs.
 - [x] Validate archived guide links when the extraction path contains a literal percent sign.
 

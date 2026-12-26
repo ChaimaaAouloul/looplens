@@ -97,3 +97,25 @@ figcaption { justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; bor
   .screenshots { grid-template-columns: minmax(0, 1fr); }
   .screenshots img { height: 300px; }
 }
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: white;
+    --ink: black;
+    --muted: #222;
+    --accent: #17432e;
+    --line: #888;
+  }
+  .skip, .guide-links, header nav, .site-footer { display: none; }
+  .guide { width: 100%; padding-block: 0; }
+  .guide h1 { font-size: 24pt; }
+  .guide :is(h1, h2, h3) { break-after: avoid; }
+  .guide pre {
+    break-inside: avoid;
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 8pt;
+    font-size: 10pt;
+  }
+}

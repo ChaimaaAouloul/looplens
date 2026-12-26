@@ -246,3 +246,20 @@ test("guide language links stay on screen at 320px with doubled text", async ({p
     await expect(page.locator("html")).toHaveAttribute("lang",language);
   }
 });
+
+test("printed guide commands wrap inside the printable column in both languages", async ({page}) => {
+  await page.emulateMedia({media:"print"});
+  await page.setViewportSize({width:600,height:850});
+  for (const guide of ["guide.html","guide-fr.html"]) {
+    await page.goto(site + guide);
+    await expect(page.locator("body")).toHaveCSS("background-color","rgb(255, 255, 255)");
+    const blocks = page.locator("#cli pre");
+    await expect(blocks.first()).toBeVisible();
+    const clipped = await blocks.evaluateAll(nodes => nodes.filter(node =>
+      node.scrollWidth > node.clientWidth || node.scrollHeight > node.clientHeight ||
+      node.getBoundingClientRect().right > 600
+    ).map(node => node.textContent));
+    expect(clipped,guide).toEqual([]);
+    await expect(blocks.first()).toHaveCSS("break-inside","avoid");
+  }
+});
