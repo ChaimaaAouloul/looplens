@@ -129,3 +129,12 @@ At ca236eb, main had 389 commits (388 since baseline), 0 stars and 2 forks.
 - Fixed Chromium navigating away from local guides on sample clicks. The fix is on main and awaits release. Verified all 22 downloads byte for byte, both embedded demos, six localized viewer links, screenshots, social images and local section links in the extracted site.
 - Comparison exports matched the CLI in both modes. GitHub CI, 109 Node tests, ZIP reproducibility and 307 browser checks passed (103 Chromium, 102 Firefox and 102 WebKit).
 - Issue #1 still tracks single-repeat wording. Issue #2 and contributions #3 and #4 remain open. Next, report untimed repeats in CLI text and measure timing filters on 100,000 synthetic calls.
+
+## 2026-12-26 08:31 UTC
+
+At b95277c, main had 402 commits (401 since baseline), 0 stars and 2 forks.
+
+- Fixed enlarged landing headings overflowing a 320px viewport in both languages. Guide language links wrap, skip links move focus into the guide and printed CLI examples fit the page. Hosted metadata now preserves paths containing $&.
+- CLI text reports count untimed repeats per file. Six timing filters took 5–10 ms each in one offline Chromium benchmark with 100,000 synthetic calls.
+- GitHub CI, 110 Node tests, 328 browser checks (110 Chromium, 109 Firefox and 109 WebKit) and ZIP reproducibility passed. Both hosted guides served all 11 source samples with JavaScript disabled. The extracted ZIP passed offline downloads and CLI comparisons in both modes.
+- The v0.9.0 guides can open sample text instead of downloading it from disk. The fix awaits release. Issue #1 tracks single-repeat wording. Issue #2 and contributions #3 and #4 remain open. Next, check keyboard access out of embedded demos and prepare the portable release.
