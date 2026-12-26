@@ -42,7 +42,8 @@ async function measureLookup(browser) {
   await page.goto(pathToFileURL("index.html").href);
   const result = await page.evaluate(async () => {
     const pairs = Array.from({length:50000},(_,index) => {
-      const row = JSON.stringify({role:"assistant",content:[
+      const timestamp = index === 49999 ? undefined : "2026-01-01T00:00:00Z";
+      const row = JSON.stringify({role:"assistant",timestamp,content:[
         {type:"tool_use",name:"Read",input:{path:"file-" + index}}
       ]}) + "\n";
       return row + row;
@@ -56,12 +57,20 @@ async function measureLookup(browser) {
     field.form.requestSubmit();
     const selected = document.activeElement.textContent;
     const end = performance.now();
+    field.value = "1";
+    field.form.requestSubmit();
+    const jump = document.getElementById("first-gap");
+    const beforeJump = performance.now();
+    jump.click();
+    const gap = document.activeElement.textContent;
     return {
-      bytes:file.size,expectedLoops:pairs.length,selected,
+      bytes:file.size,expectedLoops:pairs.length,selected,gap,
+      jumpMs:Math.round(performance.now()-beforeJump),
       importMs:Math.round(ready-start),lookupMs:Math.round(end-ready)
     };
   });
   await page.close();
+  assert.equal(result.gap,result.selected);
   assert.match(result.selected,/Calls 99999–100000/);
   console.log(JSON.stringify(result));
 }

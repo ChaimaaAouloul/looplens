@@ -28,9 +28,9 @@ function aggregateReport(data) {
   const loops = activeLoops(data);
   if (!reports.has(loops)) {
     const {malformed,firstMalformedLine} = data;
-    const {calls,loops:count,repeats,tokens,seconds,timedIntervals,timingIssues} = summarize(data.calls,loops,true);
+    const {calls,loops:count,repeats,tokens,seconds,timedIntervals,firstUntimedRepeatLine} = summarize(data.calls,loops,true);
     const summary = {calls,loops:count,repeats,tokens,seconds,malformed,firstMalformedLine};
-    reports.set(loops,{summary,timedIntervals,timingIssues});
+    reports.set(loops,{summary,timedIntervals,firstUntimedRepeatLine});
   }
   return reports.get(loops).summary;
 }
@@ -458,7 +458,7 @@ function filterLoops(previous = null) {
   }
   const cost = byId("filtered-cost");
   const firstGap = byId("first-gap");
-  firstGap.hidden = session.demo || !reports.get(session.active).timingIssues.length;
+  firstGap.hidden = session.demo || reports.get(session.active).firstUntimedRepeatLine == null;
   cost.hidden = allLoops;
   cost.textContent = "";
   if (!allLoops) {
@@ -801,8 +801,18 @@ byId("list").onkeydown = event => {
 byId("previous").onclick = () => movePage(-1);
 byId("next").onclick = () => movePage(1);
 byId("first-gap").onclick = () => {
-  const match = session.filtered.findIndex(loop => estimateLoop(loop).timingIssues.length);
-  if (match !== -1) focusResult(match);
+  const loops = session.filtered;
+  // The full session is already indexed by source line. Check ties because
+  // several loops can share a physical line. Other views follow their own order.
+  const start = loops === session.active
+    ? sourceLineIndex(loops,reports.get(loops).firstUntimedRepeatLine)
+    : 0;
+  for (let i = start; i >= 0 && i < loops.length; i++) {
+    if (estimateLoop(loops[i]).timingIssues.length) {
+      focusResult(i);
+      return;
+    }
+  }
 };
 byId("line-lookup").onsubmit = event => {
   event.preventDefault();

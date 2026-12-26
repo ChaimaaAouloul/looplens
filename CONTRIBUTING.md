@@ -139,7 +139,7 @@ Run `npm run benchmark` with Node 22. The first case streams 100,000 synthetic c
 
 Run `npm run benchmark:viewer` with Playwright Chromium installed. Two offline pages process 8 MiB each, one with 65,536 short calls and one with eight long calls. Each creates one loop. The first timer covers reading, UTF-8 decoding, parsing and exact matching. The second covers initial viewer updates and synchronous layout through the first height read. Browser startup, file generation and painting are outside the timers. Compare repeated runs on the same machine.
 
-A third page imports 50,000 pairs of calls with distinct paths. The lookup timer covers submission, rendering the final page and moving focus to calls 99,999–100,000. The benchmark checks the focused result.
+A third page imports 50,000 pairs of calls with distinct paths. The lookup timer covers submission, rendering the final page and moving focus to calls 99,999–100,000. After returning to the first loop, the benchmark times the jump to the only untimed repeat and checks that both paths focus the same final result.
 
 The timing benchmark generates 25,000 four-call loops split evenly between complete, partial, reversed and absent timestamps. Each timer includes changing the filter and forcing layout. The first filter populates the estimate cache. Later filters reuse it. The benchmark checks the result count for each choice and after clearing the filter.
 

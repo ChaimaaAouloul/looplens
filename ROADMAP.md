@@ -514,6 +514,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Match singular CLI counts to the OpenAI Chat walkthrough and test its actual output.
 
 ## Navigating timing gaps
+- [x] Benchmark a gap at the end of 50,000 loops and skip earlier measured loops using the source line index.
 
 - [x] Jump to the first loop with untimed repeats across pages in the current filtered order.
 - [x] Verify keyboard navigation in French at narrow widths and after changing matching modes.
