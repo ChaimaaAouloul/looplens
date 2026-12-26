@@ -111,3 +111,12 @@ At e2d2a9e, main had 370 commits (369 since baseline), 0 stars and 2 forks.
 - Main now uses original timestamps for forwarded Copilot events. Both landing pages link to localized format instructions.
 - After a gap in hourly checks, GitHub CI passed at de2f463. Local lint, 107 Node tests, ZIP reproducibility and 304 browser checks passed (102 Chromium, 101 Firefox and 101 WebKit). The restored 10-token equality test then passed in all three engines.
 - Issue #1 tracks singular wording with contribution #4 open. Issue #2 and contribution #3 cover the Chat example. Next, check malformed Copilot MCP identities and replay handling.
+
+## 2026-12-26 00:33 UTC
+
+At d9a810c, main had 376 commits (375 since baseline), 0 stars and 2 forks.
+
+- Fixed double counting when a Responses snapshot first identifies the conversation. Corrected Copilot replays now survive malformed agent and MCP identifiers.
+- Both guides explain Copilot replay counts and include localized social previews and shortcuts to formats, samples and exit codes.
+- GitHub CI, 109 Node tests, ZIP reproducibility and 304 browser checks passed (102 Chromium, 101 Firefox and 101 WebKit). All 11 packaged samples matched the CLI in exact and near modes.
+- Issue #1 still tracks plural wording for a single repeat. Contributions #4 and #3 remain open, as does Chat example issue #2. Next, verify both embedded demos and screenshot assets directly from the extracted archive.
