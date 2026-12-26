@@ -83,6 +83,14 @@ input[type=checkbox]{accent-color:var(--lime)}
 #skip-results{position:absolute;top:12px;transform:translateY(-180%);background:var(--card);color:var(--lime);z-index:1}
 #skip-results:focus{transform:none}
 #cancel,#reset{margin-bottom:14px}
+@media print{
+  :root,:root.light{color-scheme:light;--bg:white;--card:white;--line:#bbb;--muted:#333;--lime:#234d08;--orange:#842e00}
+  body{color:black}
+  button,.open,#skip-results,.grid article:first-child,#session-help{display:none}
+  .grid{display:block}
+  #detail{max-height:none;overflow:visible}
+  #detail div{break-inside:avoid}
+}
 </style>
 <main>
 <button id="skip-results">Skip to loop results</button>

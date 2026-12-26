@@ -1986,3 +1986,21 @@ test("measured filter follows near matches while comparison covers both full fil
       near ? "Timed intervals: 1 / 1" : "Filtered repeats · 0 · ~0 argument tokens");
   }
 });
+
+test("printing the standalone viewer expands all twelve steps of the selected loop", async ({page}) => {
+  await open(page,"looplens.html");
+  const pass = Array.from({length:12},(_,step) => JSON.stringify({
+    role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:"file-" + step}}]
+  }));
+  await upload(page,[...pass,...pass].join("\n"));
+  await expect(page.locator("#total")).toHaveText("24");
+  await page.locator("#list button").click();
+  const detail = page.locator("#detail");
+  await expect(detail).toContainText("file-11");
+  const clipped = () => detail.evaluate(node => node.scrollHeight > node.clientHeight);
+  expect(await clipped()).toBe(true);
+  await page.emulateMedia({media:"print"});
+  expect(await clipped()).toBe(false);
+  await page.emulateMedia({media:"screen"});
+  expect(await clipped()).toBe(true);
+});
