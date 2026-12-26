@@ -484,7 +484,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [ ] Check standalone viewer print output for clipped loop details.
 - [ ] Document how to verify downloaded viewer bytes from a source archive.
 - [ ] Exercise a hosted build under a path with non-Latin characters.
-- [ ] Verify the embedded demo can save a report in both languages.
+- [x] Verify the embedded demo can save a report in both languages.
 
 ## Timing and comparison diagnostics
 

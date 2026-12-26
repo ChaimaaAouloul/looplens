@@ -104,9 +104,16 @@ async function main() {
       const demo = page.frameLocator("iframe");
       await expect(demo.locator("html")).toHaveAttribute("lang", language);
       await expect(demo.locator("#total")).toHaveText("80");
-      await demo.locator("#file").setInputFiles(join(root, "examples", "copilot-sdk.jsonl"));
+      const sample = join(root, "examples", "copilot-sdk.jsonl");
+      await demo.locator("#file").setInputFiles(sample);
       await expect(demo.locator("#total")).toHaveText("4");
       await expect(demo.locator("#repeats")).toHaveText("2");
+      const pendingReport = page.waitForEvent("download");
+      await demo.locator("#save-loops").click();
+      const report = await pendingReport;
+      assert.equal(report.suggestedFilename(), "looplens-loops.json");
+      const expectedReport = execFileSync(process.execPath, ["cli.js", "--loops", sample]);
+      assert.deepEqual(await readFile(await report.path()), expectedReport, home + " embedded export");
       const guide = language === "fr" ? "guide-fr.html" : "guide.html";
       const destination = language === "fr" ? viewer + "#fr" : viewer;
       for (const [file, selector] of [[home, ".demo-bar a"], [home, "header a.button"], [guide, "header a.button"]]) {
@@ -118,7 +125,7 @@ async function main() {
         await expect(page.locator("html")).toHaveAttribute("lang", language);
         await expect(page.locator("#total")).toHaveText("80");
       }
-      console.log(home + " verified embedded import and localized demo links offline");
+      console.log(home + " verified embedded import, report download and localized demo links offline");
     }
     for (const guide of ["guide.html", "guide-fr.html"]) {
       // Isolate clicks so Chromium's rapid-download limit cannot hide a broken link.
