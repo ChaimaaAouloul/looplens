@@ -475,7 +475,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Portable releases and readable reports
 
-- [ ] Prevent landing headlines overflowing at 320px with doubled text.
+- [x] Prevent landing headlines overflowing at 320px with doubled text.
 - [ ] Publish the timing filters and offline guide download fix with tested portable assets.
 - [ ] Verify that a keyboard user can leave each embedded demo and reach the guide.
 - [ ] Check French navigation wrapping at tablet widths with enlarged text.

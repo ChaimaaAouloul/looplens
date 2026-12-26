@@ -263,3 +263,16 @@ test("printed guide commands wrap inside the printable column in both languages"
     await expect(blocks.first()).toHaveCSS("break-inside","avoid");
   }
 });
+
+test("landing headings fit 320px with doubled text in both languages", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  for (const home of ["index.html","fr.html"]) {
+    await page.goto(site + home);
+    await page.addStyleTag({content:"html { font-size: 200%; }"});
+    const overflowing = await page.locator("main :is(h1,h2,h3)").evaluateAll(headings =>
+      headings.filter(node => node.scrollWidth > node.clientWidth).map(node => node.textContent)
+    );
+    expect(overflowing,home).toEqual([]);
+    expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  }
+});

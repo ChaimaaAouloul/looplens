@@ -25,6 +25,7 @@ nav { font-size: .88rem; }
 .secondary:hover { border-color: var(--accent); }
 .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 6vw, 88px); padding-block: clamp(54px, 10vw, 128px); }
 .hero-copy { min-width: 0; }
+.hero h1, .section-heading h2, .cards h3 { hyphens: auto; overflow-wrap: anywhere; }
 .kicker, figcaption { color: var(--muted); font: .72rem/1.55 "IBM Plex Mono", monospace; letter-spacing: .065em; }
 .kicker span { background: var(--accent); display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .5em; }
 h1 { margin: 22px 0; font-size: clamp(2.65rem, 6.6vw, 5.6rem); line-height: .98; letter-spacing: -.075em; }
