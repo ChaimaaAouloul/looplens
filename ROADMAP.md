@@ -466,7 +466,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check that both packaged landing pages display the correct localized social image by content.
 - [x] Verify localized full-screen demo links from the extracted archive.
 - [x] Test offline CLI parity for comparison exports using two packaged samples.
-- [ ] Exercise keyboard access to every FAQ disclosure in both languages.
+- [x] Exercise keyboard access to every FAQ disclosure in both languages.
 - [x] Verify the site skip links land focus in main content on both guides.
 - [ ] Test the language switch from the guide at a narrow viewport with large text.
 - [ ] Check the print layout for clipped CLI examples in both guides.

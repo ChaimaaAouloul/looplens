@@ -209,3 +209,26 @@ test("guide skip links move focus past navigation to the guide contents", async 
     await expect(page.locator('.guide-links a[href="#import"]')).toBeFocused();
   }
 });
+
+test("keyboard users can reach, open and close every FAQ in both languages", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  for (const home of ["index.html","fr.html"]) {
+    await page.goto(site + home);
+    await page.locator("#screenshots a").last().focus();
+    const entries = page.locator("#faq details");
+    await expect(entries).toHaveCount(6);
+    for (const entry of await entries.all()) {
+      const question = entry.locator("summary");
+      const answer = entry.locator("p").first();
+      await page.keyboard.press("Tab");
+      await expect(question).toBeFocused();
+      await expect(question).toBeInViewport();
+      await expect(answer).toBeHidden();
+      await page.keyboard.press("Enter");
+      await expect(answer).toBeVisible();
+      await page.keyboard.press("Space");
+      await expect(answer).toBeHidden();
+      await expect(question).toBeFocused();
+    }
+  }
+});
