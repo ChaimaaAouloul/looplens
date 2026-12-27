@@ -208,3 +208,11 @@ At bc8bac5, main had 479 commits (478 since baseline), 0 stars and 1 fork. The l
 - OpenAI Responses shell batches count once per invocation. The synthetic sample yields one exact repeat and two near repeats as the timeout changes. Commands in different containers stay separate.
 - WebKit caught a baseline upload racing the session import. Waiting for session diagnostics passed five consecutive runs. CI passed, as did 120 Node tests, 376 browser checks, ZIP reproducibility and 26 offline downloads in the last completed suite.
 - Next, verify literal search for shell commands containing quotes and backslashes. Include keyboard navigation and shell batches in the next offline release.
+
+## 2026-12-27 22:21 UTC
+
+At dd858d5, main had 482 commits (481 since baseline), 0 stars and 1 fork. The last completed local suite finished at 17:30 UTC. The intervening hourly checks and the 20:32 UTC checkpoint were missed.
+
+- Literal quotes and backslashes in pasted commands used to miss JSON previews. Both guides now demonstrate a quoted search that stays active when switching from one exact repeat to two near repeats.
+- CI passed. The live viewer, both guides and the downloadable shell sample matched the build. The last local run passed 120 Node tests, 382 browser checks, ZIP reproducibility and 26 offline downloads.
+- Next, explain how to import shell batches and recognize replayed calls in the standalone viewer. Check the translated instructions at mobile width and verify the packaged reports against the CLI.
