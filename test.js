@@ -288,7 +288,7 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   assert.deepEqual(JSON.parse(detailed).session.categories,{Read:2,Search:0,Edit:0,Run:0,Other:0});
   assert.equal(JSON.parse(run(input,"--near","--loops","-").stdout).session.matchingMode,"near");
   assert.deepEqual(JSON.parse(detailed).session.loopDetails,[{
-    sources:["Claude Code"],exactRepeats:1,changedRepeats:0,firstCall:1,firstRepeatCall:2,lastCall:2,firstLine:2,lastLine:4,firstPassLines:[2],firstRepeatLine:4,firstUntimedRepeatLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null,timingIssues:["missing"],timedIntervals:0
+    sources:["Claude Code"],exactRepeats:1,changedRepeats:0,firstCall:1,firstRepeatCall:2,lastCall:2,firstLine:2,lastLine:4,firstPassLines:[2],firstRepeatLine:4,firstUntimedRepeatCall:2,firstUntimedRepeatLine:4,width:1,passes:2,repeats:1,tokens:6,seconds:null,timingIssues:["missing"],timedIntervals:0
   }]);
   assert.equal(JSON.parse(json.stdout).session.firstMalformedLine,null);
   const broken = input + "\r\n\r\n{private\n{";
@@ -1785,4 +1785,21 @@ test("required timing checks both inputs and preserves reports and strict preced
   const strict = run("--require-timing","--strict",mixed,"examples/malformed-recovery.jsonl");
   assert.equal(strict.status,3);
   assert.doesNotMatch(strict.stderr,/Exceeded/);
+});
+
+test("detailed timing identifies individual calls in a multi-loop JSONL record", () => {
+  const {spawnSync} = require("node:child_process");
+  const content = ["a","a","b","b"].map(path => ({type:"tool_use",name:"Read",input:{path}}));
+  const record = {type:"assistant",message:{content}};
+  for (const timed of [false,true]) {
+    const timestamp = timed ? "2026-01-01T00:00:00Z" : undefined;
+    const input = "\n" + JSON.stringify({...record,timestamp});
+    const result = spawnSync(process.execPath,["cli.js","--loops","--require-timing","-"],{input,encoding:"utf8"});
+    assert.equal(result.status,timed ? 0 : 2);
+    const {session} = JSON.parse(result.stdout);
+    const locations = [session,...session.loopDetails].map(item =>
+      [item.firstUntimedRepeatCall,item.firstUntimedRepeatLine]);
+    assert.deepEqual(locations,timed ? [[null,null],[null,null],[null,null]] : [[2,2],[2,2],[4,2]]);
+    assert.equal(session.seconds,timed ? 0 : null);
+  }
 });
