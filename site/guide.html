@@ -41,7 +41,7 @@
     <a href="#cli">Command line</a>
     <a href="#exit-codes">Exit codes</a>
   </nav>
-  <section id="import">
+  <section id="import" tabindex="-1">
     <h2>Import a file</h2>
     <ol>
       <li>Open the demo or <a href="https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html">download the standalone HTML</a> and open it in your browser. Explore the built-in sample first if you like.</li>
@@ -49,13 +49,13 @@
       <li>Choose <strong>Open JSONL</strong> or drop a file onto the page. The browser accepts up to 256 MiB per file. A warning counts any malformed lines the parser skipped.</li>
     </ol>
     <p>If you see <strong>Invalid UTF-8</strong>, open the original file locally with its original encoding and save a copy as UTF-8. If the last record was cut short, export the log again. LoopLens stops on invalid bytes and keeps the previous session visible. It skips malformed JSON lines and starts a new sequence after each one.</p>
-    <h3 id="formats">Supported log formats</h3>
+    <h3 id="formats" tabindex="-1">Supported log formats</h3>
     <ul>
       <li>For Claude Code and Codex, use the original session JSONL. Keep the first session metadata record when joining excerpts from different sessions. Add a newline between files so each JSON record stays on its own line.</li>
       <li>For Gemini CLI, save <code>--output-format stream-json</code>. For the GitHub Copilot SDK, write each session event on its own line. Keep <code>session.start</code>, <code>user.message</code> and <code>tool.execution_start</code> events.</li>
       <li>For Chat Completions and Anthropic Messages, save one message per line with user turns preserved. For OpenAI Responses, save one response or streaming event per line.</li>
     </ul>
-    <h3 id="examples">Try synthetic logs</h3>
+    <h3 id="examples" tabindex="-1">Try synthetic logs</h3>
     <p>Download the <a href="../examples/openai-chat.jsonl" download>OpenAI Chat Completions sample</a> from the README. The file read on line 3 repeats line 1. The tool result between them keeps the same turn. Expect two calls and one repeat.</p>
     <p>For OpenAI Responses, save one response or stream event per line. The <a href="../examples/openai-responses.jsonl" download>OpenAI Responses sample</a> shows how three completed tool calls also appear in the final event. LoopLens uses their call IDs to count each once.</p>
     <p>Open <strong>Import details</strong> to check the line and duplicate counts. The Responses sample has four lines and three skipped replays. A replay uses an existing call ID and keeps the sequence intact. A malformed record interrupts the sequence and triggers a warning.</p>
@@ -73,7 +73,7 @@
     <p>For a longer log, choose <strong>Jump to first loop with untimed repeats</strong>. Focus moves to the first matching loop in your current sort order, even on another page. The button appears only when a loop that passes your filters has a missing or reversed timestamp.</p>
     <p>With the mixed timing sample open, select <strong>Some intervals measured</strong>. The filtered totals show <strong>Timed intervals: 1 / 4</strong> across all matching pages. Now open the Anthropic Messages sample and select <strong>No intervals measured</strong> to see 0 / 2. Identical consecutive timestamps count as a measured gap of zero seconds. A backward clock leaves the gap unknown and prevents a total duration for the loop.</p>
   </section>
-  <section id="interpret">
+  <section id="interpret" tabindex="-1">
     <h2>Read the results</h2>
     <p>Select a loop to see one pass through the tools and their arguments. The repeat count excludes the first pass. <strong>Include near matches</strong> also groups calls that differ in selected metadata. Expand <strong>Changed arguments</strong> to review those differences.</p>
     <p>In the multi-step sample, <strong>Calls 1–4</strong> counts tool calls in session order. <strong>Lines 1–7</strong> covers the corresponding rows in the original file, including results between calls. Enter 2 in <strong>Source line</strong> and choose <strong>Find loop</strong> to select the loop that spans the result on line 2. The search respects your filters and chooses the earliest loop when several share a line.</p>
@@ -89,7 +89,7 @@
     <p><strong>Save loops JSON</strong> adds call and line positions, loop measurements and source formats. Both JSON downloads omit filenames, tool names and arguments. The PNG includes category colors but omits commands and paths. Check the contents before sharing, since a report still describes your session’s activity.</p>
     <p><strong>Save summary PNG</strong> exports totals, matching mode and a timeline with a color key. The image covers the entire current session, even when you filter results or zoom in. Commands, paths and baseline details stay out of the image. <strong>Clear private data</strong> returns to the synthetic sample and clears your imports.</p>
   </section>
-  <section id="cli">
+  <section id="cli" tabindex="-1">
     <h2>Run LoopLens from the command line</h2>
     <p><a href="https://github.com/ChaimaaAouloul/looplens/archive/refs/heads/main.zip">Download the source ZIP</a>, extract it and run these commands from that directory with Node.js 22 or later.</p>
     <pre><code>node cli.js session.jsonl
@@ -106,7 +106,7 @@ node cli.js --json - &lt; session.jsonl</code></pre>
     <h3>Check timing before comparing durations</h3>
     <pre><code>node cli.js --require-timing --loops examples/mixed-timing.jsonl examples/reversed-time.jsonl</code></pre>
     <p>This comparison exits with code 2. LoopLens can measure 1 of 4 repeat intervals in the session and 2 of 3 in the baseline. In each report, <code>firstUntimedRepeatLine</code> points to line 2. Check the timestamp there and on the preceding call. A log with zero repeats passes this check.</p>
-    <h3 id="exit-codes">CLI exit codes</h3>
+    <h3 id="exit-codes" tabindex="-1">CLI exit codes</h3>
     <p>Run this command on the malformed log sample. It prints a JSON report with <code>diagnostics.malformedLines</code> set to <code>[2]</code> and exits with code 3.</p>
     <pre><code>node cli.js --strict --loops examples/malformed-recovery.jsonl</code></pre>
     <p>Both samples have two repeats. This check allows up to two repeats and fails on any increase over the Codex baseline. With <code>--strict</code>, skipped lines take priority over a budget failure.</p>

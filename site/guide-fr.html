@@ -41,7 +41,7 @@
     <a href="#cli">Ligne de commande</a>
     <a href="#exit-codes">Codes de sortie</a>
   </nav>
-  <section id="import">
+  <section id="import" tabindex="-1">
     <h2>Importer un fichier</h2>
     <ol>
       <li>Ouvrez la démo ou <a href="https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens.html">téléchargez le fichier HTML autonome</a> et ouvrez-le dans votre navigateur. Vous pouvez commencer par la session d’exemple.</li>
@@ -49,13 +49,13 @@
       <li>Choisissez <strong>Ouvrir un JSONL</strong> ou déposez un fichier sur la page. La limite est de 256 Mio par fichier dans le navigateur. Un avertissement indique le nombre de lignes invalides ignorées.</li>
     </ol>
     <p>En cas d’erreur <strong>Encodage UTF-8 invalide</strong>, ouvrez le fichier localement avec son encodage d’origine et enregistrez une copie en UTF-8. Si le dernier enregistrement est tronqué, exportez à nouveau le journal. LoopLens interrompt la lecture en cas d’octets invalides et conserve la session précédente à l’écran. Chaque ligne JSON mal formée est ignorée et interrompt la séquence.</p>
-    <h3 id="formats">Formats de journaux acceptés</h3>
+    <h3 id="formats" tabindex="-1">Formats de journaux acceptés</h3>
     <ul>
       <li>Pour Claude Code et Codex, utilisez le JSONL de session d’origine. Si vous réunissez plusieurs extraits, conservez le premier enregistrement de métadonnées de chaque session. Ajoutez un saut de ligne entre les fichiers pour que leurs enregistrements restent séparés.</li>
       <li>Pour Gemini CLI, enregistrez la sortie de <code>--output-format stream-json</code>. Pour le SDK GitHub Copilot, écrivez un événement de session par ligne. Conservez les événements <code>session.start</code>, <code>user.message</code> et <code>tool.execution_start</code>.</li>
       <li>Pour Chat Completions et Anthropic Messages, enregistrez un message par ligne en conservant les tours utilisateur. Pour OpenAI Responses, enregistrez une réponse ou un événement de flux par ligne.</li>
     </ul>
-    <h3 id="examples">Essayer des journaux fictifs</h3>
+    <h3 id="examples" tabindex="-1">Essayer des journaux fictifs</h3>
     <p>Téléchargez l’<a href="../examples/openai-chat.jsonl" download>exemple OpenAI Chat Completions</a> du README. La lecture du fichier à la ligne 3 répète celle de la ligne 1. Le résultat intermédiaire reste dans le même tour. Vous obtenez deux appels et une répétition.</p>
     <p>Pour OpenAI Responses, enregistrez une réponse ou un événement du flux par ligne. Dans l’<a href="../examples/openai-responses.jsonl" download>exemple OpenAI Responses</a>, les trois appels terminés figurent aussi dans l’événement final. LoopLens utilise leurs identifiants pour ne compter chaque appel qu’une fois.</p>
     <p>Ouvrez <strong>Détails de l’importation</strong> pour vérifier les compteurs. L’exemple Responses contient quatre lignes et trois doublons ignorés. Un doublon reprend un identifiant d’appel déjà rencontré et conserve la séquence. Une ligne invalide interrompt la séquence et déclenche un avertissement.</p>
@@ -73,7 +73,7 @@
     <p>Pour un fichier plus long, choisissez <strong>Aller à la première boucle avec des répétitions non chronométrées</strong>. Le focus passe à la première boucle concernée selon le tri actuel, même sur une autre page. Le bouton apparaît uniquement si une boucle qui correspond aux filtres présente des horodatages manquants ou inversés.</p>
     <p>Dans l’exemple avec plusieurs problèmes d’horodatage, choisissez <strong>Intervalles partiellement mesurés</strong>. Le bilan des résultats filtrés indique <strong>Intervalles mesurés : 1 / 4</strong> pour l’ensemble des pages. Ouvrez ensuite l’exemple Anthropic Messages et choisissez <strong>Aucun intervalle mesuré</strong> pour obtenir 0 / 2. Deux horodatages consécutifs identiques donnent un intervalle mesuré de zéro seconde. Si l’horloge recule, cet intervalle reste inconnu et la durée totale de la boucle est indisponible.</p>
   </section>
-  <section id="interpret">
+  <section id="interpret" tabindex="-1">
     <h2>Lire les résultats</h2>
     <p>Sélectionnez une boucle pour voir les outils et les arguments utilisés lors d’un passage. Le nombre de répétitions exclut le premier passage. <strong>Inclure les appels similaires</strong> regroupe aussi les appels dont seules certaines métadonnées diffèrent. Dépliez <strong>Arguments modifiés</strong> pour les comparer.</p>
     <p>Choisissez <strong>5 appels répétés ou plus</strong> pour masquer les répétitions plus courtes. Une séquence de trois étapes exécutée trois fois reste visible, car les deux passages après le premier représentent six appels. Les totaux des deux exports JSON couvrent toute la session.</p>
@@ -89,7 +89,7 @@
     <p><strong>Enregistrer les boucles JSON</strong> ajoute les positions des appels et des lignes, les mesures des boucles et les formats des sources. Les deux exports JSON omettent les noms de fichiers, les noms d’outils et leurs arguments. Le PNG indique les catégories par couleur et omet les commandes et les chemins. Vérifiez son contenu avant de le partager, puisqu’un rapport décrit l’activité de votre session.</p>
     <p><strong>Enregistrer le PNG</strong> exporte les totaux, le mode de comparaison et une chronologie avec légende. L’image couvre toute la session actuelle, même après filtrage ou agrandissement. Elle omet les commandes, les chemins et les détails de la référence. <strong>Effacer les données privées</strong> efface vos imports et revient à l’exemple synthétique.</p>
   </section>
-  <section id="cli">
+  <section id="cli" tabindex="-1">
     <h2>Exécuter LoopLens en ligne de commande</h2>
     <p><a href="https://github.com/ChaimaaAouloul/looplens/archive/refs/heads/main.zip">Téléchargez l’archive du code source</a>, extrayez-la, puis lancez ces commandes depuis le dossier avec Node.js 22 ou une version ultérieure.</p>
     <pre><code>node cli.js session.jsonl
@@ -106,7 +106,7 @@ node cli.js --json - &lt; session.jsonl</code></pre>
     <h3>Vérifier les horodatages avant de comparer les durées</h3>
     <pre><code>node cli.js --require-timing --loops examples/mixed-timing.jsonl examples/reversed-time.jsonl</code></pre>
     <p>Cette comparaison renvoie le code 2. LoopLens peut mesurer 1 intervalle sur 4 dans la session et 2 sur 3 dans le journal de référence. Dans chaque rapport, <code>firstUntimedRepeatLine</code> indique la ligne 2. Vérifiez son horodatage et celui de l’appel précédent. Un journal sans répétition passe ce contrôle.</p>
-    <h3 id="exit-codes">Codes de sortie de la CLI</h3>
+    <h3 id="exit-codes" tabindex="-1">Codes de sortie de la CLI</h3>
     <p>Appliquez cette commande à l’exemple de journal invalide. Elle affiche un rapport JSON où <code>diagnostics.malformedLines</code> vaut <code>[2]</code>, puis renvoie le code 3.</p>
     <pre><code>node cli.js --strict --loops examples/malformed-recovery.jsonl</code></pre>
     <p>Les deux exemples comptent deux répétitions. Cette commande en autorise deux au maximum et échoue en cas de hausse par rapport à la référence Codex. Avec <code>--strict</code>, les lignes ignorées ont priorité sur le dépassement du seuil.</p>

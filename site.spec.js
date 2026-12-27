@@ -334,10 +334,14 @@ test("language links retain demo and guide sections across navigation", async ({
   await expect(toggle).toHaveAttribute("href","index.html#faq");
   await toggle.click();
   await expect(page.locator("#faq")).toBeInViewport();
+  await expect(page.locator("#faq")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#faq summary").first()).toBeFocused();
 
   await page.goto(site + "guide-fr.html#formats");
   await toggle.click();
   await expect(page).toHaveURL(site + "guide.html#formats");
+  await expect(page.locator("#formats")).toBeFocused();
   await page.locator('.guide-links a[href="#exit-codes"]').click();
   await expect(toggle).toHaveAttribute("href","guide-fr.html#exit-codes");
   await page.goBack();
