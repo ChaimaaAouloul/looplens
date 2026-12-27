@@ -59,6 +59,10 @@ function timingReasons(issues) {
     translate(issue === "missing" ? "missing timestamps" : "reversed timestamps")).join(", ");
 }
 
+function timingCoverage({timedIntervals,summary}) {
+  return timedIntervals + " / " + summary.repeats;
+}
+
 function inputSummary(data, label) {
   if (!data || data.demo) return "";
   const {lines,blankLines,duplicateCalls,timestampedCalls,malformedLines} = data.diagnostics;
@@ -66,7 +70,9 @@ function inputSummary(data, label) {
     translate(" · Blank lines: ") + blankLines +
     translate(" · Duplicate calls skipped: ") + duplicateCalls +
     translate(" · Calls with timestamps: ") + timestampedCalls + " / " + data.calls.length;
-  const {firstUntimedRepeatLine,timingIssues} = aggregateReport(data);
+  const report = aggregateReport(data);
+  summary += translate(" · Timed intervals: ") + timingCoverage(report);
+  const {firstUntimedRepeatLine,timingIssues} = report;
   if (firstUntimedRepeatLine != null) {
     summary += translate(" · First untimed repeat at line ") + firstUntimedRepeatLine +
       translate(" · Timing issues: ") + timingReasons(timingIssues);
@@ -88,12 +94,10 @@ function compare() {
     byId("comparison").textContent = "";
     return;
   }
-  function coverage(data,report) {
-    const {timedIntervals} = reports.get(activeLoops(data));
-    return timedIntervals + " / " + report.repeats;
-  }
-  const current = aggregateReport(session).summary;
-  const previous = aggregateReport(baseline).summary;
+  const currentReport = aggregateReport(session);
+  const previousReport = aggregateReport(baseline);
+  const current = currentReport.summary;
+  const previous = previousReport.summary;
   const {repeatDelta,tokenDelta,secondsDelta} = compareReports(current,previous);
   const signed = new Intl.NumberFormat(document.documentElement.lang,{signDisplay:"exceptZero"});
   const points = rateDeltaPoints(repeatRate(current),repeatRate(previous));
@@ -104,7 +108,8 @@ function compare() {
     formatFraction(repeatRate(current)) + " / " + formatFraction(repeatRate(previous)) +
     translate(" · Rate change (percentage points) ") + signed.format(points) +
     translate(" · Estimated change: ") + signed.format(tokenDelta) + translate(" argument tokens · ") + time +
-    translate(" · Timed repeats (current, baseline): ") + coverage(session,current) + ", " + coverage(baseline,previous);
+    translate(" · Timed repeats (current, baseline): ") +
+    timingCoverage(currentReport) + ", " + timingCoverage(previousReport);
 }
 
 function sample() {
