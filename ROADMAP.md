@@ -575,6 +575,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Count shell_call command lists once per tool invocation and isolate execution environments in both matching modes.
 - [x] Provide a synthetic shell batch download and compare retry timeouts in both guides.
+- [x] Match pasted commands with literal quotes or backslashes as well as their escaped JSON previews.
 
 ## Follow-up checks
 

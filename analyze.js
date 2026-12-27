@@ -124,6 +124,7 @@ function createParser() {
       timestamp, lineNumber, approximate: relaxedKey(approximate),
       tokens: Math.ceil(argumentText.length / 4),
       source, name, turn, key: exactKey(signature), isPath: typeof path === "string",
+      jsonLabel: typeof target !== "string",
       label: typeof target === "string" ? target : argumentText
     });
   }

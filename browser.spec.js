@@ -1004,6 +1004,25 @@ test("equal costs retain source order across pages and never reorder the JSON re
   expect(session.loopDetails.map(loop => loop.firstLine)).toEqual(Array.from({length:105},(_,i) => 2*i+1));
 });
 
+test("shell search accepts literal commands and their JSON previews", async ({page}) => {
+  await open(page);
+  const commands = ['npm test -- "test suite"', "node scripts\\check.js"];
+  const row = JSON.stringify({object:"response",output:[{type:"shell_call",action:{commands}}]});
+  await upload(page,row + "\n" + row);
+  await expect(page.locator("#total")).toHaveText("2");
+  await page.locator("#category").selectOption("Run");
+  const search = page.locator("#search");
+  const results = page.locator("#list button");
+  for (const command of commands) {
+    await search.fill(command.toUpperCase());
+    await expect(results).toHaveCount(1);
+    await search.fill(JSON.stringify(command));
+    await expect(results).toHaveCount(1);
+  }
+  await search.fill("node scripts/check.js");
+  await expect(results).toHaveCount(0);
+});
+
 test("local shell tools remain Run actions even inside a read-named namespace", async ({page}) => {
   await open(page);
   const row = JSON.stringify({object:"response",output:[

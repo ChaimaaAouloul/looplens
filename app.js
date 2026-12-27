@@ -428,6 +428,8 @@ function matchesTiming({timedIntervals, repeats, timingIssues}, timing) {
 
 function filterLoops(previous = null) {
   const query = byId("search").value.trim().toLowerCase().normalize();
+  // JSON previews escape literal quotes and backslashes in pasted commands.
+  const escapedQuery = /["\\]/.test(query) ? JSON.stringify(query).slice(1,-1) : "";
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
   const category = byId("category").value;
   const includeMetadata = byId("near").checked;
@@ -458,6 +460,7 @@ function filterLoops(previous = null) {
       const text = (call.name + " " + call.label).toLowerCase().normalize();
       if (includeMetadata && call.metadata?.toLowerCase().normalize().includes(query)) return true;
       if (text.includes(query) ||
+          (escapedQuery && call.jsonLabel && text.includes(escapedQuery)) ||
           (pathQuery && call.isPath && text.replaceAll("\\", "/").includes(pathQuery))) return true;
     }
     return false;
