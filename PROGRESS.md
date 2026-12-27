@@ -171,3 +171,13 @@ At 8e88cd9, main had 442 commits (441 since baseline), 0 stars and 1 fork. No is
 - The timeout example now offers a switch from zero exact repeats to one near repeat. Comparison exports matched the CLI before and after switching. The published viewer matched the local build and both guides describe the switch.
 - GitHub CI passed. Local checks passed for 115 Node tests, 358 browser checks, ZIP reproducibility and all 24 offline sample downloads. Both matching modes agreed with the CLI on all 12 packaged logs and the comparison.
 - The v0.10.0 downloads still predate the timing and printing fixes. Next, measure the extra near-match scan for large logs with zero exact repeats and verify the next offline release.
+
+## 2026-12-27 00:31 UTC
+
+At b4b70f6, main had 456 commits (455 since baseline), 0 stars and 1 fork. No issues or pull requests were open.
+
+- Published v0.11.0 and matched both downloads byte for byte against a rebuild from the tagged source. On 100,000 distinct calls, near-match discovery took 50 ms before the optimization and 2 ms after it in single Chromium runs.
+- The CLI now groups help by task, explains invalid inputs and accepts `--require-timing`. Missing or reversed repeat intervals in either file trigger exit 2 while preserving the JSON report.
+- Import details show measured intervals, the first untimed repeat line and timing problems for each file. A synthetic timeout change exposed gaps on line 3 in near mode. Returning to exact mode cleared both warnings.
+- GitHub CI passed. Local checks passed for 117 Node tests, 361 browser checks and ZIP reproducibility. The live viewer and both guides matched the hosted build. All 24 offline downloads passed, and reports matched the CLI for 12 samples and one comparison in both modes.
+- The CLI and import diagnostics updates await the next release. Next, check that timing requirements and report fields stay consistent for logs with multiple calls on a single line.
