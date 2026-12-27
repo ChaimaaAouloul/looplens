@@ -568,6 +568,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check keyboard focus after activating offline language links with Enter in the release ZIP.
 - [x] Test the keyboard path from the language switch into both embedded demos and skip to search at 320 px.
 - [x] Add linked English and French keyboard guides for demo search and navigation across filtered pages.
+- [x] Return from search to the selected loop with Enter, preserving page position and respecting text composition.
 
 ## Follow-up checks
 

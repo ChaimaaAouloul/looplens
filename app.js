@@ -888,8 +888,18 @@ document.addEventListener("keydown", event => {
   event.preventDefault();
   byId("search").focus();
 });
+function selectedResult() {
+  return byId("list").querySelector('[aria-pressed="true"]');
+}
+
 byId("search").onkeydown = event => {
-  if (event.key !== "Escape" || event.isComposing || !event.target.value) return;
+  if (event.isComposing) return;
+  if (event.key === "Enter") {
+    event.preventDefault();
+    selectedResult()?.focus();
+    return;
+  }
+  if (event.key !== "Escape" || !event.target.value) return;
   event.preventDefault();
   event.target.value = "";
   filterLoops(selected);
@@ -904,8 +914,7 @@ byId("minimum").onchange = () => filterLoops(selected);
 byId("sort").onchange = () => filterLoops(selected);
 byId("show-near").onclick = () => {
   byId("near").click();
-  const result = byId("list").querySelector('[aria-pressed="true"]');
-  (result || byId("clear-filters")).focus();
+  (selectedResult() || byId("clear-filters")).focus();
 };
 byId("near").onchange = () => show(session, session.demo);
 byId("baseline").onchange = event => {

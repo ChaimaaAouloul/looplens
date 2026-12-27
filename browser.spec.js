@@ -963,6 +963,15 @@ test("Ctrl+Home and Ctrl+End focus the first and last filtered loop across pages
   await page.keyboard.press("Control+/");
   const search = page.locator("#search");
   await expect(search).toBeFocused();
+  await search.dispatchEvent("keydown",{key:"Enter",isComposing:true});
+  await expect(search).toBeFocused();
+  await search.press("Enter");
+  await expect(page.locator("#list button").last()).toBeFocused();
+  await expect(page.locator("#detail")).toContainText("even210");
+  await page.keyboard.press("Control+/");
+  await search.fill("absent");
+  await search.press("Enter");
+  await expect(search).toBeFocused();
   await search.fill("odd");
   await expect(search).toBeFocused();
   await expect(page.locator("#detail")).toContainText("odd1");
