@@ -554,6 +554,11 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Reuse session order for sorted call lookups and unfiltered source lines, preserving shared-line ties.
 - [x] Show whole-file interval coverage in import details even without a baseline or with active filters.
 
+## Offline release 0.12.0
+
+- [x] Document call-position lookup and the timing check with a reproducible CLI example.
+- [ ] Verify both published downloads against the tagged source and refresh the contributor walkthrough.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

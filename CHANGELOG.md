@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.12.0 — 2026-12-27
+
+Download **looplens.html** for the offline viewer. For both guides and all 12 synthetic logs, extract **looplens-site.zip** and open **index.html**. The CLI is in the source archive.
+
+### Jump from a report to a specific call
+
+Several loops can share one JSONL line. Choose **Call position**, enter the one-based number from the report and select **Find loop**. The viewer follows your filters and sort order across pages. Choose **Source line** to search by physical line.
+
+### Check timing in CI
+
+From the extracted source directory, run this example with Node.js 22 or later.
+
+```sh
+node cli.js --require-timing --loops examples/multi-step.jsonl
+```
+
+The sample has no timestamps. The command exits with code 2 and prints a JSON report. Open the same sample in the viewer and look up call 3. It’s the first untimed repeat on line 5. Detailed reports include `firstUntimedRepeatCall` and `firstUntimedRepeatLine` for each file and loop.
+
+With a baseline, `--require-timing` checks both files. Open **Import details** to see how many repeat intervals were measured and which file has missing or reversed timestamps. A file with zero repeats passes this check.
+
+### Find the right command
+
+Run `node cli.js --help` for examples, exit codes and separate lists of session limits and baseline checks. Put `--` before paths that begin with two hyphens.
+
 ## 0.11.0 — 2026-12-26
 
 Download **looplens.html** to analyze a session offline. For the bilingual website and 12 synthetic logs, extract **looplens-site.zip** and open **index.html**.
