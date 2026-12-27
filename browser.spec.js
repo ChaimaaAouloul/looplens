@@ -1117,6 +1117,21 @@ test("search shortcuts preserve active filters and respect focused controls", as
   await expect(page.locator("#list button")).toHaveCount(3);
 });
 
+test("the shell sample keeps a quoted search across matching modes", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/openai-shell.jsonl");
+  await expect(page.locator("#total")).toHaveText("3");
+  const search = page.locator("#search");
+  const query = 'npm test -- "router tests"';
+  await search.fill(query);
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await expect(page.locator("#repeats")).toHaveText("1");
+  await page.locator("#near").check();
+  await expect(search).toHaveValue(query);
+  await expect(page.locator("#repeats")).toHaveText("2");
+  await expect(page.locator("#detail details")).toContainText('"timeout_ms":3000');
+});
+
 test("the downloadable near-match sample exposes the changed timeout in French", async ({page}) => {
   await open(page);
   await page.locator("#file").setInputFiles("examples/near-match.jsonl");
