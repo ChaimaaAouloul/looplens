@@ -562,11 +562,12 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Bilingual navigation
 
 - [x] Move keyboard focus to translated section targets and continue with Tab from the FAQ.
-- [x] Verify keyboard access to all six guide destinations in both languages without JavaScript at 320 px.
+- [x] Verify keyboard access to all seven guide destinations in both languages without JavaScript at 320 px.
 - [x] Keep the active demo, FAQ or guide section when switching language after direct links and history navigation.
 - [x] Verify translated section links in both directions from an extracted offline website.
 - [x] Check keyboard focus after activating offline language links with Enter in the release ZIP.
 - [x] Test the keyboard path from the language switch into both embedded demos and skip to search at 320 px.
+- [x] Add linked English and French keyboard guides for demo search and navigation across filtered pages.
 
 ## Follow-up checks
 

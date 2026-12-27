@@ -284,7 +284,7 @@ test.describe("static guides", () => {
     await page.setViewportSize({width:320,height:740});
     for (const guide of ["guide.html","guide-fr.html"]) {
       await page.goto(site + guide);
-      for (const id of ["import","formats","examples","interpret","cli","exit-codes"]) {
+      for (const id of ["import","formats","examples","interpret","keyboard","cli","exit-codes"]) {
         await page.locator(`.guide-links a[href="#${id}"]`).press("Enter");
         await expect(page.locator("#" + id)).toBeFocused();
         await expect(page.locator("#" + id)).toBeInViewport();

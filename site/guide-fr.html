@@ -38,6 +38,7 @@
     <a href="#formats">Formats de journaux</a>
     <a href="#examples">Exemples</a>
     <a href="#interpret">Lire les résultats</a>
+    <a href="#keyboard">Raccourcis clavier</a>
     <a href="#cli">Ligne de commande</a>
     <a href="#exit-codes">Codes de sortie</a>
   </nav>
@@ -88,6 +89,11 @@
     <p><strong>Enregistrer le JSON</strong> exporte les mêmes totaux et champs de comparaison que l’option <code>--json</code> de la CLI. Il ne contient ni arguments d’outils ni noms de fichiers. Il couvre toute la session actuelle, même avec des filtres de recherche ou de catégorie actifs.</p>
     <p><strong>Enregistrer les boucles JSON</strong> ajoute les positions des appels et des lignes, les mesures des boucles et les formats des sources. Les deux exports JSON omettent les noms de fichiers, les noms d’outils et leurs arguments. Le PNG indique les catégories par couleur et omet les commandes et les chemins. Vérifiez son contenu avant de le partager, puisqu’un rapport décrit l’activité de votre session.</p>
     <p><strong>Enregistrer le PNG</strong> exporte les totaux, le mode de comparaison et une chronologie avec légende. L’image couvre toute la session actuelle, même après filtrage ou agrandissement. Elle omet les commandes, les chemins et les détails de la référence. <strong>Effacer les données privées</strong> efface vos imports et revient à l’exemple synthétique.</p>
+  </section>
+  <section id="keyboard" tabindex="-1">
+    <h2>Raccourcis clavier</h2>
+    <p>Utilisez la touche de tabulation pour entrer dans la démo et appuyez sur Entrée sur le bouton <strong>Aller aux boucles détectées</strong>. Saisissez <code>router</code> dans le champ de recherche, puis appuyez sur <kbd>Échap</kbd> pour effacer la recherche. Depuis le bouton d’une boucle, utilisez <kbd>Ctrl</kbd> + <kbd>/</kbd> pour revenir à la recherche. Sur Mac, vous pouvez remplacer Ctrl par Commande.</p>
+    <p>Lorsqu’une boucle a le focus, utilisez les flèches haut et bas pour sélectionner une boucle sur la page actuelle. Les touches <kbd>Début</kbd> et <kbd>Fin</kbd> sélectionnent la première et la dernière boucle de la page. Maintenez Ctrl ou Commande avec l’une de ces touches pour parcourir l’ensemble des résultats filtrés. Utilisez <kbd>Page précédente</kbd> et <kbd>Page suivante</kbd> pour changer de page.</p>
   </section>
   <section id="cli" tabindex="-1">
     <h2>Exécuter LoopLens en ligne de commande</h2>

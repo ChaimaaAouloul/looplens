@@ -38,6 +38,7 @@
     <a href="#formats">Log formats</a>
     <a href="#examples">Sample logs</a>
     <a href="#interpret">Read the results</a>
+    <a href="#keyboard">Keyboard shortcuts</a>
     <a href="#cli">Command line</a>
     <a href="#exit-codes">Exit codes</a>
   </nav>
@@ -88,6 +89,11 @@
     <p><strong>Save JSON</strong> exports the same aggregate counts and comparison fields as the CLI’s <code>--json</code> option. It excludes tool arguments and filenames. The JSON covers the entire current session even if search and category filters are active.</p>
     <p><strong>Save loops JSON</strong> adds call and line positions, loop measurements and source formats. Both JSON downloads omit filenames, tool names and arguments. The PNG includes category colors but omits commands and paths. Check the contents before sharing, since a report still describes your session’s activity.</p>
     <p><strong>Save summary PNG</strong> exports totals, matching mode and a timeline with a color key. The image covers the entire current session, even when you filter results or zoom in. Commands, paths and baseline details stay out of the image. <strong>Clear private data</strong> returns to the synthetic sample and clears your imports.</p>
+  </section>
+  <section id="keyboard" tabindex="-1">
+    <h2>Keyboard shortcuts</h2>
+    <p>Tab into the demo and press Enter on <strong>Skip to loop results</strong>. Type <code>router</code> in the search box, then press <kbd>Esc</kbd> to clear the search. From a loop button, press <kbd>Ctrl</kbd> + <kbd>/</kbd> to return to search. You can use Command instead of Ctrl on a Mac.</p>
+    <p>With a loop focused, use the up and down arrows to select a loop on the current page. <kbd>Home</kbd> and <kbd>End</kbd> select the first and last loops on that page. Hold Ctrl or Command with either key to jump across all filtered results. Use <kbd>Page Up</kbd> and <kbd>Page Down</kbd> to change pages.</p>
   </section>
   <section id="cli" tabindex="-1">
     <h2>Run LoopLens from the command line</h2>
