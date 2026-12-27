@@ -2120,3 +2120,36 @@ test("near suggestion preserves filters and exports both files in the chosen mod
   await page.locator("#clear-filters").click();
   await expect(page.locator("#list button")).toHaveCount(1);
 });
+
+test("near-only timing gaps follow both inputs and clear in exact mode", async ({page}) => {
+  const {spawnSync} = require("node:child_process");
+  await open(page,"looplens.html");
+  const sample = await readFile("examples/near-match.jsonl","utf8");
+  const missing = sample.replace('"timestamp":"2026-01-01T00:00:02Z",',"");
+  const reversed = sample.replace("00:00:02Z","00:00:00Z");
+  await upload(page,missing);
+  await expect(page.locator("#show-near")).toBeVisible();
+  await upload(page,reversed,"#baseline");
+  await expect(page.locator("#comparison")).toContainText("0 / 0, 0 / 0");
+  await page.locator("#diagnostics summary").click();
+  const details = page.locator("#diagnostics");
+  await expect(details).not.toContainText("First untimed repeat");
+  await page.locator("#show-near").click();
+  await expect(page.locator("#session-input")).toContainText(
+    "First untimed repeat at line 3 · Timing issues: missing timestamps");
+  await expect(page.locator("#baseline-input")).toContainText(
+    "First untimed repeat at line 3 · Timing issues: reversed timestamps");
+  await expect(page.locator("#first-gap")).toBeVisible();
+  await page.locator("#near").uncheck();
+  await expect(details).not.toContainText("First untimed repeat");
+  await expect(page.locator("#first-gap")).toBeHidden();
+  for (const input of [missing,reversed]) {
+    for (const near of [false,true]) {
+      const flags = near ? ["--near"] : [];
+      const result = spawnSync(process.execPath,["cli.js","--loops","--require-timing",...flags,"-"],
+        {input,encoding:"utf8"});
+      expect(result.status).toBe(near ? 2 : 0);
+      expect(JSON.parse(result.stdout).session.firstUntimedRepeatLine).toBe(near ? 3 : null);
+    }
+  }
+});

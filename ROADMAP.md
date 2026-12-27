@@ -545,6 +545,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Show the first affected source line and timing problems for each file in import details.
 - [x] Explain how to distinguish session and baseline timing problems in both guides.
+- [x] Verify that near-only timing warnings appear and clear in both inputs and agree with CLI timing checks.
 
 ## Follow-up checks
 
