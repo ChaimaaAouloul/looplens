@@ -309,6 +309,31 @@ test.describe("static guides", () => {
   });
 });
 
+test("Tab enters the translated demo and Enter skips to search", async ({page,browserName}) => {
+  await page.setViewportSize({width:320,height:740});
+  for (const [home, label] of [["index.html","Aller aux boucles détectées"],["fr.html","Skip to loop results"]]) {
+    await page.goto(site + home + "#demo");
+    await page.locator("header .language").press("Enter");
+    await expect(page.locator("#demo")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".demo-bar a")).toBeFocused();
+    const demo = page.frameLocator("iframe");
+    const skip = demo.getByRole("button",{name:label});
+    await expect(skip).toBeAttached();
+    await page.keyboard.press("Tab");
+    if (browserName === "firefox") {
+      // Firefox stops on the frame before entering its tab order.
+      await expect(page.locator("iframe")).toBeFocused();
+      await page.keyboard.press("Tab");
+    }
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeInViewport();
+    await page.keyboard.press("Enter");
+    await expect(demo.locator("#search")).toBeFocused();
+    await expect(demo.locator("#search")).toBeInViewport();
+  }
+});
+
 test("Tab leaves the embedded demo and Enter opens the localized guide", async ({page}) => {
   for (const home of ["index.html","fr.html"]) {
     await page.goto(site + home);

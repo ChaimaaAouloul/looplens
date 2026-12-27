@@ -566,6 +566,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Keep the active demo, FAQ or guide section when switching language after direct links and history navigation.
 - [x] Verify translated section links in both directions from an extracted offline website.
 - [x] Check keyboard focus after activating offline language links with Enter in the release ZIP.
+- [x] Test the keyboard path from the language switch into both embedded demos and skip to search at 320 px.
 
 ## Follow-up checks
 
