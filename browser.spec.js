@@ -1482,6 +1482,7 @@ test("French source line labels and retry disclosures fit at 320 pixels", async 
 test("import details list malformed line numbers without exposing skipped records", async ({page}) => {
   await open(page);
   await page.locator("#file").setInputFiles("examples/malformed-recovery.jsonl");
+  await expect(page.locator("#session-input")).toContainText("Malformed line numbers: 2");
   const example = await readFile("examples/multi-step.jsonl","utf8");
   await upload(page,"{synthetic skipped content\n".repeat(23) + example,"#baseline");
   await page.locator("#diagnostics summary").click();

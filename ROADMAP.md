@@ -578,6 +578,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Follow-up checks
 
+- [x] Wait for session diagnostics before importing the baseline in the malformed-line regression test.
+
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
 - [x] Review new reproducible reports in this repository. Keep starter tasks available for contributors.
 - [ ] Watch main for CI regressions, rerun the full local suite hourly and update the progress log every four hours.
