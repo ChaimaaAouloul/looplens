@@ -191,3 +191,11 @@ At 5b5214c, main had 467 commits (466 since baseline), 0 stars and 1 fork. No is
 - Switching languages from the demo used to drop the section fragment. Verified the fix for the demo, FAQ, sample logs and exit codes on the live site at 320 px and from an extracted ZIP. The verifier rejected a broken French guide link in a disposable copy.
 - GitHub CI and Pages passed. Local checks passed for 118 Node tests, 370 browser checks, ZIP reproducibility, 24 offline downloads and CLI parity for all 12 samples and the comparison.
 - The language navigation fix awaits the next offline release. Next, check guide navigation with JavaScript disabled and confirm keyboard focus after translated section jumps.
+
+### Keyboard navigation follow-up
+
+At df07397, main had 470 commits, 0 stars and 1 fork. Switching languages scrolled to the FAQ but left it unfocused. The translated section now takes focus and Tab reaches the first question. Both landing pages and both guides on Pages matched the hosted build byte for byte.
+
+- With JavaScript disabled at 320 px, Enter focused all six destinations in each guide across Chromium, Firefox and WebKit.
+- CI passed along with 118 local Node tests and 373 browser checks (two skips). The ZIP check passed after loading Node in the parent shell.
+- Next, verify focus in the extracted offline archive and check keyboard navigation from the language switch into the embedded demo.
