@@ -74,11 +74,15 @@ test("portable build downloads a real PNG offline without embedding arguments", 
 });
 
 test("the file chooser offers an accessible link to supported log formats in both languages", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
   await open(page);
   await page.getByRole("link",{name:"Supported formats"}).press("Enter");
   await expect(page.locator("#session-help summary")).toBeFocused();
   await expect(page.locator("#session-help")).toHaveAttribute("open","");
   await expect(page.locator("#session-help")).toContainText("OpenAI Responses");
+  await expect(page.locator("#session-help")).toContainText("Each completed shell_call");
+  await expect(page.locator("#session-help")).toContainText("call_id");
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
   await page.goto(pathToFileURL("index.html").href + "#fr");
   await page.reload();
   await page.getByRole("link",{name:"Formats acceptés"}).press("Enter");
@@ -86,6 +90,9 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page).toHaveURL(/#fr$/);
   await expect(page.locator("#session-help")).toHaveAttribute("open","");
   await expect(page.locator("#session-help")).toContainText("OpenAI Responses");
+  await expect(page.locator("#session-help")).toContainText("Chaque shell_call terminé");
+  await expect(page.locator("#session-help")).toContainText("call_id");
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
 });
 
 test("the standalone demo begins in English with all external requests blocked", async ({page}, testInfo) => {
