@@ -578,6 +578,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Match pasted commands with literal quotes or backslashes as well as their escaped JSON previews.
 - [x] Demonstrate quoted search across exact and near modes with a downloadable shell retry example.
 - [x] Explain shell batches and replay IDs in standalone import help in both languages at 320 px.
+- [x] Locate the first skipped duplicate by physical line in import details and detailed JSON, excluding malformed snapshots.
 
 ## Follow-up checks
 

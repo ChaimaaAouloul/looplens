@@ -20,6 +20,7 @@ const french = {
   "Input lines: ":"Lignes du fichier : ",
   " · Blank lines: ":" · Lignes vides : ",
   " · Duplicate calls skipped: ":" · Appels en double ignorés : ",
+  " · First duplicate at line ":" · Premier doublon à la ligne ",
   " · Calls with timestamps: ":" · Appels horodatés : ",
   " · Malformed line numbers: ":" · Numéros des lignes invalides : ",
   " · More malformed lines: ":" · Autres lignes invalides : ",

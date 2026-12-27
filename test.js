@@ -1132,7 +1132,7 @@ test("line diagnostics agree across CRLF, trailing blanks and unterminated event
     const input = "\r\n" + row + "\r\n" + row + ending;
     const extra = Number(ending.length > 0 && !["\n","\r\n"].includes(ending));
     const parsed = parseSession(input);
-    assert.deepEqual(parsed.diagnostics,{lines:3+extra,blankLines:1+extra,duplicateCalls:1,timestampedCalls:0,malformedLines:[]});
+    assert.deepEqual(parsed.diagnostics,{lines:3+extra,blankLines:1+extra,duplicateCalls:1,firstDuplicateLine:3,timestampedCalls:0,malformedLines:[]});
     assert.deepEqual(await parseChunks([...input,""]),parsed);
   }
 });
@@ -1146,7 +1146,7 @@ test("discarded snapshots contribute neither duplicate counts nor new call IDs",
   ));
   assert.equal(result.calls.length,3);
   assert.equal(result.malformed,1);
-  assert.deepEqual(result.diagnostics,{lines:3,blankLines:0,duplicateCalls:1,timestampedCalls:0,malformedLines:[2]});
+  assert.deepEqual(result.diagnostics,{lines:3,blankLines:0,duplicateCalls:1,firstDuplicateLine:3,timestampedCalls:0,malformedLines:[2]});
 });
 
 test("detailed comparisons separate line diagnostics for session and baseline", () => {
@@ -1155,8 +1155,8 @@ test("detailed comparisons separate line diagnostics for session and baseline", 
     "cli.js",flag,"examples/openai-responses.jsonl","-"
   ],{input:"\n" + lines(claude(null,{}))}));
   const details = run("--loops");
-  assert.deepEqual(details.session.diagnostics,{lines:4,blankLines:0,duplicateCalls:3,timestampedCalls:0,malformedLines:[]});
-  assert.deepEqual(details.baseline.diagnostics,{lines:2,blankLines:1,duplicateCalls:0,timestampedCalls:0,malformedLines:[]});
+  assert.deepEqual(details.session.diagnostics,{lines:4,blankLines:0,duplicateCalls:3,firstDuplicateLine:4,timestampedCalls:0,malformedLines:[]});
+  assert.deepEqual(details.baseline.diagnostics,{lines:2,blankLines:1,duplicateCalls:0,firstDuplicateLine:null,timestampedCalls:0,malformedLines:[]});
   const summary = run("--json");
   assert.equal(summary.session.diagnostics,undefined);
   assert.equal(summary.baseline.diagnostics,undefined);

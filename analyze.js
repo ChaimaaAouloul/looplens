@@ -90,6 +90,7 @@ function createParser() {
   let lineNumber = 0;
   let blankLines = 0;
   let duplicateCalls = 0;
+  let firstDuplicateLine = null;
   const malformedLines = [];
   let turn = 0;
   let sessionId = "";
@@ -331,6 +332,7 @@ function createParser() {
     lineIds.length = 0;
     try {
       consume(JSON.parse(trimmed));
+      if (duplicateCalls > previousDuplicates) firstDuplicateLine ??= lineNumber;
       if (sessionId && pendingResponseId) {
         pendingResponseId = undefined;
         pendingCallIds = [];
@@ -350,7 +352,7 @@ function createParser() {
   function finish() {
     if (!calls.length) throw new Error("No supported tool calls found. Choose a supported session JSONL file.");
     const timestampedCalls = calls.reduce((count,call) => count + Number.isFinite(call.timestamp),0);
-    const diagnostics = {lines:lineNumber, blankLines, duplicateCalls, timestampedCalls, malformedLines};
+    const diagnostics = {lines:lineNumber, blankLines, duplicateCalls, firstDuplicateLine, timestampedCalls, malformedLines};
     const firstMalformedLine = malformedLines[0] ?? null;
     return { calls, malformed, firstMalformedLine, diagnostics, loops: findLoops(calls) };
   }
