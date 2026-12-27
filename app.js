@@ -381,12 +381,14 @@ function show(result, demo) {
     zoomed = false;
     resetFilters();
     byId("sort").value = "position";
+    byId("lookup-unit").value = "line";
     byId("source-line").value = "";
     byId("line-feedback").textContent = "";
   }
   session = result;
   session.demo = demo;
   byId("line-lookup").hidden = demo;
+  updateLookupLabel();
   const spanSort = byId("sort").querySelector('option[value="span"]');
   spanSort.hidden = demo;
   spanSort.disabled = demo;
@@ -504,7 +506,7 @@ function filterLoops(previous = null) {
   const index = previous ? session.filtered.findIndex(loop => loop.start === previous.start) : -1;
   const position = Math.max(0, index);
   renderPage(Math.floor(position / 100) * 100, position % 100);
-  if (byId("line-feedback").textContent) locateSourceLine(false);
+  if (byId("line-feedback").textContent) locatePosition(false);
 }
 
 function renderPage(offset, position = 0) {
@@ -555,59 +557,72 @@ function renderPage(offset, position = 0) {
   }
 }
 
-function spansSourceLine(loop,line) {
-  const first = session.calls[loop.start].lineNumber;
-  const last = session.calls[loop.start + loop.length - 1].lineNumber;
-  return first <= line && line <= last;
+function updateLookupLabel() {
+  const unit = byId("lookup-unit").selectedOptions[0];
+  byId("source-line").setAttribute("aria-label",unit.textContent);
+}
+
+function spansPosition(loop,position,byCall) {
+  const start = loop.start;
+  const end = start + loop.length;
+  if (byCall) return start < position && position <= end;
+  return session.calls[start].lineNumber <= position && position <= session.calls[end - 1].lineNumber;
 }
 
 // Session-order loops do not overlap in call positions. Multiple loops
 // can end on the same line, so find the first possible end, including ties.
-function sourceLineIndex(loops,line) {
+function positionIndex(loops,position,byCall = false) {
   let low = 0;
   let high = loops.length;
   while (low < high) {
     const mid = Math.floor((low + high) / 2);
     const loop = loops[mid];
-    const end = session.calls[loop.start + loop.length - 1].lineNumber;
-    if (end < line) low = mid + 1;
+    const lastCall = loop.start + loop.length;
+    const end = byCall ? lastCall : session.calls[lastCall - 1].lineNumber;
+    if (end < position) low = mid + 1;
     else high = mid;
   }
-  return low < loops.length && spansSourceLine(loops[low],line) ? low : -1;
+  return low < loops.length && spansPosition(loops[low],position,byCall) ? low : -1;
 }
 
-function locateSourceLine(navigate) {
-  const input = byId("source-line");
+function locatePosition(navigate) {
+  const byCall = byId("lookup-unit").value === "call";
   const feedback = byId("line-feedback");
-  const digits = input.value.trim();
-  const line = Number(digits);
-  if (!/^\d+$/.test(digits) || !Number.isSafeInteger(line) || line < 1) {
-    feedback.textContent = translate("Enter a positive whole line number.");
+  const digits = byId("source-line").value.trim();
+  const position = Number(digits);
+  if (!/^\d+$/.test(digits) || !Number.isSafeInteger(position) || position < 1) {
+    feedback.textContent = translate(byCall ? "Enter a positive whole call number." : "Enter a positive whole line number.");
     return;
   }
-  if (line > session.diagnostics.lines) {
-    feedback.textContent = translate("That line is outside this file.");
+  if (position > (byCall ? session.calls.length : session.diagnostics.lines)) {
+    feedback.textContent = translate(byCall ? "That call is outside this session." : "That line is outside this file.");
     return;
   }
   let match = -1;
   if (byId("sort").value === "position") {
-    match = sourceLineIndex(session.filtered,line);
+    match = positionIndex(session.filtered,position,byCall);
   } else {
     session.filtered.forEach((loop,index) => {
       if (match !== -1 && session.filtered[match].start < loop.start) return;
-      if (spansSourceLine(loop,line)) match = index;
+      if (spansPosition(loop,position,byCall)) match = index;
     });
   }
   if (match === -1) {
     const hidden = session.filtered.length < session.active.length &&
-      sourceLineIndex(session.active,line) !== -1;
-    feedback.textContent = translate(hidden
-      ? "A loop spans that line. Change the filters to see it."
-      : "No loop spans that line.");
+      positionIndex(session.active,position,byCall) !== -1;
+    if (hidden) {
+      feedback.textContent = translate(byCall
+        ? "A loop contains that call. Change the filters to see it."
+        : "A loop spans that line. Change the filters to see it.");
+    } else {
+      feedback.textContent = translate(byCall ? "No loop contains that call." : "No loop spans that line.");
+    }
     return;
   }
   if (!navigate) {
-    feedback.textContent = translate("A loop spans that line. Choose Find loop to select it.");
+    feedback.textContent = translate(byCall
+      ? "A loop contains that call. Choose Find loop to select it."
+      : "A loop spans that line. Choose Find loop to select it.");
     return;
   }
   feedback.textContent = "";
@@ -828,7 +843,7 @@ byId("first-gap").onclick = () => {
   // The full session is already indexed by source line. Check ties because
   // several loops can share a physical line. Other views follow their own order.
   const start = loops === session.active
-    ? sourceLineIndex(loops,reports.get(loops).firstUntimedRepeatLine)
+    ? positionIndex(loops,reports.get(loops).firstUntimedRepeatLine)
     : 0;
   for (let i = start; i >= 0 && i < loops.length; i++) {
     if (estimateLoop(loops[i]).timingIssues.length) {
@@ -837,9 +852,13 @@ byId("first-gap").onclick = () => {
     }
   }
 };
+byId("lookup-unit").onchange = () => {
+  updateLookupLabel();
+  byId("line-feedback").textContent = "";
+};
 byId("line-lookup").onsubmit = event => {
   event.preventDefault();
-  locateSourceLine(true);
+  locatePosition(true);
 };
 byId("source-line").oninput = () => { byId("line-feedback").textContent = ""; };
 byId("source-line").onkeydown = event => {

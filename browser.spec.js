@@ -2174,3 +2174,38 @@ test("selected loop locates the untimed call when two loops share a line", async
   await expect(estimate).toContainText("ligne 2 (appel 2)");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test("call position reaches a specific loop on a shared line across sorted pages", async ({page}) => {
+  await page.setViewportSize({width:320,height:700});
+  await open(page,"looplens.html");
+  const content = Array.from({length:203},(_,i) => ({
+    type:"tool_use",name:"Read",input:{path:"item-" + Math.floor(i/2)}
+  }));
+  await upload(page,JSON.stringify({type:"assistant",message:{content}}));
+  await expect(page.locator("#total")).toHaveText("203");
+  await page.getByLabel("Find loop by").selectOption("call");
+  const input = page.getByLabel("Call position");
+  const feedback = page.locator("#line-feedback");
+  await input.fill("202");
+  await input.press("Enter");
+  const selected = page.locator("#list button[aria-pressed=true]");
+  await expect(selected).toBeFocused();
+  await expect(selected).toContainText("Calls 201–202");
+  await page.locator("#sort").selectOption("tokens");
+  await input.press("Enter");
+  await expect(selected).toContainText("Calls 201–202");
+  await page.locator("#search").fill("absent");
+  await input.press("Enter");
+  await expect(feedback).toContainText("Change the filters");
+  await page.locator("#language").click();
+  const french = page.getByLabel("Position de l’appel");
+  await expect(french).toHaveValue("202");
+  await expect(feedback).toContainText("Modifiez les filtres");
+  await french.fill("203");
+  await french.press("Enter");
+  await expect(feedback).toHaveText("Aucune boucle ne contient cet appel.");
+  await french.fill("204");
+  await french.press("Enter");
+  await expect(feedback).toContainText("en dehors de la session");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});

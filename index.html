@@ -54,9 +54,10 @@ body.drag main{outline:2px dashed var(--lime)}
 #pages{margin-top:10px}
 #first-gap{width:100%;margin-bottom:12px;overflow-wrap:anywhere}
 #line-lookup{margin:14px 0}
-#line-lookup label{display:block;margin-bottom:6px}
+#lookup-unit{width:100%;margin-bottom:6px}
 #line-lookup .row{gap:8px}
-#source-line{flex:1 1 90px;min-width:0;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit}
+#source-line{flex:1 1 90px}
+#source-line,#lookup-unit{min-width:0;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit}
 #line-feedback{display:block;overflow-wrap:anywhere}
 .compare{margin-bottom:20px}
 .compare .open{background:transparent;border-color:var(--line);color:inherit}
@@ -163,7 +164,10 @@ input[type=checkbox]{accent-color:var(--lime)}
 <button id="clear-filters" disabled>Clear filters</button>
 </div>
 <form id="line-lookup" hidden>
-  <label for="source-line">Source line</label>
+  <select id="lookup-unit" aria-label="Find loop by">
+    <option value="line">Source line</option>
+    <option value="call">Call position</option>
+  </select>
   <div class="row"><input id="source-line" aria-keyshortcuts="Escape" inputmode="numeric" autocomplete="off" aria-describedby="line-feedback"><button type="submit">Find loop</button></div>
   <small id="line-feedback" role="status"></small>
 </form>
