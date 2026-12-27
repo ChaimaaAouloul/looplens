@@ -38,11 +38,12 @@ async function checkLanguageLinks(page, root) {
     await page.goto(pathToFileURL(join(root, source)).href + fragment);
     const link = page.locator("header .language");
     assert.equal(await link.getAttribute("href"), target + fragment, source + " language link");
-    await link.click();
+    await link.press("Enter");
     await expect(page).toHaveURL(pathToFileURL(join(root, target)).href + fragment);
     await expect(page.locator(fragment)).toBeInViewport();
+    await expect(page.locator(fragment)).toBeFocused();
   }
-  console.log("Offline language links preserve demo, FAQ, sample and CLI sections");
+  console.log("Offline language links focus translated demo, FAQ, sample and CLI sections");
 }
 
 async function checkReports(page, sample, baseline) {
