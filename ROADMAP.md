@@ -547,6 +547,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Explain how to distinguish session and baseline timing problems in both guides.
 - [x] Verify that near-only timing warnings appear and clear in both inputs and agree with CLI timing checks.
 - [x] Identify the first untimed repeat by file-wide call position when multiple loops share a JSONL line.
+- [x] Show the selected loop’s untimed call position in English and French at mobile width.
 - [x] Show whole-file interval coverage in import details even without a baseline or with active filters.
 
 ## Follow-up checks

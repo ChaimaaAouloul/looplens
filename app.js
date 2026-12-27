@@ -304,7 +304,8 @@ function select(loop) {
     byId("loop-estimate").append(" (" + timingReasons(cost.timingIssues) + ")" +
       translate(" · Timed intervals: ") + cost.timedIntervals + " / " + cost.repeats);
     if (!session.demo && cost.firstUntimedRepeatLine != null) {
-      byId("loop-estimate").append(translate(" · First untimed repeat at line ") + cost.firstUntimedRepeatLine);
+      byId("loop-estimate").append(translate(" · First untimed repeat at line ") + cost.firstUntimedRepeatLine +
+        translate(" (call ") + cost.firstUntimedRepeatCall + ")");
     }
   }
   if (loop) {

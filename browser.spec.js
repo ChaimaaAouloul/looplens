@@ -2158,3 +2158,19 @@ test("near-only timing gaps follow both inputs and clear in exact mode", async (
     }
   }
 });
+
+test("selected loop locates the untimed call when two loops share a line", async ({page}) => {
+  await page.setViewportSize({width:320,height:700});
+  await open(page,"looplens.html");
+  const content = ["a","a","b","b"].map(path => ({type:"tool_use",name:"Read",input:{path}}));
+  await upload(page,"\n" + JSON.stringify({type:"assistant",message:{content}}));
+  const estimate = page.locator("#loop-estimate");
+  await expect(estimate).toContainText("First untimed repeat at line 2 (call 2)");
+  await page.locator("#list button").last().click();
+  await expect(estimate).toContainText("First untimed repeat at line 2 (call 4)");
+  await page.locator("#language").click();
+  await expect(estimate).toContainText("Première répétition non chronométrée à la ligne 2 (appel 4)");
+  await page.locator("#first-gap").click();
+  await expect(estimate).toContainText("ligne 2 (appel 2)");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
