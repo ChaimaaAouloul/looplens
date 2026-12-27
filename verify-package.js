@@ -28,6 +28,23 @@ async function checkFragments(page, root, viewer) {
   }
 }
 
+async function checkLanguageLinks(page, root) {
+  for (const [source, target, fragment] of [
+    ["index.html", "fr.html", "#demo"],
+    ["fr.html", "index.html", "#faq"],
+    ["guide.html", "guide-fr.html", "#examples"],
+    ["guide-fr.html", "guide.html", "#exit-codes"]
+  ]) {
+    await page.goto(pathToFileURL(join(root, source)).href + fragment);
+    const link = page.locator("header .language");
+    assert.equal(await link.getAttribute("href"), target + fragment, source + " language link");
+    await link.click();
+    await expect(page).toHaveURL(pathToFileURL(join(root, target)).href + fragment);
+    await expect(page.locator(fragment)).toBeInViewport();
+  }
+  console.log("Offline language links preserve demo, FAQ, sample and CLI sections");
+}
+
 async function checkReports(page, sample, baseline) {
   const paths = baseline ? [sample, baseline] : [sample];
   const label = paths.map(path => basename(path)).join(" vs ");
@@ -72,6 +89,7 @@ async function main() {
       return route.abort();
     });
     await checkFragments(page, root, viewer);
+    await checkLanguageLinks(page, root);
     for (const [home, language] of [["index.html", "en"], ["fr.html", "fr"]]) {
       await page.goto(pathToFileURL(join(root, home)).href);
       const card = language === "fr" ? "social-fr.png" : "social.png";
