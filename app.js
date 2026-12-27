@@ -601,10 +601,15 @@ function locatePosition(navigate) {
   let match = -1;
   if (byId("sort").value === "position") {
     match = positionIndex(session.filtered,position,byCall);
+  } else if (byCall || session.filtered.length === session.active.length) {
+    // A call belongs to at most one loop. A shared line can have several
+    // matches, so a filtered line lookup still needs the earliest visible one.
+    const index = positionIndex(session.active,position,byCall);
+    if (index !== -1) match = session.filtered.indexOf(session.active[index]);
   } else {
     session.filtered.forEach((loop,index) => {
       if (match !== -1 && session.filtered[match].start < loop.start) return;
-      if (spansPosition(loop,position,byCall)) match = index;
+      if (spansPosition(loop,position,false)) match = index;
     });
   }
   if (match === -1) {
