@@ -571,6 +571,10 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Return from search to the selected loop with Enter, preserving page position and respecting text composition.
 - [x] Walk through the router search and return shortcut in both guides and embedded demos.
 
+## OpenAI Responses shell batches
+
+- [x] Count shell_call command lists once per tool invocation and isolate execution environments in both matching modes.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

@@ -146,6 +146,17 @@ function createParser() {
         decodeArguments(item.arguments), [item.type, item.server_label]);
       return;
     }
+    if (item.type === "shell_call") {
+      const commands = item.action?.commands;
+      if (!Array.isArray(commands) || !commands.length ||
+          !commands.every(command => typeof command === "string")) {
+        throw new TypeError("Expected a shell command list");
+      }
+      // A batch has one call ID. Identical commands in different containers are distinct.
+      add(source, item.call_id ?? item.id, "shell", item.action,
+        [item.type, canonical(item.environment ?? null)]);
+      return;
+    }
     if (item.type === "local_shell_call") {
       const action = item.action;
       if (action?.type !== "exec" || !Array.isArray(action.command) || !action.command.length ||

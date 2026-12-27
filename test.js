@@ -672,6 +672,40 @@ test("legacy Chat function calls respect prompts, completion status and modern t
   assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}]);
 });
 
+test("Responses shell batches preserve command order, environment and replay IDs", () => {
+  const commands = ["git status","npm test"];
+  const batch = (call_id, timeout_ms, container_id = "one") => ({
+    type:"shell_call",status:"completed",call_id,action:{commands,timeout_ms},
+    environment:{type:"container_reference",container_id}
+  });
+  const first = batch("a",100);
+  const result = parseSession(lines(
+    {type:"response.output_item.done",item:first},
+    {type:"response.completed",response:{object:"response",output:[
+      first,{...first,call_id:"partial",status:"incomplete"},batch("b",100),batch("c",200),
+      batch("d",200,"two"),{...batch("e",200,"two"),action:{commands:[...commands].reverse(),timeout_ms:200}}
+    ]}}
+  ));
+  assert.equal(result.diagnostics.duplicateCalls,1);
+  assert.equal(result.calls.length,5);
+  assert.equal(result.calls[0].name,"shell");
+  assert.deepEqual(result.loops,[{start:0,width:1,count:2,length:2}]);
+  assert.deepEqual(findLoops(result.calls,true),[{start:0,width:1,count:3,length:3}]);
+});
+
+test("invalid shell batches roll back sibling calls and allow corrected IDs", () => {
+  const call = {type:"shell_call",status:"completed",call_id:"a",action:{commands:["npm test"]}};
+  for (const commands of [undefined,[], "npm test",["npm test",null]]) {
+    const result = parseSession(lines(
+      {object:"response",output:[call,{...call,call_id:"b",action:{commands}}]},
+      {object:"response",output:[call,{...call,call_id:"b"}]}
+    ));
+    assert.deepEqual(result.diagnostics.malformedLines,[1]);
+    assert.deepEqual(result.calls.map(item => item.lineNumber),[2,2]);
+    assert.equal(result.loops.length,1);
+  }
+});
+
 test("Codex and Responses shell loops preserve command boundaries and working directories", () => {
   const action = {type:"exec",command:["cat","a b"],working_directory:"demo"};
   const shell = (call_id,changes = {}) => ({type:"local_shell_call",status:"completed",call_id,action,...changes});
