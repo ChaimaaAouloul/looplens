@@ -181,3 +181,13 @@ At b4b70f6, main had 456 commits (455 since baseline), 0 stars and 1 fork. No is
 - Import details show measured intervals, the first untimed repeat line and timing problems for each file. A synthetic timeout change exposed gaps on line 3 in near mode. Returning to exact mode cleared both warnings.
 - GitHub CI passed. Local checks passed for 117 Node tests, 361 browser checks and ZIP reproducibility. The live viewer and both guides matched the hosted build. All 24 offline downloads passed, and reports matched the CLI for 12 samples and one comparison in both modes.
 - The CLI and import diagnostics updates await the next release. Next, check that timing requirements and report fields stay consistent for logs with multiple calls on a single line.
+
+## 2026-12-27 04:31 UTC
+
+At 5b5214c, main had 467 commits (466 since baseline), 0 stars and 1 fork. No issues or pull requests were open.
+
+- Released v0.12.0 with call-position lookup and optional CI timing checks. Both downloads matched the tagged source rebuild byte for byte. Two loops on a shared source line identified their first untimed repeats as calls 2 and 4.
+- On 50,000 sorted loops, the median time for 100 call-position checks fell from 53 ms to 2 ms across three paired Chromium runs. The timer includes feedback updates and excludes sorting and page rendering.
+- Switching languages from the demo used to drop the section fragment. Verified the fix for the demo, FAQ, sample logs and exit codes on the live site at 320 px and from an extracted ZIP. The verifier rejected a broken French guide link in a disposable copy.
+- GitHub CI and Pages passed. Local checks passed for 118 Node tests, 370 browser checks, ZIP reproducibility, 24 offline downloads and CLI parity for all 12 samples and the comparison.
+- The language navigation fix awaits the next offline release. Next, check guide navigation with JavaScript disabled and confirm keyboard focus after translated section jumps.
