@@ -36,7 +36,7 @@ Try the demo in your browser. Your logs stay on your machine.
 | Question | Where to look |
 | --- | --- |
 | Did the agent retry with a longer timeout? | Turn on **Include near matches** and inspect changed retries. |
-| Where did it start? | Jump from a JSONL **Source line** to the loop containing it. |
+| Where did it start? | Find the loop by **Source line** or **Call position** from a detailed JSON report. |
 | Did my prompt change help? | Load the new session first, then **Compare file** with the old one. Compare repeat rates when lengths differ. |
 | Can I share the result? | **Save summary PNG** exports the timeline and counts. Commands, file paths and patch contents stay out of the image. |
 
