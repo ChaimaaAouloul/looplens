@@ -569,6 +569,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Test the keyboard path from the language switch into both embedded demos and skip to search at 320 px.
 - [x] Add linked English and French keyboard guides for demo search and navigation across filtered pages.
 - [x] Return from search to the selected loop with Enter, preserving page position and respecting text composition.
+- [x] Walk through the router search and return shortcut in both guides and embedded demos.
 
 ## Follow-up checks
 
