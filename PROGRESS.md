@@ -199,3 +199,12 @@ At df07397, main had 470 commits, 0 stars and 1 fork. Switching languages scroll
 - With JavaScript disabled at 320 px, Enter focused all six destinations in each guide across Chromium, Firefox and WebKit.
 - CI passed along with 118 local Node tests and 373 browser checks (two skips). The ZIP check passed after loading Node in the parent shell.
 - Next, verify focus in the extracted offline archive and check keyboard navigation from the language switch into the embedded demo.
+
+## 2026-12-27 17:21 UTC
+
+At bc8bac5, main had 479 commits (478 since baseline), 0 stars and 1 fork. The last completed WebKit run was at 07:36 UTC. The intervening hourly suites and four-hour checkpoints were missed. This entry consolidates the pending updates using the current GitHub counts.
+
+- Both keyboard guides now cover entering the demo, finding a loop with Enter and returning to search. Firefox focuses the embedded frame before its first control. The extracted site preserved focus on all four translated destinations tested.
+- OpenAI Responses shell batches count once per invocation. The synthetic sample yields one exact repeat and two near repeats as the timeout changes. Commands in different containers stay separate.
+- WebKit caught a baseline upload racing the session import. Waiting for session diagnostics passed five consecutive runs. CI passed, as did 120 Node tests, 376 browser checks, ZIP reproducibility and 26 offline downloads in the last completed suite.
+- Next, verify literal search for shell commands containing quotes and backslashes. Include keyboard navigation and shell batches in the next offline release.
