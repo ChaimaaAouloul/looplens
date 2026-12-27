@@ -93,14 +93,35 @@ async function measureLookup(browser) {
     const beforeJump = performance.now();
     jump.click();
     const gap = document.activeElement.textContent;
+    const jumpMs = Math.round(performance.now()-beforeJump);
+
+    const sort = document.getElementById("sort");
+    sort.value = "tokens";
+    sort.dispatchEvent(new Event("change"));
+    const unit = document.getElementById("lookup-unit");
+    unit.value = "call";
+    unit.dispatchEvent(new Event("change"));
+    const feedback = document.getElementById("line-feedback");
+    const beforeChecks = performance.now();
+    let found = 0;
+    for (let i = 1; i <= 100; i++) {
+      field.value = String(i * 1000);
+      window.locatePosition(false);
+      if (feedback.textContent.startsWith("A loop contains that call.")) found++;
+    }
+    const sortedChecksMs = Math.round(performance.now()-beforeChecks);
+    field.form.requestSubmit();
+    const sortedSelection = document.activeElement.textContent;
     return {
       bytes:file.size,expectedLoops:pairs.length,selected,gap,
-      jumpMs:Math.round(performance.now()-beforeJump),
+      jumpMs,found,sortedChecksMs,sortedSelection,
       importMs:Math.round(ready-start),lookupMs:Math.round(end-ready)
     };
   });
   await page.close();
   assert.equal(result.gap,result.selected);
+  assert.equal(result.found,100);
+  assert.ok(result.sortedSelection.startsWith(result.selected));
   assert.match(result.selected,/Calls 99999–100000/);
   console.log(JSON.stringify(result));
 }

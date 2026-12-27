@@ -550,6 +550,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show the selected loop’s untimed call position in English and French at mobile width.
 - [x] Jump to a one-based call position across filtered pages when several loops share one source line.
 - [x] Connect the detailed JSON position to a worked multi-step lookup in both guides.
+- [x] Benchmark 100 call-position checks across 50,000 loops sorted by estimated tokens.
 - [x] Show whole-file interval coverage in import details even without a baseline or with active filters.
 
 ## Follow-up checks
