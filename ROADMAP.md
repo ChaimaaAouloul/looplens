@@ -557,7 +557,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Offline release 0.12.0
 
 - [x] Document call-position lookup and the timing check with a reproducible CLI example.
-- [ ] Verify both published downloads against the tagged source and refresh the contributor walkthrough.
+- [x] Verify both published downloads against the tagged source and refresh the contributor walkthrough.
 
 ## Follow-up checks
 
