@@ -3,6 +3,7 @@ import "./build.mjs";
 
 const output = "site-dist";
 const pages = ["index.html", "fr.html", "guide.html", "guide-fr.html"];
+const languageScript = readFileSync("site/language.js", "utf8");
 const siteUrl = process.env.LOOPLENS_SITE_URL && new URL(process.env.LOOPLENS_SITE_URL);
 if (siteUrl) {
   if (!["https:", "http:"].includes(siteUrl.protocol) || siteUrl.username ||
@@ -51,6 +52,7 @@ try {
 
   for (const page of pages) {
     let html = readFileSync(`site/${page}`, "utf8")
+      .replace("</body>", () => `<script>\n${languageScript}</script>\n</body>`)
       .replaceAll("../looplens.html", "looplens.html")
       .replaceAll("../docs/", "images/")
       .replaceAll("../examples/", "examples/");

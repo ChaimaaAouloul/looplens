@@ -559,6 +559,10 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Document call-position lookup and the timing check with a reproducible CLI example.
 - [x] Verify both published downloads against the tagged source and refresh the contributor walkthrough.
 
+## Bilingual navigation
+
+- [x] Keep the active demo, FAQ or guide section when switching language after direct links and history navigation.
+
 ## Follow-up checks
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.

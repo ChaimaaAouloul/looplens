@@ -12,7 +12,7 @@ export default [
     languageOptions: { globals: globals.node }
   },
   {
-    files: ["app.js", "browser.spec.js", "locale.js"],
+    files: ["app.js", "browser.spec.js", "locale.js", "site/language.js"],
     languageOptions: {
       globals: { ...globals.browser, translate: "readonly", switchLanguage: "readonly", parseSession: "readonly", parseChunks: "readonly", decodeUtf8: "readonly", summarize: "readonly", detailedReport: "readonly", toolCategory: "readonly", categoryBreakdown: "readonly", sessionSources: "readonly", loopSources: "readonly", changedRepeats: "readonly", argumentTokenTotal: "readonly", findLoops: "readonly", repeatRate: "readonly", rateDeltaPoints: "readonly", compareReports: "readonly" }
     }

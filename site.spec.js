@@ -322,3 +322,26 @@ test("French navigation fits tablet screens with doubled text", async ({page}) =
     expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(width);
   }
 });
+
+test("language links retain demo and guide sections across navigation", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  const toggle = page.locator("header .language");
+  await page.goto(site + "index.html#demo");
+  await toggle.press("Enter");
+  await expect(page).toHaveURL(site + "fr.html#demo");
+  await expect(page.locator("#demo")).toBeInViewport();
+  await page.locator('a[href="#faq"]').click();
+  await expect(toggle).toHaveAttribute("href","index.html#faq");
+  await toggle.click();
+  await expect(page.locator("#faq")).toBeInViewport();
+
+  await page.goto(site + "guide-fr.html#formats");
+  await toggle.click();
+  await expect(page).toHaveURL(site + "guide.html#formats");
+  await page.locator('.guide-links a[href="#exit-codes"]').click();
+  await expect(toggle).toHaveAttribute("href","guide-fr.html#exit-codes");
+  await page.goBack();
+  await expect(toggle).toHaveAttribute("href","guide-fr.html#formats");
+  await page.goto(site + "guide.html#unknown");
+  await expect(toggle).toHaveAttribute("href","guide-fr.html");
+});
