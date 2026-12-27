@@ -277,8 +277,20 @@ test("landing headings fit 320px with doubled text in both languages", async ({p
   }
 });
 
-test.describe("static guide downloads", () => {
+test.describe("static guides", () => {
   test.use({javaScriptEnabled:false});
+
+  test("guide menus move keyboard focus without JavaScript", async ({page}) => {
+    await page.setViewportSize({width:320,height:740});
+    for (const guide of ["guide.html","guide-fr.html"]) {
+      await page.goto(site + guide);
+      for (const id of ["import","formats","examples","interpret","cli","exit-codes"]) {
+        await page.locator(`.guide-links a[href="#${id}"]`).press("Enter");
+        await expect(page.locator("#" + id)).toBeFocused();
+        await expect(page.locator("#" + id)).toBeInViewport();
+      }
+    }
+  });
 
   test("hosted samples match the source bytes without JavaScript", async ({page}) => {
     for (const guide of ["guide.html","guide-fr.html"]) {
