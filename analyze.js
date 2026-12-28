@@ -331,6 +331,9 @@ function createParser() {
     const previousDuplicates = duplicateCalls;
     const before = calls.length;
     const previousSession = sessionId;
+    const previousPendingResponseId = pendingResponseId;
+    const previousPendingCallIds = pendingCallIds;
+    const previousPendingCallCount = pendingCallIds.length;
     lineIds.length = 0;
     try {
       consume(JSON.parse(trimmed));
@@ -345,6 +348,9 @@ function createParser() {
       duplicateCalls = previousDuplicates;
       if (!previousDuplicates) firstDuplicateOriginalLine = null;
       sessionId = previousSession;
+      pendingResponseId = previousPendingResponseId;
+      pendingCallIds = previousPendingCallIds;
+      pendingCallIds.length = previousPendingCallCount;
       for (const id of lineIds) seen.delete(id);
       if (malformedLines.length < 20) malformedLines.push(lineNumber);
       malformed++;

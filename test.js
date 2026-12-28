@@ -1691,6 +1691,20 @@ test("Responses snapshots reconcile a partial stream when the conversation first
   assert.deepEqual(unrelated.loops,[]);
 });
 
+test("a discarded output item cannot claim calls from a later snapshot", () => {
+  const call = call_id => ({type:"function_call",call_id,name:"Read",arguments:"{}"});
+  const malformed = {
+    type:"response.output_item.done",response_id:"r",item:call("a"),
+    role:"assistant",tool_calls:[{type:"function",function:{name:"broken",arguments:"{"}}]
+  };
+  const snapshot = {object:"response",id:"r",conversation:{id:"c"},output:[call("a"),call("b")]};
+  const result = parseSession(lines(malformed,snapshot));
+  assert.deepEqual(result.calls.map(item => item.lineNumber),[2,2]);
+  assert.equal(result.diagnostics.duplicateCalls,0);
+  assert.equal(result.diagnostics.firstDuplicateOriginalLine,null);
+  assert.deepEqual(result.diagnostics.malformedLines,[1]);
+});
+
 test("plain CLI locates skipped replays per input without printing tool data", () => {
   const {execFileSync} = require("node:child_process");
   const row = claude("private-id",{file_path:"private-path"});

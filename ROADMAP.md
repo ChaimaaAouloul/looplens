@@ -586,6 +586,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Explain why three distinct reads yield two repeats and three replayed IDs in both guides.
 - [x] Trace the first replay to its retained source line across resumed sessions, late conversation IDs and malformed snapshots.
 - [x] Show the original line alongside the replay in CLI comparisons and both viewer languages.
+- [x] Roll back pending stream response IDs when a malformed output event is discarded before its snapshot.
 
 ## Offline release 0.13.0
 
