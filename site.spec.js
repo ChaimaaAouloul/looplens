@@ -183,10 +183,14 @@ test("both format FAQs link directly to localized sample downloads", async ({pag
 test("guide navigation and release downloads resolve at the domain root and project path", async ({page}) => {
   const releases = "https://github.com/ChaimaaAouloul/looplens/releases";
   const download = releases + "/latest/download/looplens.html";
+  const archive = releases + "/latest/download/looplens-site.zip";
   for (const base of [new URL("/",site).href,site]) {
     for (const [guide,home] of [["guide.html","index.html"],["guide-fr.html","fr.html"]]) {
       await page.goto(base + guide);
-      await expect(page.locator('a[href*="/releases/"]')).toHaveAttribute("href",download);
+      const downloads = page.locator('#import a[href*="/releases/"]');
+      await expect(downloads).toHaveCount(2);
+      await expect(downloads.nth(0)).toHaveAttribute("href",download);
+      await expect(downloads.nth(1)).toHaveAttribute("href",archive);
       const links = page.locator('a[href="' + home + '"]');
       await expect(links).toHaveCount(3);
       expect(await links.evaluateAll(items => items.map(item => item.href))).toEqual(Array(3).fill(base + home));

@@ -49,6 +49,7 @@
       <li>Find a session JSONL file under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. For Gemini CLI, save the output of <a href="https://geminicli.com/docs/cli/headless/#streaming-json-output"><code>--output-format stream-json</code></a> to a JSONL file. For OpenAI Chat Completions or Anthropic Messages, save one message object per line and keep the user messages to mark prompt boundaries.</li>
       <li>Choose <strong>Open JSONL</strong> or drop a file onto the page. The browser accepts up to 256 MiB per file. A warning counts any malformed lines the parser skipped.</li>
     </ol>
+    <p>To use this guide, the viewer and all sample logs offline, extract the <a href="https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens-site.zip">website ZIP</a> and open <code>index.html</code>.</p>
     <p>If you see <strong>Invalid UTF-8</strong>, open the original file locally with its original encoding and save a copy as UTF-8. If the last record was cut short, export the log again. LoopLens stops on invalid bytes and keeps the previous session visible. It skips malformed JSON lines and starts a new sequence after each one.</p>
     <h3 id="formats" tabindex="-1">Supported log formats</h3>
     <ul>
@@ -57,7 +58,7 @@
       <li>For Chat Completions and Anthropic Messages, save one message per line with user turns preserved. For OpenAI Responses, save one response or streaming event per line.</li>
     </ul>
     <h3 id="examples" tabindex="-1">Try synthetic logs</h3>
-    <p>Download the <a href="../examples/openai-chat.jsonl" download>OpenAI Chat Completions sample</a> from the README. The file read on line 3 repeats line 1. The tool result between them keeps the same turn. Expect two calls and one repeat.</p>
+    <p>Download the <a href="../examples/openai-chat.jsonl" download>OpenAI Chat Completions sample</a>. The file read on line 3 repeats line 1. The tool result between them keeps the same turn. Expect two calls and one repeat.</p>
     <p>For OpenAI Responses, save one response or stream event per line. The <a href="../examples/openai-responses.jsonl" download>OpenAI Responses sample</a> shows how three completed tool calls also appear in the final event. LoopLens uses their call IDs to count each once.</p>
     <p>Each batch in the <a href="../examples/openai-shell.jsonl" download>Responses shell sample</a> contains two commands and counts as one call. Search for <code>npm test -- "router tests"</code> with the quotes as written. The first two batches match exactly. The third raises the timeout from 1 to 3 seconds. Expect three calls and one repeat, or two repeats with <strong>Include near matches</strong>.</p>
     <p>Open <strong>Import details</strong> for the Responses sample. Lines 1–3 have distinct call IDs for the same file read, so LoopLens counts three calls and two repeats. Line 4 replays all three IDs. LoopLens skips those duplicates and keeps the sequence intact. A malformed record interrupts the sequence and triggers a warning.</p>

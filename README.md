@@ -59,6 +59,8 @@ Try the demo in your browser. Your logs stay on your machine.
 
 The app reads files in memory and makes no network requests. No API keys or packages are needed.
 
+To keep the guides and sample logs available offline, extract the [website ZIP](https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens-site.zip) and open `index.html`. The viewer is included.
+
 Try importing a synthetic [Claude Code log](examples/claude-code.jsonl), [Codex log](examples/codex.jsonl), [Copilot SDK log](examples/copilot-sdk.jsonl) or [Gemini CLI log](examples/gemini-cli.jsonl). Each contains one loop with two repeated calls.
 
 ### Troubleshoot an import

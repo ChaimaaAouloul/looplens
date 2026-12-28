@@ -591,6 +591,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Document shell retries, source lines for replayed calls and bilingual keyboard navigation with examples from the release.
 - [x] Verify the published assets against the tagged source and update the contributor walkthrough.
+- [x] Link the complete offline site ZIP from the README and both guides so readers can save the viewer and samples together.
 
 ## Follow-up checks
 
