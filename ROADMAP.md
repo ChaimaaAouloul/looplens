@@ -577,6 +577,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Provide a synthetic shell batch download and compare retry timeouts in both guides.
 - [x] Match pasted commands with literal quotes or backslashes as well as their escaped JSON previews.
 - [x] Find quoted text and Windows paths in later retry descriptions, including pasted JSON strings.
+- [x] Walk through second-pass timeout search in both guides and verify accented retry paths across Unicode forms.
 - [x] Demonstrate quoted search across exact and near modes with a downloadable shell retry example.
 - [x] Explain shell batches and replay IDs in standalone import help in both languages at 320 px.
 - [x] Locate the first skipped duplicate by physical line in import details and detailed JSON, excluding malformed snapshots.

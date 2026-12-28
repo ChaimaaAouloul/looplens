@@ -719,7 +719,7 @@ test("long near-match runs compare every retry to the original metadata", async 
 
 test("near-match search includes retry descriptions on subsequent passes", async ({page}) => {
   await open(page);
-  const retry = 'Retry after build "router" in C:\\work';
+  const retry = 'Retry after build "router" in C:\\démo';
   const rows = ["first",retry].map(description => JSON.stringify({
     role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:"demo.ts",description}}]
   }));
@@ -728,7 +728,7 @@ test("near-match search includes retry descriptions on subsequent passes", async
   await page.locator("#near").check();
   await page.locator("#search").fill("AFTER BUILD");
   await expect(page.locator("#list button")).toHaveCount(1);
-  for (const query of ['"router"', "C:\\work", retry, JSON.stringify(retry)]) {
+  for (const query of ['"router"', "C:\\DÉMO".normalize("NFD"), retry, JSON.stringify(retry)]) {
     await page.locator("#search").fill(query);
     await expect(page.locator("#list button")).toHaveCount(1);
   }
@@ -1152,6 +1152,8 @@ test("the downloadable near-match sample exposes the changed timeout in French",
   await page.locator("#language").click();
   await page.getByLabel("Inclure les appels similaires").check();
   await expect(page.locator("#repeats")).toHaveText("1");
+  await page.locator("#search").fill("5000");
+  await expect(page.locator("#list button")).toHaveCount(1);
   await page.locator("#detail").getByText("Arguments modifiés · 1",{exact:true}).click();
   await expect(page.locator("#detail details p")).toHaveText(['#1 · Ligne 1  {"timeout":1000}','#2 · Ligne 3  {"timeout":5000}']);
 });
