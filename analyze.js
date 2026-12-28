@@ -91,7 +91,7 @@ function createParser() {
   let blankLines = 0;
   let duplicateCalls = 0;
   let firstDuplicateLine = null;
-  let firstDuplicateOriginalLine = null;
+  let firstDuplicateOriginalCall = null;
   const malformedLines = [];
   let turn = 0;
   let sessionId = "";
@@ -105,7 +105,7 @@ function createParser() {
     if (!name || typeof name !== "string") return;
     const identity = id && JSON.stringify([sessionId, source, id]);
     if (id && seen.has(identity)) {
-      firstDuplicateOriginalLine ??= seen.get(identity);
+      firstDuplicateOriginalCall ??= seen.get(identity);
       duplicateCalls++;
       return;
     }
@@ -119,7 +119,7 @@ function createParser() {
     const path = args?.file_path ?? args?.path;
     const target = path ?? args?.command ?? args?.cmd ?? args?.pattern;
     if (id) {
-      seen.set(identity, lineNumber);
+      seen.set(identity, calls.length + 1);
       lineIds.push(identity);
     }
     calls.push({
@@ -245,9 +245,9 @@ function createParser() {
         pendingResponseId && pendingResponseId === response?.id;
       sessionId = nextId;
       if (continuation) {
-        for (const {id, originalLine} of pendingCallIds) {
+        for (const {id, originalCall} of pendingCallIds) {
           const identity = JSON.stringify([sessionId,"OpenAI Responses",id]);
-          seen.set(identity, originalLine);
+          seen.set(identity, originalCall);
           lineIds.push(identity);
         }
       } else {
@@ -292,7 +292,7 @@ function createParser() {
         if (pendingResponseId !== row.response_id) pendingCallIds = [];
         pendingResponseId = typeof row.response_id === "string" ? row.response_id : undefined;
         const id = row.item.type === "mcp_call" ? row.item.id : row.item.call_id ?? row.item.id;
-        if (pendingResponseId && id) pendingCallIds.push({id, originalLine:lineNumber});
+        if (pendingResponseId && id) pendingCallIds.push({id, originalCall:calls.length});
       }
     }
     if (row.type !== "response.created" && (response?.object === "response" || realtime) &&
@@ -346,7 +346,7 @@ function createParser() {
       if (!(error instanceof SyntaxError || error instanceof RangeError || error instanceof TypeError)) throw error;
       calls.length = before;
       duplicateCalls = previousDuplicates;
-      if (!previousDuplicates) firstDuplicateOriginalLine = null;
+      if (!previousDuplicates) firstDuplicateOriginalCall = null;
       sessionId = previousSession;
       pendingResponseId = previousPendingResponseId;
       pendingCallIds = previousPendingCallIds;
@@ -361,8 +361,10 @@ function createParser() {
   function finish() {
     if (!calls.length) throw new Error("No supported tool calls found. Choose a supported session JSONL file.");
     const timestampedCalls = calls.reduce((count,call) => count + Number.isFinite(call.timestamp),0);
+    const firstDuplicateOriginalLine = firstDuplicateOriginalCall === null
+      ? null : calls[firstDuplicateOriginalCall - 1].lineNumber;
     const diagnostics = {lines:lineNumber, blankLines, duplicateCalls, firstDuplicateLine,
-      firstDuplicateOriginalLine, timestampedCalls, malformedLines};
+      firstDuplicateOriginalLine, firstDuplicateOriginalCall, timestampedCalls, malformedLines};
     const firstMalformedLine = malformedLines[0] ?? null;
     return { calls, malformed, firstMalformedLine, diagnostics, loops: findLoops(calls) };
   }

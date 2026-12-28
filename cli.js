@@ -171,7 +171,8 @@ Examples
     const {duplicateCalls,firstDuplicateLine,firstDuplicateOriginalLine} = report.diagnostics;
     if (duplicateCalls) {
       console.log("Duplicate calls skipped (" + key + "): " + duplicateCalls +
-        " · first at line " + firstDuplicateLine + " (original at line " + firstDuplicateOriginalLine + ")");
+        " · first at line " + firstDuplicateLine + " (original at line " + firstDuplicateOriginalLine +
+        ", call " + report.diagnostics.firstDuplicateOriginalCall + ")");
     }
     const untimed = report.repeats - report.timedIntervals;
     const reasons = report.timingIssues.map(issue =>

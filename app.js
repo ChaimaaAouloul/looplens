@@ -68,7 +68,8 @@ function inputSummary(data, label) {
   const {lines,blankLines,duplicateCalls,firstDuplicateLine,timestampedCalls,malformedLines} = data.diagnostics;
   const replay = firstDuplicateLine == null ? "" :
     translate(" · First duplicate at line ") + firstDuplicateLine +
-    translate(" (original at line ") + data.diagnostics.firstDuplicateOriginalLine + ")";
+    translate(" (original at line ") + data.diagnostics.firstDuplicateOriginalLine +
+    translate(", call ") + data.diagnostics.firstDuplicateOriginalCall + ")";
   let summary = translate(label) + translate("Input lines: ") + lines +
     translate(" · Blank lines: ") + blankLines +
     translate(" · Duplicate calls skipped: ") + duplicateCalls + replay +
