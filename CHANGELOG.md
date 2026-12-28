@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.13.0 — 2026-12-28
+
+Download **looplens.html** to analyze a session offline. For both guides and all 13 synthetic logs, extract **looplens-site.zip** and open **index.html**. The CLI is in the source archive and runs on Node.js 22 or later.
+
+### Compare OpenAI Responses shell retries
+
+Each `shell_call` command batch counts as one call. Exact and near matching keep batches from different execution environments separate. Open `openai-shell.jsonl` and paste `npm test -- "router tests"` into search. Exact matching finds one repeat. Near matching finds two because it ignores the changed timeout.
+
+### Trace a replay to its original call
+
+```sh
+node cli.js examples/openai-responses.jsonl examples/openai-shell.jsonl
+```
+
+The CLI reports three skipped duplicate calls in the session. The first replay is on line 4 and its retained call is on line 1. The baseline has no skipped duplicates. Open **Import details** in the viewer for the same line numbers, or add `--loops` to the command for `firstDuplicateLine` and `firstDuplicateOriginalLine` in JSON.
+
+### Keep your place when switching languages
+
+The landing pages and guides keep the active section and focus its heading after a language switch. In the viewer, press **Enter** in search to focus the selected loop. Press **Ctrl+/** or **Command+/** to return to search.
+
+[English guide](https://chaimaaaouloul.github.io/looplens/guide.html) · [Guide en français](https://chaimaaaouloul.github.io/looplens/guide-fr.html)
+
 ## 0.12.0 — 2026-12-27
 
 Download **looplens.html** for the offline viewer. For both guides and all 12 synthetic logs, extract **looplens-site.zip** and open **index.html**. The CLI is in the source archive.

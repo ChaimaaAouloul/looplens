@@ -587,6 +587,11 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Trace the first replay to its retained source line across resumed sessions, late conversation IDs and malformed snapshots.
 - [x] Show the original line alongside the replay in CLI comparisons and both viewer languages.
 
+## Offline release 0.13.0
+
+- [x] Document shell retries, source lines for replayed calls and bilingual keyboard navigation with examples from the release.
+- [ ] Verify the published assets against the tagged source and update the contributor walkthrough.
+
 ## Follow-up checks
 
 - [x] Wait for session diagnostics before importing the baseline in the malformed-line regression test.
