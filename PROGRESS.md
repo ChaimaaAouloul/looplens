@@ -258,3 +258,12 @@ At b844bc8, main had 499 commits, 0 stars and 1 fork. The last previous full run
 - In near mode, quoted text in a later retry description returned zero matches because JSON escapes the quotes. Search now finds the literal phrase, a Windows path, the full description and its JSON representation. Category filters still apply.
 - GitHub CI and Pages passed. The live viewer matched the local build byte for byte. Local checks passed for 123 Node tests, 382 browser checks (two skipped) and ZIP reproducibility.
 - Next, check search behavior for retry descriptions with accented text and document the search scope in both guides. The stream recovery and search fixes await the next offline release.
+
+## 2026-12-28 20:43 UTC
+
+At c0a8911, main had 503 commits, 0 stars and 1 fork. The previous full run finished at 15:29 UTC. The intervening hourly checks and 16:32 UTC checkpoint were missed. This entry also covers the delayed 20:33 UTC checkpoint.
+
+- The retry search walkthrough now covers a timeout present only on the second pass. Chromium, Firefox and WebKit also matched accented paths across Unicode forms.
+- A replay’s original line could refer to several loops. The CLI, import details and detailed JSON now identify the retained call by its one-based position. With two loops on line 1, entering call 3 selected calls 3–4 in all three browsers. The Responses comparison reports original call 1 in the session and null in the shell baseline.
+- Both pushes passed CI and Pages. The live viewer and both guides matched the build byte for byte. Local checks passed for 123 Node tests, 385 browser checks (two skipped) and ZIP reproducibility.
+- Next, check replay lookup when filters hide the retained call or it falls outside a loop. Include stream recovery, retry search and replay positions in the next offline release.
