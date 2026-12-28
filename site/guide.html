@@ -109,6 +109,7 @@ node cli.js --json - &lt; session.jsonl</code></pre>
     <p>Choose <strong>Save loops JSON</strong> to include every loop in both files. Read <code>session.loopDetails</code> against the current file and <code>baseline.loopDetails</code> against the baseline. A loop at lines 8–12 in one file may start elsewhere in the other. Compare the repeated steps in the original logs using the same <code>matchingMode</code>.</p>
     <pre><code>node cli.js --loops examples/claude-code.jsonl</code></pre>
     <p>Compare the Responses stream with the shell sample. Only the session reports skipped duplicates. Its first replay is on line 4. In <code>--loops</code> output, check <code>diagnostics.firstDuplicateLine</code> for each input. The baseline returns <code>null</code>.</p>
+    <p>To trace that replay, enter the value of <code>diagnostics.firstDuplicateOriginalCall</code> in <strong>Call position</strong> and press Enter. In this sample, call 1 selects the loop covering calls 1–3. When several loops share a line, the call position identifies the specific loop. A retained call can also fall outside every loop.</p>
     <pre><code>node cli.js examples/openai-responses.jsonl examples/openai-shell.jsonl
 node cli.js --loops examples/openai-responses.jsonl examples/openai-shell.jsonl</code></pre>
     <p>Use <code>--json</code> for aggregate output as JSON and <code>--near</code> to include near matches. A single hyphen reads the primary log from standard input.</p>

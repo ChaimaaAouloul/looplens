@@ -585,6 +585,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Replay diagnostics
 
 - [x] Identify the original call by its one-based position when several calls share the first replay’s source line.
+- [x] Explain replay lookup in both guides and test selection of the second loop on a shared source line.
 - [x] Show skipped call counts and the first replay line separately for each input in plain CLI reports.
 - [x] Explain why three distinct reads yield two repeats and three replayed IDs in both guides.
 - [x] Trace the first replay to its retained source line across resumed sessions, late conversation IDs and malformed snapshots.

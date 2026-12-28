@@ -2236,6 +2236,21 @@ test("selected loop locates the untimed call when two loops share a line", async
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test("the original replay position selects the right loop on a shared line", async ({page}) => {
+  await open(page,"looplens.html");
+  const output = ["read","read","list","list"].map((name,index) => ({
+    type:"function_call",name,call_id:String(index),arguments:"{}"
+  }));
+  const snapshot = items => JSON.stringify({object:"response",output:items});
+  await upload(page,[snapshot(output),snapshot([output[2]])].join("\n"));
+  await expect(page.locator("#session-input")).toContainText("First duplicate at line 2 (original at line 1, call 3)");
+  await page.getByLabel("Find loop by").selectOption("call");
+  const input = page.getByLabel("Call position");
+  await input.fill("3");
+  await input.press("Enter");
+  await expect(page.locator("#list button[aria-pressed=true]")).toContainText("Calls 3–4");
+});
+
 test("call position reaches a specific loop on a shared line across sorted pages", async ({page}) => {
   await page.setViewportSize({width:320,height:700});
   await open(page,"looplens.html");
