@@ -590,7 +590,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Offline release 0.13.0
 
 - [x] Document shell retries, source lines for replayed calls and bilingual keyboard navigation with examples from the release.
-- [ ] Verify the published assets against the tagged source and update the contributor walkthrough.
+- [x] Verify the published assets against the tagged source and update the contributor walkthrough.
 
 ## Follow-up checks
 
