@@ -216,3 +216,11 @@ At dd858d5, main had 482 commits (481 since baseline), 0 stars and 1 fork. The l
 - Literal quotes and backslashes in pasted commands used to miss JSON previews. Both guides now demonstrate a quoted search that stays active when switching from one exact repeat to two near repeats.
 - CI passed. The live viewer, both guides and the downloadable shell sample matched the build. The last local run passed 120 Node tests, 382 browser checks, ZIP reproducibility and 26 offline downloads.
 - Next, explain how to import shell batches and recognize replayed calls in the standalone viewer. Check the translated instructions at mobile width and verify the packaged reports against the CLI.
+
+## 2026-12-28 00:33 UTC
+
+At 4be5d56, main had 487 commits (486 since baseline), 0 stars and 1 fork. GitHub CI and Pages passed. The 23:21 UTC local run was missed. The following suite passed 121 Node tests, 382 browser checks, ZIP reproducibility and 26 offline downloads.
+
+- Replayed call IDs previously had a skipped count but no source location. Import details, plain CLI comparisons and detailed JSON now identify the first valid line containing a duplicate in each input. A malformed snapshot rolls back its tentative duplicates.
+- Both live guides matched the build. The Responses example has two repeats and three skipped replays on line 4. The shell baseline has no replays and reports a null firstDuplicateLine.
+- Next, verify the first replay location when concatenated sessions reuse IDs and an earlier session resumes. The replay diagnostics and shell batch changes await an offline release.
