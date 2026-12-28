@@ -66,10 +66,12 @@ function timingCoverage({timedIntervals,summary}) {
 function inputSummary(data, label) {
   if (!data || data.demo) return "";
   const {lines,blankLines,duplicateCalls,firstDuplicateLine,timestampedCalls,malformedLines} = data.diagnostics;
+  const replay = firstDuplicateLine == null ? "" :
+    translate(" · First duplicate at line ") + firstDuplicateLine +
+    translate(" (original at line ") + data.diagnostics.firstDuplicateOriginalLine + ")";
   let summary = translate(label) + translate("Input lines: ") + lines +
     translate(" · Blank lines: ") + blankLines +
-    translate(" · Duplicate calls skipped: ") + duplicateCalls +
-    (firstDuplicateLine == null ? "" : translate(" · First duplicate at line ") + firstDuplicateLine) +
+    translate(" · Duplicate calls skipped: ") + duplicateCalls + replay +
     translate(" · Calls with timestamps: ") + timestampedCalls + " / " + data.calls.length;
   const report = aggregateReport(data);
   summary += translate(" · Timed intervals: ") + timingCoverage(report);

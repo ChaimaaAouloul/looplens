@@ -1283,14 +1283,14 @@ test("import details explain replays and clear counts with the loaded files", as
   await page.locator("#file").setInputFiles("examples/openai-responses.jsonl");
   await details.locator("summary").click();
   await expect(details).toContainText("Session · Input lines: 4 · Blank lines: 0 · Duplicate calls skipped: 3");
-  await expect(details).toContainText("First duplicate at line 4");
+  await expect(details).toContainText("First duplicate at line 4 (original at line 1)");
   await expect(details).toContainText("Calls with timestamps: 0 / 3");
   await page.locator("#baseline").setInputFiles("examples/multi-step.jsonl");
   await expect(details).toContainText("Baseline · Input lines: 8");
   await page.locator("#language").click();
   await expect(details.locator("summary")).toHaveText("Détails de l’importation");
   await expect(details).toContainText("Appels en double ignorés : 3");
-  await expect(details).toContainText("Premier doublon à la ligne 4");
+  await expect(details).toContainText("Premier doublon à la ligne 4 (original à la ligne 1)");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await page.locator("#clear").click();
   await expect(page.locator("#baseline-input")).toBeEmpty();

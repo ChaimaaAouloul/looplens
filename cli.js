@@ -168,10 +168,10 @@ Examples
       (report.seconds === null ? "time unavailable" : "~" + report.seconds + "s") +
       ", " + quantity(report.malformed,"malformed line") +
       (report.malformed ? " (first at line " + report.firstMalformedLine + ")" : ""));
-    const {duplicateCalls,firstDuplicateLine} = report.diagnostics;
+    const {duplicateCalls,firstDuplicateLine,firstDuplicateOriginalLine} = report.diagnostics;
     if (duplicateCalls) {
       console.log("Duplicate calls skipped (" + key + "): " + duplicateCalls +
-        " · first at line " + firstDuplicateLine);
+        " · first at line " + firstDuplicateLine + " (original at line " + firstDuplicateOriginalLine + ")");
     }
     const untimed = report.repeats - report.timedIntervals;
     const reasons = report.timingIssues.map(issue =>
