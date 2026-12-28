@@ -580,6 +580,10 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Explain shell batches and replay IDs in standalone import help in both languages at 320 px.
 - [x] Locate the first skipped duplicate by physical line in import details and detailed JSON, excluding malformed snapshots.
 
+## Replay diagnostics
+
+- [x] Show skipped call counts and the first replay line separately for each input in plain CLI reports.
+
 ## Follow-up checks
 
 - [x] Wait for session diagnostics before importing the baseline in the malformed-line regression test.

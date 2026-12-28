@@ -1688,6 +1688,19 @@ test("Responses snapshots reconcile a partial stream when the conversation first
   assert.deepEqual(unrelated.loops,[]);
 });
 
+test("plain CLI locates skipped replays per input without printing tool data", () => {
+  const {execFileSync} = require("node:child_process");
+  const row = claude("private-id",{file_path:"private-path"});
+  const run = (...args) => execFileSync(process.execPath,["cli.js",...args],
+    {input:lines(row,row),encoding:"utf8"});
+  const comparison = run("--near","examples/openai-responses.jsonl","-");
+  assert.ok(comparison.includes("Duplicate calls skipped (session): 3 · first at line 4"));
+  assert.ok(comparison.includes("Duplicate calls skipped (baseline): 1 · first at line 2"));
+  assert.doesNotMatch(comparison,/private-id|private-path/);
+  assert.doesNotMatch(run("examples/openai-shell.jsonl"),/Duplicate calls skipped/);
+  assert.equal(JSON.parse(run("--json","-")).session.diagnostics,undefined);
+});
+
 test("plain CLI counts untimed repeats independently for each session", () => {
   const {execFileSync} = require("node:child_process");
   const run = (...args) => execFileSync(process.execPath,["cli.js",...args],{encoding:"utf8"});

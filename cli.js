@@ -19,7 +19,10 @@ async function inspect(path, {near, details, text}, role) {
   const {calls,malformed,firstMalformedLine} = session;
   const loops = near ? findLoops(calls,true) : session.loops;
   const report = {...summarize(calls,loops,text),malformed,firstMalformedLine};
-  if (text) report.widest = loops.reduce((width,loop) => Math.max(width,loop.width),0);
+  if (text) {
+    report.widest = loops.reduce((width,loop) => Math.max(width,loop.width),0);
+    report.diagnostics = session.diagnostics;
+  }
   return details ? detailedReport(report,calls,loops,near,session.diagnostics) : report;
 }
 
@@ -165,6 +168,11 @@ Examples
       (report.seconds === null ? "time unavailable" : "~" + report.seconds + "s") +
       ", " + quantity(report.malformed,"malformed line") +
       (report.malformed ? " (first at line " + report.firstMalformedLine + ")" : ""));
+    const {duplicateCalls,firstDuplicateLine} = report.diagnostics;
+    if (duplicateCalls) {
+      console.log("Duplicate calls skipped (" + key + "): " + duplicateCalls +
+        " · first at line " + firstDuplicateLine);
+    }
     const untimed = report.repeats - report.timedIntervals;
     const reasons = report.timingIssues.map(issue =>
       issue === "missing" ? "missing timestamps" : "reversed timestamps"
