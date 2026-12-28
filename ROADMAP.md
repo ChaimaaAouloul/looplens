@@ -583,6 +583,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Replay diagnostics
 
 - [x] Show skipped call counts and the first replay line separately for each input in plain CLI reports.
+- [x] Explain why three distinct reads yield two repeats and three replayed IDs in both guides.
 
 ## Follow-up checks
 
