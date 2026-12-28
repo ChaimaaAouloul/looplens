@@ -249,3 +249,12 @@ At 845fe44, GitHub shows 496 commits, 0 stars and 1 fork. GitHub CI and Pages pa
 - A malformed Responses output event could leave a pending response ID behind. A later valid snapshot then skipped its first call and falsely traced the replay to the malformed line. Pending response IDs and staged calls now roll back with a discarded JSONL line.
 - The regression reproduced the false skip before the fix and now retains both calls from the valid snapshot with zero skipped duplicates.
 - The full suite passed 122 Node tests, 382 browser checks (two skipped) and ZIP reproducibility. Next, check recovery when a malformed event interrupts a previously valid partial stream, and continue hourly suites.
+
+## 2026-12-28 15:29 UTC
+
+At b844bc8, main had 499 commits, 0 stars and 1 fork. The last previous full run finished at 10:32 UTC. The intervening hourly suites and the 12:33 UTC checkpoint were missed.
+
+- The interrupted-stream regression confirms a malformed event for another response preserves the original partial stream. The later snapshot traces its replay to line 1 and keeps the new call from line 3.
+- In near mode, quoted text in a later retry description returned zero matches because JSON escapes the quotes. Search now finds the literal phrase, a Windows path, the full description and its JSON representation. Category filters still apply.
+- GitHub CI and Pages passed. The live viewer matched the local build byte for byte. Local checks passed for 123 Node tests, 382 browser checks (two skipped) and ZIP reproducibility.
+- Next, check search behavior for retry descriptions with accented text and document the search scope in both guides. The stream recovery and search fixes await the next offline release.
