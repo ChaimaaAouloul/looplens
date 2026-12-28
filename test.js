@@ -1132,7 +1132,7 @@ test("line diagnostics agree across CRLF, trailing blanks and unterminated event
     const input = "\r\n" + row + "\r\n" + row + ending;
     const extra = Number(ending.length > 0 && !["\n","\r\n"].includes(ending));
     const parsed = parseSession(input);
-    assert.deepEqual(parsed.diagnostics,{lines:3+extra,blankLines:1+extra,duplicateCalls:1,firstDuplicateLine:3,timestampedCalls:0,malformedLines:[]});
+    assert.deepEqual(parsed.diagnostics,{lines:3+extra,blankLines:1+extra,duplicateCalls:1,firstDuplicateLine:3,firstDuplicateOriginalLine:2,timestampedCalls:0,malformedLines:[]});
     assert.deepEqual(await parseChunks([...input,""]),parsed);
   }
 });
@@ -1146,7 +1146,7 @@ test("discarded snapshots contribute neither duplicate counts nor new call IDs",
   ));
   assert.equal(result.calls.length,3);
   assert.equal(result.malformed,1);
-  assert.deepEqual(result.diagnostics,{lines:3,blankLines:0,duplicateCalls:1,firstDuplicateLine:3,timestampedCalls:0,malformedLines:[2]});
+  assert.deepEqual(result.diagnostics,{lines:3,blankLines:0,duplicateCalls:1,firstDuplicateLine:3,firstDuplicateOriginalLine:3,timestampedCalls:0,malformedLines:[2]});
 });
 
 test("detailed comparisons separate line diagnostics for session and baseline", () => {
@@ -1155,8 +1155,8 @@ test("detailed comparisons separate line diagnostics for session and baseline", 
     "cli.js",flag,"examples/openai-responses.jsonl","-"
   ],{input:"\n" + lines(claude(null,{}))}));
   const details = run("--loops");
-  assert.deepEqual(details.session.diagnostics,{lines:4,blankLines:0,duplicateCalls:3,firstDuplicateLine:4,timestampedCalls:0,malformedLines:[]});
-  assert.deepEqual(details.baseline.diagnostics,{lines:2,blankLines:1,duplicateCalls:0,firstDuplicateLine:null,timestampedCalls:0,malformedLines:[]});
+  assert.deepEqual(details.session.diagnostics,{lines:4,blankLines:0,duplicateCalls:3,firstDuplicateLine:4,firstDuplicateOriginalLine:1,timestampedCalls:0,malformedLines:[]});
+  assert.deepEqual(details.baseline.diagnostics,{lines:2,blankLines:1,duplicateCalls:0,firstDuplicateLine:null,firstDuplicateOriginalLine:null,timestampedCalls:0,malformedLines:[]});
   const summary = run("--json");
   assert.equal(summary.session.diagnostics,undefined);
   assert.equal(summary.baseline.diagnostics,undefined);
@@ -1294,6 +1294,8 @@ test("concatenated Codex rollouts isolate reused IDs and skip replays when resum
     meta("first"),run("b"),run("c"),run("d")
   ));
   assert.deepEqual(result.calls.map(call => call.lineNumber),[2,3,5,6,8,11,12]);
+  assert.equal(result.diagnostics.firstDuplicateLine,10);
+  assert.equal(result.diagnostics.firstDuplicateOriginalLine,3);
   assert.equal(result.diagnostics.duplicateCalls,1);
   assert.deepEqual(result.loops.map(loop => [loop.start,loop.length]),[[0,2],[2,2],[5,2]]);
   assert.deepEqual(findLoops(result.calls,true),result.loops);
@@ -1681,6 +1683,7 @@ test("Responses snapshots reconcile a partial stream when the conversation first
     const result = parseSession(lines(item,snapshot,snapshot));
     assert.deepEqual(result.calls.map(call => call.lineNumber),[1,2]);
     assert.equal(result.diagnostics.duplicateCalls,3);
+    assert.equal(result.diagnostics.firstDuplicateOriginalLine,1);
     assert.deepEqual(result.loops,[{start:0,width:1,length:2,count:2}]);
   }
   const unrelated = parseSession(lines(item,{...response,id:"other",output:[call("a")]}));
