@@ -241,3 +241,11 @@ At 3be5f89, main has 494 commits, 0 stars and 1 fork on GitHub. The last full su
 - All 26 offline sample downloads passed. Detailed and aggregate reports from all 13 samples and the comparison matched the CLI in both modes. The README and live guides link to the complete offline ZIP. GitHub CI passed on the tag and every new main commit, and Pages passed after the guide updates.
 - The last full local run passed 121 Node tests and 382 browser checks (two skipped), plus ZIP reproducibility. No open PRs or issues appeared in the last review.
 - Next, inspect parser recovery when a malformed response shares an ID with an existing call, then rerun the hourly suite and verify the latest GitHub counts.
+
+## 2026-12-28 10:32 UTC
+
+At 845fe44, GitHub shows 496 commits, 0 stars and 1 fork. GitHub CI and Pages passed, and main is clean.
+
+- A malformed Responses output event could leave a pending response ID behind. A later valid snapshot then skipped its first call and falsely traced the replay to the malformed line. Pending response IDs and staged calls now roll back with a discarded JSONL line.
+- The regression reproduced the false skip before the fix and now retains both calls from the valid snapshot with zero skipped duplicates.
+- The full suite passed 122 Node tests, 382 browser checks (two skipped) and ZIP reproducibility. Next, check recovery when a malformed event interrupts a previously valid partial stream, and continue hourly suites.
