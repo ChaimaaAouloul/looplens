@@ -232,3 +232,12 @@ At ed654b7, main had 490 commits (489 since baseline), 0 stars and 1 fork. The l
 - The viewer and plain CLI now show the original call’s line beside the first replay. Detailed JSON exposes firstDuplicateOriginalLine. In a concatenated Codex test, a replay on line 10 points to the retained call on line 3 even though another session reused the ID on line 6.
 - The last completed suite passed 121 Node tests, 382 browser checks, ZIP verification and 26 offline downloads. CI and Pages passed, and the live viewer matched the build.
 - Next, publish an offline release with replay diagnostics, shell batches, quoted command search and the translated keyboard walkthroughs. Verify both assets against the tagged source archive.
+
+## 2026-12-28 10:21 UTC
+
+At 3be5f89, main has 494 commits, 0 stars and 1 fork on GitHub. The last full suite finished at 05:40 UTC. The intervening hourly suites and the 08:31 UTC checkpoint were missed.
+
+- v0.13.0 includes OpenAI Responses shell batches, quoted-command search, replay source lines and bilingual keyboard improvements. Both published assets match a rebuild from the tagged source archive byte for byte.
+- All 26 offline sample downloads passed. Detailed and aggregate reports from all 13 samples and the comparison matched the CLI in both modes. The README and live guides link to the complete offline ZIP. GitHub CI passed on the tag and every new main commit, and Pages passed after the guide updates.
+- The last full local run passed 121 Node tests and 382 browser checks (two skipped), plus ZIP reproducibility. No open PRs or issues appeared in the last review.
+- Next, inspect parser recovery when a malformed response shares an ID with an existing call, then rerun the hourly suite and verify the latest GitHub counts.
