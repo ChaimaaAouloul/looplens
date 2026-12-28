@@ -224,3 +224,11 @@ At 4be5d56, main had 487 commits (486 since baseline), 0 stars and 1 fork. GitHu
 - Replayed call IDs previously had a skipped count but no source location. Import details, plain CLI comparisons and detailed JSON now identify the first valid line containing a duplicate in each input. A malformed snapshot rolls back its tentative duplicates.
 - Both live guides matched the build. The Responses example has two repeats and three skipped replays on line 4. The shell baseline has no replays and reports a null firstDuplicateLine.
 - Next, verify the first replay location when concatenated sessions reuse IDs and an earlier session resumes. The replay diagnostics and shell batch changes await an offline release.
+
+## 2026-12-28 05:21 UTC
+
+At ed654b7, main had 490 commits (489 since baseline), 0 stars and 1 fork. The last full local run finished at 00:43 UTC. The intervening hourly checks and the 04:31 UTC checkpoint were missed.
+
+- The viewer and plain CLI now show the original call’s line beside the first replay. Detailed JSON exposes firstDuplicateOriginalLine. In a concatenated Codex test, a replay on line 10 points to the retained call on line 3 even though another session reused the ID on line 6.
+- The last completed suite passed 121 Node tests, 382 browser checks, ZIP verification and 26 offline downloads. CI and Pages passed, and the live viewer matched the build.
+- Next, publish an offline release with replay diagnostics, shell batches, quoted command search and the translated keyboard walkthroughs. Verify both assets against the tagged source archive.
