@@ -576,6 +576,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Count shell_call command lists once per tool invocation and isolate execution environments in both matching modes.
 - [x] Provide a synthetic shell batch download and compare retry timeouts in both guides.
 - [x] Match pasted commands with literal quotes or backslashes as well as their escaped JSON previews.
+- [x] Find quoted text and Windows paths in later retry descriptions, including pasted JSON strings.
 - [x] Demonstrate quoted search across exact and near modes with a downloadable shell retry example.
 - [x] Explain shell batches and replay IDs in standalone import help in both languages at 320 px.
 - [x] Locate the first skipped duplicate by physical line in import details and detailed JSON, excluding malformed snapshots.

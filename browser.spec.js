@@ -719,7 +719,8 @@ test("long near-match runs compare every retry to the original metadata", async 
 
 test("near-match search includes retry descriptions on subsequent passes", async ({page}) => {
   await open(page);
-  const rows = ["first","Retry after build"].map(description => JSON.stringify({
+  const retry = 'Retry after build "router" in C:\\work';
+  const rows = ["first",retry].map(description => JSON.stringify({
     role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:"demo.ts",description}}]
   }));
   await upload(page,rows.join("\n"));
@@ -727,6 +728,10 @@ test("near-match search includes retry descriptions on subsequent passes", async
   await page.locator("#near").check();
   await page.locator("#search").fill("AFTER BUILD");
   await expect(page.locator("#list button")).toHaveCount(1);
+  for (const query of ['"router"', "C:\\work", retry, JSON.stringify(retry)]) {
+    await page.locator("#search").fill(query);
+    await expect(page.locator("#list button")).toHaveCount(1);
+  }
   await page.locator("#detail summary").click();
   await expect(page.locator("#detail")).toContainText("Retry after build");
   await page.locator("#category").selectOption("Edit");

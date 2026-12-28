@@ -461,7 +461,10 @@ function filterLoops(previous = null) {
       if (category && toolCategory(call.name) !== category) continue;
       if (!query) return true;
       const text = (call.name + " " + call.label).toLowerCase().normalize();
-      if (includeMetadata && call.metadata?.toLowerCase().normalize().includes(query)) return true;
+      if (includeMetadata && call.metadata) {
+        const metadata = call.metadata.toLowerCase().normalize();
+        if (metadata.includes(query) || (escapedQuery && metadata.includes(escapedQuery))) return true;
+      }
       if (text.includes(query) ||
           (escapedQuery && call.jsonLabel && text.includes(escapedQuery)) ||
           (pathQuery && call.isPath && text.replaceAll("\\", "/").includes(pathQuery))) return true;
