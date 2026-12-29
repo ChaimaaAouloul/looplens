@@ -614,6 +614,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Follow-up checks
 
+- [x] Isolate Realtime calls across sequential conversation.created events before response snapshots arrive.
 - [x] Provide an OpenAI Realtime sample for mid-response imports, replay detection and user turn boundaries in both guides.
 - [x] Explain Realtime export order and concurrent conversations in the bilingual import help, guides and landing FAQs.
 

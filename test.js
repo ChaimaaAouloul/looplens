@@ -1592,6 +1592,22 @@ test("both guides' token budget commands pass exactly at the documented limits",
   }
 });
 
+test("Realtime conversation creation scopes output IDs before the first response snapshot", () => {
+  const created = id => ({type:"conversation.created",conversation:{object:"realtime.conversation",id}});
+  const item = call_id => ({type:"response.output_item.done",
+    item:{type:"function_call",call_id,name:"read",arguments:"{}"}});
+  const result = parseSession(lines(
+    created("one"),item("a"),item("b"),
+    created("two"),item("a"),created("two"),item("b"),
+    created(" "),item("a"),created("one"),item("b")
+  ));
+  assert.deepEqual(result.calls.map(call => call.lineNumber),[2,3,5,7]);
+  assert.deepEqual(result.loops.map(loop => [loop.start,loop.length]),[[0,2],[2,2]]);
+  assert.equal(result.diagnostics.duplicateCalls,2);
+  assert.equal(result.diagnostics.firstDuplicateLine,9);
+  assert.equal(result.diagnostics.firstDuplicateOriginalLine,5);
+});
+
 test("a mid-response Realtime import links the first snapshot by response ID", () => {
   const call = call_id => ({type:"function_call",call_id,name:"read",arguments:"{}"});
   const item = {type:"response.output_item.done",response_id:"r",item:call("a")};

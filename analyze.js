@@ -239,7 +239,9 @@ function createParser() {
     const realtime = response?.object === "realtime.response" || row.type === "response.done";
     const conversationId = response?.object === "response" ? response.conversation?.id :
       realtime ? response?.conversation_id : undefined;
-    const nextId = row.sessionId ?? codexId ?? copilotId ?? geminiId ?? conversationId;
+    const createdId = row.type === "conversation.created" ? row.conversation?.id : undefined;
+    const nextId = row.sessionId ?? codexId ?? copilotId ?? geminiId ??
+      (typeof createdId === "string" && createdId.trim() ? createdId : conversationId);
     if (typeof nextId === "string" && sessionId !== nextId) {
       const continuation = !sessionId && nextId === conversationId &&
         pendingResponseId && pendingResponseId === response?.id;
