@@ -607,6 +607,11 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify the published assets against the tagged source and update the contributor walkthrough.
 - [x] Link the complete offline site ZIP from the README and both guides so readers can save the viewer and samples together.
 
+## Offline release 0.14.0
+
+- [x] Document the replay shortcut, near-match guidance and stream recovery with a CLI comparison.
+- [ ] Verify the published viewer and site ZIP against the tagged source archive and update the contributor walkthrough.
+
 ## Follow-up checks
 
 - [x] Wait for session diagnostics before importing the baseline in the malformed-line regression test.

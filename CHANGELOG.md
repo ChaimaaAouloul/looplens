@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.14.0 — 2026-12-29
+
+Download **looplens.html** for the offline viewer. For both guides and all 13 sample logs, extract **looplens-site.zip** and open **index.html**. To run the CLI example, extract the source archive and use Node.js 22 or later.
+
+### Find the original call behind a replay
+
+Open `examples/openai-responses.jsonl` in the viewer. Expand **Import details** and choose **Find the first duplicate’s original call**. The replay on line 4 takes you to the loop covering calls 1–3. The shortcut uses the current session even when you load a baseline.
+
+```sh
+node cli.js --loops examples/openai-responses.jsonl examples/openai-shell.jsonl
+```
+
+Check `diagnostics.firstDuplicateOriginalCall` in each report. The session returns 1 and the baseline returns `null`. This one-based position distinguishes calls that share a line. Enter it under **Call position** to select the corresponding loop.
+
+### Find retries across passes
+
+If only a near match covers a requested call or line, the viewer suggests **Include near matches**. Search now finds quoted text and Windows paths in retry descriptions. Sessions without retry metadata reuse exact results for faster lookup while each mode remembers its own selection.
+
+### Recover from malformed stream events
+
+LoopLens now discards pending IDs from malformed OpenAI Responses output events. A later snapshot can retain valid calls and trace replays back to earlier valid events.
+
+[English guide](https://chaimaaaouloul.github.io/looplens/guide.html#cli) · [Guide en français](https://chaimaaaouloul.github.io/looplens/guide-fr.html#cli)
+
 ## 0.13.0 — 2026-12-28
 
 Download **looplens.html** to analyze a session offline. For both guides and all 13 synthetic logs, extract **looplens-site.zip** and open **index.html**. The CLI is in the source archive and runs on Node.js 22 or later.
