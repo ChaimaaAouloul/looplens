@@ -80,6 +80,8 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help summary")).toBeFocused();
   await expect(page.locator("#session-help")).toHaveAttribute("open","");
   await expect(page.locator("#session-help")).toContainText("OpenAI Responses");
+  await expect(page.locator("#session-help")).toContainText("OpenAI Realtime");
+  await expect(page.locator("#session-help")).toContainText("response.done");
   await expect(page.locator("#session-help")).toContainText("Each completed shell_call");
   await expect(page.locator("#session-help")).toContainText("call_id");
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
@@ -90,6 +92,8 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page).toHaveURL(/#fr$/);
   await expect(page.locator("#session-help")).toHaveAttribute("open","");
   await expect(page.locator("#session-help")).toContainText("OpenAI Responses");
+  await expect(page.locator("#session-help")).toContainText("OpenAI Realtime");
+  await expect(page.locator("#session-help")).toContainText("response.done");
   await expect(page.locator("#session-help")).toContainText("Chaque shell_call terminé");
   await expect(page.locator("#session-help")).toContainText("call_id");
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);

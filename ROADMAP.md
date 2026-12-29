@@ -615,6 +615,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Follow-up checks
 
 - [x] Provide an OpenAI Realtime sample for mid-response imports, replay detection and user turn boundaries in both guides.
+- [x] Explain Realtime export order and concurrent conversations in the bilingual import help, guides and landing FAQs.
 
 - [x] Use Node 24-compatible GitHub Actions in the checks and Pages workflows while testing the project on Node 22.
 

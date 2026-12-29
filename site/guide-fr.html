@@ -56,6 +56,7 @@
       <li>Pour Claude Code et Codex, utilisez le JSONL de session d’origine. Si vous réunissez plusieurs extraits, conservez le premier enregistrement de métadonnées de chaque session. Ajoutez un saut de ligne entre les fichiers pour que leurs enregistrements restent séparés.</li>
       <li>Pour Gemini CLI, enregistrez la sortie de <code>--output-format stream-json</code>. Pour le SDK GitHub Copilot, écrivez un événement de session par ligne. Conservez les événements <code>session.start</code>, <code>user.message</code> et <code>tool.execution_start</code>.</li>
       <li>Pour Chat Completions et Anthropic Messages, enregistrez un message par ligne en conservant les tours utilisateur. Pour OpenAI Responses, enregistrez une réponse ou un événement de flux par ligne.</li>
+      <li>Pour OpenAI Realtime, enregistrez les événements dans l’ordre, un par ligne. Conservez les événements <code>response.created</code> et <code>response.done</code> ainsi que les messages utilisateur. Enregistrez les conversations simultanées dans des fichiers séparés.</li>
     </ul>
     <h3 id="examples" tabindex="-1">Essayer des journaux fictifs</h3>
     <p>Téléchargez l’<a href="../examples/openai-chat.jsonl" download>exemple OpenAI Chat Completions</a>. La lecture du fichier à la ligne 3 répète celle de la ligne 1. Le résultat intermédiaire reste dans le même tour. Vous obtenez deux appels et une répétition.</p>

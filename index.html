@@ -189,6 +189,7 @@ input[type=checkbox]{accent-color:var(--lime)}
 <p>For the GitHub Copilot SDK, save one session event per line. Include tool execution starts and user messages.</p>
 <p>For Gemini CLI, export JSONL with <code>--output-format stream-json</code>.</p>
 <p>For OpenAI Chat Completions and Anthropic Messages, use one message per line. For OpenAI Responses, use one response or stream event per line. Keep user messages to separate prompts.</p>
+<p>For OpenAI Realtime, save one event per line in order. Keep response.created and response.done events and user messages. Save concurrent conversations in separate files.</p>
 <p>Each completed shell_call counts as one call, even with several commands. Keep call_id when saving stream events so LoopLens can skip duplicates in the final response. Check Import details for the number skipped.</p>
 <p>LoopLens looks for consecutive blocks of 1–12 identical tool calls within a user turn. Repeated calls exclude the first copy. Polling and rerunning tests can be intentional.</p><p>Near matches ignore timeout controls, descriptions and surrounding whitespace on single-line commands. Estimated repeat cost counts four characters per argument token and intervals before repeats, including waits.</p></details>
 </main>

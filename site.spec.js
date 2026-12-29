@@ -99,7 +99,7 @@ test("the hosted French demo can import and inspect a log without fetching anyth
 test("locales expose share metadata and pass automated accessibility checks", async ({page}) => {
   for (const language of ["en", "fr"]) {
     await page.goto(site + (language === "en" ? "" : "fr.html"));
-    for (const format of ["Claude Code","Codex","Gemini CLI","OpenAI Chat Completions","OpenAI Responses","Anthropic Messages"]) {
+    for (const format of ["Claude Code","Codex","Gemini CLI","OpenAI Chat Completions","OpenAI Responses","OpenAI Realtime","Anthropic Messages"]) {
       await expect(page.locator("#faq")).toContainText(format);
     }
     const image = language === "en" ? "social.png" : "social-fr.png";

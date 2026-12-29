@@ -56,6 +56,7 @@
       <li>For Claude Code and Codex, use the original session JSONL. Keep the first session metadata record when joining excerpts from different sessions. Add a newline between files so each JSON record stays on its own line.</li>
       <li>For Gemini CLI, save <code>--output-format stream-json</code>. For the GitHub Copilot SDK, write each session event on its own line. Keep <code>session.start</code>, <code>user.message</code> and <code>tool.execution_start</code> events.</li>
       <li>For Chat Completions and Anthropic Messages, save one message per line with user turns preserved. For OpenAI Responses, save one response or streaming event per line.</li>
+      <li>For OpenAI Realtime, save one event per line in order. Keep <code>response.created</code> and <code>response.done</code> events and user messages. Save concurrent conversations in separate files.</li>
     </ul>
     <h3 id="examples" tabindex="-1">Try synthetic logs</h3>
     <p>Download the <a href="../examples/openai-chat.jsonl" download>OpenAI Chat Completions sample</a>. The file read on line 3 repeats line 1. The tool result between them keeps the same turn. Expect two calls and one repeat.</p>
