@@ -670,8 +670,16 @@ test("keyboard users can scroll long loop details and new selections start at th
   await upload(page,[...block,...block,row("last"),row("last")].join("\n"));
   const detail = page.getByRole("region",{name:"Repeated sequence"});
   await expect(detail).toHaveAttribute("tabindex","0");
+  const first = page.locator("#list button").first();
+  await first.press("Enter");
+  await expect(detail).toBeFocused();
   await detail.press("PageDown");
   await expect.poll(() => detail.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+  await page.keyboard.press("Escape");
+  await expect(first).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(detail).toBeFocused();
+  expect(await detail.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
   await page.locator("#list button").last().click();
   await expect(detail).toContainText("last");
   expect(await detail.evaluate(el => el.scrollTop)).toBe(0);
@@ -985,6 +993,10 @@ test("Ctrl+Home and Ctrl+End focus the first and last filtered loop across pages
   await search.dispatchEvent("keydown",{key:"Enter",isComposing:true});
   await expect(search).toBeFocused();
   await search.press("Enter");
+  await expect(page.locator("#list button").last()).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#detail")).toBeFocused();
+  await page.keyboard.press("Escape");
   await expect(page.locator("#list button").last()).toBeFocused();
   await expect(page.locator("#detail")).toContainText("even210");
   await page.keyboard.press("Control+/");

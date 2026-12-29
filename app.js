@@ -832,6 +832,12 @@ function movePage(direction, position = 0) {
 }
 
 byId("list").onkeydown = event => {
+  if (event.isComposing || event.defaultPrevented) return;
+  if (event.key === "Enter" && event.target === selectedResult()) {
+    event.preventDefault();
+    byId("detail").focus();
+    return;
+  }
   const current = session.visible.indexOf(selected);
   const last = session.visible.length - 1;
   if (last >= 0 && (event.ctrlKey || event.metaKey) && (event.key === "Home" || event.key === "End")) {
@@ -856,6 +862,11 @@ byId("list").onkeydown = event => {
   const index = target[event.key];
   select(session.visible[index]);
   byId("list").children[index].focus();
+};
+byId("detail").onkeydown = event => {
+  if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
+  event.preventDefault();
+  selectedResult()?.focus();
 };
 byId("previous").onclick = () => movePage(-1);
 byId("next").onclick = () => movePage(1);

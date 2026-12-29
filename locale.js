@@ -140,7 +140,7 @@ const french = {
   "Skip to loop results":"Aller aux boucles détectées",
   "Press Ctrl+/ or Command+/ to focus search. In search, Enter focuses the selected loop and Escape clears only the search text.":"Utilisez Ctrl+/ ou Commande+/ pour accéder à la recherche. Dans ce champ, Entrée place le focus sur la boucle sélectionnée et Échap efface uniquement le texte recherché.",
   "Keyboard shortcuts":"Raccourcis clavier",
-  "Use ↑ and ↓ to select a loop, Home and End to jump to the first and last results on this page, and Page Up and Page Down to switch pages. Use Ctrl+Home or Ctrl+End to jump across all pages.":"Utilisez ↑ et ↓ pour sélectionner une boucle, Début et Fin pour atteindre le premier et le dernier résultat de la page, et Page précédente et Page suivante pour changer de page. Utilisez Ctrl+Début ou Ctrl+Fin pour parcourir toutes les pages d’un seul saut.",
+  "Use ↑ and ↓ to select a loop, Home and End to jump to the first and last results on this page, and Page Up and Page Down to switch pages. Use Ctrl+Home or Ctrl+End to jump across all pages. Press Enter to focus the repeated sequence and Escape to return to the loop.":"Utilisez ↑ et ↓ pour sélectionner une boucle, Début et Fin pour atteindre le premier et le dernier résultat de la page, et Page précédente et Page suivante pour changer de page. Utilisez Ctrl+Début ou Ctrl+Fin pour parcourir toutes les pages d’un seul saut. Appuyez sur Entrée pour accéder à la séquence répétée et sur Échap pour revenir à la boucle.",
   "Filtered repeats · ":"Répétitions filtrées · ",
   "Matching loops · ":"Boucles correspondantes · ",
   "Clear filters":"Effacer les filtres",
