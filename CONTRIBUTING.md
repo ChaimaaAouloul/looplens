@@ -153,6 +153,8 @@ The lookup page imports 50,000 pairs of calls with distinct paths. The lookup ti
 
 The near-match benchmark measures parsing and the subsequent near-match scan separately on two 100,000-call logs with zero exact repeats. Distinct paths should produce no suggestion. Pairs with changing timeouts should produce 50,000 near matches and reveal the suggestion. Input generation and rendering are outside both timers.
 
+The alias benchmark creates one exact loop of 100,000 Copilot MCP calls. `firstAliasMissMs` measures the first unsuccessful search, including alias collection. `cachedAliasMissesMs` measures 100 more unsuccessful searches, including input handling and result count checks. Both exclude import and painting. The benchmark then checks that an alias used only on the final pass still finds the loop.
+
 The timing benchmark generates 25,000 four-call loops split evenly between complete, partial, reversed and absent timestamps. Each timer includes changing the filter and forcing layout. The first filter populates the estimate cache. Later filters reuse it. The benchmark checks the result count for each choice and after clearing the filter.
 
 The comparison benchmark loads 100,000 calls and a 50,000-call baseline. It times the Save loops JSON click through download completion, including browser automation overhead. It then checks both loop counts and the repeat delta outside the timer.

@@ -213,6 +213,44 @@ async function measureTimingFilters(browser) {
   console.log(JSON.stringify(result));
 }
 
+async function measureAliasSearch(browser) {
+  const page = await browser.newPage({offline:true});
+  await page.goto(pathToFileURL("index.html").href);
+  const result = await page.evaluate(() => {
+    const count = 100000;
+    const rows = Array.from({length:count}, (_,index) => {
+      const alias = index % 2 ? "alt_view" : "legacy_view";
+      return JSON.stringify({type:"tool.execution_start",data:{
+        toolCallId:String(index),toolName:index === count - 1 ? "last_view" : alias,
+        mcpToolName:"view",mcpServerName:"workspace",arguments:{path:"a"}
+      }});
+    });
+    const parsed = window.parseSession(rows.join("\n"));
+    show(parsed,false);
+    const search = document.querySelector("#search");
+    function check(query, expected) {
+      search.value = query;
+      search.dispatchEvent(new Event("input"));
+      if (document.querySelectorAll("#list button").length !== expected) {
+        throw new Error("Unexpected result count for " + query);
+      }
+    }
+    const start = performance.now();
+    check("missing",0);
+    const ready = performance.now();
+    for (let i = 0; i < 100; i++) check("missing" + i,0);
+    const end = performance.now();
+    check("last_view",1);
+    check("alt_view",1);
+    return {calls:parsed.calls.length,loops:parsed.loops.length,
+      firstAliasMissMs:Math.round(ready-start),cachedAliasMissesMs:Math.round(end-ready)};
+  });
+  await page.close();
+  assert.equal(result.calls,100000);
+  assert.equal(result.loops,1);
+  console.log(JSON.stringify(result));
+}
+
 async function measureComparisonExport(browser) {
   const page = await browser.newPage({offline:true});
   await page.goto(pathToFileURL("index.html").href);
@@ -253,6 +291,7 @@ async function main() {
     for (const retries of [false,true]) await measureNearSuggestion(browser,retries);
     await measureLookup(browser);
     await measureFilter(browser);
+    await measureAliasSearch(browser);
     await measureTimingFilters(browser);
     await measureComparisonExport(browser);
   } finally {
