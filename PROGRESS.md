@@ -305,3 +305,12 @@ At fd25fab, GitHub showed 534 commits on main, 0 stars and 1 fork.
 - The first French replay check failed. Following #fr in an open viewer left it in English, and clicking the expanded import summary hid the shortcut. The viewer now applies language links during navigation. At 320 px on Pages, one import of the OpenAI MCP sample traced the replay on line 3 to call 1 on line 2 in both languages. All three browser engines passed Back and Forward navigation.
 - Local checks passed 127 Node tests, 400 browser checks (two skipped), ZIP reproducibility, both offline keyboard walkthroughs and 32 sample downloads. All 16 logs and one comparison matched the CLI in both modes.
 - Next, verify the MCP samples and language navigation in the next offline release. The import help CI run is pending.
+
+## 2026-12-29 20:31 UTC
+
+At d7a2cf1, GitHub showed 538 commits on main, 0 stars and 1 fork.
+
+- Published [v0.16.0](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.16.0) at b013fce after Node 22 CI passed. The clean local Node 24 run passed 127 Node tests, 400 browser checks (two skipped) and ZIP reproducibility.
+- Both assets matched a rebuild from GitHub’s tagged source ZIP byte for byte. The extracted site passed 32 sample downloads, both keyboard walkthroughs and CLI comparisons for 16 logs and one baseline comparison in exact and near modes.
+- The package verifier now checks the previously missed language change with a loaded OpenAI MCP sample at 320 px. It passed against the downloaded release, including replay focus and Back and Forward navigation.
+- Tag and follow-up CI runs are pending. Next, check whether changing language with the viewer button keeps the chosen language after refreshing a bookmarked French viewer URL.
