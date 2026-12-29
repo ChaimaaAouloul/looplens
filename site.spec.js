@@ -313,6 +313,18 @@ test.describe("static guides", () => {
   });
 });
 
+test("keyboard walkthroughs link directly to the matching demo", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  for (const [guide,home] of [["guide.html","index.html"],["guide-fr.html","fr.html"]]) {
+    await page.goto(site + guide + "#keyboard");
+    await page.locator("#keyboard a").press("Enter");
+    await expect(page).toHaveURL(site + home + "#demo");
+    await expect(page.locator("#demo")).toBeInViewport();
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".demo-bar a")).toBeFocused();
+  }
+});
+
 test("Tab enters the translated demo and Enter skips to search", async ({page,browserName}) => {
   await page.setViewportSize({width:320,height:740});
   for (const [home, label] of [["index.html","Aller aux boucles détectées"],["fr.html","Skip to loop results"]]) {
