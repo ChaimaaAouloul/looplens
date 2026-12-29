@@ -26,18 +26,19 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event.repository.has_pages
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
+          package-manager-cache: false
       - run: npm test
       - run: npm run build:site
         env:
           LOOPLENS_SITE_URL: https://chaimaaaouloul.github.io/looplens/
       - run: npm run check:assets
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site-dist
   deploy:
@@ -52,4 +53,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
