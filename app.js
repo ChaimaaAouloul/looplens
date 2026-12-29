@@ -810,7 +810,13 @@ function toggleViewerLanguage() {
   list.scrollTop = listScroll;
   detail.scrollTop = detailScroll;
 }
-byId("language").onclick = toggleViewerLanguage;
+byId("language").onclick = () => {
+  toggleViewerLanguage();
+  // Keep bookmarks in sync without adding a Back step or changing the host demo.
+  if (window === window.top) {
+    window.history.replaceState(window.history.state, "", "#" + document.documentElement.lang);
+  }
+};
 window.addEventListener("hashchange", () => {
   const {hash} = window.location;
   if (hash && hash !== "#fr" && hash !== "#en") return;

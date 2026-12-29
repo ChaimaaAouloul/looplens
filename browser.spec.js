@@ -383,6 +383,19 @@ test("keyboard zoom follows loop selection and leaves the summary PNG unchanged"
   await expect(chart).toHaveAccessibleDescription(/All calls/);
 });
 
+test("standalone language bookmarks survive reload without adding history entries", async ({page}) => {
+  await open(page,"looplens.html");
+  const viewer = page.url();
+  const length = await page.evaluate(() => history.length);
+  for (const language of ["fr","en"]) {
+    await page.locator("#language").click();
+    await expect(page).toHaveURL(viewer + "#" + language);
+    expect(await page.evaluate(() => history.length)).toBe(length);
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("lang",language);
+  }
+});
+
 test("French switch preserves filters, selection and raw tool data", async ({page}) => {
   await open(page,"looplens.html");
   await expect(page.locator("html")).toHaveAttribute("lang","en");
