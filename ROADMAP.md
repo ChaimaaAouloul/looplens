@@ -647,6 +647,11 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Demonstrate failed calls, successful retries and replay diagnostics in a downloadable sample.
 - [x] Keep the imported session and replay shortcut available when following a French viewer link or navigating back.
 
+## Offline release 0.16.0
+
+- [x] Provide reproducible CLI examples and a replay lookup walkthrough for the MCP samples.
+- [ ] Verify published assets against the tagged source and test language navigation with a loaded MCP sample offline.
+
 ## Ongoing checks
 
 - [ ] Watch main for CI regressions, rerun the full local suite hourly and update the progress log every four hours.

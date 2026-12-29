@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.16.0 — 2026-12-29
+
+Download **looplens.html** for the standalone viewer. For both guides, the viewer and 16 synthetic logs, extract **looplens-site.zip** and open **index.html**.
+
+### Compare MCP calls across servers
+
+LoopLens now reads Anthropic `mcp_tool_use` blocks. Keep `server_name` in Anthropic messages and `server_label` in OpenAI Responses. In the Anthropic MCP sample, search for `workspace.read_file`. Two reads use that server and a third uses `archive`, so the three calls yield one repeat.
+
+### Trace a successful retry
+
+Open the OpenAI MCP sample and expand **Import details**. The first read fails. The snapshot on line 3 replays the successful retry on line 2 and adds another read. Expect two calls, one repeat and one skipped duplicate. Use the shortcut to focus the loop containing call 1.
+
+Malformed completed OpenAI MCP calls now break the sequence, preventing false repeats. Following a French viewer link in an open session preserves the imported file and replay details.
+
+Run both examples from the extracted source archive with Node.js 22 or later.
+
+```sh
+node cli.js --loops examples/anthropic-mcp.jsonl
+node cli.js --loops examples/openai-mcp.jsonl
+```
+
 ## 0.15.0 — 2026-12-29
 
 Download **looplens.html** for the standalone viewer. For the viewer, both guides and 14 synthetic logs, extract **looplens-site.zip** and open **index.html**.
