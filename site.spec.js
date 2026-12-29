@@ -340,6 +340,12 @@ test("Tab enters the translated demo and Enter skips to search", async ({page,br
     await page.keyboard.press("Enter");
     await expect(demo.locator('#list button[aria-pressed="true"]')).toBeFocused();
     await expect(demo.locator("#detail")).toContainText("router");
+    await page.keyboard.press("Enter");
+    await expect(demo.locator("#detail")).toBeFocused();
+    await expect(demo.locator("#detail")).toBeInViewport();
+    await page.keyboard.press("Escape");
+    await expect(demo.locator('#list button[aria-pressed="true"]')).toBeFocused();
+    await expect(search).toHaveValue("router");
     await page.keyboard.press("Control+/");
     await expect(search).toBeFocused();
     await page.keyboard.press("Escape");
