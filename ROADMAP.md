@@ -643,7 +643,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## OpenAI Responses MCP imports
 
 - [x] Break sequences on malformed completed MCP calls and retain corrected snapshots.
-- [ ] Demonstrate failed calls, successful retries and replay diagnostics in a downloadable sample.
+- [x] Demonstrate failed calls, successful retries and replay diagnostics in a downloadable sample.
 
 ## Ongoing checks
 
