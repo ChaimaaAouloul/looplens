@@ -1902,6 +1902,22 @@ test("200% CSS zoom preserves keyboard access through empty and filtered results
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(680);
 });
 
+test("Copilot MCP search finds aliases from either pass and excludes unrelated calls", async ({page}) => {
+  await open(page,"looplens.html");
+  await page.locator("#file").setInputFiles("examples/copilot-mcp.jsonl");
+  await expect(page.locator("#total")).toHaveText("3");
+  for (const near of [false,true]) {
+    await page.locator("#near").setChecked(near);
+    for (const name of ["legacy_view","WORKSPACE_VIEW","workspace.view"]) {
+      await page.locator("#search").fill(name);
+      await expect(page.locator("#list button")).toHaveCount(1);
+      await expect(page.locator("#detail")).toContainText("workspace.view");
+    }
+    await page.locator("#search").fill("archive_view");
+    await expect(page.locator("#list button")).toHaveCount(0);
+  }
+});
+
 test("offline Copilot SDK downloads match CLI timing and source locations in both modes", async ({page}) => {
   const {execFileSync} = require("node:child_process");
   const requests = await open(page,"looplens.html");

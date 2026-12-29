@@ -122,14 +122,16 @@ function createParser() {
       seen.set(identity, calls.length + 1);
       lineIds.push(identity);
     }
-    calls.push({
+    const call = {
       metadata: retryMetadata(normalized),
       timestamp, lineNumber, approximate: relaxedKey(approximate),
       tokens: Math.ceil(argumentText.length / 4),
       source, name, turn, key: exactKey(signature), isPath: typeof path === "string",
       jsonLabel: typeof target !== "string",
       label: typeof target === "string" ? target : argumentText
-    });
+    };
+    calls.push(call);
+    return call;
   }
 
   function decodeArguments(value) {
@@ -232,7 +234,8 @@ function createParser() {
       }
     }
     const name = server ? server + "." + tool : data.toolName;
-    add("GitHub Copilot",[agent,data.toolCallId],name,data.arguments,[agent,server ?? null]);
+    const call = add("GitHub Copilot",[agent,data.toolCallId],name,data.arguments,[agent,server ?? null]);
+    if (call && name !== data.toolName) call.alias = data.toolName.toLowerCase().normalize();
   }
 
   function consume(row) {

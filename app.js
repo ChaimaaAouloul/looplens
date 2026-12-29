@@ -439,6 +439,9 @@ function filterLoops(previous = null) {
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
   const category = byId("category").value;
   const includeMetadata = byId("near").checked;
+  if (query && session.sources?.includes("GitHub Copilot")) {
+    session.hasAliases ??= session.calls.some(call => call.alias);
+  }
   const minimum = Number(byId("minimum").value);
   const steps = byId("steps").value;
   const timing = byId("timing").value;
@@ -457,12 +460,15 @@ function filterLoops(previous = null) {
     if (tokenMinimum && estimateLoop(loop).tokens < tokenMinimum) return false;
     if (timing && !matchesTiming(estimateLoop(loop), timing)) return false;
     if (!query && !category) return true;
-    // Only near matches can vary in their searchable arguments across passes.
-    const end = loop.start + (query && includeMetadata ? loop.length : loop.width);
+    // Copilot aliases can change even when the server, tool and arguments match exactly.
+    const firstPassEnd = loop.start + loop.width;
+    const end = query && (includeMetadata || session.hasAliases) ? loop.start + loop.length : firstPassEnd;
     for (let i = loop.start; i < end; i++) {
       const call = session.calls[i];
+      const aliasMatch = query && call.alias?.includes(query);
+      if (!includeMetadata && i >= firstPassEnd && !aliasMatch) continue;
       if (category && toolCategory(call.name) !== category) continue;
-      if (!query) return true;
+      if (!query || aliasMatch) return true;
       const text = (call.name + " " + call.label).toLowerCase().normalize();
       if (includeMetadata && call.metadata) {
         const metadata = call.metadata.toLowerCase().normalize();
