@@ -276,3 +276,12 @@ At 8e8fc1b, GitHub showed 506 commits on main, 0 stars and 1 fork. This covers t
 - Both guides explain how to retry after clearing a filter. The Responses sample traced the replay on line 4 to call 1. Its shell baseline had no duplicates.
 - Both commits passed CI and Pages. The live viewer and both guides matched a fresh Pages build. Local checks had passed 123 Node tests, 129 Chromium checks and 128 Firefox checks with one skip. WebKit and ZIP verification were pending at this checkpoint.
 - Next, verify replay navigation when only the baseline has duplicates and when switching matching modes changes loop membership. Include the shortcut and parser recovery fixes in the next offline release.
+
+## 2026-12-29 12:31 UTC
+
+At 73bb9d8, GitHub showed 513 commits on main, 0 stars and 1 fork. The earlier WebKit and ZIP checks finished successfully.
+
+- A lookup that missed an exact loop could leave a retry undiscovered. The viewer now suggests near matching when it covers that call or line. Baseline replays alone keep the session shortcut hidden.
+- On 50,000 exact loops and one unmatched call without retry metadata, the median first miss fell from 16 ms to 1 ms in three Chromium runs per version, excluding import. Exact and near selections remain independent.
+- Published [v0.14.0](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.14.0) at a338824 after a clean install, 123 Node tests, 394 browser checks (two skipped), ZIP reproducibility and main CI. Both downloads matched a rebuild from the source ZIP. All 26 sample downloads passed. All 13 logs and a comparison matched CLI reports in both modes.
+- Playwright discovered a second copy of the suite in the extracted source during the contributor guide push. Removing that copy restored discovery to 132 tests. Next, prevent temporary source archives from duplicating test runs and review the Node runtime warnings in CI.
