@@ -1,3 +1,4 @@
+const {checkMcpReplay} = require("./mcp-replay");
 const {checkDemoKeyboard} = require("./demo-keyboard");
 const { chromium, expect } = require("@playwright/test");
 const assert = require("node:assert/strict");
@@ -185,6 +186,10 @@ async function main() {
     await checkReports(page, join(root, "examples", "near-match.jsonl"),
       join(root, "examples", "mixed-timing.jsonl"));
     await checkKeyboardWalkthrough(page, root);
+    await page.setViewportSize({width:320,height:740});
+    await page.goto(viewer);
+    await checkMcpReplay(page, join(root, "examples", "openai-mcp.jsonl"));
+    console.log("Offline MCP replay lookup preserves the import across language changes");
     assert.deepEqual(requests, []);
   } finally {
     await browser.close();

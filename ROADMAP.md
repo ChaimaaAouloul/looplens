@@ -651,6 +651,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Provide reproducible CLI examples and a replay lookup walkthrough for the MCP samples.
 - [x] Verify published assets against the tagged source and test language navigation with a loaded MCP sample offline.
+- [x] Run the same bilingual MCP replay and history checks in browser tests and extracted ZIP verification.
 
 ## Ongoing checks
 
