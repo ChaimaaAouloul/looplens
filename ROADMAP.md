@@ -614,6 +614,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Follow-up checks
 
+- [x] Provide an OpenAI Realtime sample for mid-response imports, replay detection and user turn boundaries in both guides.
+
 - [x] Use Node 24-compatible GitHub Actions in the checks and Pages workflows while testing the project on Node 22.
 
 - [x] Keep browser test discovery at one copy per engine while a release source archive is extracted under Git metadata.

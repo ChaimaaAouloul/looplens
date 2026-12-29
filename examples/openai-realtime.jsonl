@@ -1,0 +1,4 @@
+{"type":"response.output_item.done","response_id":"r1","item":{"type":"function_call","call_id":"a","status":"completed","name":"read","arguments":"{\"path\":\"src/router.ts\"}"}}
+{"type":"response.done","response":{"object":"realtime.response","id":"r1","conversation_id":"demo","output":[{"type":"function_call","call_id":"a","status":"completed","name":"read","arguments":"{\"path\":\"src/router.ts\"}"},{"type":"function_call","call_id":"b","status":"completed","name":"read","arguments":"{\"path\":\"src/router.ts\"}"}]}}
+{"type":"conversation.item.created","item":{"type":"message","role":"user","id":"prompt-2","content":[{"type":"input_text","text":"Read the router again."}]}}
+{"type":"response.done","response":{"object":"realtime.response","id":"r2","conversation_id":"demo","output":[{"type":"function_call","call_id":"c","status":"completed","name":"read","arguments":"{\"path\":\"src/router.ts\"}"}]}}
