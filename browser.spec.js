@@ -383,6 +383,31 @@ test("keyboard zoom follows loop selection and leaves the summary PNG unchanged"
   await expect(chart).toHaveAccessibleDescription(/All calls/);
 });
 
+test("language navigation keeps keyboard focus on the current loop and expanded changes", async ({page}) => {
+  await open(page,"looplens.html");
+  const selected = page.locator('#list [aria-pressed="true"]');
+  await selected.press("ArrowDown");
+  const second = page.locator("#list button").nth(1);
+  await expect(second).toBeFocused();
+  await page.evaluate(() => { location.hash = "fr"; });
+  await expect(page.locator("html")).toHaveAttribute("lang","fr");
+  await expect(second).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#detail")).toBeFocused();
+
+  await page.locator("#file").setInputFiles("examples/near-match.jsonl");
+  await expect(page.locator("#total")).toHaveText("2");
+  await page.locator("#near").check();
+  const summary = page.locator("#detail summary");
+  await summary.press("Enter");
+  await page.goBack();
+  await expect(page.locator("html")).toHaveAttribute("lang","en");
+  await expect(summary).toBeFocused();
+  await expect(page.locator("#detail details")).toHaveAttribute("open","");
+  await page.keyboard.press("Escape");
+  await expect(selected).toBeFocused();
+});
+
 test("standalone language bookmarks survive reload without adding history entries", async ({page}) => {
   await open(page,"looplens.html");
   const viewer = page.url();

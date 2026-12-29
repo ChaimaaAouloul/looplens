@@ -656,6 +656,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Standalone viewer bookmarks
 
 - [x] Keep the URL language in sync with the viewer button across reloads without adding history entries.
+- [x] Preserve keyboard focus on loop results and expanded argument changes during language navigation.
 
 ## Ongoing checks
 

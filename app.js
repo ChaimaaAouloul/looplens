@@ -798,6 +798,8 @@ function toggleViewerLanguage() {
   const detail = byId("detail");
   const listScroll = list.scrollTop;
   const detailScroll = detail.scrollTop;
+  const focusedResult = Array.from(list.children).indexOf(document.activeElement);
+  const focusedChange = Array.from(detail.querySelectorAll("summary")).indexOf(document.activeElement);
   const expanded = Array.from(detail.querySelectorAll("details"), item => item.open);
   switchLanguage();
   for (const option of byId("category").options) {
@@ -809,6 +811,8 @@ function toggleViewerLanguage() {
   });
   list.scrollTop = listScroll;
   detail.scrollTop = detailScroll;
+  if (focusedResult >= 0) list.children[focusedResult]?.focus();
+  if (focusedChange >= 0) detail.querySelectorAll("summary")[focusedChange]?.focus();
 }
 byId("language").onclick = () => {
   toggleViewerLanguage();
