@@ -617,7 +617,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Offline release 0.15.0
 
 - [x] Provide a keyboard walkthrough and a reproducible Realtime CLI example in the release notes.
-- [ ] Rebuild both published downloads from the tagged source and verify the offline keyboard walkthroughs and reports.
+- [x] Rebuild both published downloads from the tagged source and verify the offline keyboard walkthroughs and reports.
 
 - [x] Verify the complete keyboard walkthrough from each offline guide with network requests blocked.
 - [x] Link both keyboard walkthroughs to their localized demos and put the search, details and return steps in execution order.

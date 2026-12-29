@@ -59,10 +59,10 @@ npx playwright test --browser=webkit
 
 ## Verify a release download
 
-For a check without Git, open the [v0.14.0 release](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.14.0) and download both **Source code (zip)** and **looplens.html**. Extract the ZIP beside the HTML file. With Node.js 22 or later, run these commands from the download directory.
+For a check without Git, open the [v0.15.0 release](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.15.0) and download both **Source code (zip)** and **looplens.html**. Extract the ZIP beside the HTML file. With Node.js 22 or later, run these commands from the download directory.
 
 ```sh
-cd looplens-0.14.0
+cd looplens-0.15.0
 node build.mjs --check ../looplens.html
 ```
 
@@ -115,7 +115,7 @@ cmp looplens-site.zip "$downloads/looplens-site.zip"
 unzip -p "$downloads/looplens-site.zip" looplens.html | cmp looplens.html -
 ```
 
-- [ ] Extract the downloaded ZIP and run the offline package verification from the tagged source checkout. It checks the desktop and mobile screenshot dimensions, imports the Copilot sample in both embedded demos, checks every sample download from both guides and compares every sample’s offline viewer export with the CLI in exact and near modes.
+- [ ] Extract the downloaded ZIP and run the offline package verification from the tagged source checkout. It follows the keyboard walkthrough from each guide with network requests blocked, checks the desktop and mobile screenshot dimensions, imports the Copilot sample in both embedded demos, checks every sample download from both guides and compares every sample’s offline viewer export with the CLI in exact and near modes.
 
 ```sh
 site_check="$(mktemp -d)/LoopLens 100% hors ligne # démo"
