@@ -639,6 +639,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Recognize MCP tool invocations, distinguish servers and roll back malformed messages.
 - [x] Provide a bilingual downloadable example with identical reads on two servers.
+- [x] Explain provider-specific MCP server fields and qualified tool search in the standalone viewer.
 
 ## OpenAI Responses MCP imports
 

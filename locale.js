@@ -1,6 +1,7 @@
 "use strict";
 
 const french = {
+  "For MCP tools, keep server_label on OpenAI mcp_call items and server_name on Anthropic mcp_tool_use blocks. Search for a server and tool together, for example workspace.read_file.":"Pour les outils MCP, conservez server_label dans les éléments mcp_call d’OpenAI et server_name dans les blocs mcp_tool_use d’Anthropic. Recherchez le serveur et l’outil ensemble, par exemple workspace.read_file.",
   "Cancel import":"Annuler l’importation","Clear private data":"Effacer les données privées",
   "Session bytes read":"Octets de la session lus","Import cancelled.":"Importation annulée.",
   "Baseline import cancelled.":"Importation de la référence annulée.",

@@ -84,6 +84,8 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("conversation.created");
   await expect(page.locator("#session-help")).toContainText("response.done");
   await expect(page.locator("#session-help")).toContainText("Each completed shell_call");
+  await expect(page.locator("#session-help")).toContainText("keep server_label on OpenAI mcp_call");
+  await expect(page.locator("#session-help")).toContainText("server_name on Anthropic mcp_tool_use");
   await expect(page.locator("#session-help")).toContainText("call_id");
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
   await page.goto(pathToFileURL("index.html").href + "#fr");
@@ -97,6 +99,8 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("conversation.created");
   await expect(page.locator("#session-help")).toContainText("response.done");
   await expect(page.locator("#session-help")).toContainText("Chaque shell_call terminé");
+  await expect(page.locator("#session-help")).toContainText("conservez server_label dans les éléments mcp_call");
+  await expect(page.locator("#session-help")).toContainText("server_name dans les blocs mcp_tool_use");
   await expect(page.locator("#session-help")).toContainText("call_id");
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
 });
