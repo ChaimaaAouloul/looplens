@@ -742,6 +742,25 @@ test("Responses MCP calls separate servers and skip errors, partial calls and fi
   assert.deepEqual(findLoops(result.calls,true),result.loops);
 });
 
+test("invalid completed MCP calls break Responses loops and release staged replay IDs", () => {
+  const call = id => ({type:"mcp_call",id,server_label:"files",name:"read",arguments:"{}",status:"completed"});
+  const snapshot = (...output) => ({object:"response",output});
+  for (const invalid of [{server_label:null},{server_label:" "},{name:" "},{id:[]},
+    {arguments:"null"},{arguments:"[]"},{arguments:undefined}]) {
+    const result = parseSession(lines(
+      {type:"response.output_item.done",item:call("a")},
+      snapshot(call("a"),call("b"),{...call("c"),...invalid}),
+      snapshot(call("a"),call("b"),call("c"))
+    ));
+    assert.deepEqual(result.diagnostics.malformedLines,[2]);
+    assert.equal(result.diagnostics.firstDuplicateLine,3);
+    assert.equal(result.diagnostics.duplicateCalls,1);
+    assert.deepEqual(result.calls.map(item => item.lineNumber),[1,3,3]);
+    assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+    assert.deepEqual(findLoops(result.calls,true),result.loops);
+  }
+});
+
 test("a corrupt Responses completion rolls back its conversation and partial IDs", () => {
   const tool = (call_id,args = "{}") => ({type:"function_call",call_id,name:"read",arguments:args});
   const completed = (id,...output) => ({type:"response.completed",response:{

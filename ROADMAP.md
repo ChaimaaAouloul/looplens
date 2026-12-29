@@ -640,6 +640,11 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Recognize MCP tool invocations, distinguish servers and roll back malformed messages.
 - [x] Provide a bilingual downloadable example with identical reads on two servers.
 
+## OpenAI Responses MCP imports
+
+- [x] Break sequences on malformed completed MCP calls and retain corrected snapshots.
+- [ ] Demonstrate failed calls, successful retries and replay diagnostics in a downloadable sample.
+
 ## Ongoing checks
 
 - [ ] Watch main for CI regressions, rerun the full local suite hourly and update the progress log every four hours.

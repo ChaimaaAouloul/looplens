@@ -141,13 +141,20 @@ function createParser() {
     return value;
   }
 
+  function addMcpTool(source, item, server, input) {
+    const {id, name} = item;
+    if (typeof server !== "string" || !server.trim() || typeof name !== "string" || !name.trim() ||
+        (id != null && (typeof id !== "string" || !id.trim())) ||
+        !input || typeof input !== "object" || Array.isArray(input)) {
+      throw new TypeError("Expected an MCP server, tool name and input object");
+    }
+    add(source, id, server + "." + name, input, [item.type, server]);
+  }
+
   function addResponseTool(item, source = "OpenAI Responses") {
     if (!item || (item.status && item.status !== "completed")) return;
     if (source === "OpenAI Responses" && item.type === "mcp_call") {
-      if (item.error != null || typeof item.server_label !== "string" || !item.server_label ||
-          typeof item.name !== "string" || !item.name) return;
-      add(source, item.id, item.server_label + "." + item.name,
-        decodeArguments(item.arguments), [item.type, item.server_label]);
+      if (item.error == null) addMcpTool(source, item, item.server_label, decodeArguments(item.arguments));
       return;
     }
     if (item.type === "shell_call") {
@@ -201,13 +208,7 @@ function createParser() {
     if (!Array.isArray(content)) return;
     for (const block of content) {
       if (block?.type === "mcp_tool_use") {
-        const {id, name, server_name:server, input} = block;
-        if (typeof server !== "string" || !server.trim() || typeof name !== "string" || !name.trim() ||
-            (id != null && (typeof id !== "string" || !id.trim())) ||
-            !input || typeof input !== "object" || Array.isArray(input)) {
-          throw new TypeError("Expected an Anthropic MCP server, tool name and input object");
-        }
-        add(source, id, server + "." + name, input, [block.type, server]);
+        addMcpTool(source, block, block.server_name, block.input);
       } else if (block?.type === "tool_use" || block?.type === "server_tool_use") {
         add(source, block.id, block.name, block.input, block.type);
       }
