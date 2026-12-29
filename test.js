@@ -42,6 +42,7 @@ test("the downloadable session samples match the guide", () => {
   const {readFileSync} = require("node:fs");
   const {summarize} = require("./analyze");
   for (const [file, source, total, repeats = 2] of [["claude-code", "Claude Code", 5], ["codex", "Codex", 3], ["gemini-cli", "Gemini CLI", 4], ["copilot-sdk", "GitHub Copilot", 4],
+    ["anthropic-mcp", "Anthropic Messages", 3, 1],
     ["openai-shell", "OpenAI Responses", 3, 1],
     ["openai-realtime", "OpenAI Responses", 3, 1],
     ["openai-chat", "OpenAI Chat", 2, 1], ["openai-responses", "OpenAI Responses", 3], ["anthropic-messages", "Anthropic Messages", 4]]) {
