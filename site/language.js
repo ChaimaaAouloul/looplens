@@ -10,3 +10,13 @@ function updateLanguageLink() {
 
 updateLanguageLink();
 window.addEventListener("hashchange",updateLanguageLink);
+
+// The sandboxed demo can scroll its contents but cannot reveal its own frame.
+const demoFrame = document.querySelector(".demo-frame iframe");
+if (demoFrame) {
+  window.addEventListener("blur", () => {
+    requestAnimationFrame(() => {
+      if (document.activeElement === demoFrame) demoFrame.scrollIntoView({block:"nearest"});
+    });
+  });
+}
