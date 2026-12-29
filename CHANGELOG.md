@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.15.0 — 2026-12-29
+
+Download **looplens.html** for the standalone viewer. For the viewer, both guides and 14 synthetic logs, extract **looplens-site.zip** and open **index.html**.
+
+### Inspect loops from the keyboard
+
+In the demo, search for `router`. Press **Enter** to focus the selected loop and **Enter** again to read the repeated sequence. Press **Escape** to return to the same loop with your search intact. The embedded demo now scrolls into view when you tab into it.
+
+Follow the [English walkthrough](https://chaimaaaouloul.github.io/looplens/guide.html#keyboard) or [guide français](https://chaimaaaouloul.github.io/looplens/guide-fr.html#keyboard).
+
+### Keep OpenAI Realtime conversations separate
+
+Keep `conversation.created` when joining sequential exports. LoopLens now uses the conversation ID immediately, so a reused call ID in a new conversation counts as a new call. Save simultaneous streams in separate files.
+
+Try the new Realtime sample in the viewer or run this command from the extracted source archive with Node.js 22 or later.
+
+```sh
+node cli.js --loops examples/openai-realtime.jsonl
+```
+
+The snapshot on line 2 replays the first call and adds another read. The user message on line 3 starts a new turn. Expect three calls, one repeat and one skipped duplicate.
+
 ## 0.14.0 — 2026-12-29
 
 Download **looplens.html** for the offline viewer. For both guides and all 13 sample logs, extract **looplens-site.zip** and open **index.html**. To run the CLI example, extract the source archive and use Node.js 22 or later.
