@@ -630,6 +630,10 @@ function locatePosition(navigate) {
       feedback.textContent = translate(byCall
         ? "A loop contains that call. Change the filters to see it."
         : "A loop spans that line. Change the filters to see it.");
+    } else if (!byId("near").checked && positionIndex(nearLoops(session),position,byCall) !== -1) {
+      feedback.textContent = translate(byCall
+        ? "A near match contains that call. Turn on Include near matches."
+        : "A near match spans that line. Turn on Include near matches.");
     } else {
       feedback.textContent = translate(byCall ? "No loop contains that call." : "No loop spans that line.");
     }

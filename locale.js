@@ -61,6 +61,8 @@ const french = {
   "A loop contains that call. Change the filters to see it.":"Une boucle contient cet appel. Modifiez les filtres pour l’afficher.",
   "A loop contains that call. Choose Find loop to select it.":"Une boucle contient cet appel. Choisissez Trouver la boucle pour la sélectionner.",
   "No loop contains that call.":"Aucune boucle ne contient cet appel.",
+  "A near match contains that call. Turn on Include near matches.":"Une boucle d’appels similaires contient cet appel. Activez « Inclure les appels similaires ».",
+  "A near match spans that line. Turn on Include near matches.":"Une boucle d’appels similaires couvre cette ligne. Activez « Inclure les appels similaires ».",
   "Find loop":"Trouver la boucle",
   "Jump to first loop with untimed repeats":"Aller à la première boucle avec des répétitions non chronométrées",
   "Enter a positive whole line number.":"Saisissez un numéro de ligne entier positif.",

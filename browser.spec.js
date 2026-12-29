@@ -1436,9 +1436,9 @@ test("pending source line feedback updates across language and matching mode cha
   const feedback = page.locator("#line-feedback");
   await input.fill("3");
   await input.press("Enter");
-  await expect(feedback).toHaveText("No loop spans that line.");
+  await expect(feedback).toHaveText("A near match spans that line. Turn on Include near matches.");
   await page.locator("#language").click();
-  await expect(feedback).toHaveText("Aucune boucle ne couvre cette ligne.");
+  await expect(feedback).toHaveText("Une boucle d’appels similaires couvre cette ligne. Activez « Inclure les appels similaires ».");
   await page.locator("#near").focus();
   await page.locator("#near").press("Space");
   await expect(feedback).toContainText("Une boucle couvre cette ligne.");
@@ -2235,6 +2235,28 @@ test("selected loop locates the untimed call when two loops share a line", async
   await page.locator("#first-gap").click();
   await expect(estimate).toContainText("ligne 2 (appel 2)");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("a replay lookup can reveal a near match alongside an unrelated exact loop", async ({page}) => {
+  await open(page,"looplens.html");
+  const output = [1,1,2,3].map((timeout,index) => ({
+    type:"function_call",name:"Read",call_id:String(index),
+    arguments:JSON.stringify({path:index < 2 ? "alpha" : "beta",timeout})
+  }));
+  await upload(page,JSON.stringify({object:"response",output:[...output,output[3]]}));
+  await page.locator("#diagnostics summary").click();
+  await page.locator("#find-original").click();
+  const feedback = page.locator("#line-feedback");
+  await expect(feedback).toHaveText("A near match contains that call. Turn on Include near matches.");
+  await expect(page.locator("#near")).not.toBeChecked();
+  await expect(page.locator("#source-line")).toHaveValue("4");
+  await page.locator("#language").click();
+  await expect(feedback).toContainText("Activez « Inclure les appels similaires »");
+  await page.locator("#near").check();
+  await expect(feedback).toContainText("Une boucle contient cet appel.");
+  await page.locator("#source-line").press("Enter");
+  await expect(page.locator("#list button[aria-pressed=true]")).toContainText("Appels 3–4");
+  await expect(feedback).toBeEmpty();
 });
 
 test("the original replay position selects the right loop on a shared line", async ({page}) => {

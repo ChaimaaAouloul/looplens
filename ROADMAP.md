@@ -584,6 +584,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Replay diagnostics
 
+- [x] Point to near matching when only a near loop covers the requested call or line, including sessions with other exact loops.
+
 - [x] Jump directly from session import details to the first duplicate’s original call, with feedback for hidden and unmatched calls.
 - [x] Document the session shortcut and how to retry a filtered lookup in both guides.
 
