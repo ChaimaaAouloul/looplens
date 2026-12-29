@@ -124,7 +124,9 @@ input[type=checkbox]{accent-color:var(--lime)}
 <button id="clear" hidden>Clear comparison</button>
 </div>
 <details id="diagnostics" hidden><summary>Import details</summary>
-<p id="session-input"></p><p id="baseline-input"></p></details>
+<p id="session-input"></p>
+<button id="find-original" hidden>Find the first duplicate’s original call</button>
+<p id="baseline-input"></p></details>
 <div class="row"><h2>Call timeline</h2><small class="push" id="range"></small><button id="zoom" aria-pressed="false">Zoom to selected loop</button></div>
 <canvas role="img" aria-describedby="legend range" aria-label="Tool calls in order"></canvas>
 <div id="legend" class="legend"></div>

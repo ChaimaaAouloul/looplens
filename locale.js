@@ -16,6 +16,7 @@ const french = {
   "Drop a Claude Code, Codex, Gemini CLI or GitHub Copilot SDK session here to find repeated tool calls. Everything runs in your browser.":"Déposez une session Claude Code, Codex, Gemini CLI ou du SDK GitHub Copilot pour repérer les appels répétés. Tout se passe dans votre navigateur.",
   "Session overview":"Vue d’ensemble",
   "Import details":"Détails de l’importation",
+  "Find the first duplicate’s original call":"Retrouver l’appel initial du premier doublon",
   "Session · ":"Session · ",
   "Input lines: ":"Lignes du fichier : ",
   " · Blank lines: ":" · Lignes vides : ",

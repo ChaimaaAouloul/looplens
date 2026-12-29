@@ -92,6 +92,7 @@ function compare() {
   details.hidden = session.demo && !baseline;
   if (details.hidden) details.open = false;
   byId("session-input").textContent = inputSummary(session,"Session · ");
+  byId("find-original").hidden = session.demo || session.diagnostics.firstDuplicateOriginalCall == null;
   byId("baseline-input").textContent = inputSummary(baseline,"Baseline · ");
   byId("clear").hidden = !baseline;
   if (!baseline) {
@@ -866,6 +867,14 @@ byId("first-gap").onclick = () => {
       return;
     }
   }
+};
+byId("find-original").onclick = () => {
+  byId("lookup-unit").value = "call";
+  updateLookupLabel();
+  const input = byId("source-line");
+  input.value = session.diagnostics.firstDuplicateOriginalCall;
+  locatePosition(true);
+  if (byId("line-feedback").textContent) input.focus();
 };
 byId("lookup-unit").onchange = () => {
   updateLookupLabel();

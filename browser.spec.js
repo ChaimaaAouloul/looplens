@@ -1298,6 +1298,7 @@ test("import details explain replays and clear counts with the loaded files", as
   await expect(details.locator("summary")).toHaveText("Détails de l’importation");
   await expect(details).toContainText("Appels en double ignorés : 3");
   await expect(details).toContainText("Premier doublon à la ligne 4 (original à la ligne 1, appel 1)");
+  await expect(page.getByRole("button",{name:"Retrouver l’appel initial du premier doublon"})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await page.locator("#clear").click();
   await expect(page.locator("#baseline-input")).toBeEmpty();
@@ -2244,11 +2245,26 @@ test("the original replay position selects the right loop on a shared line", asy
   const snapshot = items => JSON.stringify({object:"response",output:items});
   await upload(page,[snapshot(output),snapshot([output[2]])].join("\n"));
   await expect(page.locator("#session-input")).toContainText("First duplicate at line 2 (original at line 1, call 3)");
-  await page.getByLabel("Find loop by").selectOption("call");
+  await page.locator("#diagnostics summary").click();
+  const jump = page.getByRole("button",{name:"Find the first duplicate’s original call"});
+  await page.locator("#search").fill("read");
+  await jump.press("Enter");
   const input = page.getByLabel("Call position");
-  await input.fill("3");
-  await input.press("Enter");
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("3");
+  await expect(page.locator("#line-feedback")).toContainText("Change the filters");
+  await page.locator("#clear-filters").click();
+  await jump.press("Enter");
   await expect(page.locator("#list button[aria-pressed=true]")).toContainText("Calls 3–4");
+  await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
+  await upload(page,[snapshot([output[0]]),snapshot([output[0]])].join("\n"));
+  await expect(page.locator("#total")).toHaveText("1");
+  await jump.click();
+  await expect(input).toBeFocused();
+  await expect(page.locator("#line-feedback")).toHaveText("No loop contains that call.");
+  await upload(page,snapshot(output));
+  await expect(page.locator("#total")).toHaveText("4");
+  await expect(page.locator("#find-original")).toBeHidden();
 });
 
 test("call position reaches a specific loop on a shared line across sorted pages", async ({page}) => {
