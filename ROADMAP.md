@@ -394,6 +394,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Add a downloadable synthetic Copilot SDK example with a tool result, timestamps and a user boundary.
 - [x] Demonstrate Copilot MCP aliases and legacy server display names in a downloadable bilingual example.
 - [x] Find Copilot MCP loops by logged aliases from any pass in exact and near modes.
+- [x] Cache distinct aliases per exact loop step for repeated searches while respecting category filters.
 - [x] Show the Copilot format in the viewer and both landing FAQs.
 - [x] Verify the new sample’s JSON downloads against CLI output for both matching modes.
 - [x] Document filtered totals, token thresholds, timing filters and source-span sorting in both guides.

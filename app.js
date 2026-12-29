@@ -432,6 +432,26 @@ function matchesTiming({timedIntervals, repeats, timingIssues}, timing) {
   return timingIssues.includes(timing);
 }
 
+// In exact mode each step has the same tool and arguments on every pass,
+// but Copilot can log several aliases for that tool.
+const repeatedAliases = new WeakMap();
+function matchesLaterAlias(loop, index, query) {
+  const first = session.calls[index];
+  if (first.source !== "GitHub Copilot") return false;
+  if (loop.count === 2) return session.calls[index + loop.width].alias?.includes(query);
+  let aliases = repeatedAliases.get(first);
+  if (!aliases) {
+    const names = new Set();
+    for (let i = index + loop.width; i < loop.start + loop.length; i += loop.width) {
+      const alias = session.calls[i].alias;
+      if (alias && alias !== first.alias) names.add(alias);
+    }
+    aliases = [...names];
+    repeatedAliases.set(first, aliases);
+  }
+  return aliases.some(alias => alias.includes(query));
+}
+
 function filterLoops(previous = null) {
   const query = byId("search").value.trim().toLowerCase().normalize();
   // JSON previews escape literal quotes and backslashes in pasted commands.
@@ -439,9 +459,6 @@ function filterLoops(previous = null) {
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
   const category = byId("category").value;
   const includeMetadata = byId("near").checked;
-  if (query && session.sources?.includes("GitHub Copilot")) {
-    session.hasAliases ??= session.calls.some(call => call.alias);
-  }
   const minimum = Number(byId("minimum").value);
   const steps = byId("steps").value;
   const timing = byId("timing").value;
@@ -460,15 +477,11 @@ function filterLoops(previous = null) {
     if (tokenMinimum && estimateLoop(loop).tokens < tokenMinimum) return false;
     if (timing && !matchesTiming(estimateLoop(loop), timing)) return false;
     if (!query && !category) return true;
-    // Copilot aliases can change even when the server, tool and arguments match exactly.
-    const firstPassEnd = loop.start + loop.width;
-    const end = query && (includeMetadata || session.hasAliases) ? loop.start + loop.length : firstPassEnd;
+    const end = loop.start + (query && includeMetadata ? loop.length : loop.width);
     for (let i = loop.start; i < end; i++) {
       const call = session.calls[i];
-      const aliasMatch = query && call.alias?.includes(query);
-      if (!includeMetadata && i >= firstPassEnd && !aliasMatch) continue;
       if (category && toolCategory(call.name) !== category) continue;
-      if (!query || aliasMatch) return true;
+      if (!query || call.alias?.includes(query)) return true;
       const text = (call.name + " " + call.label).toLowerCase().normalize();
       if (includeMetadata && call.metadata) {
         const metadata = call.metadata.toLowerCase().normalize();
@@ -477,6 +490,7 @@ function filterLoops(previous = null) {
       if (text.includes(query) ||
           (escapedQuery && call.jsonLabel && text.includes(escapedQuery)) ||
           (pathQuery && call.isPath && text.replaceAll("\\", "/").includes(pathQuery))) return true;
+      if (!includeMetadata && matchesLaterAlias(loop, i, query)) return true;
     }
     return false;
   });

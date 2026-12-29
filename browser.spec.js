@@ -1902,6 +1902,33 @@ test("200% CSS zoom preserves keyboard access through empty and filtered results
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(680);
 });
 
+test("cached Copilot aliases stay with their step and category across passes", async ({page}) => {
+  await open(page,"looplens.html");
+  const rows = [];
+  for (let pass = 0; pass < 10; pass++) {
+    for (const tool of ["view","edit"]) {
+      const prefix = pass === 9 ? "last" : "original";
+      rows.push(JSON.stringify({type:"tool.execution_start",data:{
+        toolCallId:String(rows.length),toolName:prefix + "_" + tool,
+        mcpToolName:tool,mcpServerName:"workspace",arguments:{path:"a"}
+      }}));
+    }
+  }
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("20");
+  const results = page.locator("#list button");
+  await page.locator("#search").fill("missing");
+  await expect(results).toHaveCount(0);
+  await page.locator("#search").fill("last_edit");
+  await expect(results).toHaveCount(1);
+  await page.locator("#category").selectOption("Read");
+  await expect(results).toHaveCount(0);
+  await page.locator("#search").fill("last_view");
+  await expect(results).toHaveCount(1);
+  await page.locator("#category").selectOption("Edit");
+  await expect(results).toHaveCount(0);
+});
+
 test("Copilot MCP search finds aliases from either pass and excludes unrelated calls", async ({page}) => {
   await open(page,"looplens.html");
   await page.locator("#file").setInputFiles("examples/copilot-mcp.jsonl");
