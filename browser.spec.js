@@ -1307,6 +1307,25 @@ test("import details explain replays and clear counts with the loaded files", as
   await expect(page.locator("#session-input")).toBeEmpty();
 });
 
+test("a baseline replay never supplies a jump target for the current session", async ({page}) => {
+  await open(page,"looplens.html");
+  await page.locator("#baseline").setInputFiles("examples/openai-responses.jsonl");
+  await page.locator("#diagnostics summary").click();
+  const baseline = page.locator("#baseline-input");
+  const jump = page.locator("#find-original");
+  await expect(baseline).toContainText("First duplicate at line 4");
+  await expect(jump).toBeHidden();
+  await page.locator("#file").setInputFiles("examples/openai-responses.jsonl");
+  await expect(jump).toBeVisible();
+  await page.locator("#file").setInputFiles("examples/openai-shell.jsonl");
+  await expect(page.locator("#session-input")).toContainText("Duplicate calls skipped: 0");
+  await expect(baseline).toContainText("First duplicate at line 4");
+  await expect(jump).toBeHidden();
+  await page.locator("#near").check();
+  await expect(page.locator("#repeats")).toHaveText("2");
+  await expect(jump).toBeHidden();
+});
+
 test("failed or cancelled baseline replacements preserve the last successful diagnostics", async ({page}) => {
   await open(page);
   const input = page.locator("#baseline");
