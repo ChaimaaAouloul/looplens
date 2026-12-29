@@ -585,6 +585,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Replay diagnostics
 
 - [x] Benchmark the first lookup outside 50,000 exact loops, including the check for a near match.
+- [x] Reuse exact loops for sessions without retry metadata while retaining independent selections in each mode.
 
 - [x] Point to near matching when only a near loop covers the requested call or line, including sessions with other exact loops.
 - [x] Verify baseline duplicates never enable session navigation after an import or a change of matching mode.

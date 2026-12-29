@@ -559,15 +559,16 @@ test("near matches are computed once per import across view changes", async ({pa
   await page.locator("#language").click();
   await page.locator("#near").uncheck();
   await page.locator("#near").check();
-  expect(await page.evaluate(() => window.nearScans)).toBe(2);
+  // Only the baseline has retry metadata. The demo already has exact loops.
+  expect(await page.evaluate(() => window.nearScans)).toBe(1);
   await upload(page,row);
   await expect(page.locator("#total")).toHaveText("1");
-  expect(await page.evaluate(() => window.nearScans)).toBe(3);
+  expect(await page.evaluate(() => window.nearScans)).toBe(2);
   const distinct = ["a","b"].map(path => JSON.stringify({type:"tool_use",tool_id:path,tool_name:"read",parameters:{path}}));
   await upload(page,distinct.join("\n"));
   await expect(page.locator("#total")).toHaveText("2");
   await expect(page.locator("#repeats")).toHaveText("0");
-  expect(await page.evaluate(() => window.nearScans)).toBe(3);
+  expect(await page.evaluate(() => window.nearScans)).toBe(2);
 });
 
 test("a delayed first import cannot replace the latest selected session", async ({page}) => {
@@ -1466,6 +1467,19 @@ test("pending source line feedback updates across language and matching mode cha
   await input.press("Enter");
   await expect(feedback).toBeEmpty();
   await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
+});
+
+test("reusing exact loops keeps separate selections when there is no retry metadata", async ({page}) => {
+  await open(page,"looplens.html");
+  const list = page.locator("#list button");
+  const near = page.locator("#near");
+  await list.nth(1).click();
+  await near.check();
+  await list.nth(2).click();
+  await near.uncheck();
+  await expect(list.nth(1)).toHaveAttribute("aria-pressed","true");
+  await near.check();
+  await expect(list.nth(2)).toHaveAttribute("aria-pressed","true");
 });
 
 test("exact and near modes restore their independent loop selections", async ({page}) => {
