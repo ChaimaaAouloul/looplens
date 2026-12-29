@@ -4,3 +4,5 @@ site-dist/
 node_modules/
 test-results/
 playwright-report/
+# Playwright reads this file when discovering tests. Skip release checks under .git.
+.git/

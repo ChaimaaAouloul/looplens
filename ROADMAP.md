@@ -614,6 +614,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Follow-up checks
 
+- [x] Keep browser test discovery at one copy per engine while a release source archive is extracted under Git metadata.
+
 - [x] Wait for session diagnostics before importing the baseline in the malformed-line regression test.
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
