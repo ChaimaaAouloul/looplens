@@ -843,6 +843,36 @@ test("UTF-8 BOMs keep physical line numbers across concatenated sessions", async
   assert.deepEqual(parsed.loops,[]);
 });
 
+test("Anthropic MCP invocations respect server, client tool and prompt boundaries", () => {
+  const call = (id,server_name) => ({type:"mcp_tool_use",id,server_name,name:"read",input:{path:"a"}});
+  const result = {type:"mcp_tool_result",tool_use_id:"a",content:[]};
+  const client = {type:"tool_use",id:"d",name:"files.read",input:{path:"a"}};
+  for (const wrap of [content => ({role:"assistant",content}),
+    content => ({type:"assistant",message:{role:"assistant",content}})]) {
+    const parsed = parseSession(lines(
+      wrap([call("a","files"),result,call("b","files")]),
+      wrap([call("a","files"),client,call("c","files"),call("e","archive")]),
+      {role:"user",content:"again"},wrap([call("f","archive")])
+    ));
+    assert.equal(parsed.calls.length,6);
+    assert.equal(parsed.calls[0].name,"files.read");
+    assert.equal(parsed.diagnostics.firstDuplicateOriginalCall,1);
+    assert.deepEqual(parsed.loops,[{start:0,width:1,length:2,count:2}]);
+    assert.deepEqual(findLoops(parsed.calls,true),parsed.loops);
+  }
+});
+
+test("malformed Anthropic MCP blocks roll back earlier calls on the same line", () => {
+  const call = {type:"mcp_tool_use",id:"a",server_name:"files",name:"read",input:{}};
+  const message = (...content) => ({role:"assistant",content});
+  for (const invalid of [{server_name:" "},{name:null},{input:[]},{id:{}}]) {
+    const parsed = parseSession(lines(message(call,{...call,id:"b",...invalid}),message(call)));
+    assert.deepEqual(parsed.diagnostics.malformedLines,[1]);
+    assert.equal(parsed.diagnostics.duplicateCalls,0);
+    assert.deepEqual(parsed.calls.map(item => item.lineNumber),[2]);
+  }
+});
+
 test("Anthropic server tool calls keep search results inside the turn and remain distinct from client calls", () => {
   const block = (id,type = "server_tool_use") => ({type,id,name:"web_search",input:{query:"example gardens"}});
   const result = {type:"web_search_tool_result",tool_use_id:"srvtoolu_2",content:[

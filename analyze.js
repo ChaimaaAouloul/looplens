@@ -200,7 +200,15 @@ function createParser() {
   function addAnthropicTools(source, content) {
     if (!Array.isArray(content)) return;
     for (const block of content) {
-      if (block?.type === "tool_use" || block?.type === "server_tool_use") {
+      if (block?.type === "mcp_tool_use") {
+        const {id, name, server_name:server, input} = block;
+        if (typeof server !== "string" || !server.trim() || typeof name !== "string" || !name.trim() ||
+            (id != null && (typeof id !== "string" || !id.trim())) ||
+            !input || typeof input !== "object" || Array.isArray(input)) {
+          throw new TypeError("Expected an Anthropic MCP server, tool name and input object");
+        }
+        add(source, id, server + "." + name, input, [block.type, server]);
+      } else if (block?.type === "tool_use" || block?.type === "server_tool_use") {
         add(source, block.id, block.name, block.input, block.type);
       }
     }

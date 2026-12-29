@@ -634,6 +634,11 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
 - [x] Review new reproducible reports in this repository. Keep starter tasks available for contributors.
+## Anthropic MCP connector
+
+- [x] Recognize MCP tool invocations, distinguish servers and roll back malformed messages.
+- [ ] Provide a bilingual downloadable example with identical reads on two servers.
+
 - [ ] Watch main for CI regressions, rerun the full local suite hourly and update the progress log every four hours.
 - [x] Confirm the repository description and topics are visible on GitHub.
 - [ ] Record closing counts and outstanding issues at the end of the work window.
