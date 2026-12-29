@@ -59,10 +59,10 @@ npx playwright test --browser=webkit
 
 ## Verify a release download
 
-For a check without Git, open the [v0.13.0 release](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.13.0) and download both **Source code (zip)** and **looplens.html**. Extract the ZIP beside the HTML file. With Node.js 22 or later, run these commands from the download directory.
+For a check without Git, open the [v0.14.0 release](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.14.0) and download both **Source code (zip)** and **looplens.html**. Extract the ZIP beside the HTML file. With Node.js 22 or later, run these commands from the download directory.
 
 ```sh
-cd looplens-0.13.0
+cd looplens-0.14.0
 node build.mjs --check ../looplens.html
 ```
 

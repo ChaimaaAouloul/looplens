@@ -610,7 +610,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Offline release 0.14.0
 
 - [x] Document the replay shortcut, near-match guidance and stream recovery with a CLI comparison.
-- [ ] Verify the published viewer and site ZIP against the tagged source archive and update the contributor walkthrough.
+- [x] Verify the published viewer and site ZIP against the tagged source archive and update the contributor walkthrough.
 
 ## Follow-up checks
 
