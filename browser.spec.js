@@ -413,11 +413,16 @@ test("standalone language bookmarks survive reload without adding history entrie
   const viewer = page.url();
   const length = await page.evaluate(() => history.length);
   for (const language of ["fr","en"]) {
+    await page.locator("#file").setInputFiles("examples/openai-mcp.jsonl");
+    await expect(page.locator("#total")).toHaveText("2");
     await page.locator("#language").click();
     await expect(page).toHaveURL(viewer + "#" + language);
+    await expect(page.locator("#total")).toHaveText("2");
     expect(await page.evaluate(() => history.length)).toBe(length);
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("lang",language);
+    await expect(page.locator("#total")).toHaveText("80");
+    await expect(page.locator("#diagnostics")).toBeHidden();
   }
 });
 

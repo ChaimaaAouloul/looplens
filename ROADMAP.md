@@ -657,6 +657,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Keep the URL language in sync with the viewer button across reloads without adding history entries.
 - [x] Preserve keyboard focus on loop results and expanded argument changes during language navigation.
+- [x] Explain and verify that bookmarks reopen the demo in the chosen language and require a fresh import.
 
 ## Ongoing checks
 
