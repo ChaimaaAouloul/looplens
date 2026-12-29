@@ -59,10 +59,10 @@ npx playwright test --browser=webkit
 
 ## Verify a release download
 
-For a check without Git, open the [v0.15.0 release](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.15.0) and download both **Source code (zip)** and **looplens.html**. Extract the ZIP beside the HTML file. With Node.js 22 or later, run these commands from the download directory.
+For a check without Git, open the [v0.16.0 release](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.16.0) and download both **Source code (zip)** and **looplens.html**. Extract the ZIP beside the HTML file. With Node.js 22 or later, run these commands from the download directory.
 
 ```sh
-cd looplens-0.15.0
+cd looplens-0.16.0
 node build.mjs --check ../looplens.html
 ```
 
@@ -75,6 +75,8 @@ unset LOOPLENS_SITE_URL
 python3 package-site.py
 cmp looplens-site.zip ../looplens-site.zip
 ```
+
+For a manual check, extract the downloaded site ZIP and open its **looplens.html** offline. Load **examples/openai-mcp.jsonl** and expand **Import details**. Append `#fr` to the viewer URL and press Enter. Confirm that the replay on line 3 still points to call 1 on line 2. Choose **Retrouver l’appel initial du premier doublon** and check that the matching loop receives focus. Go Back to see the same import in English.
 
 From the matching tag, run the following command with the path to the downloaded file. It compares every byte against the source build in memory and exits with an error if the download differs.
 

@@ -650,7 +650,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Offline release 0.16.0
 
 - [x] Provide reproducible CLI examples and a replay lookup walkthrough for the MCP samples.
-- [ ] Verify published assets against the tagged source and test language navigation with a loaded MCP sample offline.
+- [x] Verify published assets against the tagged source and test language navigation with a loaded MCP sample offline.
 
 ## Ongoing checks
 
