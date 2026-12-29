@@ -267,3 +267,12 @@ At c0a8911, main had 503 commits, 0 stars and 1 fork. The previous full run fini
 - A replay’s original line could refer to several loops. The CLI, import details and detailed JSON now identify the retained call by its one-based position. With two loops on line 1, entering call 3 selected calls 3–4 in all three browsers. The Responses comparison reports original call 1 in the session and null in the shell baseline.
 - Both pushes passed CI and Pages. The live viewer and both guides matched the build byte for byte. Local checks passed for 123 Node tests, 385 browser checks (two skipped) and ZIP reproducibility.
 - Next, check replay lookup when filters hide the retained call or it falls outside a loop. Include stream recovery, retry search and replay positions in the next offline release.
+
+## 2026-12-29 10:21 UTC
+
+At 8e8fc1b, GitHub showed 506 commits on main, 0 stars and 1 fork. This covers the delayed 00:31, 04:31 and 08:31 UTC checkpoints. Between the previous entry and now, only the 05:24 UTC full suite started. The other hourly runs were missed.
+
+- Tracing a replay used to require copying a call number. Import details now jumps to the retained session call. On a shared line the shortcut selected calls 3–4. It kept an active search and explained when the loop was hidden. A standalone call got a separate message, and replacing the session cleared the shortcut.
+- Both guides explain how to retry after clearing a filter. The Responses sample traced the replay on line 4 to call 1. Its shell baseline had no duplicates.
+- Both commits passed CI and Pages. The live viewer and both guides matched a fresh Pages build. Local checks had passed 123 Node tests, 129 Chromium checks and 128 Firefox checks with one skip. WebKit and ZIP verification were pending at this checkpoint.
+- Next, verify replay navigation when only the baseline has duplicates and when switching matching modes changes loop membership. Include the shortcut and parser recovery fixes in the next offline release.
