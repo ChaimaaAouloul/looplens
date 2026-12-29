@@ -285,3 +285,13 @@ At 73bb9d8, GitHub showed 513 commits on main, 0 stars and 1 fork. The earlier W
 - On 50,000 exact loops and one unmatched call without retry metadata, the median first miss fell from 16 ms to 1 ms in three Chromium runs per version, excluding import. Exact and near selections remain independent.
 - Published [v0.14.0](https://github.com/ChaimaaAouloul/looplens/releases/tag/v0.14.0) at a338824 after a clean install, 123 Node tests, 394 browser checks (two skipped), ZIP reproducibility and main CI. Both downloads matched a rebuild from the source ZIP. All 26 sample downloads passed. All 13 logs and a comparison matched CLI reports in both modes.
 - Playwright discovered a second copy of the suite in the extracted source during the contributor guide push. Removing that copy restored discovery to 132 tests. Next, prevent temporary source archives from duplicating test runs and review the Node runtime warnings in CI.
+
+## 2026-12-29 16:31 UTC
+
+At 3114587, GitHub showed 525 commits on main, 0 stars and 1 fork.
+
+- Playwright now ignores extracted source archives under Git metadata. The updated Actions run on Node 24 while project CI tests Node 22.
+- Added the fourteenth sample and bilingual instructions for OpenAI Realtime. Sequential conversations that reused call IDs could lose calls before their first snapshot. Reading `conversation.created` preserved all four calls and two separate loops in the regression case.
+- Enter moves from a selected loop to its details and Escape returns to that loop. WebKit CI caught a focused panel below the visible part of the embedded demo. The landing page now reveals the frame on focus. The fix passed CI and three consecutive WebKit walkthroughs at 320 px.
+- Both live guides link to the matching demo and follow the keyboard steps in order. The hourly suite passed 124 Node tests, 397 browser checks (two skipped) and ZIP reproducibility. Both offline walkthroughs and 28 downloads passed with network requests blocked. Reports for 14 logs and one comparison matched the CLI in both modes.
+- CI for the shared keyboard check is running. Next, package Realtime and keyboard navigation for the next offline release and verify both downloads against a tagged source rebuild.
