@@ -1,3 +1,4 @@
+const {checkDemoKeyboard} = require("./demo-keyboard");
 const { chromium, expect } = require("@playwright/test");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
@@ -44,6 +45,18 @@ async function checkLanguageLinks(page, root) {
     await expect(page.locator(fragment)).toBeFocused();
   }
   console.log("Offline language links focus translated demo, FAQ, sample and CLI sections");
+}
+
+async function checkKeyboardWalkthrough(page, root) {
+  await page.setViewportSize({width:320,height:740});
+  for (const [guide,home] of [["guide.html","index.html"],["guide-fr.html","fr.html"]]) {
+    await page.goto(pathToFileURL(join(root,guide)).href + "#keyboard");
+    await page.locator("#keyboard a").press("Enter");
+    await expect(page).toHaveURL(pathToFileURL(join(root,home)).href + "#demo");
+    const label = home === "fr.html" ? "Aller aux boucles détectées" : "Skip to loop results";
+    await checkDemoKeyboard(page, "chromium", label);
+    console.log(guide + " verified offline keyboard walkthrough");
+  }
 }
 
 async function checkReports(page, sample, baseline) {
@@ -171,6 +184,7 @@ async function main() {
     }
     await checkReports(page, join(root, "examples", "near-match.jsonl"),
       join(root, "examples", "mixed-timing.jsonl"));
+    await checkKeyboardWalkthrough(page, root);
     assert.deepEqual(requests, []);
   } finally {
     await browser.close();

@@ -614,6 +614,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Follow-up checks
 
+- [x] Verify the complete keyboard walkthrough from each offline guide with network requests blocked.
 - [x] Link both keyboard walkthroughs to their localized demos and put the search, details and return steps in execution order.
 - [x] Jump between a focused loop and its scrollable details with Enter and Escape, including on filtered pages.
 - [x] Isolate Realtime calls across sequential conversation.created events before response snapshots arrive.
