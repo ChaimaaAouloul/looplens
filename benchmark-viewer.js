@@ -78,7 +78,10 @@ async function measureLookup(browser) {
       ]}) + "\n";
       return row + row;
     });
-    const file = new File([pairs.join("")],"pairs.jsonl");
+    const single = JSON.stringify({role:"assistant",content:[
+      {type:"tool_use",name:"Read",input:{path:"unpaired"}}
+    ]});
+    const file = new File([pairs.join(""),single],"pairs.jsonl");
     const start = performance.now();
     await load(file);
     const field = document.getElementById("source-line");
@@ -112,8 +115,13 @@ async function measureLookup(browser) {
     const sortedChecksMs = Math.round(performance.now()-beforeChecks);
     field.form.requestSubmit();
     const sortedSelection = document.activeElement.textContent;
+    field.value = "100001";
+    const beforeMiss = performance.now();
+    field.form.requestSubmit();
+    const firstMissMs = Math.round(performance.now()-beforeMiss);
     return {
       bytes:file.size,expectedLoops:pairs.length,selected,gap,
+      firstMissMs,missFeedback:feedback.textContent,
       jumpMs,found,sortedChecksMs,sortedSelection,
       importMs:Math.round(ready-start),lookupMs:Math.round(end-ready)
     };
@@ -121,6 +129,7 @@ async function measureLookup(browser) {
   await page.close();
   assert.equal(result.gap,result.selected);
   assert.equal(result.found,100);
+  assert.equal(result.missFeedback,"No loop contains that call.");
   assert.ok(result.sortedSelection.startsWith(result.selected));
   assert.match(result.selected,/Calls 99999–100000/);
   console.log(JSON.stringify(result));
