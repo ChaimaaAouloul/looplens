@@ -644,6 +644,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Break sequences on malformed completed MCP calls and retain corrected snapshots.
 - [x] Demonstrate failed calls, successful retries and replay diagnostics in a downloadable sample.
+- [x] Keep the imported session and replay shortcut available when following a French viewer link or navigating back.
 
 ## Ongoing checks
 

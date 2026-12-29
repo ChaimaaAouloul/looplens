@@ -793,7 +793,7 @@ byId("formats-link").onclick = event => {
   help.querySelector("summary").focus();
   help.scrollIntoView();
 };
-byId("language").onclick = () => {
+function toggleViewerLanguage() {
   const list = byId("list");
   const detail = byId("detail");
   const listScroll = list.scrollTop;
@@ -809,7 +809,14 @@ byId("language").onclick = () => {
   });
   list.scrollTop = listScroll;
   detail.scrollTop = detailScroll;
-};
+}
+byId("language").onclick = toggleViewerLanguage;
+window.addEventListener("hashchange", () => {
+  const {hash} = window.location;
+  if (hash && hash !== "#fr" && hash !== "#en") return;
+  const language = hash === "#fr" ? "fr" : "en";
+  if (document.documentElement.lang !== language) toggleViewerLanguage();
+});
 byId("theme").onclick = () => {
   const light = document.documentElement.classList.toggle("light");
   byId("theme").setAttribute("aria-pressed", String(light));

@@ -1326,6 +1326,26 @@ test("import details explain replays and clear counts with the loaded files", as
   await expect(page.locator("#session-input")).toBeEmpty();
 });
 
+test("language fragments preserve an open MCP replay lookup through history navigation", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  await open(page,"looplens.html");
+  await page.locator("#file").setInputFiles("examples/openai-mcp.jsonl");
+  await page.locator("#diagnostics summary").click();
+  const input = page.locator("#session-input");
+  const jump = page.locator("#find-original");
+  await expect(input).toContainText("First duplicate at line 3 (original at line 2, call 1)");
+  await page.goto(page.url() + "#fr");
+  await expect(input).toContainText("Premier doublon à la ligne 3 (original à la ligne 2, appel 1)");
+  await expect(jump).toHaveAccessibleName("Retrouver l’appel initial du premier doublon");
+  await jump.click();
+  await expect(page.locator('#list [aria-pressed="true"]')).toBeFocused();
+  await page.goBack();
+  await expect(input).toContainText("First duplicate at line 3");
+  await page.goForward();
+  await expect(input).toContainText("Premier doublon à la ligne 3");
+  await expect(jump).toBeVisible();
+});
+
 test("a baseline replay never supplies a jump target for the current session", async ({page}) => {
   await open(page,"looplens.html");
   await page.locator("#baseline").setInputFiles("examples/openai-responses.jsonl");
