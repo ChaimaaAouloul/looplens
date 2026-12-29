@@ -585,6 +585,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Replay diagnostics
 
 - [x] Jump directly from session import details to the first duplicate’s original call, with feedback for hidden and unmatched calls.
+- [x] Document the session shortcut and how to retry a filtered lookup in both guides.
 
 - [x] Identify the original call by its one-based position when several calls share the first replay’s source line.
 - [x] Explain replay lookup in both guides and test selection of the second loop on a shared source line.
