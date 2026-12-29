@@ -295,3 +295,13 @@ At 3114587, GitHub showed 525 commits on main, 0 stars and 1 fork.
 - Enter moves from a selected loop to its details and Escape returns to that loop. WebKit CI caught a focused panel below the visible part of the embedded demo. The landing page now reveals the frame on focus. The fix passed CI and three consecutive WebKit walkthroughs at 320 px.
 - Both live guides link to the matching demo and follow the keyboard steps in order. The hourly suite passed 124 Node tests, 397 browser checks (two skipped) and ZIP reproducibility. Both offline walkthroughs and 28 downloads passed with network requests blocked. Reports for 14 logs and one comparison matched the CLI in both modes.
 - CI for the shared keyboard check is running. Next, package Realtime and keyboard navigation for the next offline release and verify both downloads against a tagged source rebuild.
+
+## 2026-12-29 19:29 UTC
+
+At fd25fab, GitHub showed 534 commits on main, 0 stars and 1 fork.
+
+- Published v0.15.0 with keyboard navigation and Realtime imports. Both downloads matched a tagged source rebuild byte for byte.
+- Added Anthropic MCP calls, server-aware examples and bilingual import help. A malformed completed OpenAI MCP call could join unrelated reads into a false repeat. The parser now rejects the line and accepts a corrected snapshot.
+- The first French replay check failed. Following #fr in an open viewer left it in English, and clicking the expanded import summary hid the shortcut. The viewer now applies language links during navigation. At 320 px on Pages, one import of the OpenAI MCP sample traced the replay on line 3 to call 1 on line 2 in both languages. All three browser engines passed Back and Forward navigation.
+- Local checks passed 127 Node tests, 400 browser checks (two skipped), ZIP reproducibility, both offline keyboard walkthroughs and 32 sample downloads. All 16 logs and one comparison matched the CLI in both modes.
+- Next, verify the MCP samples and language navigation in the next offline release. The import help CI run is pending.
