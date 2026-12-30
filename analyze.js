@@ -143,14 +143,20 @@ function createParser() {
     return value;
   }
 
+  function optionalCallId(id) {
+    if (id != null && (typeof id !== "string" || !id.trim())) {
+      throw new TypeError("Expected a nonblank tool call ID");
+    }
+    return id;
+  }
+
   function addMcpTool(source, item, server, input) {
     const {id, name} = item;
     if (typeof server !== "string" || !server.trim() || typeof name !== "string" || !name.trim() ||
-        (id != null && (typeof id !== "string" || !id.trim())) ||
         !input || typeof input !== "object" || Array.isArray(input)) {
       throw new TypeError("Expected an MCP server, tool name and input object");
     }
-    add(source, id, server + "." + name, input, [item.type, server]);
+    add(source, optionalCallId(id), server + "." + name, input, [item.type, server]);
   }
 
   function completedToolName(name) {
@@ -171,7 +177,7 @@ function createParser() {
         throw new TypeError("Expected a shell command list");
       }
       // A batch has one call ID. Identical commands in different containers are distinct.
-      add(source, item.call_id ?? item.id, "shell", item.action,
+      add(source, optionalCallId(item.call_id ?? item.id), "shell", item.action,
         [item.type, canonical(item.environment ?? null)]);
       return;
     }
@@ -181,7 +187,7 @@ function createParser() {
           !action.command.every(arg => typeof arg === "string")) {
         throw new TypeError("Expected a local shell command");
       }
-      add(source, item.call_id ?? item.id, "local_shell", action, item.type);
+      add(source, optionalCallId(item.call_id ?? item.id), "local_shell", action, item.type);
       return;
     }
     if (item.type !== "function_call" && item.type !== "custom_tool_call") return;
@@ -189,7 +195,7 @@ function createParser() {
     const namespace = typeof item.namespace === "string" ? item.namespace : "";
     const name = namespace ? namespace + "." + toolName : toolName;
     const args = item.type === "function_call" ? decodeArguments(item.arguments) : customInput(item.input);
-    add(source, item.call_id ?? item.id, name, args, [item.type, namespace]);
+    add(source, optionalCallId(item.call_id ?? item.id), name, args, [item.type, namespace]);
   }
 
   function addChatMessage(message, branch) {
@@ -200,10 +206,12 @@ function createParser() {
       return;
     }
     for (const tool of message.tool_calls) {
-      const id = branch && tool?.id ? [...branch,tool.id] : tool?.id;
-      if (tool?.type === "custom") {
+      if (tool?.type !== "custom" && tool?.type !== "function") continue;
+      const callId = optionalCallId(tool.id);
+      const id = branch && callId ? [...branch,callId] : callId;
+      if (tool.type === "custom") {
         add("OpenAI Chat", id, completedToolName(tool.custom?.name), customInput(tool.custom?.input), "custom");
-      } else if (tool?.type === "function") {
+      } else {
         add("OpenAI Chat", id, completedToolName(tool.function?.name), decodeArguments(tool.function?.arguments));
       }
     }
@@ -215,7 +223,7 @@ function createParser() {
       if (block?.type === "mcp_tool_use") {
         addMcpTool(source, block, block.server_name, block.input);
       } else if (block?.type === "tool_use" || block?.type === "server_tool_use") {
-        add(source, block.id, completedToolName(block.name), block.input, block.type);
+        add(source, optionalCallId(block.id), completedToolName(block.name), block.input, block.type);
       }
     }
   }

@@ -678,6 +678,28 @@ test("malformed Chat tool names break repeats and release IDs from the entire li
   }
 });
 
+test("invalid replay IDs interrupt repeats while absent IDs stay anonymous", () => {
+  const fn = {name:"read",arguments:"{}"};
+  for (const row of [
+    id => claude(id,{}),
+    id => ({role:"assistant",content:[{type:"server_tool_use",id,name:"search",input:{}}]}),
+    id => ({role:"assistant",tool_calls:[{type:"function",id,function:fn}]}),
+    id => codex({type:"function_call",call_id:id,...fn}),
+    id => ({object:"response",output:[{type:"shell_call",id,action:{commands:["pwd"]}}]}),
+    id => ({type:"response.output_item.done",item:{type:"local_shell_call",call_id:id,
+      action:{type:"exec",command:["pwd"]}}})
+  ]) {
+    for (const id of [""," ",0,{},[]]) {
+      const result = parseSession(lines(row("a"),row(id),row(id),row(null),row(undefined)));
+      assert.deepEqual(result.diagnostics.malformedLines,[2,3]);
+      assert.equal(result.diagnostics.duplicateCalls,0);
+      assert.deepEqual(result.calls.map(call => call.lineNumber),[1,4,5]);
+      assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+      assert.deepEqual(findLoops(result.calls,true),result.loops);
+    }
+  }
+});
+
 test("alternative Chat choices may reuse call IDs while replayed completions stay deduplicated", () => {
   const tool_calls = ["a","b"].map(id => ({id,type:"function",function:{name:"read",arguments:"{}"}}));
   const choices = [0,1].map(index => ({index,finish_reason:"tool_calls",message:{role:"assistant",tool_calls}}));
