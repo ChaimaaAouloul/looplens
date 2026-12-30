@@ -408,6 +408,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Align the sample columns and keep 44 px touch targets with text wrapping at 320 px in both languages.
 - [x] Return from a focused download to the matching sample index entry with Escape, including direct links.
 - [x] Focus the Copilot MCP download directly so Enter works on every sample without an extra Tab.
+- [x] Put the replay counts and original-call lookup beside the OpenAI Responses download in both guides.
 - [x] Cache distinct aliases per exact loop step for repeated searches while respecting category filters.
 - [x] Benchmark first and subsequent unsuccessful searches on 100,000 calls and verify a final-pass alias.
 - [x] Reuse exact search and per-step aliases in near mode when no calls carry retry metadata.
