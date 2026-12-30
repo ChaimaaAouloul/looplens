@@ -44,7 +44,7 @@ For development checks, use Node 22 or newer and install the pinned dev dependen
 npm ci
 npx playwright install chromium --only-shell
 npm run build:site
-npm run browser
+npm run browser -- --output=test-results/chromium
 ```
 
 The tests load the app from disk in offline Chromium, import synthetic sessions and decode actual PNG downloads. They also serve the built site on a local project subpath to verify navigation, language switching and the embedded demo.
@@ -53,9 +53,11 @@ GitHub Actions also runs the same browser suite in Firefox and WebKit. To reprod
 
 ```sh
 npx playwright install firefox webkit
-npx playwright test --browser=firefox
-npx playwright test --browser=webkit
+npx playwright test --browser=firefox --output=test-results/firefox
+npx playwright test --browser=webkit --output=test-results/webkit
 ```
+
+Playwright clears its output directory at startup. If you run engines concurrently, give each one a separate directory as shown above. A run using the default `test-results/` directory can delete another browser’s temporary viewer between copying it and opening it, causing a file-not-found error. Run `npm run check` separately because it rebuilds the site and uses the default directory.
 
 ## Verify a release download
 
