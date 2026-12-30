@@ -1904,6 +1904,29 @@ test("200% CSS zoom preserves keyboard access through empty and filtered results
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(680);
 });
 
+test("Copilot alias traces follow call order across steps in both modes", async ({page}) => {
+  await open(page,"looplens.html");
+  const aliases = ["initial_view","shared_edit","shared_view","later_edit","later_view","final_edit"];
+  const rows = aliases.map((toolName,index) => JSON.stringify({
+    type:"tool.execution_start",data:{
+      toolCallId:String(index),toolName,mcpServerName:"workspace",
+      mcpToolName:index % 2 ? "edit" : "view",arguments:{path:"a",timeout:500}
+    }
+  }));
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("6");
+  for (const near of [true,false]) {
+    await page.locator("#near").setChecked(near);
+    await page.locator("#search").fill("shared_");
+    await expect(page.locator(".alias-match")).toHaveText("Matching alias at line 2 · Pass 1 · shared_edit");
+    await page.locator("#category").selectOption("Read");
+    await expect(page.locator(".alias-match")).toHaveText("Matching alias at line 3 · Pass 2 · shared_view");
+    await page.locator("#category").selectOption("");
+    await page.locator("#search").fill("later_");
+    await expect(page.locator(".alias-match")).toHaveText("Matching alias at line 4 · Pass 2 · later_edit");
+  }
+});
+
 test("cached Copilot aliases stay with their step and category across passes", async ({page}) => {
   await open(page,"looplens.html");
   const rows = [];

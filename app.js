@@ -499,6 +499,7 @@ function filterLoops(previous = null) {
     if (timing && !matchesTiming(estimateLoop(loop), timing)) return false;
     if (!query && !category) return true;
     const end = loop.start + (query && includeMetadata ? loop.length : loop.width);
+    let earliestLaterAlias = Infinity;
     for (let i = loop.start; i < end; i++) {
       const call = session.calls[i];
       if (category && toolCategory(call.name) !== category) continue;
@@ -517,13 +518,13 @@ function filterLoops(previous = null) {
           (pathQuery && call.isPath && text.replaceAll("\\", "/").includes(pathQuery))) return true;
       if (!includeMetadata) {
         const later = findLaterAliasIndex(loop, i, query);
-        if (later !== undefined) {
-          session.aliasMatches.set(loop, later);
-          return true;
-        }
+        if (later !== undefined) earliestLaterAlias = Math.min(earliestLaterAlias, later);
       }
     }
-    return false;
+    // Cached aliases are grouped by step. Compare every step before choosing a later pass.
+    if (earliestLaterAlias === Infinity) return false;
+    session.aliasMatches.set(loop, earliestLaterAlias);
+    return true;
   });
   if (sort === "span") {
     session.filtered.sort((a,b) => lineSpan(b) - lineSpan(a) || a.start - b.start);
