@@ -188,7 +188,7 @@ input[type=checkbox]{accent-color:var(--lime)}
 <p>Look under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. Select one .jsonl file up to 256 MiB. The details pane can show private commands. The PNG shows totals, matching mode and a labeled timeline for the whole session, even when zoomed.</p>
 <p>For the GitHub Copilot SDK, save one session event per line. Include tool execution starts and user messages.</p>
 <p>For Copilot MCP calls, keep mcpConfigServerName (or mcpServerName in older logs) and mcpToolName. Search by server and tool (workspace.view) or by a toolName from any pass (workspace_view).</p>
-<p>For Gemini CLI, export JSONL with <code>--output-format stream-json</code>.</p>
+<p>For Gemini CLI, export JSONL with <code>--output-format stream-json</code>. Keep tool_id as a nonblank string. If tool_id is missing or null, keep a valid timestamp so each call counts separately.</p>
 <p>For OpenAI Chat Completions and Anthropic Messages, use one message per line. For OpenAI Responses, use one response or stream event per line. Keep user messages to separate prompts.</p>
 <p>For OpenAI Realtime, save one event per line in order. Keep conversation.created, response.created, response.done and user messages. Save concurrent conversations in separate files.</p>
 <p>Each completed shell_call counts as one call, even with several commands. Keep call_id when saving stream events so LoopLens can skip duplicates in the final response. Check Import details for the number skipped.</p>
