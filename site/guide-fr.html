@@ -59,6 +59,7 @@
       <li>Pour Chat Completions et Anthropic Messages, enregistrez un message par ligne en conservant les tours utilisateur. Pour OpenAI Responses, enregistrez une réponse ou un événement de flux par ligne.</li>
       <li>Pour OpenAI Realtime, enregistrez les événements dans l’ordre, un par ligne. Conservez les événements <code>conversation.created</code>, <code>response.created</code> et <code>response.done</code> ainsi que les messages utilisateur. Si vous regroupez des exports successifs, gardez le premier événement de chaque conversation pour que les appels ayant le même identifiant soient comptés séparément. Enregistrez les conversations simultanées dans des fichiers séparés.</li>
     </ul>
+    <p>Si vous remplacez les identifiants d’appels d’outils dans les journaux OpenAI, Codex, Claude Code ou Anthropic, attribuez une chaîne distincte à chaque identifiant d’origine. Par exemple, pour deux appels puis une copie du premier, utilisez <code>"a"</code>, <code>"b"</code>, <code>"a"</code>. Réutiliser <code>"a"</code> partout masque le deuxième appel. Si un identifiant est vide ou ne contient que des espaces, LoopLens ignore toute la ligne.</p>
     <h3 id="examples" tabindex="-1">Essayer des journaux fictifs</h3>
     <details class="sample-index">
       <summary>Trouver un exemple par outil ou diagnostic</summary>

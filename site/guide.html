@@ -59,6 +59,7 @@
       <li>For Chat Completions and Anthropic Messages, save one message per line with user turns preserved. For OpenAI Responses, save one response or streaming event per line.</li>
       <li>For OpenAI Realtime, save one event per line in order. Keep <code>conversation.created</code>, <code>response.created</code>, <code>response.done</code> and user messages. When joining consecutive exports, keep each conversation’s initial event so reused call IDs count separately. Save concurrent conversations in separate files.</li>
     </ul>
+    <p>If you replace tool call IDs in OpenAI, Codex, Claude Code or Anthropic logs, use a distinct nonblank string for each original ID. For example, map two calls and a replay of the first to <code>"a"</code>, <code>"b"</code>, <code>"a"</code>. Reusing <code>"a"</code> for all three hides the second call. A blank ID makes LoopLens skip the entire line.</p>
     <h3 id="examples" tabindex="-1">Try synthetic logs</h3>
     <details class="sample-index">
       <summary>Find a sample by tool or diagnostic</summary>

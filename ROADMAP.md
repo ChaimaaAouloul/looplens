@@ -415,6 +415,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Break repeats and roll back the line for invalid client and server tool names in Claude Code and Anthropic Messages.
 - [x] Show how removing a tool name changes repeat counts in the Anthropic sample in English and French.
 - [x] Reject blank or non-string replay IDs in OpenAI, Codex, Claude Code and Anthropic calls while retaining anonymous calls.
+- [x] Explain how to replace call IDs while preserving replay counts in both import guides.
 - [x] Cache distinct aliases per exact loop step for repeated searches while respecting category filters.
 - [x] Benchmark first and subsequent unsuccessful searches on 100,000 calls and verify a final-pass alias.
 - [x] Reuse exact search and per-step aliases in near mode when no calls carry retry metadata.
