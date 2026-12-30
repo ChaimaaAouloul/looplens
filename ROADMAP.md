@@ -716,6 +716,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Link a unique search result to its translated download using only the sample ID and restore the section link when the index closes.
 - [x] Check every packaged sample in both languages by switching from a different download through the search filter.
 - [x] Restore the translated search result when focus returns to the sample index after browser history navigation.
+- [x] Find samples from README command paths in both guides, including Windows path separators.
 - [x] Filter both sample indexes by translated name or filename, hide empty groups and keep keyboard return available.
 - [x] Verify each packaged filename finds one link and preserves its filter across a keyboard round trip in both languages.
 

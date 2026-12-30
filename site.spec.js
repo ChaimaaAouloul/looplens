@@ -300,6 +300,14 @@ test("sample filters match translated labels and filenames while retaining keybo
     await expect(result).toHaveText("3 / 19");
     await query.fill("near-match.jsonl");
     await expect(page.locator(".sample-index a:visible")).toHaveAttribute("href","#near-match");
+    for (const path of ["examples/multi-step.jsonl", "./examples/multi-step.jsonl", ".\\examples\\multi-step.jsonl"]) {
+      await query.fill(path);
+      await expect(page.locator(".sample-index a:visible")).toHaveAttribute("href","#multi-step");
+    }
+    await query.press("Enter");
+    await expect(page.locator("#multi-step")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(query).toHaveValue(".\\examples\\multi-step.jsonl");
     await query.fill("absent");
     await expect(result).toHaveText(empty);
     await query.press("Tab");

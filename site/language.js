@@ -31,11 +31,13 @@ if (sampleIndex) {
   const normalize = text => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 
   function filterSamples() {
-    const terms = normalize(query.value.trim()).split(/\s+/);
+    const terms = normalize(query.value.trim()).replaceAll("\\", "/").split(/\s+/);
     let matches = 0;
     for (const entry of entries) {
-      const text = normalize(entry.textContent + " " + entry.hash.slice(1) + ".jsonl");
-      entry.hidden = !terms.every(term => text.includes(term));
+      const filename = entry.hash.slice(1) + ".jsonl";
+      const text = normalize(entry.textContent + " " + filename);
+      const path = "./examples/" + filename;
+      entry.hidden = !terms.every(term => term.includes("/") ? path.includes(term) : text.includes(term));
       if (!entry.hidden) matches++;
     }
     for (const group of groups) group.hidden = !group.querySelector("a:not([hidden])");
