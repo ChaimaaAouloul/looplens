@@ -19,6 +19,15 @@ if (sampleIndex) {
   const showAll = sampleIndex.querySelector("button");
   const entries = sampleIndex.querySelectorAll("a");
   const groups = sampleIndex.querySelectorAll("nav > div");
+  let singleMatch;
+
+  function updateSampleLanguageLink() {
+    if (sampleIndex.open && singleMatch) {
+      languageLink.setAttribute("href", translatedPage + singleMatch.hash);
+    } else {
+      updateLanguageLink();
+    }
+  }
   const normalize = text => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 
   function filterSamples() {
@@ -32,6 +41,8 @@ if (sampleIndex) {
     for (const group of groups) group.hidden = !group.querySelector("a:not([hidden])");
     count.value = matches ? matches + " / " + entries.length : count.dataset.empty;
     showAll.hidden = matches > 0;
+    singleMatch = matches === 1 ? sampleIndex.querySelector("a:not([hidden])") : null;
+    updateSampleLanguageLink();
   }
 
   function resetFilter() {
@@ -44,13 +55,13 @@ if (sampleIndex) {
     query.focus();
   });
   query.addEventListener("input", filterSamples);
+  sampleIndex.addEventListener("toggle", updateSampleLanguageLink);
   query.addEventListener("keydown", event => {
     if (event.key !== "Enter" || event.isComposing || event.repeat || event.defaultPrevented ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    const matches = sampleIndex.querySelectorAll("a:not([hidden])");
-    if (matches.length !== 1) return;
+    if (!singleMatch) return;
     event.preventDefault();
-    matches[0].click();
+    singleMatch.click();
   });
   sampleIndex.querySelector(".sample-filter").hidden = false;
   filterSamples();

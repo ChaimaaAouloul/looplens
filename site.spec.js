@@ -342,6 +342,37 @@ test("Enter in the sample filter navigates only for a single match", async ({pag
   }
 });
 
+test("a unique sample search targets the translated download without sharing the query", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  const toggle = page.locator("header .language");
+  for (const [guide,translated,term] of [
+    ["guide.html","guide-fr.html","reordered"],
+    ["guide-fr.html","guide.html","reordonnes"]
+  ]) {
+    await page.goto(site + guide + "#codex");
+    await page.locator("#codex").press("Escape");
+    const query = page.getByRole("searchbox");
+    await query.fill(term);
+    await expect(toggle).toHaveAttribute("href",translated + "#chat-replay");
+    const summary = page.locator(".sample-index summary");
+    await summary.press("Enter");
+    await expect(toggle).toHaveAttribute("href",translated + "#codex");
+    await summary.press("Enter");
+    await expect(toggle).toHaveAttribute("href",translated + "#chat-replay");
+    for (const value of ["MCP","no results",""]) {
+      await query.fill(value);
+      await expect(toggle).toHaveAttribute("href",translated + "#codex");
+    }
+    await query.fill(term);
+    await toggle.press("Enter");
+    await expect(page).toHaveURL(site + translated + "#chat-replay");
+    await expect(page.locator("#chat-replay")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(page.locator('.sample-index a[href="#chat-replay"]')).toBeFocused();
+    await expect(query).toHaveValue("");
+  }
+});
+
 test("source searches find all matching samples in both guides", async ({page}) => {
   const samples = new Map();
   for (const file of files) {

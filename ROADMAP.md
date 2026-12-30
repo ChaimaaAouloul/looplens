@@ -713,6 +713,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Offer a bilingual reset button when no samples match and return focus to the cleared filter.
 - [x] Jump from a single search result to its download link with Enter while preserving the query for keyboard return.
 - [x] Test both keyboard paths in extracted guides when the URL already targets the matching sample.
+- [x] Link a unique search result to its translated download using only the sample ID and restore the section link when the index closes.
 - [x] Filter both sample indexes by translated name or filename, hide empty groups and keep keyboard return available.
 - [x] Verify each packaged filename finds one link and preserves its filter across a keyboard round trip in both languages.
 
