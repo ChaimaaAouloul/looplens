@@ -722,6 +722,25 @@ test("alternative Chat choices may reuse call IDs while replayed completions sta
   assert.deepEqual(result.loops.map(loop => loop.start),[0,2]);
 });
 
+test("Chat choice positions cannot collide with explicit indexes when tool IDs repeat", () => {
+  const choice = (index,name) => ({
+    index,finish_reason:"tool_calls",message:{role:"assistant",tool_calls:[
+      {id:"shared",type:"function",function:{name,arguments:"{}"}}
+    ]}
+  });
+  for (const choices of [
+    [choice(1,"read"),choice(undefined,"write")],
+    [choice(null,"read"),choice(0,"write")]
+  ]) {
+    const response = {object:"chat.completion",id:"example",choices};
+    const result = parseSession(lines(response,response));
+    assert.deepEqual(result.calls.map(call => call.name),["read","write"]);
+    assert.equal(result.diagnostics.duplicateCalls,2);
+    assert.equal(result.diagnostics.firstDuplicateLine,2);
+    assert.equal(result.diagnostics.firstDuplicateOriginalCall,1);
+  }
+});
+
 test("legacy Chat function calls respect prompts, completion status and modern tool precedence", () => {
   const fn = {name:"read",arguments:'{"file":"demo"}'};
   const message = {role:"assistant",function_call:fn};

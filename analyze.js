@@ -329,7 +329,10 @@ function createParser() {
       for (const [position,choice] of row.choices.entries()) {
         if (alternatives) turn++;
         if (choice?.finish_reason === "tool_calls" || choice?.finish_reason === "function_call") {
-          const branch = alternatives ? [row.id ?? lineNumber,choice.index ?? position] : null;
+          // An explicit index can equal another choice's fallback array position.
+          const branch = alternatives
+            ? [row.id ?? lineNumber, choice.index == null ? "position" : "index", choice.index ?? position]
+            : null;
           addChatMessage(choice.message,branch);
         }
       }
