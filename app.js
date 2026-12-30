@@ -269,6 +269,17 @@ function sourceLines(loop) {
   return first === last ? translate("Line ") + first : translate("Lines ") + first + "–" + last;
 }
 
+function showAliasMatch(detail, loop) {
+  detail.querySelector(".alias-match")?.remove();
+  const match = session.aliasMatches.get(loop);
+  if (!match) return;
+  const alias = document.createElement("small");
+  alias.className = "step-line alias-match";
+  alias.textContent = translate("Matching alias at line ") + match.call.lineNumber +
+    " · " + preview(match.call.loggedName, 100);
+  detail.children[match.step - loop.start].append(alias);
+}
+
 function select(loop) {
   const detail = byId("detail");
   const reuse = loop && loop === selected && detail.lang === document.documentElement.lang;
@@ -280,6 +291,7 @@ function select(loop) {
     button.tabIndex = current ? 0 : -1;
   });
   if (reuse) {
+    showAliasMatch(detail, loop);
     updateTimeline();
     return;
   }
@@ -334,6 +346,7 @@ function select(loop) {
       }
       detail.append(row);
     }
+    showAliasMatch(detail, loop);
   }
   updateTimeline();
 }
@@ -436,24 +449,28 @@ function matchesTiming({timedIntervals, repeats, timingIssues}, timing) {
 // In exact mode each step has the same tool and arguments on every pass,
 // but Copilot can log several aliases for that tool.
 const repeatedAliases = new WeakMap();
-function matchesLaterAlias(loop, index, query) {
+function findLaterAlias(loop, index, query) {
   const first = session.calls[index];
-  if (first.source !== "GitHub Copilot") return false;
-  if (loop.count === 2) return session.calls[index + loop.width].alias?.includes(query);
+  if (first.source !== "GitHub Copilot") return;
+  if (loop.count === 2) {
+    const next = session.calls[index + loop.width];
+    return next.alias?.includes(query) ? next : undefined;
+  }
   let aliases = repeatedAliases.get(first);
   if (!aliases) {
-    const names = new Set();
+    const names = new Map();
     for (let i = index + loop.width; i < loop.start + loop.length; i += loop.width) {
       const alias = session.calls[i].alias;
-      if (alias && alias !== first.alias) names.add(alias);
+      if (alias && alias !== first.alias && !names.has(alias)) names.set(alias, session.calls[i]);
     }
-    aliases = [...names];
+    aliases = [...names.values()];
     repeatedAliases.set(first, aliases);
   }
-  return aliases.some(alias => alias.includes(query));
+  return aliases.find(call => call.alias.includes(query));
 }
 
 function filterLoops(previous = null) {
+  session.aliasMatches = new WeakMap();
   const query = byId("search").value.trim().toLowerCase().normalize();
   // JSON previews escape literal quotes and backslashes in pasted commands.
   const escapedQuery = /["\\]/.test(query) ? JSON.stringify(query).slice(1,-1) : "";
@@ -482,7 +499,12 @@ function filterLoops(previous = null) {
     for (let i = loop.start; i < end; i++) {
       const call = session.calls[i];
       if (category && toolCategory(call.name) !== category) continue;
-      if (!query || call.alias?.includes(query)) return true;
+      if (!query) return true;
+      if (call.alias?.includes(query)) {
+        const step = loop.start + (i - loop.start) % loop.width;
+        session.aliasMatches.set(loop, {step, call});
+        return true;
+      }
       const text = (call.name + " " + call.label).toLowerCase().normalize();
       if (includeMetadata && call.metadata) {
         const metadata = call.metadata.toLowerCase().normalize();
@@ -491,7 +513,13 @@ function filterLoops(previous = null) {
       if (text.includes(query) ||
           (escapedQuery && call.jsonLabel && text.includes(escapedQuery)) ||
           (pathQuery && call.isPath && text.replaceAll("\\", "/").includes(pathQuery))) return true;
-      if (!includeMetadata && matchesLaterAlias(loop, i, query)) return true;
+      if (!includeMetadata) {
+        const later = findLaterAlias(loop, i, query);
+        if (later) {
+          session.aliasMatches.set(loop, {step:i, call:later});
+          return true;
+        }
+      }
     }
     return false;
   });

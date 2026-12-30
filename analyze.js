@@ -235,7 +235,10 @@ function createParser() {
     }
     const name = server ? server + "." + tool : data.toolName;
     const call = add("GitHub Copilot",[agent,data.toolCallId],name,data.arguments,[agent,server ?? null]);
-    if (call && name !== data.toolName) call.alias = data.toolName.toLowerCase().normalize();
+    if (call && name !== data.toolName) {
+      call.loggedName = data.toolName;
+      call.alias = data.toolName.toLowerCase().normalize();
+    }
   }
 
   function consume(row) {

@@ -1909,7 +1909,7 @@ test("cached Copilot aliases stay with their step and category across passes", a
   const rows = [];
   for (let pass = 0; pass < 10; pass++) {
     for (const tool of ["view","edit"]) {
-      const prefix = pass === 9 ? "last" : "original";
+      const prefix = pass === 9 ? "Last" : "original";
       rows.push(JSON.stringify({type:"tool.execution_start",data:{
         toolCallId:String(rows.length),toolName:prefix + "_" + tool,
         mcpToolName:tool,mcpServerName:"workspace",arguments:{path:"a"}
@@ -1927,6 +1927,7 @@ test("cached Copilot aliases stay with their step and category across passes", a
   await expect(results).toHaveCount(0);
   await page.locator("#search").fill("last_view");
   await expect(results).toHaveCount(1);
+  await expect(page.locator("#detail div").first()).toContainText("Matching alias at line 19 · Last_view");
   await page.locator("#near").check();
   await expect(results).toHaveCount(1);
   await page.locator("#category").selectOption("Edit");
@@ -1935,6 +1936,11 @@ test("cached Copilot aliases stay with their step and category across passes", a
   await expect(results).toHaveCount(1);
   await page.locator("#near").uncheck();
   await expect(results).toHaveCount(1);
+  await expect(page.locator("#detail div").nth(1)).toContainText("Matching alias at line 20 · Last_edit");
+  await page.evaluate(() => { location.hash = "fr"; });
+  await expect(page.locator("#detail")).toContainText("Alias trouvé à la ligne 20 · Last_edit");
+  await page.locator("#search").fill("workspace.edit");
+  await expect(page.locator("#detail")).not.toContainText("Last_edit");
 });
 
 test("Copilot MCP search finds aliases from either pass and excludes unrelated calls", async ({page}) => {
