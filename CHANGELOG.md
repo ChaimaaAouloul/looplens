@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.17.0 — 2026-12-30
+
+Download **looplens.html** for the standalone viewer or extract **looplens-site.zip** and open **index.html** for the viewer, bilingual guides and 19 synthetic logs. In either guide, choose a sample in the index and press Enter on the focused download. Press Escape to return to its index entry.
+
+### Find a Copilot call by its logged name
+
+Import **copilot-mcp.jsonl** and search for `workspace_view`. The loop details show the matching alias on line 2, pass 2. Searching for `legacy_view` finds the same loop through its first pass. The third call uses another server, so the three calls yield one repeat. LoopLens now caches aliases for long exact loops and reuses that search in near mode when there is no retry metadata.
+
+### Follow a replay across reordered Chat choices
+
+Import **chat-replay.jsonl**. Both loops start on line 1. Line 2 reverses the choices and replays four calls. Open **Import details** and choose **Find the first duplicate’s original call** to focus calls 3–4. The four retained calls yield two repeats.
+
+LoopLens now flags malformed tool names and IDs that could hide calls or create false repeats. For alternative Chat choices, keep the response ID and choice indexes stable. The guides show how to recover from an invalid index and how anonymous responses affect counts.
+
+Run both examples from the extracted source archive with Node.js 22 or later.
+
+```sh
+node cli.js --loops examples/copilot-mcp.jsonl
+node cli.js --loops examples/chat-replay.jsonl
+```
+
 ## 0.16.0 — 2026-12-29
 
 Download **looplens.html** for the standalone viewer. For both guides, the viewer and 16 synthetic logs, extract **looplens-site.zip** and open **index.html**.

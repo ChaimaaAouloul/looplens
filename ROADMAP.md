@@ -696,6 +696,11 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Run the same bilingual MCP replay and history checks in browser tests and extracted ZIP verification.
 - [x] Verify that the demo fragment receives keyboard focus before tabbing into the offline walkthrough.
 
+## Offline release 0.17.0
+
+- [x] Include keyboard instructions, Copilot alias search and reordered Chat replay examples in the release notes.
+- [ ] Compare both published downloads with the tagged source and check the 19 samples in both languages offline.
+
 ## Standalone viewer bookmarks
 
 - [x] Keep the URL language in sync with the viewer button across reloads without adding history entries.
