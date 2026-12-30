@@ -11,6 +11,21 @@ function updateLanguageLink() {
 updateLanguageLink();
 window.addEventListener("hashchange",updateLanguageLink);
 
+const sampleIndex = document.querySelector(".sample-index");
+if (sampleIndex) {
+  sampleIndex.querySelector("p").hidden = false;
+  for (const entry of sampleIndex.querySelectorAll("a")) {
+    const target = document.getElementById(entry.hash.slice(1));
+    target.setAttribute("aria-keyshortcuts", "Escape");
+    target.querySelector("a[download]")?.setAttribute("aria-keyshortcuts", "Escape");
+    target.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      sampleIndex.open = true;
+      entry.focus();
+    });
+  }
+}
+
 // The sandboxed demo can scroll its contents but cannot reveal its own frame.
 const demoFrame = document.querySelector(".demo-frame iframe");
 if (demoFrame) {

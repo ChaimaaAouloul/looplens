@@ -163,6 +163,28 @@ test("an extracted static site opens directly from disk with no HTTP requests", 
   expect(requests).toEqual([]);
 });
 
+test("Escape returns from a sample to its index entry, including direct links", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  for (const guide of ["guide.html","guide-fr.html"]) {
+    await page.goto(site + guide + "#near-match");
+    await expect(page.locator("#near-match")).toBeFocused();
+    await page.keyboard.press("Escape");
+    const entry = page.locator('.sample-index a[href="#near-match"]');
+    await expect(entry).toBeFocused();
+    await expect(entry).toBeInViewport();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#near-match")).toBeFocused();
+    const copilot = page.locator('.sample-index a[href="#copilot-mcp"]');
+    await copilot.press("Enter");
+    await expect(page.locator("#copilot-mcp")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.locator("#copilot-mcp a")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(copilot).toBeFocused();
+    await expect(copilot).toBeInViewport();
+  }
+});
+
 test("starter log links keep the same download focused across languages", async ({page}) => {
   await page.setViewportSize({width:320,height:740});
   for (const sample of ["claude-code","codex","copilot-sdk","gemini-cli"]) {
