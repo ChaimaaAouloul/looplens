@@ -66,7 +66,8 @@
       <p hidden>With a sample download focused, press <kbd>Esc</kbd> to return to its entry here.</p>
       <div class="sample-filter" hidden>
         <label for="sample-query">Filter by source, sample or filename</label>
-        <input id="sample-query" type="search" autocomplete="off">
+        <input id="sample-query" type="search" autocomplete="off" aria-describedby="sample-shortcut">
+        <div id="sample-shortcut">With one match, press Enter to focus its download link.</div>
         <output for="sample-query" data-empty="No matching samples"></output>
         <button type="button" hidden>Show all samples</button>
       </div>

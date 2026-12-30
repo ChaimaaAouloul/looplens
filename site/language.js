@@ -44,6 +44,14 @@ if (sampleIndex) {
     query.focus();
   });
   query.addEventListener("input", filterSamples);
+  query.addEventListener("keydown", event => {
+    if (event.key !== "Enter" || event.isComposing || event.repeat || event.defaultPrevented ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const matches = sampleIndex.querySelectorAll("a:not([hidden])");
+    if (matches.length !== 1) return;
+    event.preventDefault();
+    matches[0].click();
+  });
   sampleIndex.querySelector(".sample-filter").hidden = false;
   filterSamples();
   for (const entry of entries) {

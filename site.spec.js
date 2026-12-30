@@ -317,6 +317,31 @@ test("sample filters match translated labels and filenames while retaining keybo
   }
 });
 
+test("Enter in the sample filter navigates only for a single match", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  for (const guide of ["guide.html","guide-fr.html"]) {
+    await page.goto(site + guide + "#examples");
+    await page.locator(".sample-index summary").press("Enter");
+    const query = page.getByRole("searchbox");
+    await expect(query).toHaveAccessibleDescription(/Enter|Entrée/);
+    for (const value of ["MCP","absent"]) {
+      await query.fill(value);
+      await query.press("Enter");
+      await expect(query).toBeFocused();
+      await expect(page).toHaveURL(site + guide + "#examples");
+    }
+    await query.fill("copilot-mcp.jsonl");
+    await query.dispatchEvent("keydown",{key:"Enter",isComposing:true});
+    await expect(query).toBeFocused();
+    await query.press("Enter");
+    await expect(page).toHaveURL(site + guide + "#copilot-mcp");
+    await expect(page.locator("#copilot-mcp")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(page.locator('.sample-index a[href="#copilot-mcp"]')).toBeFocused();
+    await expect(query).toHaveValue("copilot-mcp.jsonl");
+  }
+});
+
 test("source searches find all matching samples in both guides", async ({page}) => {
   const samples = new Map();
   for (const file of files) {

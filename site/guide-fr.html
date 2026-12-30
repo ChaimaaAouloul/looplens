@@ -66,7 +66,8 @@
       <p hidden>Lorsque le lien de téléchargement est sélectionné, appuyez sur <kbd>Échap</kbd> pour revenir à son entrée dans l’index.</p>
       <div class="sample-filter" hidden>
         <label for="sample-query">Filtrer par source, exemple ou nom de fichier</label>
-        <input id="sample-query" type="search" autocomplete="off">
+        <input id="sample-query" type="search" autocomplete="off" aria-describedby="sample-shortcut">
+        <div id="sample-shortcut">S’il reste un seul résultat, appuyez sur Entrée pour accéder au lien de téléchargement.</div>
         <output for="sample-query" data-empty="Aucun exemple trouvé"></output>
         <button type="button" hidden>Afficher tous les exemples</button>
       </div>
