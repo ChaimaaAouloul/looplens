@@ -332,3 +332,12 @@ At 374b7c2, GitHub showed 559 commits on main, 0 stars and 1 fork.
 - Exact search previously traced a later pass before an earlier match on another step. A matching tool name could also hide the alias entirely. The live viewer now follows call order and shows the second-pass alias when searching for `workspace`.
 - Switching between exact and near modes kept a fourth call with a changed timeout out of the three-call exact loop. The regression passed in all three engines. The browser matrix covered 418 passing checks and two skips, including the separate Firefox run for this regression.
 - ZIP reproducibility and 34 offline downloads passed. The package verifier now checks both localized alias traces and waits for fragment focus before tabbing into the demo. Next, include the Copilot sample, search fixes and keyboard improvements in the offline release.
+
+## 2026-12-30 08:27 UTC
+
+At 2adf205, GitHub showed 569 commits on main, 0 stars and 1 fork.
+
+- Both guides group 17 samples by coding agent, API and diagnostic. The index works without JavaScript and fits at 320 px with doubled text. The README links to four starter logs in both languages.
+- Copilot MCP previously focused a paragraph and required an extra Tab. All 34 offline links now focus the download directly. The package verifier checked Enter to download and Escape to return to the matching index entry after every download.
+- The OpenAI Responses walkthrough now sits beside the sample link. At 320 px, both languages traced three skipped duplicates on line 4 to the loop covering calls 1–3. The CLI confirmed three calls and two repeats.
+- Next, verify the Copilot alias searches, language bookmarks and guide navigation together in the next offline release.
