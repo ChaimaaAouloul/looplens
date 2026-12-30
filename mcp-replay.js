@@ -19,14 +19,24 @@ async function checkMcpReplay(page, sample) {
 }
 
 async function checkCopilotAliases(page, sample) {
+  const french = await page.locator("html").getAttribute("lang") === "fr";
+  const trace = page.locator(".alias-match");
   await page.locator("#file").setInputFiles(sample);
   await expect(page.locator("#total")).toHaveText("3");
   for (const near of [false,true]) {
     await page.locator("#near").setChecked(near);
-    for (const name of ["legacy_view","WORKSPACE_VIEW","workspace.view"]) {
+    for (const name of ["workspace.view","WORKSPACE_VIEW","legacy_view"]) {
       await page.locator("#search").fill(name);
       await expect(page.locator("#list button")).toHaveCount(1);
       await expect(page.locator("#detail")).toContainText("workspace.view");
+      if (name === "workspace.view") {
+        await expect(trace).toHaveCount(0);
+        continue;
+      }
+      const pass = name === "legacy_view" ? 1 : 2;
+      const label = french ? "Alias trouvé à la ligne " + pass + " · Passage " :
+        "Matching alias at line " + pass + " · Pass ";
+      await expect(trace).toHaveText(label + pass + " · " + name.toLowerCase());
     }
     await page.locator("#search").fill("archive_view");
     await expect(page.locator("#list button")).toHaveCount(0);
