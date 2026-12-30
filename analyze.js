@@ -145,7 +145,7 @@ function createParser() {
 
   function optionalCallId(id) {
     if (id != null && (typeof id !== "string" || !id.trim())) {
-      throw new TypeError("Expected a nonblank tool call ID");
+      throw new TypeError("Expected a nonblank replay ID");
     }
     return id;
   }
@@ -326,6 +326,7 @@ function createParser() {
     addChatMessage(row);
     if (row.object === "chat.completion" && Array.isArray(row.choices)) {
       const alternatives = row.choices.length > 1;
+      let responseKey;
       const indexes = new Set();
       for (const [position,choice] of row.choices.entries()) {
         if (alternatives) turn++;
@@ -336,10 +337,12 @@ function createParser() {
             }
             indexes.add(choice.index);
           }
-          // An explicit index can equal another choice's fallback array position.
-          const branch = alternatives
-            ? [row.id ?? lineNumber, choice.index == null ? "position" : "index", choice.index ?? position]
-            : null;
+          let branch = null;
+          if (alternatives) {
+            responseKey ??= optionalCallId(row.id) ?? lineNumber;
+            // An explicit index can equal another choice's fallback array position.
+            branch = [responseKey, choice.index == null ? "position" : "index", choice.index ?? position];
+          }
           addChatMessage(choice.message,branch);
         }
       }

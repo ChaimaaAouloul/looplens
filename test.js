@@ -742,6 +742,23 @@ test("Chat choice positions cannot collide with explicit indexes when tool IDs r
   }
 });
 
+test("alternative Chat response IDs cannot collide with anonymous line numbers", () => {
+  const choices = [0,1].map(index => ({
+    index,finish_reason:"tool_calls",message:{role:"assistant",tool_calls:[
+      {id:"shared",type:"function",function:{name:"read",arguments:"{}"}}
+    ]}
+  }));
+  const response = id => ({object:"chat.completion",id,choices});
+  for (const id of [1,"","  ",false,{},[]]) {
+    const result = parseSession(lines(response(),response(id),response(null),response("1"),response("1")));
+    assert.deepEqual(result.diagnostics.malformedLines,[2]);
+    assert.equal(result.calls.length,6);
+    assert.equal(result.diagnostics.duplicateCalls,2);
+    assert.equal(result.diagnostics.firstDuplicateLine,5);
+    assert.equal(result.diagnostics.firstDuplicateOriginalLine,4);
+  }
+});
+
 test("invalid alternative Chat indexes roll back the whole line before a corrected replay", () => {
   const choice = (index,name) => ({
     index,finish_reason:"tool_calls",message:{role:"assistant",tool_calls:[
