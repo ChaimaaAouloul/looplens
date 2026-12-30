@@ -399,6 +399,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Identify the first matching pass for a Copilot alias on a repeated step in English and French.
 - [x] Resolve partial alias matches across steps in call order in both modes, including category-filtered searches.
 - [x] Trace a matching alias even when an earlier tool name or argument already matched the query.
+- [x] Verify that switching modes never reuses an alias outside the current loop when a retry changes its timeout.
 - [x] Walk through both alias traces in the guides and check the localized results in the offline package.
 - [x] Cache distinct aliases per exact loop step for repeated searches while respecting category filters.
 - [x] Benchmark first and subsequent unsuccessful searches on 100,000 calls and verify a final-pass alias.

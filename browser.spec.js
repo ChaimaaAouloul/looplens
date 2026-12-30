@@ -1904,6 +1904,26 @@ test("200% CSS zoom preserves keyboard access through empty and filtered results
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(680);
 });
 
+test("alias traces stay inside the selected mode's loop when retry timeouts change", async ({page}) => {
+  await open(page,"looplens.html");
+  const rows = [500,500,500,900].map((timeout,index) => JSON.stringify({
+    type:"tool.execution_start",data:{
+      toolCallId:String(index),toolName:index === 3 ? "workspace_retry" : "legacy_view",
+      mcpServerName:"workspace",mcpToolName:"view",arguments:{path:"a",timeout}
+    }
+  }));
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("4");
+  await page.locator("#search").fill("workspace");
+  for (const near of [false,true,false,true]) {
+    await page.locator("#near").setChecked(near);
+    await expect(page.locator("#list button")).toContainText(near ? "Calls 1–4" : "Calls 1–3");
+    const trace = page.locator(".alias-match");
+    if (near) await expect(trace).toHaveText("Matching alias at line 4 · Pass 4 · workspace_retry");
+    else await expect(trace).toHaveCount(0);
+  }
+});
+
 test("Copilot alias traces follow call order across steps in both modes", async ({page}) => {
   await open(page,"looplens.html");
   const aliases = ["initial_view","shared_edit","shared_view","later_edit","later_view","final_edit"];
