@@ -1925,8 +1925,14 @@ test("cached Copilot aliases stay with their step and category across passes", a
   await expect(results).toHaveCount(0);
   await page.locator("#search").fill("last_view");
   await expect(results).toHaveCount(1);
+  await page.locator("#near").check();
+  await expect(results).toHaveCount(1);
   await page.locator("#category").selectOption("Edit");
   await expect(results).toHaveCount(0);
+  await page.locator("#search").fill("last_edit");
+  await expect(results).toHaveCount(1);
+  await page.locator("#near").uncheck();
+  await expect(results).toHaveCount(1);
 });
 
 test("Copilot MCP search finds aliases from either pass and excludes unrelated calls", async ({page}) => {

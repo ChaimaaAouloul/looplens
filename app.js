@@ -21,7 +21,8 @@ function nearLoops(data) {
   if (data.nearLoops) return data.nearLoops;
   // Only calls with retry metadata can acquire a different match.
   // Selections are keyed by array identity, so keep a separate array in each mode.
-  data.nearLoops = data.calls.some(call => call.metadata)
+  data.hasRetryMetadata = data.calls.some(call => call.metadata);
+  data.nearLoops = data.hasRetryMetadata
     ? findLoops(data.calls, true)
     : data.loops.slice();
   return data.nearLoops;
@@ -458,7 +459,7 @@ function filterLoops(previous = null) {
   const escapedQuery = /["\\]/.test(query) ? JSON.stringify(query).slice(1,-1) : "";
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
   const category = byId("category").value;
-  const includeMetadata = byId("near").checked;
+  const includeMetadata = byId("near").checked && session.hasRetryMetadata;
   const minimum = Number(byId("minimum").value);
   const steps = byId("steps").value;
   const timing = byId("timing").value;
