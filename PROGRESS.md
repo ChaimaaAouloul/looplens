@@ -358,3 +358,12 @@ At c09fa60, GitHub showed 583 commits on main, 0 stars and 1 fork.
 - A Chat choice with index 1 could hide a call in the second choice when its index was missing. LoopLens now distinguishes explicit indexes from array positions. Replaying the two-choice regression log retains both the read and the write and skips two duplicates on line 2.
 - Both guides now include individual Claude Code, Codex and Gemini CLI walkthroughs and a Chat choices example. The new example produced three calls, one repeat and three skipped duplicates in both CLI and offline viewer modes.
 - All 132 Node tests and 36 offline downloads passed. The live guides, viewer and Chat choices log matched a clean Pages build. Next, verify that the offline replay shortcut selects the correct choice when several loops share a line.
+
+## 2026-12-30 16:27 UTC
+
+At 1361f6f, GitHub showed 590 commits on main, 0 stars and 1 fork.
+
+- The reordered Chat sample has two loops on one line. The extracted viewer’s replay shortcut focused calls 3–4 in English and French. The package verifier now checks this on every run.
+- Repeated choice indexes could hide a write. A numeric response ID could also match an anonymous line number and hide four calls. Both cases now flag the malformed line, and corrected responses can reuse the tool IDs.
+- Ten CLI checks covered anonymous, blank, numeric and string response IDs in both modes. With null IDs on both lines, the example kept eight calls. With the original IDs it kept four and skipped four replays.
+- All 134 Node tests and 38 offline downloads passed. Next, check the published offline release against these examples and the bilingual replay shortcuts.
