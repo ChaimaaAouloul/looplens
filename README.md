@@ -61,7 +61,14 @@ The app reads files in memory and makes no network requests. No API keys or pack
 
 To keep the guides and sample logs available offline, extract the [website ZIP](https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens-site.zip) and open `index.html`. The viewer is included.
 
-Try importing a synthetic [Claude Code log](examples/claude-code.jsonl), [Codex log](examples/codex.jsonl), [Copilot SDK log](examples/copilot-sdk.jsonl) or [Gemini CLI log](examples/gemini-cli.jsonl). Each contains one loop with two repeated calls.
+Choose a synthetic log in the guide, then press **Enter** on the focused download link. Open the downloaded JSONL in the viewer. Each example below contains one loop with two repeated calls.
+
+| Source log | English guide | Guide français |
+| --- | --- | --- |
+| [Claude Code](examples/claude-code.jsonl) | [Claude Code log](https://chaimaaaouloul.github.io/looplens/guide.html#claude-code) | [Journal Claude Code](https://chaimaaaouloul.github.io/looplens/guide-fr.html#claude-code) |
+| [Codex](examples/codex.jsonl) | [Codex log](https://chaimaaaouloul.github.io/looplens/guide.html#codex) | [Journal Codex](https://chaimaaaouloul.github.io/looplens/guide-fr.html#codex) |
+| [GitHub Copilot SDK](examples/copilot-sdk.jsonl) | [Copilot SDK log](https://chaimaaaouloul.github.io/looplens/guide.html#copilot-sdk) | [Journal du SDK Copilot](https://chaimaaaouloul.github.io/looplens/guide-fr.html#copilot-sdk) |
+| [Gemini CLI](examples/gemini-cli.jsonl) | [Gemini CLI log](https://chaimaaaouloul.github.io/looplens/guide.html#gemini-cli) | [Journal Gemini CLI](https://chaimaaaouloul.github.io/looplens/guide-fr.html#gemini-cli) |
 
 ### Troubleshoot an import
 

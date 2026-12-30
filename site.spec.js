@@ -163,6 +163,21 @@ test("an extracted static site opens directly from disk with no HTTP requests", 
   expect(requests).toEqual([]);
 });
 
+test("starter log links keep the same download focused across languages", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  for (const sample of ["claude-code","codex","copilot-sdk","gemini-cli"]) {
+    await page.goto(site + "guide.html#" + sample);
+    const download = page.locator("#" + sample);
+    await expect(download).toBeFocused();
+    await expect(download).toBeInViewport();
+    await page.locator("header .language").press("Enter");
+    await expect(page).toHaveURL(site + "guide-fr.html#" + sample);
+    await expect(download).toBeFocused();
+    await expect(download).toBeInViewport();
+    await expect(download).toHaveAttribute("download",sample + ".jsonl");
+  }
+});
+
 test("both format FAQs link directly to localized sample downloads", async ({page}) => {
   for (const [home,guide] of [["index.html","guide.html"],["fr.html","guide-fr.html"]]) {
     await page.goto(site + home);
