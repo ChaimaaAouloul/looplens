@@ -376,3 +376,11 @@ At a314886, GitHub showed 600 commits on main, 0 stars and 1 fork.
 - Both live guides now filter samples by source, label or filename. Source searches previously missed Claude Code diagnostics and alternative Chat responses. Each search now finds all three examples for its format. An empty result offers a reset button that returns focus to the filter.
 - With one match, Enter focuses the download link and Escape returns to the matching entry with the query intact. A fresh ZIP passed 38 downloads and 76 keyboard round trips, including links that already had the target fragment.
 - Next, check how sample filtering behaves when switching guide languages. The filter and shortcuts await the next offline release.
+
+## 2026-12-30 20:40 UTC
+
+At b724f4f, GitHub showed 603 commits on main, 0 stars and 1 fork.
+
+- Switching languages after a search could reopen a previous download. Both live guides now link to the single matching sample while the index is open. Only its ID enters the URL. Closing the index restores the current section link.
+- The live guides, stylesheet and viewer matched the Pages build. The extracted ZIP passed all 38 language switches from a different starting download, with an empty search field on arrival.
+- Next, check browser history navigation with an active filter. The published v0.17.0 ZIP predates sample filtering.
