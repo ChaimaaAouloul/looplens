@@ -18,4 +18,19 @@ async function checkMcpReplay(page, sample) {
   await expect(jump).toBeVisible();
 }
 
-module.exports = {checkMcpReplay};
+async function checkCopilotAliases(page, sample) {
+  await page.locator("#file").setInputFiles(sample);
+  await expect(page.locator("#total")).toHaveText("3");
+  for (const near of [false,true]) {
+    await page.locator("#near").setChecked(near);
+    for (const name of ["legacy_view","WORKSPACE_VIEW","workspace.view"]) {
+      await page.locator("#search").fill(name);
+      await expect(page.locator("#list button")).toHaveCount(1);
+      await expect(page.locator("#detail")).toContainText("workspace.view");
+    }
+    await page.locator("#search").fill("archive_view");
+    await expect(page.locator("#list button")).toHaveCount(0);
+  }
+}
+
+module.exports = {checkMcpReplay, checkCopilotAliases};

@@ -1,4 +1,4 @@
-const {checkMcpReplay} = require("./mcp-replay");
+const {checkMcpReplay, checkCopilotAliases} = require("./mcp-replay");
 const {checkDemoKeyboard} = require("./demo-keyboard");
 const { chromium, expect } = require("@playwright/test");
 const assert = require("node:assert/strict");
@@ -190,6 +190,12 @@ async function main() {
     await page.goto(viewer);
     await checkMcpReplay(page, join(root, "examples", "openai-mcp.jsonl"));
     console.log("Offline MCP replay lookup preserves the import across language changes");
+    for (const language of ["en", "fr"]) {
+      await page.goto(viewer + "#" + language);
+      await expect(page.locator("html")).toHaveAttribute("lang", language);
+      await checkCopilotAliases(page, join(root, "examples", "copilot-mcp.jsonl"));
+      console.log(language + " verified offline Copilot aliases in exact and near modes");
+    }
     assert.deepEqual(requests, []);
   } finally {
     await browser.close();

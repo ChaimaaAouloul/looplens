@@ -1,4 +1,4 @@
-const {checkMcpReplay} = require("./mcp-replay");
+const {checkMcpReplay, checkCopilotAliases} = require("./mcp-replay");
 const { test, expect } = require("@playwright/test");
 const { pathToFileURL } = require("node:url");
 const { readFile, copyFile } = require("node:fs/promises");
@@ -1937,18 +1937,7 @@ test("cached Copilot aliases stay with their step and category across passes", a
 
 test("Copilot MCP search finds aliases from either pass and excludes unrelated calls", async ({page}) => {
   await open(page,"looplens.html");
-  await page.locator("#file").setInputFiles("examples/copilot-mcp.jsonl");
-  await expect(page.locator("#total")).toHaveText("3");
-  for (const near of [false,true]) {
-    await page.locator("#near").setChecked(near);
-    for (const name of ["legacy_view","WORKSPACE_VIEW","workspace.view"]) {
-      await page.locator("#search").fill(name);
-      await expect(page.locator("#list button")).toHaveCount(1);
-      await expect(page.locator("#detail")).toContainText("workspace.view");
-    }
-    await page.locator("#search").fill("archive_view");
-    await expect(page.locator("#list button")).toHaveCount(0);
-  }
+  await checkCopilotAliases(page,"examples/copilot-mcp.jsonl");
 });
 
 test("offline Copilot SDK downloads match CLI timing and source locations in both modes", async ({page}) => {
