@@ -96,9 +96,16 @@ figcaption { justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; bor
 .sample-index summary { cursor: pointer; padding-block: 14px; font-weight: 700; }
 .sample-index summary::marker { color: var(--accent); }
 .sample-index summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.sample-index nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 20px; padding: 16px 0 20px; border-top: 1px solid var(--line); }
+.sample-index nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+  gap: 20px;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--line);
+}
 .sample-index h4 { margin: 0 0 6px; }
-.sample-index a { display: block; padding-block: 5px; }
+.sample-index a { display: flex; align-items: center; min-height: 44px; padding-block: 5px; }
 .guide :is(a[download], #copilot-mcp) { scroll-margin-top: 16px; }
 .guide-link { margin-block: 24px 0; }
 .site-footer { overflow-wrap: anywhere; padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); }

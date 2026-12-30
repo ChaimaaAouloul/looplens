@@ -253,6 +253,23 @@ test("keyboard users can reach, open and close every FAQ in both languages", asy
   }
 });
 
+test("sample index links have 44px touch targets and reflow with doubled text", async ({page}) => {
+  for (const guide of ["guide.html","guide-fr.html"]) {
+    await page.setViewportSize({width:1280,height:800});
+    await page.goto(site + guide + "#examples");
+    await page.locator(".sample-index summary").press("Enter");
+    const headings = await page.locator(".sample-index h4").evaluateAll(nodes => nodes.map(h => h.offsetTop));
+    expect(new Set(headings).size).toBe(1);
+    await page.setViewportSize({width:320,height:740});
+    const links = page.locator(".sample-index a");
+    await expect(links.first()).toBeVisible();
+    expect(await links.evaluateAll(nodes => Math.min(...nodes.map(a => a.offsetHeight)))).toBeGreaterThanOrEqual(44);
+    await page.addStyleTag({content:"html { font-size: 200%; }"});
+    expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+    expect(await links.evaluateAll(nodes => nodes.every(a => a.scrollWidth <= a.clientWidth))).toBe(true);
+  }
+});
+
 test("guide language links stay on screen at 320px with doubled text", async ({page}) => {
   await page.setViewportSize({width:320,height:740});
   await page.goto(site + "guide.html");

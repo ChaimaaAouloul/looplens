@@ -405,6 +405,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Support direct links to every sample in both guides and verify keyboard downloads from each offline fragment.
 - [x] Give README readers bilingual starter log links and verify focus after language navigation at 320 px.
 - [x] Group all sample links by coding agent, API and diagnostic in a bilingual index usable without JavaScript.
+- [x] Align the sample columns and keep 44 px touch targets with text wrapping at 320 px in both languages.
 - [x] Cache distinct aliases per exact loop step for repeated searches while respecting category filters.
 - [x] Benchmark first and subsequent unsuccessful searches on 100,000 calls and verify a final-pass alias.
 - [x] Reuse exact search and per-step aliases in near mode when no calls carry retry metadata.
