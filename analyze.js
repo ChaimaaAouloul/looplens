@@ -177,8 +177,13 @@ function createParser() {
         throw new TypeError("Expected a shell command list");
       }
       // A batch has one call ID. Identical commands in different containers are distinct.
+      const environment = item.environment;
+      if (environment?.type === "container_reference" &&
+          (typeof environment.container_id !== "string" || !environment.container_id.trim())) {
+        throw new TypeError("Expected a shell container ID");
+      }
       add(source, optionalCallId(item.call_id ?? item.id), "shell", item.action,
-        [item.type, canonical(item.environment ?? null)]);
+        [item.type, canonical(environment ?? null)]);
       return;
     }
     if (item.type === "local_shell_call") {

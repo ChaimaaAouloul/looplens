@@ -811,6 +811,26 @@ test("Responses shell batches preserve command order, environment and replay IDs
   assert.deepEqual(findLoops(result.calls,true),[{start:0,width:1,count:3,length:3}]);
 });
 
+test("shell container references require a nonblank ID before replay detection", () => {
+  const batch = (call_id,container_id) => ({
+    type:"shell_call",call_id,status:"completed",action:{commands:["pwd"]},
+    environment:{type:"container_reference",container_id}
+  });
+  const response = (...output) => ({object:"response",output});
+  for (const id of [undefined,null,"","  ",0,{},[]]) {
+    const parsed = parseSession(lines(
+      response(batch("a","demo")),
+      response(batch("b","demo"),batch("c",id)),
+      response(batch("b","demo"),batch("c","demo"))
+    ));
+    assert.deepEqual(parsed.diagnostics.malformedLines,[2]);
+    assert.equal(parsed.diagnostics.duplicateCalls,0);
+    assert.deepEqual(parsed.calls.map(call => call.lineNumber),[1,3,3]);
+    assert.deepEqual(parsed.loops,[{start:1,width:1,count:2,length:2}]);
+    assert.deepEqual(findLoops(parsed.calls,true),parsed.loops);
+  }
+});
+
 test("invalid shell batches roll back sibling calls and allow corrected IDs", () => {
   const call = {type:"shell_call",status:"completed",call_id:"a",action:{commands:["npm test"]}};
   for (const commands of [undefined,[], "npm test",["npm test",null]]) {
