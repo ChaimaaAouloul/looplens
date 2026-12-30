@@ -192,7 +192,8 @@ function createParser() {
     }
     if (item.type !== "function_call" && item.type !== "custom_tool_call") return;
     const toolName = completedToolName(item.name);
-    const namespace = typeof item.namespace === "string" ? item.namespace : "";
+    const namespace = item.namespace ?? "";
+    if (typeof namespace !== "string") throw new TypeError("Expected a tool namespace string");
     const name = namespace ? namespace + "." + toolName : toolName;
     const args = item.type === "function_call" ? decodeArguments(item.arguments) : customInput(item.input);
     add(source, optionalCallId(item.call_id ?? item.id), name, args, [item.type, namespace]);

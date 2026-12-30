@@ -1184,6 +1184,22 @@ test("custom tools require raw strings and accept empty text in all three format
   }
 });
 
+test("invalid namespaces cannot merge calls with unqualified tools or reserve replay IDs", () => {
+  for (const wrap of [codex,item => ({object:"response",output:[item]})]) {
+    for (const tool of [{type:"function_call",arguments:"{}"},{type:"custom_tool_call",input:"demo"}]) {
+      const call = (call_id,namespace) => wrap({...tool,name:"read",call_id,namespace});
+      for (const invalid of [false,0,[],{}]) {
+        const result = parseSession(lines(call("a"),call("b",invalid),call("b",null),call("c")));
+        assert.equal(result.firstMalformedLine,2);
+        assert.equal(result.diagnostics.duplicateCalls,0);
+        assert.deepEqual(result.calls.map(call => call.lineNumber),[1,3,4]);
+        assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+        assert.deepEqual(findLoops(result.calls,true),result.loops);
+      }
+    }
+  }
+});
+
 test("identical display names retain distinct function namespaces", () => {
   for (const wrap of [codex,item => ({object:"response",output:[item]})]) {
     const call = (name,namespace) => wrap({type:"function_call",name,namespace,arguments:"{}"});
