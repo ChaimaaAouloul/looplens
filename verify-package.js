@@ -212,14 +212,18 @@ async function main() {
         await expect(tab.locator(".sample-index a:visible")).toHaveCount(1);
         await filter.press("Tab");
         await expect(entry).toBeFocused();
-        await entry.press("Enter");
-        await expect(tab.locator(fragment)).toBeFocused();
-        await tab.keyboard.press("Escape");
-        await expect(entry).toBeFocused();
-        await expect(filter).toHaveValue(name);
+        // Both paths must work even when the URL already has the sample fragment.
+        for (const start of [entry, filter]) {
+          await start.press("Enter");
+          await expect(tab.locator(fragment)).toBeFocused();
+          await expect(tab.locator(fragment)).toBeInViewport();
+          await tab.keyboard.press("Escape");
+          await expect(entry).toBeFocused();
+          await expect(filter).toHaveValue(name);
+        }
         await tab.close();
       }
-      console.log(guide + " verified " + names.length + " offline downloads, filename searches and keyboard returns");
+      console.log(guide + " verified " + names.length + " offline downloads and keyboard returns from both index links and single-match searches");
     }
     await page.goto(viewer);
     for (const name of names) {
