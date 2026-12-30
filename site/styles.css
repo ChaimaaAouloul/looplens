@@ -106,7 +106,7 @@ figcaption { justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; bor
 }
 .sample-index h4 { margin: 0 0 6px; }
 .sample-index a { display: flex; align-items: center; min-height: 44px; padding-block: 5px; }
-.guide :is(a[download], #copilot-mcp) { scroll-margin-top: 16px; }
+.guide a[download] { scroll-margin-top: 16px; }
 .guide-link { margin-block: 24px 0; }
 .site-footer { overflow-wrap: anywhere; padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); }
 @media (max-width: 600px) {

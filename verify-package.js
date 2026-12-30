@@ -172,7 +172,6 @@ async function main() {
         await expect(tab.locator(fragment)).toBeFocused();
         const translated = guide === "guide.html" ? "guide-fr.html" : "guide.html";
         await expect(tab.locator("header .language")).toHaveAttribute("href", translated + fragment);
-        if (fragment === "#copilot-mcp") await tab.keyboard.press("Tab");
         await expect(tab.locator(`a[download="${name}"]`)).toBeFocused();
         const pending = tab.waitForEvent("download");
         await tab.keyboard.press("Enter");

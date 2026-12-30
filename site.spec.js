@@ -177,8 +177,7 @@ test("Escape returns from a sample to its index entry, including direct links", 
     const copilot = page.locator('.sample-index a[href="#copilot-mcp"]');
     await copilot.press("Enter");
     await expect(page.locator("#copilot-mcp")).toBeFocused();
-    await page.keyboard.press("Tab");
-    await expect(page.locator("#copilot-mcp a")).toBeFocused();
+    await expect(page.locator("#copilot-mcp")).toHaveAttribute("download", "copilot-mcp.jsonl");
     await page.keyboard.press("Escape");
     await expect(copilot).toBeFocused();
     await expect(copilot).toBeInViewport();
@@ -362,7 +361,6 @@ test.describe("static guides", () => {
         const id = file.slice("examples/".length, -".jsonl".length);
         await page.locator(`.sample-index a[href="#${id}"]`).press("Enter");
         await expect(page.locator("#" + id)).toBeFocused();
-        if (id === "copilot-mcp") await page.keyboard.press("Tab");
         const download = page.locator(`a[download][href="${file}"]`);
         await expect(download).toBeFocused();
         await expect(download).toBeInViewport();
