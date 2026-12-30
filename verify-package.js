@@ -50,6 +50,26 @@ async function checkLanguageLinks(page, root) {
   console.log("Offline language links focus translated demo, FAQ, sample and CLI sections");
 }
 
+async function checkResponsesReplay(page, sample, language) {
+  const french = language === "fr";
+  await page.locator("#file").setInputFiles(sample);
+  await expect(page.locator("#total")).toHaveText("3");
+  await page.locator("#diagnostics summary").press("Enter");
+  const diagnostics = page.locator("#session-input");
+  await expect(diagnostics).toContainText(french ?
+    "Appels en double ignorés : 3" : "Duplicate calls skipped: 3");
+  await expect(diagnostics).toContainText(french ?
+    "Premier doublon à la ligne 4 (original à la ligne 1, appel 1)" :
+    "First duplicate at line 4 (original at line 1, call 1)");
+  const name = french ? "Retrouver l’appel initial du premier doublon" :
+    "Find the first duplicate’s original call";
+  await page.getByRole("button", {name, exact:true}).press("Enter");
+  const selected = page.locator('#list [aria-pressed="true"]');
+  await expect(selected).toContainText(french ? "Appels 1–3" : "Calls 1–3");
+  await expect(selected).toBeFocused();
+  await expect(selected).toBeInViewport();
+}
+
 async function checkKeyboardWalkthrough(page, root) {
   await page.setViewportSize({width:320,height:740});
   for (const [guide,home] of [["guide.html","index.html"],["guide-fr.html","fr.html"]]) {
@@ -203,7 +223,11 @@ async function main() {
     console.log("Offline MCP replay lookup preserves the import across language changes");
     for (const language of ["en", "fr"]) {
       await page.goto(viewer + "#" + language);
+      // Fragment navigation preserves the previous import and expanded diagnostics.
+      await page.reload();
       await expect(page.locator("html")).toHaveAttribute("lang", language);
+      await checkResponsesReplay(page, join(root, "examples", "openai-responses.jsonl"), language);
+      console.log(language + " verified offline Responses replay lookup by keyboard");
       await checkCopilotAliases(page, join(root, "examples", "copilot-mcp.jsonl"));
       console.log(language + " verified offline Copilot aliases in exact and near modes");
     }
