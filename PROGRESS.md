@@ -350,3 +350,11 @@ At c553a2a, GitHub showed 579 commits on main, 0 stars and 1 fork.
 - Shared blank IDs could hide unrelated calls as replays. OpenAI, Codex, Claude Code, Anthropic and Gemini CLI imports now flag invalid IDs. Both guides explain how to replace IDs consistently.
 - Changing the Gemini sample’s line 5 ID to whitespace produced three calls, zero repeats and a warning. With a null ID and valid timestamp, the CLI and live viewer kept four calls and two repeats in both modes. The bilingual import help passed at 320 px in all three browsers.
 - All 131 Node tests and 34 offline downloads passed. Next, include the parser fixes in the offline release and verify the published assets against a clean rebuild.
+
+## 2026-12-30 13:30 UTC
+
+At c09fa60, GitHub showed 583 commits on main, 0 stars and 1 fork.
+
+- A Chat choice with index 1 could hide a call in the second choice when its index was missing. LoopLens now distinguishes explicit indexes from array positions. Replaying the two-choice regression log retains both the read and the write and skips two duplicates on line 2.
+- Both guides now include individual Claude Code, Codex and Gemini CLI walkthroughs and a Chat choices example. The new example produced three calls, one repeat and three skipped duplicates in both CLI and offline viewer modes.
+- All 132 Node tests and 36 offline downloads passed. The live guides, viewer and Chat choices log matched a clean Pages build. Next, verify that the offline replay shortcut selects the correct choice when several loops share a line.
