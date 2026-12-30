@@ -699,7 +699,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Offline release 0.17.0
 
 - [x] Include keyboard instructions, Copilot alias search and reordered Chat replay examples in the release notes.
-- [ ] Compare both published downloads with the tagged source and check the 19 samples in both languages offline.
+- [x] Compare both published downloads with the tagged source and check the 19 samples in both languages offline.
 
 ## Standalone viewer bookmarks
 
