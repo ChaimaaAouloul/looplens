@@ -180,9 +180,13 @@ async function main() {
         assert.equal(download.suggestedFilename(), name, guide);
         const saved = await readFile(await download.path());
         assert.deepEqual(saved, await readFile(join("examples", name)), guide + " " + name);
+        await tab.keyboard.press("Escape");
+        const entry = tab.locator(`.sample-index a[href="${fragment}"]`);
+        await expect(entry).toBeFocused();
+        await expect(entry).toBeInViewport();
         await tab.close();
       }
-      console.log(guide + " verified " + names.length + " offline downloads");
+      console.log(guide + " verified " + names.length + " offline downloads and keyboard returns");
     }
     await page.goto(viewer);
     for (const name of names) {
