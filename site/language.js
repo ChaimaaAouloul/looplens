@@ -55,6 +55,7 @@ if (sampleIndex) {
     query.focus();
   });
   query.addEventListener("input", filterSamples);
+  sampleIndex.addEventListener("focusin", updateSampleLanguageLink);
   sampleIndex.addEventListener("toggle", updateSampleLanguageLink);
   query.addEventListener("keydown", event => {
     if (event.key !== "Enter" || event.isComposing || event.repeat || event.defaultPrevented ||

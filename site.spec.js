@@ -373,6 +373,24 @@ test("a unique sample search targets the translated download without sharing the
   }
 });
 
+test("refocusing a sample search after Back restores its translated target", async ({page}) => {
+  const query = page.getByRole("searchbox");
+  const toggle = page.locator("header .language");
+  for (const [guide,translated] of [["guide.html","guide-fr.html"],["guide-fr.html","guide.html"]]) {
+    await page.goto(site + guide + "#codex");
+    await page.locator("#codex").press("Escape");
+    await query.fill("chat-replay.jsonl");
+    await query.press("Enter");
+    await expect(page.locator("#chat-replay")).toBeFocused();
+    await page.goBack();
+    await expect(toggle).toHaveAttribute("href",translated + "#codex");
+    await query.focus();
+    await expect(query).toHaveValue("chat-replay.jsonl");
+    await expect(toggle).toHaveAttribute("href",translated + "#chat-replay");
+    await expect(page).toHaveURL(site + guide + "#codex");
+  }
+});
+
 test("source searches find all matching samples in both guides", async ({page}) => {
   const samples = new Map();
   for (const file of files) {
