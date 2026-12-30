@@ -314,3 +314,12 @@ At d7a2cf1, GitHub showed 538 commits on main, 0 stars and 1 fork.
 - Both assets matched a rebuild from GitHub’s tagged source ZIP byte for byte. The extracted site passed 32 sample downloads, both keyboard walkthroughs and CLI comparisons for 16 logs and one baseline comparison in exact and near modes.
 - The package verifier now checks the previously missed language change with a loaded OpenAI MCP sample at 320 px. It passed against the downloaded release, including replay focus and Back and Forward navigation.
 - Tag and follow-up CI runs are pending. Next, check whether changing language with the viewer button keeps the chosen language after refreshing a bookmarked French viewer URL.
+
+## 2026-12-30 00:33 UTC
+
+At 9c5a47e, GitHub showed 549 commits on main, 0 stars and 1 fork.
+
+- Standalone bookmarks now restore the selected language. Switching languages within an open session preserves keyboard focus on the selected loop or expanded argument changes.
+- Both guides include a Copilot MCP sample. Searches find aliases from later passes and respect the selected tool category. On 100,000 synthetic calls without retry metadata, the median time for 100 near-mode misses fell from 1,175 ms to 101 ms in three paired Chromium runs.
+- Firefox lost its temporary viewer during overlapping local runs. With separate output directories, Firefox and WebKit each passed three concurrent portable viewer checks. The full browser matrix passed 412 checks with two skips. ZIP reproducibility, offline keyboard navigation and bilingual MCP replay lookup passed.
+- The search changes passed CI and Pages. Next, verify later-pass Copilot alias searches in the extracted offline package before the next release.
