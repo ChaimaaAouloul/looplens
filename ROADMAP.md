@@ -258,6 +258,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## Post-0.6 input integrity and reporting audit
 
 - [x] Flag identified Gemini calls with missing or blank names before they join unrelated runs.
+- [x] Reject malformed Gemini tool IDs with or without timestamps and preserve anonymous timestamped calls.
 - [x] Handle Claude Code user content containing bare strings alongside tool results.
 - [x] Verify tool-result-only prompts and mixed image prompts in Anthropic Messages.
 - [x] Break runs on malformed completed local shell actions while ignoring in-progress events.

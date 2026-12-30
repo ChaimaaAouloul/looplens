@@ -301,16 +301,12 @@ function createParser() {
     if (row.type === "event_msg" && row.payload?.type === "user_message") turn++;
     if (row.role === "user" && (!Array.isArray(row.content) ||
         row.content.some(block => block?.type !== "tool_result"))) turn++;
-    if (row.type === "tool_use" && (typeof row.tool_id === "string" || Number.isFinite(timestamp))) {
-      if (typeof row.tool_name !== "string" || !row.tool_name.trim()) {
-        throw new TypeError("Expected a Gemini tool name");
-      }
+    if (row.type === "tool_use" && (row.tool_id != null || Number.isFinite(timestamp))) {
       const parameters = row.parameters;
       if (!parameters || typeof parameters !== "object" || Array.isArray(parameters)) {
         throw new TypeError("Expected Gemini tool parameters");
       }
-      const id = typeof row.tool_id === "string" ? row.tool_id : undefined;
-      add("Gemini CLI", id, row.tool_name, parameters);
+      add("Gemini CLI", optionalCallId(row.tool_id), completedToolName(row.tool_name), parameters);
     }
     if (row.type === "tool.execution_start") addCopilotTool(row);
     if (row.type === "response.output_item.done") {

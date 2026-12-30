@@ -165,6 +165,19 @@ test("Gemini CLI counts separate timestamped calls without IDs", () => {
   assert.deepEqual(result.loops,[{start:0,width:1,count:3,length:3}]);
 });
 
+test("malformed Gemini IDs break loops with and without timestamps", () => {
+  const tool = (tool_id,timestamp) => ({type:"tool_use",tool_id,timestamp,tool_name:"read",parameters:{}});
+  const time = "2026-01-01T00:00:01Z";
+  for (const id of [""," ",0,[],{}]) {
+    const result = parseSession(lines(tool("a"),tool(id),tool(id,time),tool(null,time),tool(undefined,time)));
+    assert.deepEqual(result.diagnostics.malformedLines,[2,3]);
+    assert.equal(result.diagnostics.duplicateCalls,0);
+    assert.deepEqual(result.calls.map(call => call.lineNumber),[1,4,5]);
+    assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+    assert.deepEqual(findLoops(result.calls,true),result.loops);
+  }
+});
+
 test("incomplete Gemini tool invocations break loops and empty parameter objects remain valid", () => {
   const call = (tool_id,parameters) => ({type:"tool_use",tool_id,tool_name:"list_files",parameters});
   const result = parseSession(lines(
