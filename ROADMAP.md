@@ -163,6 +163,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Distinguish explicit Chat choice indexes from fallback positions when only some choices carry an index.
 - [x] Reject invalid or repeated indexes on alternative Chat tool choices before they hide distinct calls as replays.
 - [x] Validate alternative Chat response IDs so a numeric ID cannot collide with an anonymous response’s line number.
+- [x] Demonstrate how anonymous response IDs affect replay counts for alternative Chat choices in both guides.
 - [x] Explain stable Chat choice order and demonstrate recovery after a duplicate index in both guides.
 - [x] Show how repeats within a Chat choice differ from replays of the full response in both guides.
 - [x] Demonstrate how to find the original loop when a replay reverses Chat choices sharing a source line.

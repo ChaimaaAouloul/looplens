@@ -179,6 +179,8 @@ node cli.js --max-repeats=1 --json examples/claude-code.jsonl
 
   Keep the response `id` and each tool choice’s `index` stable across replays. In a response with multiple choices, explicit indexes for completed tool choices must be distinct nonnegative safe integers. An invalid or repeated index makes the whole line malformed. If an index is missing or null, keep that choice in the same array position. Compare the [mixed-index sample](examples/chat-choices.jsonl) with the [reordered replay](examples/chat-replay.jsonl).
 
+  For alternative tool choices, use a nonblank string as the response `id`. A blank or non-string value invalidates the line. With a missing or null `id`, LoopLens treats each line as a separate response, even when the tool call IDs match.
+
 Tool results can occur between calls in a repeated sequence.
 
 ### OpenAI Chat Completions example
