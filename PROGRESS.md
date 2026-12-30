@@ -323,3 +323,12 @@ At 9c5a47e, GitHub showed 549 commits on main, 0 stars and 1 fork.
 - Both guides include a Copilot MCP sample. Searches find aliases from later passes and respect the selected tool category. On 100,000 synthetic calls without retry metadata, the median time for 100 near-mode misses fell from 1,175 ms to 101 ms in three paired Chromium runs.
 - Firefox lost its temporary viewer during overlapping local runs. With separate output directories, Firefox and WebKit each passed three concurrent portable viewer checks. The full browser matrix passed 412 checks with two skips. ZIP reproducibility, offline keyboard navigation and bilingual MCP replay lookup passed.
 - The search changes passed CI and Pages. Next, verify later-pass Copilot alias searches in the extracted offline package before the next release.
+
+## 2026-12-30 04:28 UTC
+
+At 374b7c2, GitHub showed 559 commits on main, 0 stars and 1 fork.
+
+- The viewer shows the original spelling, line and pass of a matching Copilot alias. Both guides walk through the two aliases in the downloadable sample.
+- Exact search previously traced a later pass before an earlier match on another step. A matching tool name could also hide the alias entirely. The live viewer now follows call order and shows the second-pass alias when searching for `workspace`.
+- Switching between exact and near modes kept a fourth call with a changed timeout out of the three-call exact loop. The regression passed in all three engines. The browser matrix covered 418 passing checks and two skips, including the separate Firefox run for this regression.
+- ZIP reproducibility and 34 offline downloads passed. The package verifier now checks both localized alias traces and waits for fragment focus before tabbing into the demo. Next, include the Copilot sample, search fixes and keyboard improvements in the offline release.
