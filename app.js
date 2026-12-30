@@ -271,8 +271,21 @@ function sourceLines(loop) {
 
 function showAliasMatch(detail, loop) {
   detail.querySelector(".alias-match")?.remove();
-  const index = session.aliasMatches.get(loop);
-  if (index === undefined) return;
+  if (!session.query) return;
+  // A tool or path can satisfy the filter before it reaches a matching alias.
+  const category = byId("category").value;
+  let index = Infinity;
+  for (let i = loop.start; i < loop.start + loop.width; i++) {
+    const step = session.calls[i];
+    if (category && toolCategory(step.name) !== category) continue;
+    if (step.alias?.includes(session.query)) {
+      index = i;
+      break;
+    }
+    const later = findLaterAliasIndex(loop, i, session.query);
+    if (later !== undefined) index = Math.min(index, later);
+  }
+  if (index === Infinity) return;
   const call = session.calls[index];
   const offset = index - loop.start;
   const pass = Math.floor(offset / loop.width) + 1;
@@ -449,8 +462,7 @@ function matchesTiming({timedIntervals, repeats, timingIssues}, timing) {
   return timingIssues.includes(timing);
 }
 
-// In exact mode each step has the same tool and arguments on every pass,
-// but Copilot can log several aliases for that tool.
+// Exact and near loops can share a first call but cover different passes.
 const repeatedAliases = new WeakMap();
 function findLaterAliasIndex(loop, index, query) {
   const first = session.calls[index];
@@ -459,7 +471,13 @@ function findLaterAliasIndex(loop, index, query) {
     const next = session.calls[index + loop.width];
     return next.alias?.includes(query) ? index + loop.width : undefined;
   }
-  let aliases = repeatedAliases.get(first);
+  let steps = repeatedAliases.get(loop);
+  if (!steps) {
+    steps = [];
+    repeatedAliases.set(loop, steps);
+  }
+  const step = index - loop.start;
+  let aliases = steps[step];
   if (!aliases) {
     const names = new Map();
     for (let i = index + loop.width; i < loop.start + loop.length; i += loop.width) {
@@ -467,14 +485,14 @@ function findLaterAliasIndex(loop, index, query) {
       if (alias && alias !== first.alias && !names.has(alias)) names.set(alias, i);
     }
     aliases = [...names.values()];
-    repeatedAliases.set(first, aliases);
+    steps[step] = aliases;
   }
   return aliases.find(i => session.calls[i].alias.includes(query));
 }
 
 function filterLoops(previous = null) {
-  session.aliasMatches = new WeakMap();
   const query = byId("search").value.trim().toLowerCase().normalize();
+  session.query = query;
   // JSON previews escape literal quotes and backslashes in pasted commands.
   const escapedQuery = /["\\]/.test(query) ? JSON.stringify(query).slice(1,-1) : "";
   const pathQuery = /[\\/]/.test(query) ? query.replaceAll("\\", "/") : "";
@@ -499,15 +517,10 @@ function filterLoops(previous = null) {
     if (timing && !matchesTiming(estimateLoop(loop), timing)) return false;
     if (!query && !category) return true;
     const end = loop.start + (query && includeMetadata ? loop.length : loop.width);
-    let earliestLaterAlias = Infinity;
     for (let i = loop.start; i < end; i++) {
       const call = session.calls[i];
       if (category && toolCategory(call.name) !== category) continue;
-      if (!query) return true;
-      if (call.alias?.includes(query)) {
-        session.aliasMatches.set(loop, i);
-        return true;
-      }
+      if (!query || call.alias?.includes(query)) return true;
       const text = (call.name + " " + call.label).toLowerCase().normalize();
       if (includeMetadata && call.metadata) {
         const metadata = call.metadata.toLowerCase().normalize();
@@ -516,15 +529,9 @@ function filterLoops(previous = null) {
       if (text.includes(query) ||
           (escapedQuery && call.jsonLabel && text.includes(escapedQuery)) ||
           (pathQuery && call.isPath && text.replaceAll("\\", "/").includes(pathQuery))) return true;
-      if (!includeMetadata) {
-        const later = findLaterAliasIndex(loop, i, query);
-        if (later !== undefined) earliestLaterAlias = Math.min(earliestLaterAlias, later);
-      }
+      if (!includeMetadata && findLaterAliasIndex(loop, i, query) !== undefined) return true;
     }
-    // Cached aliases are grouped by step. Compare every step before choosing a later pass.
-    if (earliestLaterAlias === Infinity) return false;
-    session.aliasMatches.set(loop, earliestLaterAlias);
-    return true;
+    return false;
   });
   if (sort === "span") {
     session.filtered.sort((a,b) => lineSpan(b) - lineSpan(a) || a.start - b.start);

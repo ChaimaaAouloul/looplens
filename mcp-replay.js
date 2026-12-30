@@ -25,7 +25,7 @@ async function checkCopilotAliases(page, sample) {
   await expect(page.locator("#total")).toHaveText("3");
   for (const near of [false,true]) {
     await page.locator("#near").setChecked(near);
-    for (const name of ["workspace.view","WORKSPACE_VIEW","legacy_view"]) {
+    for (const name of ["workspace.view","workspace","WORKSPACE_VIEW","legacy_view"]) {
       await page.locator("#search").fill(name);
       await expect(page.locator("#list button")).toHaveCount(1);
       await expect(page.locator("#detail")).toContainText("workspace.view");
@@ -36,7 +36,8 @@ async function checkCopilotAliases(page, sample) {
       const pass = name === "legacy_view" ? 1 : 2;
       const label = french ? "Alias trouvé à la ligne " + pass + " · Passage " :
         "Matching alias at line " + pass + " · Pass ";
-      await expect(trace).toHaveText(label + pass + " · " + name.toLowerCase());
+      const logged = pass === 1 ? "legacy_view" : "workspace_view";
+      await expect(trace).toHaveText(label + pass + " · " + logged);
     }
     await page.locator("#search").fill("archive_view");
     await expect(page.locator("#list button")).toHaveCount(0);
