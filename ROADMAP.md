@@ -268,6 +268,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Flag identified Gemini calls with missing or blank names before they join unrelated runs.
 - [x] Reject malformed Gemini tool IDs with or without timestamps and preserve anonymous timestamped calls.
 - [x] Explain when Gemini CLI calls need timestamps in the viewer’s English and French import help.
+- [x] Cover complete Chat responses, stable IDs and choice order in standalone import help in both languages.
 - [x] Give each starter agent its own bilingual walkthrough with source lines and a Gemini ID experiment.
 - [x] Handle Claude Code user content containing bare strings alongside tool results.
 - [x] Verify tool-result-only prompts and mixed image prompts in Anthropic Messages.
