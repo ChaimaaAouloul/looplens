@@ -277,6 +277,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check custom tool text validation in Chat, Codex and Responses.
 - [x] Preserve separate scopes for namespaced and unqualified tool names that render alike.
 - [x] Reject non-string namespaces on Codex and Responses tools before they can create false repeats or consume replay IDs.
+- [x] Show how to distinguish a namespace change from a malformed call using line 5 of the Codex sample in both guides.
 - [x] Verify valid UTF-8 across every byte split of an emoji and CRLF boundary.
 - [x] Test truncated UTF-8 at EOF after otherwise valid session data in both CLI input positions.
 - [x] Add an absolute CLI repeat-rate ceiling for sessions of different lengths.
