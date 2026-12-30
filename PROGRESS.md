@@ -341,3 +341,12 @@ At 2adf205, GitHub showed 569 commits on main, 0 stars and 1 fork.
 - Copilot MCP previously focused a paragraph and required an extra Tab. All 34 offline links now focus the download directly. The package verifier checked Enter to download and Escape to return to the matching index entry after every download.
 - The OpenAI Responses walkthrough now sits beside the sample link. At 320 px, both languages traced three skipped duplicates on line 4 to the loop covering calls 1–3. The CLI confirmed three calls and two repeats.
 - Next, verify the Copilot alias searches, language bookmarks and guide navigation together in the next offline release.
+
+## 2026-12-30 12:27 UTC
+
+At c553a2a, GitHub showed 579 commits on main, 0 stars and 1 fork.
+
+- Missing tool names previously allowed unrelated reads to form a loop. Chat Completions, Claude Code and Anthropic Messages now reject the entire malformed line and release its call IDs so corrected records can be imported.
+- Shared blank IDs could hide unrelated calls as replays. OpenAI, Codex, Claude Code, Anthropic and Gemini CLI imports now flag invalid IDs. Both guides explain how to replace IDs consistently.
+- Changing the Gemini sample’s line 5 ID to whitespace produced three calls, zero repeats and a warning. With a null ID and valid timestamp, the CLI and live viewer kept four calls and two repeats in both modes. The bilingual import help passed at 320 px in all three browsers.
+- All 131 Node tests and 34 offline downloads passed. Next, include the parser fixes in the offline release and verify the published assets against a clean rebuild.
