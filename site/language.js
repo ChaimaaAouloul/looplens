@@ -4,7 +4,7 @@ const translatedPage = languageLink.getAttribute("href");
 
 function updateLanguageLink() {
   const section = document.getElementById(location.hash.slice(1));
-  const fragment = section?.matches("main, section, h3") ? location.hash : "";
+  const fragment = section?.matches("main, section, h3, #copilot-mcp") ? location.hash : "";
   languageLink.setAttribute("href",translatedPage + fragment);
 }
 

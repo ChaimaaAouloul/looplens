@@ -35,6 +35,8 @@ async function checkLanguageLinks(page, root) {
     ["index.html", "fr.html", "#demo"],
     ["fr.html", "index.html", "#faq"],
     ["guide.html", "guide-fr.html", "#examples"],
+    ["guide.html", "guide-fr.html", "#copilot-mcp"],
+    ["guide-fr.html", "guide.html", "#copilot-mcp"],
     ["guide-fr.html", "guide.html", "#exit-codes"]
   ]) {
     await page.goto(pathToFileURL(join(root, source)).href + fragment);
