@@ -47,6 +47,7 @@ test("the downloadable session samples match the guide", () => {
     ["openai-mcp", "OpenAI Responses", 2, 1],
     ["openai-shell", "OpenAI Responses", 3, 1],
     ["openai-realtime", "OpenAI Responses", 3, 1],
+    ["chat-choices", "OpenAI Chat", 3, 1],
     ["openai-chat", "OpenAI Chat", 2, 1], ["openai-responses", "OpenAI Responses", 3], ["anthropic-messages", "Anthropic Messages", 4]]) {
     const {calls, loops, malformed} = parseSession(readFileSync(`examples/${file}.jsonl`, "utf8"));
     assert.equal(malformed, 0);
