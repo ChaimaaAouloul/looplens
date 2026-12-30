@@ -312,6 +312,25 @@ test.describe("static guides", () => {
     }
   });
 
+  test("the sample index reaches each download without JavaScript", async ({page}) => {
+    await page.setViewportSize({width:320,height:740});
+    for (const guide of ["guide.html","guide-fr.html"]) {
+      await page.goto(site + guide + "#examples");
+      await page.locator(".sample-index summary").press("Enter");
+      const examples = [...files].filter(file => file.endsWith(".jsonl"));
+      await expect(page.locator(".sample-index a")).toHaveCount(examples.length);
+      for (const file of examples) {
+        const id = file.slice("examples/".length, -".jsonl".length);
+        await page.locator(`.sample-index a[href="#${id}"]`).press("Enter");
+        await expect(page.locator("#" + id)).toBeFocused();
+        if (id === "copilot-mcp") await page.keyboard.press("Tab");
+        const download = page.locator(`a[download][href="${file}"]`);
+        await expect(download).toBeFocused();
+        await expect(download).toBeInViewport();
+      }
+    }
+  });
+
   test("hosted samples match the source bytes without JavaScript", async ({page}) => {
     for (const guide of ["guide.html","guide-fr.html"]) {
       await page.goto(site + guide);

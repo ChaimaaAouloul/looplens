@@ -60,6 +60,37 @@
       <li>Pour OpenAI Realtime, enregistrez les événements dans l’ordre, un par ligne. Conservez les événements <code>conversation.created</code>, <code>response.created</code> et <code>response.done</code> ainsi que les messages utilisateur. Si vous regroupez des exports successifs, gardez le premier événement de chaque conversation pour que les appels ayant le même identifiant soient comptés séparément. Enregistrez les conversations simultanées dans des fichiers séparés.</li>
     </ul>
     <h3 id="examples" tabindex="-1">Essayer des journaux fictifs</h3>
+    <details class="sample-index">
+      <summary>Trouver un exemple par outil ou diagnostic</summary>
+      <nav aria-label="Index des exemples">
+        <div>
+          <h4>Agents de programmation</h4>
+          <a href="#claude-code">Claude Code</a>
+          <a href="#codex">Codex</a>
+          <a href="#copilot-sdk">GitHub Copilot SDK</a>
+          <a href="#copilot-mcp">GitHub Copilot MCP</a>
+          <a href="#gemini-cli">Gemini CLI</a>
+        </div>
+        <div>
+          <h4>Journaux d’API</h4>
+          <a href="#anthropic-messages">Anthropic Messages</a>
+          <a href="#anthropic-mcp">Anthropic MCP</a>
+          <a href="#openai-chat">OpenAI Chat Completions</a>
+          <a href="#openai-responses">OpenAI Responses</a>
+          <a href="#openai-realtime">OpenAI Realtime</a>
+          <a href="#openai-mcp">OpenAI MCP</a>
+          <a href="#openai-shell">Commandes groupées OpenAI</a>
+        </div>
+        <div>
+          <h4>Diagnostics</h4>
+          <a href="#multi-step">Boucles à plusieurs étapes</a>
+          <a href="#near-match">Appels similaires</a>
+          <a href="#malformed-recovery">Lignes invalides</a>
+          <a href="#mixed-timing">Horodatages manquants</a>
+          <a href="#reversed-time">Horodatages inversés</a>
+        </div>
+      </nav>
+    </details>
     <p>Téléchargez l’<a id="openai-chat" href="../examples/openai-chat.jsonl" download>exemple OpenAI Chat Completions</a>. La lecture du fichier à la ligne 3 répète celle de la ligne 1. Le résultat intermédiaire reste dans le même tour. Vous obtenez deux appels et une répétition.</p>
     <p>Pour OpenAI Responses, enregistrez une réponse ou un événement du flux par ligne. Dans l’<a id="openai-responses" href="../examples/openai-responses.jsonl" download>exemple OpenAI Responses</a>, les trois appels terminés figurent aussi dans l’événement final. LoopLens utilise leurs identifiants pour ne compter chaque appel qu’une fois.</p>
     <p>Dans l’<a id="openai-mcp" href="../examples/openai-mcp.jsonl" download>exemple OpenAI MCP</a>, la lecture échoue à la ligne 1 et réussit à la ligne 2. La réponse finale à la ligne 3 reprend cet appel réussi et ajoute une autre lecture. Vous obtenez deux appels et une répétition. Ouvrez les <strong>Détails de l’importation</strong> pour retrouver l’appel initial à la ligne 2. Conservez <code>server_label</code>, <code>name</code> et l’objet des arguments des appels terminés. Un appel mal formé interrompt la séquence.</p>
