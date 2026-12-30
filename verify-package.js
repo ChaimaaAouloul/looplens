@@ -221,9 +221,18 @@ async function main() {
           await expect(entry).toBeFocused();
           await expect(filter).toHaveValue(name);
         }
+        // Search for a different download so a stale language link cannot pass.
+        const nextName = names[(names.indexOf(name) + 1) % names.length];
+        await filter.fill(nextName);
+        const toggle = tab.locator("header .language");
+        await expect(toggle).toHaveAttribute("href", translated + "#" + basename(nextName, ".jsonl"));
+        await toggle.press("Enter");
+        await expect(tab.locator(`a[download="${nextName}"]`)).toBeFocused();
+        await tab.keyboard.press("Escape");
+        await expect(filter).toHaveValue("");
         await tab.close();
       }
-      console.log(guide + " verified " + names.length + " offline downloads and keyboard returns from both index links and single-match searches");
+      console.log(guide + " verified " + names.length + " offline downloads, keyboard returns and translated searches");
     }
     await page.goto(viewer);
     for (const name of names) {
