@@ -1,4 +1,5 @@
 const {checkDemoKeyboard} = require("./demo-keyboard");
+const {parseSession} = require("./analyze");
 const {test, expect} = require("@playwright/test");
 const {AxeBuilder} = require("@axe-core/playwright");
 const {cp,readFile} = require("node:fs/promises");
@@ -304,6 +305,27 @@ test("sample filters match translated labels and filenames while retaining keybo
     await page.locator("#codex").press("Escape");
     await expect(page.locator('.sample-index a[href="#codex"]')).toBeFocused();
     await expect(result).toHaveText("19 / 19");
+  }
+});
+
+test("source searches find all matching samples in both guides", async ({page}) => {
+  const samples = new Map();
+  for (const file of files) {
+    if (!file.endsWith(".jsonl")) continue;
+    const {calls} = parseSession(await readFile(file,"utf8"));
+    // Realtime events share the Responses parser but have their own export format.
+    const source = file.endsWith("openai-realtime.jsonl") ? "OpenAI Realtime" : calls[0].source;
+    if (!samples.has(source)) samples.set(source,[]);
+    samples.get(source).push("#" + file.slice("examples/".length,-".jsonl".length));
+  }
+  for (const guide of ["guide.html","guide-fr.html"]) {
+    await page.goto(site + guide + "#examples");
+    await page.locator(".sample-index summary").press("Enter");
+    for (const [source,expected] of samples) {
+      await page.getByRole("searchbox").fill(source);
+      const matches = await page.locator(".sample-index a:visible").evaluateAll(links => links.map(a => a.hash));
+      expect(matches.sort(),source).toEqual(expected.slice().sort());
+    }
   }
 });
 

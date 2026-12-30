@@ -709,6 +709,8 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 ## Sample discovery
 
+- [x] Identify source formats in both sample indexes so a source search includes diagnostic logs and Chat choice examples.
+
 - [x] Filter both sample indexes by translated name or filename, hide empty groups and keep keyboard return available.
 - [x] Verify each packaged filename finds one link and preserves its filter across a keyboard round trip in both languages.
 
