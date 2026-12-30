@@ -16,6 +16,7 @@ if (sampleIndex) {
   sampleIndex.querySelector("p").hidden = false;
   const query = sampleIndex.querySelector("input");
   const count = sampleIndex.querySelector("output");
+  const showAll = sampleIndex.querySelector("button");
   const entries = sampleIndex.querySelectorAll("a");
   const groups = sampleIndex.querySelectorAll("nav > div");
   const normalize = text => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
@@ -30,8 +31,18 @@ if (sampleIndex) {
     }
     for (const group of groups) group.hidden = !group.querySelector("a:not([hidden])");
     count.value = matches ? matches + " / " + entries.length : count.dataset.empty;
+    showAll.hidden = matches > 0;
   }
 
+  function resetFilter() {
+    query.value = "";
+    filterSamples();
+  }
+
+  showAll.addEventListener("click", () => {
+    resetFilter();
+    query.focus();
+  });
   query.addEventListener("input", filterSamples);
   sampleIndex.querySelector(".sample-filter").hidden = false;
   filterSamples();
@@ -40,10 +51,7 @@ if (sampleIndex) {
     target.setAttribute("aria-keyshortcuts", "Escape");
     target.addEventListener("keydown", event => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
-      if (entry.hidden) {
-        query.value = "";
-        filterSamples();
-      }
+      if (entry.hidden) resetFilter();
       sampleIndex.open = true;
       entry.focus();
     });

@@ -302,6 +302,15 @@ test("sample filters match translated labels and filenames while retaining keybo
     await expect(page.locator(".sample-index a:visible")).toHaveAttribute("href","#near-match");
     await query.fill("absent");
     await expect(result).toHaveText(empty);
+    await query.press("Tab");
+    const showAll = page.getByRole("button",{name:guide === "guide.html" ? "Show all samples" : "Afficher tous les exemples"});
+    await expect(showAll).toBeFocused();
+    await showAll.press("Enter");
+    await expect(query).toBeFocused();
+    await expect(query).toHaveValue("");
+    await expect(showAll).toBeHidden();
+    await expect(page.locator(".sample-index a:visible")).toHaveCount(19);
+    await query.fill("absent");
     await page.locator("#codex").press("Escape");
     await expect(page.locator('.sample-index a[href="#codex"]')).toBeFocused();
     await expect(result).toHaveText("19 / 19");
@@ -343,6 +352,11 @@ test("sample index links have 44px touch targets and reflow with doubled text", 
     await page.addStyleTag({content:"html { font-size: 200%; }"});
     expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
     expect(await links.evaluateAll(nodes => nodes.every(a => a.scrollWidth <= a.clientWidth))).toBe(true);
+    await page.getByRole("searchbox").fill("absent");
+    const reset = page.locator(".sample-filter button");
+    await expect(reset).toBeVisible();
+    expect(await reset.evaluate(button => button.offsetHeight)).toBeGreaterThanOrEqual(44);
+    expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
   }
 });
 
