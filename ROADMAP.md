@@ -402,6 +402,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify that switching modes never reuses an alias outside the current loop when a retry changes its timeout.
 - [x] Walk through both alias traces in the guides and check the localized results in the offline package.
 - [x] Link directly from the README to the Copilot MCP download and keep keyboard focus on that example across language changes.
+- [x] Support direct links to every sample in both guides and verify keyboard downloads from each offline fragment.
 - [x] Cache distinct aliases per exact loop step for repeated searches while respecting category filters.
 - [x] Benchmark first and subsequent unsuccessful searches on 100,000 calls and verify a final-pass alias.
 - [x] Reuse exact search and per-step aliases in near mode when no calls carry retry metadata.

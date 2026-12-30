@@ -166,10 +166,16 @@ async function main() {
       // Isolate clicks so Chromium's rapid-download limit cannot hide a broken link.
       for (const name of names) {
         const tab = await context.newPage();
-        await tab.goto(pathToFileURL(join(root, guide)).href);
+        const fragment = "#" + basename(name, ".jsonl");
+        await tab.goto(pathToFileURL(join(root, guide)).href + fragment);
         await expect(tab.locator("a[download]")).toHaveCount(names.length);
+        await expect(tab.locator(fragment)).toBeFocused();
+        const translated = guide === "guide.html" ? "guide-fr.html" : "guide.html";
+        await expect(tab.locator("header .language")).toHaveAttribute("href", translated + fragment);
+        if (fragment === "#copilot-mcp") await tab.keyboard.press("Tab");
+        await expect(tab.locator(`a[download="${name}"]`)).toBeFocused();
         const pending = tab.waitForEvent("download");
-        await tab.locator(`a[download="${name}"]`).click();
+        await tab.keyboard.press("Enter");
         const download = await pending;
         assert.equal(download.suggestedFilename(), name, guide);
         const saved = await readFile(await download.path());
