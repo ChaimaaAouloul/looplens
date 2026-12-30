@@ -207,9 +207,19 @@ async function main() {
         const entry = tab.locator(`.sample-index a[href="${fragment}"]`);
         await expect(entry).toBeFocused();
         await expect(entry).toBeInViewport();
+        const filter = tab.getByRole("searchbox");
+        await filter.fill(name);
+        await expect(tab.locator(".sample-index a:visible")).toHaveCount(1);
+        await filter.press("Tab");
+        await expect(entry).toBeFocused();
+        await entry.press("Enter");
+        await expect(tab.locator(fragment)).toBeFocused();
+        await tab.keyboard.press("Escape");
+        await expect(entry).toBeFocused();
+        await expect(filter).toHaveValue(name);
         await tab.close();
       }
-      console.log(guide + " verified " + names.length + " offline downloads and keyboard returns");
+      console.log(guide + " verified " + names.length + " offline downloads, filename searches and keyboard returns");
     }
     await page.goto(viewer);
     for (const name of names) {
