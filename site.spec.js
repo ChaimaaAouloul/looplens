@@ -321,6 +321,7 @@ test("keyboard walkthroughs link directly to the matching demo", async ({page}) 
     await page.locator("#keyboard a").press("Enter");
     await expect(page).toHaveURL(site + home + "#demo");
     await expect(page.locator("#demo")).toBeInViewport();
+    await expect(page.locator("#demo")).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.locator(".demo-bar a")).toBeFocused();
   }
@@ -331,7 +332,6 @@ test("Tab enters the translated demo and Enter skips to search", async ({page,br
   for (const [home, label] of [["index.html","Aller aux boucles détectées"],["fr.html","Skip to loop results"]]) {
     await page.goto(site + home + "#demo");
     await page.locator("header .language").press("Enter");
-    await expect(page.locator("#demo")).toBeFocused();
     await checkDemoKeyboard(page, browserName, label);
   }
 });

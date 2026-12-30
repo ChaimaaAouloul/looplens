@@ -1,6 +1,8 @@
 const {expect} = require("@playwright/test");
 
 async function checkDemoKeyboard(page, browserName, label) {
+  // The URL can change before the browser focuses the fragment target.
+  await expect(page.locator("#demo")).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.locator(".demo-bar a")).toBeFocused();
   const demo = page.frameLocator("iframe");
