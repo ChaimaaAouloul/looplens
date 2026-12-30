@@ -412,6 +412,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify the Responses replay counts and keyboard jump to calls 1–3 in each offline language.
 - [x] Prevent false loops across malformed Chat function, custom and legacy tool names, including completed choices.
 - [x] Document which Chat name fields to preserve and how a malformed call affects neighboring reads in both guides.
+- [x] Break repeats and roll back the line for invalid client and server tool names in Claude Code and Anthropic Messages.
 - [x] Cache distinct aliases per exact loop step for repeated searches while respecting category filters.
 - [x] Benchmark first and subsequent unsuccessful searches on 100,000 calls and verify a final-pass alias.
 - [x] Reuse exact search and per-step aliases in near mode when no calls carry retry metadata.

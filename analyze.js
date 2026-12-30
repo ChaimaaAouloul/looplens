@@ -215,7 +215,7 @@ function createParser() {
       if (block?.type === "mcp_tool_use") {
         addMcpTool(source, block, block.server_name, block.input);
       } else if (block?.type === "tool_use" || block?.type === "server_tool_use") {
-        add(source, block.id, block.name, block.input, block.type);
+        add(source, block.id, completedToolName(block.name), block.input, block.type);
       }
     }
   }

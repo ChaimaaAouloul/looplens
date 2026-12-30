@@ -917,6 +917,28 @@ test("malformed Anthropic MCP blocks roll back earlier calls on the same line", 
   }
 });
 
+test("invalid Anthropic and Claude Code tool names roll back the line and break repeats", () => {
+  for (const message of [
+    (...content) => ({role:"assistant",content}),
+    (...content) => ({type:"assistant",message:{content}})
+  ]) {
+    for (const type of ["tool_use","server_tool_use"]) {
+      const read = id => ({type,id,name:"read",input:{path:"demo"}});
+      for (const name of [undefined,"  ",42]) {
+        const invalid = {...read("c"),name};
+        const result = parseSession(lines(
+          message(read("a")),message(read("b"),invalid),message(read("b")),message(read("c"))
+        ));
+        assert.deepEqual(result.diagnostics.malformedLines,[2]);
+        assert.equal(result.diagnostics.duplicateCalls,0);
+        assert.deepEqual(result.calls.map(call => call.lineNumber),[1,3,4]);
+        assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+        assert.deepEqual(findLoops(result.calls,true),result.loops);
+      }
+    }
+  }
+});
+
 test("Anthropic server tool calls keep search results inside the turn and remain distinct from client calls", () => {
   const block = (id,type = "server_tool_use") => ({type,id,name:"web_search",input:{query:"example gardens"}});
   const result = {type:"web_search_tool_result",tool_use_id:"srvtoolu_2",content:[
