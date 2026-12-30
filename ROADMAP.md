@@ -707,6 +707,10 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Preserve keyboard focus on loop results and expanded argument changes during language navigation.
 - [x] Explain and verify that bookmarks reopen the demo in the chosen language and require a fresh import.
 
+## Sample discovery
+
+- [x] Filter both sample indexes by translated name or filename, hide empty groups and keep keyboard return available.
+
 ## Ongoing checks
 
 - [ ] Watch main for CI regressions, rerun the full local suite hourly and update the progress log every four hours.

@@ -64,6 +64,11 @@
     <details class="sample-index">
       <summary>Find a sample by tool or diagnostic</summary>
       <p hidden>With a sample download focused, press <kbd>Esc</kbd> to return to its entry here.</p>
+      <div class="sample-filter" hidden>
+        <label for="sample-query">Filter by sample name or filename</label>
+        <input id="sample-query" type="search" autocomplete="off">
+        <output for="sample-query" data-empty="No matching samples"></output>
+      </div>
       <nav aria-label="Sample index">
         <div>
           <h4>Coding agents</h4>

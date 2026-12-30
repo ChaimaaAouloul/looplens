@@ -14,11 +14,36 @@ window.addEventListener("hashchange",updateLanguageLink);
 const sampleIndex = document.querySelector(".sample-index");
 if (sampleIndex) {
   sampleIndex.querySelector("p").hidden = false;
-  for (const entry of sampleIndex.querySelectorAll("a")) {
+  const query = sampleIndex.querySelector("input");
+  const count = sampleIndex.querySelector("output");
+  const entries = sampleIndex.querySelectorAll("a");
+  const groups = sampleIndex.querySelectorAll("nav > div");
+  const normalize = text => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+
+  function filterSamples() {
+    const terms = normalize(query.value.trim()).split(/\s+/);
+    let matches = 0;
+    for (const entry of entries) {
+      const text = normalize(entry.textContent + " " + entry.hash.slice(1) + ".jsonl");
+      entry.hidden = !terms.every(term => text.includes(term));
+      if (!entry.hidden) matches++;
+    }
+    for (const group of groups) group.hidden = !group.querySelector("a:not([hidden])");
+    count.value = matches ? matches + " / " + entries.length : count.dataset.empty;
+  }
+
+  query.addEventListener("input", filterSamples);
+  sampleIndex.querySelector(".sample-filter").hidden = false;
+  filterSamples();
+  for (const entry of entries) {
     const target = document.getElementById(entry.hash.slice(1));
     target.setAttribute("aria-keyshortcuts", "Escape");
     target.addEventListener("keydown", event => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (entry.hidden) {
+        query.value = "";
+        filterSamples();
+      }
       sampleIndex.open = true;
       entry.focus();
     });

@@ -274,6 +274,39 @@ test("keyboard users can reach, open and close every FAQ in both languages", asy
   }
 });
 
+test("sample filters match translated labels and filenames while retaining keyboard return", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  for (const [guide,label,empty] of [
+    ["guide.html","REORDERED chat","No matching samples"],
+    ["guide-fr.html","REORDONNES chat","Aucun exemple trouvé"]
+  ]) {
+    await page.goto(site + guide + "#examples");
+    await page.locator(".sample-index summary").press("Enter");
+    const query = page.getByRole("searchbox");
+    const result = page.locator(".sample-index output");
+    await query.fill(label);
+    await expect(result).toHaveText("1 / 19");
+    await expect(page.locator(".sample-index h4:visible")).toHaveCount(1);
+    await query.press("Tab");
+    const entry = page.locator('.sample-index a[href="#chat-replay"]');
+    await expect(entry).toBeFocused();
+    await entry.press("Enter");
+    await expect(page.locator("#chat-replay")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(entry).toBeFocused();
+    await expect(query).toHaveValue(label);
+    await query.fill(" MCP ");
+    await expect(result).toHaveText("3 / 19");
+    await query.fill("near-match.jsonl");
+    await expect(page.locator(".sample-index a:visible")).toHaveAttribute("href","#near-match");
+    await query.fill("absent");
+    await expect(result).toHaveText(empty);
+    await page.locator("#codex").press("Escape");
+    await expect(page.locator('.sample-index a[href="#codex"]')).toBeFocused();
+    await expect(result).toHaveText("19 / 19");
+  }
+});
+
 test("sample index links have 44px touch targets and reflow with doubled text", async ({page}) => {
   for (const guide of ["guide.html","guide-fr.html"]) {
     await page.setViewportSize({width:1280,height:800});

@@ -105,7 +105,22 @@ figcaption { justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; bor
   border-top: 1px solid var(--line);
 }
 .sample-index h4 { margin: 0 0 6px; }
-.sample-index a { display: flex; align-items: center; min-height: 44px; padding-block: 5px; }
+.sample-index a:not([hidden]) { display: flex; align-items: center; min-height: 44px; padding-block: 5px; }
+.sample-filter { margin-block: 16px; }
+.sample-filter input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-block: 6px;
+  padding: 6px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+}
+.sample-filter input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sample-filter output { color: var(--muted); }
 .guide a[download] { scroll-margin-top: 16px; }
 .guide-link { margin-block: 24px 0; }
 .site-footer { overflow-wrap: anywhere; padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); }
