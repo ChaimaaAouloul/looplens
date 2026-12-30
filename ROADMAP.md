@@ -162,6 +162,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Isolate tool IDs reused by alternative Chat completion choices.
 - [x] Distinguish explicit Chat choice indexes from fallback positions when only some choices carry an index.
 - [x] Show how repeats within a Chat choice differ from replays of the full response in both guides.
+- [x] Demonstrate how to find the original loop when a replay reverses Chat choices sharing a source line.
 - [x] Read legacy Chat function_call messages without requiring tool IDs.
 - [x] Treat legacy Chat completion finish reasons consistently with direct messages.
 - [x] Recognize completed Codex local_shell_call actions.
