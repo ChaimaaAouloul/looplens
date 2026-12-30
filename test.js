@@ -656,6 +656,28 @@ test("Chat custom tools keep raw text distinct from function arguments", () => {
   assert.deepEqual(findLoops(result.calls,true),result.loops);
 });
 
+test("malformed Chat tool names break repeats and release IDs from the entire line", () => {
+  const read = id => ({type:"function",id,function:{name:"read",arguments:"{}"}});
+  const message = (...tool_calls) => ({role:"assistant",tool_calls});
+  for (const invalid of [
+    message({type:"function",function:{arguments:"{}"}}),
+    message(read("b"),{type:"custom",custom:{name:"  ",input:"text"}}),
+    {role:"assistant",function_call:{name:42,arguments:"{}"}}
+  ]) {
+    const completion = {object:"chat.completion",choices:[{
+      finish_reason:invalid.function_call ? "function_call" : "tool_calls",message:invalid
+    }]};
+    for (const row of [invalid,completion]) {
+      const result = parseSession(lines(message(read("a")),row,message(read("b"))));
+      assert.deepEqual(result.diagnostics.malformedLines,[2]);
+      assert.equal(result.diagnostics.duplicateCalls,0);
+      assert.deepEqual(result.calls.map(call => call.lineNumber),[1,3]);
+      assert.deepEqual(result.loops,[]);
+      assert.deepEqual(findLoops(result.calls,true),[]);
+    }
+  }
+});
+
 test("alternative Chat choices may reuse call IDs while replayed completions stay deduplicated", () => {
   const tool_calls = ["a","b"].map(id => ({id,type:"function",function:{name:"read",arguments:"{}"}}));
   const choices = [0,1].map(index => ({index,finish_reason:"tool_calls",message:{role:"assistant",tool_calls}}));

@@ -153,6 +153,11 @@ function createParser() {
     add(source, id, server + "." + name, input, [item.type, server]);
   }
 
+  function completedToolName(name) {
+    if (typeof name !== "string" || !name.trim()) throw new TypeError("Expected a completed tool name");
+    return name;
+  }
+
   function addResponseTool(item, source = "OpenAI Responses") {
     if (!item || (item.status && item.status !== "completed")) return;
     if (source === "OpenAI Responses" && item.type === "mcp_call") {
@@ -180,11 +185,9 @@ function createParser() {
       return;
     }
     if (item.type !== "function_call" && item.type !== "custom_tool_call") return;
-    if (typeof item.name !== "string" || !item.name.trim()) {
-      throw new TypeError("Expected a completed tool name");
-    }
+    const toolName = completedToolName(item.name);
     const namespace = typeof item.namespace === "string" ? item.namespace : "";
-    const name = namespace ? namespace + "." + item.name : item.name;
+    const name = namespace ? namespace + "." + toolName : toolName;
     const args = item.type === "function_call" ? decodeArguments(item.arguments) : customInput(item.input);
     add(source, item.call_id ?? item.id, name, args, [item.type, namespace]);
   }
@@ -193,15 +196,15 @@ function createParser() {
     if (message?.role !== "assistant") return;
     if (!Array.isArray(message.tool_calls) || !message.tool_calls.length) {
       const legacy = message.function_call;
-      if (legacy?.name) add("OpenAI Chat", null, legacy.name, decodeArguments(legacy.arguments));
+      if (legacy != null) add("OpenAI Chat", null, completedToolName(legacy.name), decodeArguments(legacy.arguments));
       return;
     }
     for (const tool of message.tool_calls) {
       const id = branch && tool?.id ? [...branch,tool.id] : tool?.id;
       if (tool?.type === "custom") {
-        add("OpenAI Chat", id, tool.custom?.name, customInput(tool.custom?.input), "custom");
+        add("OpenAI Chat", id, completedToolName(tool.custom?.name), customInput(tool.custom?.input), "custom");
       } else if (tool?.type === "function") {
-        add("OpenAI Chat", id, tool.function?.name, decodeArguments(tool.function?.arguments));
+        add("OpenAI Chat", id, completedToolName(tool.function?.name), decodeArguments(tool.function?.arguments));
       }
     }
   }
