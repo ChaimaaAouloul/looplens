@@ -213,10 +213,10 @@ async function measureTimingFilters(browser) {
   console.log(JSON.stringify(result));
 }
 
-async function measureAliasSearch(browser) {
+async function measureAliasSearch(browser, near) {
   const page = await browser.newPage({offline:true});
   await page.goto(pathToFileURL("index.html").href);
-  const result = await page.evaluate(() => {
+  const result = await page.evaluate(includeNear => {
     const count = 100000;
     const rows = Array.from({length:count}, (_,index) => {
       const alias = index % 2 ? "alt_view" : "legacy_view";
@@ -227,6 +227,8 @@ async function measureAliasSearch(browser) {
     });
     const parsed = window.parseSession(rows.join("\n"));
     show(parsed,false);
+    const toggle = document.querySelector("#near");
+    if (toggle.checked !== includeNear) toggle.click();
     const search = document.querySelector("#search");
     function check(query, expected) {
       search.value = query;
@@ -242,10 +244,11 @@ async function measureAliasSearch(browser) {
     const end = performance.now();
     check("last_view",1);
     check("alt_view",1);
-    return {calls:parsed.calls.length,loops:parsed.loops.length,
+    return {near:toggle.checked,calls:parsed.calls.length,loops:parsed.loops.length,
       firstAliasMissMs:Math.round(ready-start),cachedAliasMissesMs:Math.round(end-ready)};
-  });
+  },near);
   await page.close();
+  assert.equal(result.near,near);
   assert.equal(result.calls,100000);
   assert.equal(result.loops,1);
   console.log(JSON.stringify(result));
@@ -291,7 +294,7 @@ async function main() {
     for (const retries of [false,true]) await measureNearSuggestion(browser,retries);
     await measureLookup(browser);
     await measureFilter(browser);
-    await measureAliasSearch(browser);
+    for (const near of [false,true]) await measureAliasSearch(browser,near);
     await measureTimingFilters(browser);
     await measureComparisonExport(browser);
   } finally {

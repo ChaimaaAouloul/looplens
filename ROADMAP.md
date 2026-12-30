@@ -397,6 +397,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Cache distinct aliases per exact loop step for repeated searches while respecting category filters.
 - [x] Benchmark first and subsequent unsuccessful searches on 100,000 calls and verify a final-pass alias.
 - [x] Reuse exact search and per-step aliases in near mode when no calls carry retry metadata.
+- [x] Measure near and exact alias searches on separate pages so each mode builds its own cache.
 - [x] Show the Copilot format in the viewer and both landing FAQs.
 - [x] Verify the new sample’s JSON downloads against CLI output for both matching modes.
 - [x] Document filtered totals, token thresholds, timing filters and source-span sorting in both guides.
