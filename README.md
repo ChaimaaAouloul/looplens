@@ -178,6 +178,8 @@ Tool results can occur between calls in a repeated sequence.
 
 ### OpenAI Chat Completions example
 
+Keep `function.name`, `custom.name` or the legacy `function_call.name` when exporting calls. If a name is missing, blank or a non-string value, LoopLens skips the entire line and starts a new sequence. Run with `--strict` to flag the first malformed line.
+
 For example, save these lines as `openai-chat.jsonl` (using fictional paths):
 
 ```jsonl
