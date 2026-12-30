@@ -367,3 +367,12 @@ At 1361f6f, GitHub showed 590 commits on main, 0 stars and 1 fork.
 - Repeated choice indexes could hide a write. A numeric response ID could also match an anonymous line number and hide four calls. Both cases now flag the malformed line, and corrected responses can reuse the tool IDs.
 - Ten CLI checks covered anonymous, blank, numeric and string response IDs in both modes. With null IDs on both lines, the example kept eight calls. With the original IDs it kept four and skipped four replays.
 - All 134 Node tests and 38 offline downloads passed. Next, check the published offline release against these examples and the bilingual replay shortcuts.
+
+## 2026-12-30 20:26 UTC
+
+At a314886, GitHub showed 600 commits on main, 0 stars and 1 fork.
+
+- Both v0.17.0 downloads matched the tagged source rebuild. The published ZIP passed bilingual replay and alias checks and matched the CLI for all 19 examples in both modes.
+- Both live guides now filter samples by source, label or filename. Source searches previously missed Claude Code diagnostics and alternative Chat responses. Each search now finds all three examples for its format. An empty result offers a reset button that returns focus to the filter.
+- With one match, Enter focuses the download link and Escape returns to the matching entry with the query intact. A fresh ZIP passed 38 downloads and 76 keyboard round trips, including links that already had the target fragment.
+- Next, check how sample filtering behaves when switching guide languages. The filter and shortcuts await the next offline release.
