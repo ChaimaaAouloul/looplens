@@ -177,6 +177,8 @@ node cli.js --max-repeats=1 --json examples/claude-code.jsonl
 - **Anthropic MCP connector** logs use the same message format. Keep `server_name`, `name` and `input` on each [MCP tool use block](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#response-content-types). The [MCP sample](examples/anthropic-mcp.jsonl) has three calls and one repeat. Search for `workspace.read_file` to find the repeated read.
   Chat Completions accepts function tools with JSON arguments and custom tools with raw text input. You can also save one complete `chat.completion` response per line. LoopLens reads choices with `finish_reason` set to `tool_calls` or the legacy `function_call` and analyzes alternative choices independently.
 
+  Keep the response `id` and each tool choice’s `index` stable across replays. In a response with multiple choices, explicit indexes for completed tool choices must be distinct nonnegative safe integers. An invalid or repeated index makes the whole line malformed. If an index is missing or null, keep that choice in the same array position. Compare the [mixed-index sample](examples/chat-choices.jsonl) with the [reordered replay](examples/chat-replay.jsonl).
+
 Tool results can occur between calls in a repeated sequence.
 
 ### OpenAI Chat Completions example
