@@ -271,13 +271,16 @@ function sourceLines(loop) {
 
 function showAliasMatch(detail, loop) {
   detail.querySelector(".alias-match")?.remove();
-  const match = session.aliasMatches.get(loop);
-  if (!match) return;
+  const index = session.aliasMatches.get(loop);
+  if (index === undefined) return;
+  const call = session.calls[index];
+  const offset = index - loop.start;
+  const pass = Math.floor(offset / loop.width) + 1;
   const alias = document.createElement("small");
   alias.className = "step-line alias-match";
-  alias.textContent = translate("Matching alias at line ") + match.call.lineNumber +
-    " · " + preview(match.call.loggedName, 100);
-  detail.children[match.step - loop.start].append(alias);
+  alias.textContent = translate("Matching alias at line ") + call.lineNumber +
+    translate(" · Pass ") + pass + " · " + preview(call.loggedName, 100);
+  detail.children[offset % loop.width].append(alias);
 }
 
 function select(loop) {
@@ -449,24 +452,24 @@ function matchesTiming({timedIntervals, repeats, timingIssues}, timing) {
 // In exact mode each step has the same tool and arguments on every pass,
 // but Copilot can log several aliases for that tool.
 const repeatedAliases = new WeakMap();
-function findLaterAlias(loop, index, query) {
+function findLaterAliasIndex(loop, index, query) {
   const first = session.calls[index];
   if (first.source !== "GitHub Copilot") return;
   if (loop.count === 2) {
     const next = session.calls[index + loop.width];
-    return next.alias?.includes(query) ? next : undefined;
+    return next.alias?.includes(query) ? index + loop.width : undefined;
   }
   let aliases = repeatedAliases.get(first);
   if (!aliases) {
     const names = new Map();
     for (let i = index + loop.width; i < loop.start + loop.length; i += loop.width) {
       const alias = session.calls[i].alias;
-      if (alias && alias !== first.alias && !names.has(alias)) names.set(alias, session.calls[i]);
+      if (alias && alias !== first.alias && !names.has(alias)) names.set(alias, i);
     }
     aliases = [...names.values()];
     repeatedAliases.set(first, aliases);
   }
-  return aliases.find(call => call.alias.includes(query));
+  return aliases.find(i => session.calls[i].alias.includes(query));
 }
 
 function filterLoops(previous = null) {
@@ -501,8 +504,7 @@ function filterLoops(previous = null) {
       if (category && toolCategory(call.name) !== category) continue;
       if (!query) return true;
       if (call.alias?.includes(query)) {
-        const step = loop.start + (i - loop.start) % loop.width;
-        session.aliasMatches.set(loop, {step, call});
+        session.aliasMatches.set(loop, i);
         return true;
       }
       const text = (call.name + " " + call.label).toLowerCase().normalize();
@@ -514,9 +516,9 @@ function filterLoops(previous = null) {
           (escapedQuery && call.jsonLabel && text.includes(escapedQuery)) ||
           (pathQuery && call.isPath && text.replaceAll("\\", "/").includes(pathQuery))) return true;
       if (!includeMetadata) {
-        const later = findLaterAlias(loop, i, query);
-        if (later) {
-          session.aliasMatches.set(loop, {step:i, call:later});
+        const later = findLaterAliasIndex(loop, i, query);
+        if (later !== undefined) {
+          session.aliasMatches.set(loop, later);
           return true;
         }
       }

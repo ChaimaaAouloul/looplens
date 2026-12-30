@@ -396,6 +396,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Find Copilot MCP loops by logged aliases from any pass in exact and near modes.
 - [x] Explain Copilot MCP server fields and alias searches in both languages inside the standalone viewer.
 - [x] Show the matching Copilot alias with its original casing and source line beside the corresponding loop step.
+- [x] Identify the first matching pass for a Copilot alias on a repeated step in English and French.
 - [x] Cache distinct aliases per exact loop step for repeated searches while respecting category filters.
 - [x] Benchmark first and subsequent unsuccessful searches on 100,000 calls and verify a final-pass alias.
 - [x] Reuse exact search and per-step aliases in near mode when no calls carry retry metadata.

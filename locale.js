@@ -135,6 +135,7 @@ const french = {
   "This loop · ~":"Cette boucle · ~",
   "Line ":"Ligne ","Lines ":"Lignes ",
   "Matching alias at line ":"Alias trouvé à la ligne ",
+  " · Pass ":" · Passage ",
   " argument tokens":" jetons d’arguments",
   " argument tokens · ":" jetons d’arguments · ","time unavailable":"durée indisponible",
   "Skipped malformed lines: ":"Lignes invalides ignorées : ","Demo · ":"Démo · ",
