@@ -1554,6 +1554,34 @@ test("source lookup distinguishes lines beyond the file from lines outside any l
   await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
 });
 
+test("Import details explains a selected skipped session line without retyping it", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  await open(page);
+  const sample = await readFile("examples/malformed-recovery.jsonl","utf8");
+  await upload(page,sample.replace("\n\n","\nnull\n"));
+  await page.locator("#diagnostics summary").press("Enter");
+  const skipped = page.getByLabel("Skipped session line");
+  await expect(skipped.locator("option")).toHaveText(["2","3"]);
+  await skipped.selectOption("3");
+  await page.locator("#lookup-unit").selectOption("call");
+  await page.locator("#language").click();
+  await upload(page,"null\n" + sample,"#baseline");
+  const translated = page.getByLabel("Ligne ignorée de la session");
+  await expect(translated).toHaveValue("3");
+  await translated.press("Tab");
+  const explain = page.getByRole("button",{name:"Expliquer la ligne"});
+  await expect(explain).toBeFocused();
+  await explain.press("Enter");
+  const input = page.getByLabel("Ligne du fichier",{exact:true});
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("3");
+  await expect(page.locator("#line-feedback")).toContainText("Champs d’événement ou d’outil invalides");
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  await upload(page,await readFile("examples/codex.jsonl","utf8"));
+  await expect(page.locator("#skipped-line option")).toHaveCount(0);
+  await expect(explain).toBeHidden();
+});
+
 test("source lookup separates malformed lines from retained calls and baseline warnings", async ({page}) => {
   await open(page);
   const sample = await readFile("examples/malformed-recovery.jsonl","utf8");

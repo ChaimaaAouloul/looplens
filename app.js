@@ -426,6 +426,9 @@ function show(result, demo) {
     byId("lookup-unit").value = "line";
     byId("source-line").value = "";
     byId("line-feedback").textContent = "";
+    const skipped = result.diagnostics.malformedLines;
+    byId("skipped-lookup").hidden = demo || !skipped.length;
+    byId("skipped-line").replaceChildren(...skipped.map(line => new Option(String(line))));
   }
   session = result;
   session.demo = demo;
@@ -974,14 +977,16 @@ byId("first-gap").onclick = () => {
     }
   }
 };
-byId("find-original").onclick = () => {
-  byId("lookup-unit").value = "call";
+function lookupFromDetails(unit, position) {
+  byId("lookup-unit").value = unit;
   updateLookupLabel();
   const input = byId("source-line");
-  input.value = session.diagnostics.firstDuplicateOriginalCall;
+  input.value = position;
   locatePosition(true);
   if (byId("line-feedback").textContent) input.focus();
-};
+}
+byId("find-original").onclick = () => lookupFromDetails("call", session.diagnostics.firstDuplicateOriginalCall);
+byId("explain-line").onclick = () => lookupFromDetails("line", byId("skipped-line").value);
 byId("lookup-unit").onchange = () => {
   updateLookupLabel();
   byId("line-feedback").textContent = "";

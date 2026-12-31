@@ -682,6 +682,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Announce the reason beside each recovered import warning before users open Import details.
 - [x] Distinguish the first 20 skipped session lines in source lookup and show the first error reason in both languages.
 - [x] Show each retained line’s own error reason during source lookup without exporting the reasons in JSON reports.
+- [x] Select a skipped session line in Import details and focus its explanation without retyping the line number.
 - [x] Demonstrate how to tell truncated JSON from a valid JSON value with an invalid event shape in both guides.
 - [x] Walk through line 2, blank line 3 and retained call 2 in both recovery guides and explain the lookup limit.
 - [x] Verify the packaged recovery walkthrough in both languages, including keyboard focus when switching from source lines to calls.

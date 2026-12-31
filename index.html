@@ -57,7 +57,8 @@ body.drag main{outline:2px dashed var(--lime)}
 #lookup-unit{width:100%;margin-bottom:6px}
 #line-lookup .row{gap:8px}
 #source-line{flex:1 1 90px}
-#source-line,#lookup-unit{min-width:0;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit}
+#source-line,#lookup-unit,#skipped-line{min-width:0;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit}
+#skipped-lookup{margin-bottom:14px}
 #line-feedback{display:block;overflow-wrap:anywhere}
 .compare{margin-bottom:20px}
 .compare .open{background:transparent;border-color:var(--line);color:inherit}
@@ -125,6 +126,11 @@ input[type=checkbox]{accent-color:var(--lime)}
 </div>
 <details id="diagnostics" hidden><summary>Import details</summary>
 <p id="session-input"></p>
+<div id="skipped-lookup" class="row" hidden>
+  <label for="skipped-line">Skipped session line</label>
+  <select id="skipped-line"></select>
+  <button id="explain-line">Explain line</button>
+</div>
 <button id="find-original" hidden>Find the first duplicate’s original call</button>
 <p id="baseline-input"></p></details>
 <div class="row"><h2>Call timeline</h2><small class="push" id="range"></small><button id="zoom" aria-pressed="false">Zoom to selected loop</button></div>
