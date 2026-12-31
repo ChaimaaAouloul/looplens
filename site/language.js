@@ -31,13 +31,20 @@ if (sampleIndex) {
   const normalize = text => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 
   function filterSamples() {
-    const terms = normalize(query.value.trim()).replaceAll("\\", "/").split(/\s+/);
+    const search = normalize(query.value.trim()).replaceAll("\\", "/");
+    const unquoted = search.replace(/^(["'])(.*)\1$/, "$2");
+    // A copied path can include spaces in the directory and quotes around the whole path.
+    const copiedPath = /^(?:\/|[a-z]:\/|[.~]\/|\.\.\/)/.test(unquoted) || unquoted !== search;
+    const filenameOnly = copiedPath && unquoted.includes("/") && unquoted.endsWith(".jsonl")
+      ? unquoted.slice(unquoted.lastIndexOf("/") + 1) : "";
+    const terms = search.split(/\s+/);
     let matches = 0;
     for (const entry of entries) {
       const filename = entry.hash.slice(1) + ".jsonl";
       const text = normalize(entry.textContent + " " + filename);
       const path = "./examples/" + filename;
-      entry.hidden = !terms.every(term => term.includes("/") ? path.includes(term) : text.includes(term));
+      entry.hidden = filenameOnly ? filename !== filenameOnly :
+        !terms.every(term => term.includes("/") ? path.includes(term) : text.includes(term));
       if (!entry.hidden) matches++;
     }
     for (const group of groups) group.hidden = !group.querySelector("a:not([hidden])");

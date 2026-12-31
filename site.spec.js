@@ -325,6 +325,33 @@ test("sample filters match translated labels and filenames while retaining keybo
   }
 });
 
+test("copied download paths find only the named sample and stay out of guide links", async ({page}) => {
+  for (const [guide,translated] of [["guide.html","guide-fr.html"],["guide-fr.html","guide.html"]]) {
+    await page.goto(site + guide + "#examples");
+    await page.locator(".sample-index summary").press("Enter");
+    const filter = page.getByRole("searchbox");
+    const links = page.locator(".sample-index a:visible");
+    const toggle = page.locator("header .language");
+    for (const path of ["/Users/test/My Downloads/chat-replay.jsonl",
+      "'/tmp/Logs #1/CHAT-REPLAY.JSONL'", '"C:\\My Downloads\\chat-replay.jsonl"']) {
+      await filter.fill(path);
+      await expect(links).toHaveAttribute("href","#chat-replay");
+      await expect(toggle).toHaveAttribute("href",translated + "#chat-replay");
+      await expect(page).toHaveURL(site + guide + "#examples");
+    }
+    await filter.press("Enter");
+    await expect(page.locator("#chat-replay")).toBeFocused();
+    await expect(page).toHaveURL(site + guide + "#chat-replay");
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+    await expect(filter).toHaveValue('"C:\\My Downloads\\chat-replay.jsonl"');
+    await filter.fill("/Downloads/replay.jsonl");
+    await expect(links).toHaveCount(0);
+    await filter.fill("codex examples/chat-replay.jsonl");
+    await expect(links).toHaveCount(0);
+  }
+});
+
 test("Escape from any sample entry selects the filter for a new search", async ({page}) => {
   for (const guide of ["guide.html","guide-fr.html"]) {
     await page.goto(site + guide + "#examples");
