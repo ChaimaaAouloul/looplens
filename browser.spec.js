@@ -98,6 +98,8 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("If tool_id is missing or null, keep a valid timestamp");
   await expect(page.locator("#session-help")).toContainText("keep server_label on OpenAI mcp_call");
   await expect(page.locator("#session-help")).toContainText("toolName from any pass (workspace_view)");
+  await expect(page.locator("#session-help")).toContainText("when stop_reason is tool_use, keep the tool block");
+  await expect(page.locator("#session-help")).toContainText("Each tool block needs a nonblank name");
   await expect(page.locator("#session-help")).toContainText("server_name on Anthropic mcp_tool_use");
   await expect(page.locator("#session-help")).toContainText("call_id");
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
@@ -125,6 +127,8 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("Si tool_id est absent ou vaut null, gardez un horodatage valide");
   await expect(page.locator("#session-help")).toContainText("conservez server_label dans les éléments mcp_call");
   await expect(page.locator("#session-help")).toContainText("toolName de n’importe quel passage (workspace_view)");
+  await expect(page.locator("#session-help")).toContainText("si stop_reason vaut tool_use, conservez le bloc d’outil");
+  await expect(page.locator("#session-help")).toContainText("Chaque bloc d’outil doit avoir un champ name non vide");
   await expect(page.locator("#session-help")).toContainText("server_name dans les blocs mcp_tool_use");
   await expect(page.locator("#session-help")).toContainText("call_id");
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
