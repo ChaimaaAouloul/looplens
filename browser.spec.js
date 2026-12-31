@@ -1554,6 +1554,40 @@ test("source lookup distinguishes lines beyond the file from lines outside any l
   await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
 });
 
+test("baseline error lookup translates independently and clears on replacement or reset", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  await open(page);
+  const sample = await readFile("examples/malformed-recovery.jsonl","utf8");
+  await upload(page,sample);
+  const source = page.locator("#source-line");
+  await source.fill("2");
+  await source.press("Enter");
+  await upload(page,"private text\nnull\n" + sample,"#baseline");
+  await page.locator("#diagnostics summary").press("Enter");
+  const line = page.getByLabel("Skipped baseline line");
+  const reason = page.locator("#baseline-reason");
+  await expect(line.locator("option")).toHaveText(["1","2","4"]);
+  await expect(reason).toHaveText("Invalid JSON line");
+  await line.selectOption("2");
+  await expect(reason).toHaveText("Invalid event or tool fields");
+  await page.locator("#language").click();
+  await expect(page.getByLabel("Ligne ignorée de la référence")).toHaveValue("2");
+  await expect(reason).toHaveText("Champs d’événement ou d’outil invalides");
+  await expect(page.locator("#line-feedback")).toContainText("Ligne JSON invalide");
+  await expect(page.locator("#diagnostics")).not.toContainText("private text");
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  await upload(page,sample,"#baseline");
+  await expect(reason).toBeEmpty();
+  await expect(page.locator("#baseline-lookup")).toBeHidden();
+  for (const action of ["#clear","#reset"]) {
+    await upload(page,"null\n" + sample,"#baseline");
+    await expect(reason).toBeVisible();
+    await page.locator(action).click();
+    await expect(page.locator("#baseline-line option")).toHaveCount(0);
+    await expect(reason).toBeEmpty();
+  }
+});
+
 test("Import details explains a selected skipped session line without retyping it", async ({page}) => {
   await page.setViewportSize({width:320,height:740});
   await open(page);

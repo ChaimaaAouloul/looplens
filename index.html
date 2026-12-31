@@ -57,7 +57,7 @@ body.drag main{outline:2px dashed var(--lime)}
 #lookup-unit{width:100%;margin-bottom:6px}
 #line-lookup .row{gap:8px}
 #source-line{flex:1 1 90px}
-#source-line,#lookup-unit,#skipped-line{min-width:0;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit}
+#source-line,#lookup-unit,#diagnostics select{min-width:0;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit}
 #skipped-lookup{margin-bottom:14px}
 #line-feedback{display:block;overflow-wrap:anywhere}
 .compare{margin-bottom:20px}
@@ -132,7 +132,12 @@ input[type=checkbox]{accent-color:var(--lime)}
   <button id="explain-line">Explain line</button>
 </div>
 <button id="find-original" hidden>Find the first duplicate’s original call</button>
-<p id="baseline-input"></p></details>
+<p id="baseline-input"></p>
+<div id="baseline-lookup" class="row" hidden>
+  <label for="baseline-line">Skipped baseline line</label>
+  <select id="baseline-line" aria-describedby="baseline-reason"></select>
+  <output id="baseline-reason" for="baseline-line"></output>
+</div></details>
 <div class="row"><h2>Call timeline</h2><small class="push" id="range"></small><button id="zoom" aria-pressed="false">Zoom to selected loop</button></div>
 <canvas role="img" aria-describedby="legend range" aria-label="Tool calls in order"></canvas>
 <div id="legend" class="legend"></div>

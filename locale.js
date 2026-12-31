@@ -76,6 +76,7 @@ const french = {
   "A loop spans that line. Change the filters to see it.":"Une boucle couvre cette ligne. Modifiez les filtres pour l’afficher.",
   "A loop spans that line. Choose Find loop to select it.":"Une boucle couvre cette ligne. Choisissez Trouver la boucle pour la sélectionner.",
   "Skipped session line":"Ligne ignorée de la session",
+  "Skipped baseline line":"Ligne ignorée de la référence",
   "Explain line":"Expliquer la ligne",
   "Skipped malformed line":"Ligne invalide ignorée",
   "No loop spans that line.":"Aucune boucle ne couvre cette ligne.",

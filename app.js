@@ -91,6 +91,25 @@ function inputSummary(data, label) {
     translate(" · First error: ") + translate(data.firstMalformedReason);
 }
 
+function setSkippedLines(select, lines) {
+  select.replaceChildren(...lines.map(line => new Option(String(line))));
+}
+
+function showBaselineReason() {
+  const line = Number(byId("baseline-line").value);
+  const reason = baseline?.malformedReasons.get(line);
+  byId("baseline-reason").textContent = reason ? translate(reason) : "";
+}
+
+function setBaseline(data) {
+  baseline = data;
+  const lines = data?.diagnostics.malformedLines ?? [];
+  // A single error is already explained in the baseline summary.
+  byId("baseline-lookup").hidden = lines.length < 2;
+  setSkippedLines(byId("baseline-line"), lines.length < 2 ? [] : lines);
+  showBaselineReason();
+}
+
 function compare() {
   const details = byId("diagnostics");
   details.hidden = session.demo && !baseline;
@@ -428,7 +447,7 @@ function show(result, demo) {
     byId("line-feedback").textContent = "";
     const skipped = result.diagnostics.malformedLines;
     byId("skipped-lookup").hidden = demo || !skipped.length;
-    byId("skipped-line").replaceChildren(...skipped.map(line => new Option(String(line))));
+    setSkippedLines(byId("skipped-line"), skipped);
   }
   session = result;
   session.demo = demo;
@@ -775,7 +794,7 @@ async function load(file, comparing = false) {
     const result = await parseChunks(decodeUtf8(chunks), () => !signal.aborted);
     if (signal.aborted || !result) return;
     if (comparing) {
-      baseline = result;
+      setBaseline(result);
       compare();
     } else {
       show(result, false);
@@ -878,6 +897,7 @@ function toggleViewerLanguage() {
   const focusedChange = Array.from(detail.querySelectorAll("summary")).indexOf(document.activeElement);
   const expanded = Array.from(detail.querySelectorAll("details"), item => item.open);
   switchLanguage();
+  showBaselineReason();
   for (const option of byId("category").options) {
     if (option.value) option.textContent = translate(option.value);
   }
@@ -1047,13 +1067,14 @@ byId("show-near").onclick = () => {
   (selectedResult() || byId("clear-filters")).focus();
 };
 byId("near").onchange = () => show(session, session.demo);
+byId("baseline-line").onchange = showBaselineReason;
 byId("baseline").onchange = event => {
   load(event.target.files[0], true);
   event.target.value = "";
 };
 byId("clear").onclick = () => {
   if (reading?.comparing) stopReading();
-  baseline = null;
+  setBaseline(null);
   if (cancellation === "Baseline import cancelled.") cancellation = "";
   if (importError?.comparing) importError = null;
   updateStatus();
@@ -1097,7 +1118,7 @@ byId("reset").onclick = () => {
 
 byId("demo").onclick = () => {
   stopReading();
-  baseline = null;
+  setBaseline(null);
   cancellation = "";
   importError = null;
   show(parseSession(sample()), true);
