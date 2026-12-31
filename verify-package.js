@@ -332,10 +332,15 @@ async function main() {
         const nextName = names[(names.indexOf(name) + 1) % names.length];
         const toggle = tab.locator("header .language");
         const nextFragment = "#" + basename(nextName, ".jsonl");
-        for (const prefix of ["examples/", "./examples/", ".\\examples\\"]) {
-          await filter.fill(prefix + nextName);
+        const paths = [
+          "examples/" + nextName, "./examples/" + nextName, ".\\examples\\" + nextName,
+          "/Users/test/My Downloads/" + nextName, '"C:\\My Downloads\\' + nextName + '"'
+        ];
+        for (const path of paths) {
+          await filter.fill(path);
           await expect(tab.locator(".sample-index a:visible")).toHaveAttribute("href", nextFragment);
           await expect(toggle).toHaveAttribute("href", translated + nextFragment);
+          await expect(tab).toHaveURL(pathToFileURL(join(root, guide)).href + fragment);
         }
         await toggle.press("Enter");
         await expect(tab.locator(`a[download="${nextName}"]`)).toBeFocused();
