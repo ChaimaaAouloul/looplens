@@ -680,6 +680,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Wait for session diagnostics before importing the baseline in the malformed-line regression test.
 - [x] Identify the first import error in both languages for sessions and baselines without showing raw parser messages.
 - [x] Announce the reason beside each recovered import warning before users open Import details.
+- [x] Verify translated warnings, their removal and the repeat count after repairing the packaged recovery sample offline.
 - [x] Show the first malformed line and reason even when the viewer cannot recover any supported calls.
 - [x] Include the same line and reason in CLI failures for either input while keeping report output empty.
 - [x] Explain the first skipped line separately for recovered sessions and baselines in CLI text reports.

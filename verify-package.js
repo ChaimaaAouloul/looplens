@@ -50,6 +50,30 @@ async function checkLanguageLinks(page, root) {
   console.log("Offline language links focus translated demo, FAQ, sample and CLI sections");
 }
 
+async function checkMalformedRecovery(page, sample, language) {
+  await page.reload();
+  const input = page.locator("#file");
+  const status = page.locator("#status");
+  const reason = language === "fr" ? "Ligne JSON invalide" : "Invalid JSON line";
+  await input.setInputFiles(sample);
+  await expect(status).toContainText((language === "fr" ? "première à la ligne 2" : "first at line 2") + ") — " + reason);
+  await expect(page.locator("#repeats")).toHaveText("1");
+  await page.locator("#diagnostics summary").press("Enter");
+  const details = page.locator("#session-input");
+  await expect(details).toBeVisible();
+  await expect(details).toContainText(reason);
+
+  // Follow the guide: remove the truncated record but keep the blank line.
+  const lines = (await readFile(sample, "utf8")).split("\n");
+  lines.splice(1, 1);
+  await input.setInputFiles({
+    name: "repaired.jsonl", mimeType: "application/json", buffer: Buffer.from(lines.join("\n"))
+  });
+  await expect(page.locator("#repeats")).toHaveText("2");
+  await expect(status).toBeEmpty();
+  await expect(details).not.toContainText(reason);
+}
+
 async function checkReplayLookup(page, sample, language, expected) {
   const french = language === "fr";
   const {calls, duplicates, replayLine, originalCall, range} = expected;
@@ -250,6 +274,8 @@ async function main() {
     console.log("Offline MCP replay lookup preserves the import across language changes");
     for (const language of ["en", "fr"]) {
       await page.goto(viewer + "#" + language);
+      await checkMalformedRecovery(page, join(root, "examples", "malformed-recovery.jsonl"), language);
+      console.log(language + " verified offline recovery warnings and repaired repeat count");
       await checkReplayLookup(page, join(root, "examples", "openai-responses.jsonl"), language, {
         calls:3, duplicates:3, replayLine:4, originalCall:1, range:"1–3"
       });
