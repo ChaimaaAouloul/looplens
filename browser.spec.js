@@ -1542,11 +1542,39 @@ test("source lookup distinguishes lines beyond the file from lines outside any l
   await expect(status).toHaveText("That line is outside this file.");
   await input.fill("2");
   await input.press("Enter");
+  await expect(status).toHaveText("Skipped malformed line — Invalid JSON line");
+  await expect(input).toBeFocused();
+  await input.fill("3");
+  await input.press("Enter");
   await expect(status).toHaveText("No loop spans that line.");
   await expect(input).toBeFocused();
   await input.fill("4");
   await input.press("Enter");
   await expect(status).toBeEmpty();
+  await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
+});
+
+test("source lookup separates malformed lines from retained calls and baseline warnings", async ({page}) => {
+  await open(page);
+  const sample = await readFile("examples/malformed-recovery.jsonl","utf8");
+  await upload(page,sample.replace("\n\n","\nnull\n"));
+  await upload(page,"null\n" + sample,"#baseline");
+  const input = page.locator("#source-line");
+  const feedback = page.locator("#line-feedback");
+  await input.fill("1");
+  await input.press("Enter");
+  await expect(feedback).toHaveText("No loop spans that line.");
+  await input.fill("3");
+  await input.press("Enter");
+  await expect(feedback).toHaveText("Skipped malformed line");
+  await input.fill("2");
+  await input.press("Enter");
+  await page.locator("#language").click();
+  await page.locator("#near").check();
+  await expect(feedback).toHaveText("Ligne invalide ignorée — Ligne JSON invalide");
+  await page.locator("#lookup-unit").selectOption("call");
+  await input.fill("2");
+  await input.press("Enter");
   await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
 });
 

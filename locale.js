@@ -75,6 +75,7 @@ const french = {
   "That line is outside this file.":"Cette ligne se trouve en dehors du fichier.",
   "A loop spans that line. Change the filters to see it.":"Une boucle couvre cette ligne. Modifiez les filtres pour l’afficher.",
   "A loop spans that line. Choose Find loop to select it.":"Une boucle couvre cette ligne. Choisissez Trouver la boucle pour la sélectionner.",
+  "Skipped malformed line":"Ligne invalide ignorée",
   "No loop spans that line.":"Aucune boucle ne couvre cette ligne.",
   "Tool category":"Type d’outil",
   "Steps per pass":"Étapes par passage",
