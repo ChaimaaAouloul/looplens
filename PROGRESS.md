@@ -421,3 +421,12 @@ At dcba11a, GitHub showed 634 of 1,000 commits on main, 0 of 100 stars and 1 for
 - Session lookup previously required retyping a line number. The selector at 0ff7152 moves focus to its explanation. Baselines with multiple skipped lines gained a separate selector at d4500df. Both live guides now show how to compare errors in the two files.
 - The extracted ZIP checks focus on calls 2–3 at 795cdbe. At dcba11a the verifier also selects line 3 by keyboard and checks that the baseline explanation leaves the session on line 2. Both languages passed, and both caught the missing selector in a pre-d4500df viewer. The hourly suite passed 460 browser checks with two skips and all 38 offline downloads passed.
 - The latest release is still v0.17.0. Next, review the release checklist and prepare the updated offline viewer and guides for distribution.
+
+## 2026-12-31 12:27 UTC
+
+At b252a0b, GitHub showed 645 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- Source lookup previously gave no hint when an error fell beyond the 20 saved reasons. At 45e9aae it suggests repairing earlier records and reopening the file. CI caught a test submitting a lookup before the replacement file loaded. The fix at a9515df waits for the new error count and passed 16 parallel repetitions.
+- CLI text reports at 801f0f5 explain up to 20 errors per file and count any extras. All 76 strict-mode JSON comparisons matched the previous stdout, stderr and exit status.
+- At 5ee7272 keyboard users can review session errors without leaving the selector. The extracted viewer check at 6791b66 reached errors 1 and 20 in a 21-error file in both languages. Both live walkthroughs at b252a0b matched the build. The hourly suite passed 463 browser checks with two skips and all 38 offline downloads passed.
+- The v0.17.0 downloads still predate the filters and recovery controls. Next, check the release instructions against the new keyboard exercises and verify both assets from a clean build.
