@@ -17,6 +17,7 @@ const french = {
   "Drop a Claude Code, Codex, Gemini CLI or GitHub Copilot SDK session here to find repeated tool calls. Everything runs in your browser.":"Déposez une session Claude Code, Codex, Gemini CLI ou du SDK GitHub Copilot pour repérer les appels répétés. Tout se passe dans votre navigateur.",
   "Session overview":"Vue d’ensemble",
   "For malformed records, open Import details. Choose a skipped session line and select Explain line. If the baseline has several errors, choose a skipped baseline line to see its reason. Each list shows the first 20 errors.":"Si des lignes sont invalides, ouvrez Détails de l’importation. Choisissez une ligne ignorée de la session et activez Expliquer la ligne. Si la référence contient plusieurs erreurs, choisissez une ligne ignorée de la référence pour en voir le motif. Chaque liste affiche les 20 premières erreurs.",
+  "In a shell_call batch, every command must contain more than whitespace. In a local_shell_call, the first item names the executable. Later arguments can be empty, as in [\"printf\", \"%s\", \"\"].":"Dans un lot shell_call, chaque commande doit contenir au moins un caractère non blanc. Dans un local_shell_call, le premier élément indique le nom de l’exécutable. Les arguments suivants peuvent être vides, comme dans [\"printf\", \"%s\", \"\"].",
   "Import details":"Détails de l’importation",
   "Find the first duplicate’s original call":"Retrouver l’appel initial du premier doublon",
   "Session · ":"Session · ",
