@@ -166,6 +166,36 @@ async function checkMalformedRecovery(page, sample, language) {
   await expect(details).not.toContainText(reason);
 }
 
+async function checkChatRecovery(page, sample, language) {
+  const lines = (await readFile(sample, "utf8")).split("\n");
+  async function importList(toolCalls) {
+    lines[1] = JSON.stringify({role:"assistant",tool_calls:toolCalls});
+    await page.locator("#file").setInputFiles({
+      name:"chat-list.jsonl", mimeType:"application/json", buffer:Buffer.from(lines.join("\n"))
+    });
+  }
+  await page.reload();
+  const status = page.locator("#status");
+  const repeats = page.locator("#repeats");
+  await importList([null]);
+  await expect(status).toContainText(language === "fr" ?
+    "première à la ligne 2) — Champs d’événement ou d’outil invalides" :
+    "first at line 2) — Invalid event or tool fields");
+  await expect(page.locator("#total")).toHaveText("2");
+  await expect(repeats).toHaveText("0");
+  await page.locator("#near").press("Space");
+  await expect(repeats).toHaveText("0");
+
+  await importList([]);
+  await expect(repeats).toHaveText("1");
+  await expect(status).toBeEmpty();
+  await expect(page.locator("#total")).toHaveText("2");
+  await page.locator("#near").press("Space");
+  await expect(repeats).toHaveText("1");
+  await expect(page.locator("#list button")).toHaveAccessibleDescription(
+    language === "fr" ? "Lignes 1–3" : "Lines 1–3");
+}
+
 async function checkShellRecovery(page, sample, language) {
   const lines = (await readFile(sample, "utf8")).split("\n");
   lines.splice(2, 0, lines[1]);
@@ -424,6 +454,8 @@ async function main() {
       await page.goto(viewer + "#" + language);
       await checkMalformedRecovery(page, join(root, "examples", "malformed-recovery.jsonl"), language);
       console.log(language + " verified offline recovery, session and baseline selectors, lookup and repair");
+      await checkChatRecovery(page, join(root, "examples", "openai-chat.jsonl"), language);
+      console.log(language + " verified offline Chat list recovery in both matching modes");
       await checkShellRecovery(page, join(root, "examples", "openai-shell.jsonl"), language);
       console.log(language + " verified corrected shell batch IDs and near match location");
       await checkLocalShellRecovery(page, language);
