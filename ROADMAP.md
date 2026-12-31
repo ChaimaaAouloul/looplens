@@ -683,6 +683,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Distinguish the first 20 skipped session lines in source lookup and show the first error reason in both languages.
 - [x] Show each retained line’s own error reason during source lookup without exporting the reasons in JSON reports.
 - [x] Select a skipped session line in Import details and focus its explanation without retyping the line number.
+- [x] Read skipped session reasons in place while moving through the selector by keyboard, preserving the source lookup.
 - [x] Inspect multiple baseline errors in Import details while keeping session lookup and selection independent.
 - [x] Demonstrate independent session and baseline line explanations with the recovery sample in both guides.
 - [x] Check the offline selectors by keyboard in both languages, including different simultaneous session and baseline errors.

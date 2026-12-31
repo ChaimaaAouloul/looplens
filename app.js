@@ -95,10 +95,16 @@ function setSkippedLines(select, lines) {
   select.replaceChildren(...lines.map(line => new Option(String(line))));
 }
 
-function showBaselineReason() {
-  const line = Number(byId("baseline-line").value);
-  const reason = baseline?.malformedReasons.get(line);
-  byId("baseline-reason").textContent = reason ? translate(reason) : "";
+function showSkippedReasons() {
+  function describe(data, selectId, outputId) {
+    const line = Number(byId(selectId).value);
+    const reason = data?.malformedReasons.get(line);
+    const text = reason ? translate(reason) : "";
+    const output = byId(outputId);
+    if (output.textContent !== text) output.textContent = text;
+  }
+  describe(session, "skipped-line", "session-reason");
+  describe(baseline, "baseline-line", "baseline-reason");
 }
 
 function setBaseline(data) {
@@ -107,7 +113,7 @@ function setBaseline(data) {
   // A single error is already explained in the baseline summary.
   byId("baseline-lookup").hidden = lines.length < 2;
   setSkippedLines(byId("baseline-line"), lines.length < 2 ? [] : lines);
-  showBaselineReason();
+  showSkippedReasons();
 }
 
 function compare() {
@@ -450,6 +456,7 @@ function show(result, demo) {
     setSkippedLines(byId("skipped-line"), skipped);
   }
   session = result;
+  if (!sameSession) showSkippedReasons();
   session.demo = demo;
   byId("line-lookup").hidden = demo;
   updateLookupLabel();
@@ -901,7 +908,7 @@ function toggleViewerLanguage() {
   const focusedChange = Array.from(detail.querySelectorAll("summary")).indexOf(document.activeElement);
   const expanded = Array.from(detail.querySelectorAll("details"), item => item.open);
   switchLanguage();
-  showBaselineReason();
+  showSkippedReasons();
   for (const option of byId("category").options) {
     if (option.value) option.textContent = translate(option.value);
   }
@@ -1071,7 +1078,8 @@ byId("show-near").onclick = () => {
   (selectedResult() || byId("clear-filters")).focus();
 };
 byId("near").onchange = () => show(session, session.demo);
-byId("baseline-line").onchange = showBaselineReason;
+byId("skipped-line").onchange = showSkippedReasons;
+byId("baseline-line").onchange = showSkippedReasons;
 byId("baseline").onchange = event => {
   load(event.target.files[0], true);
   event.target.value = "";
