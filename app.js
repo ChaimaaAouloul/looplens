@@ -387,7 +387,7 @@ function updateStatus() {
   function warn(data, label) {
     if (!data?.malformed) return;
     notices.push(translate(label) + data.malformed +
-      translate(" (first at line ") + data.firstMalformedLine + ")");
+      translate(" (first at line ") + data.firstMalformedLine + ") — " + translate(data.firstMalformedReason));
   }
   warn(session, "Skipped malformed lines: ");
   warn(baseline, "Skipped baseline lines: ");

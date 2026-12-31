@@ -1678,11 +1678,17 @@ test("first import errors distinguish JSON lines, nested arguments and invalid f
   await upload(page,["null",call("private argument"),valid].join("\n"),"#baseline");
   const baseline = page.locator("#baseline-input");
   await expect(baseline).toContainText("First error: Invalid event or tool fields");
+  const status = page.locator("#status");
+  await expect(status).toContainText("Skipped malformed lines: 2 (first at line 1) — Invalid JSON in tool arguments");
+  await expect(status).toContainText("Skipped baseline lines: 2 (first at line 1) — Invalid event or tool fields");
+  await expect(status).not.toContainText("private");
   await page.locator("#diagnostics summary").click();
   await expect(page.locator("#diagnostics")).not.toContainText("private");
   await page.locator("#language").click();
   await expect(session).toContainText("Première erreur : JSON invalide dans les arguments de l’outil");
   await expect(baseline).toContainText("Champs d’événement ou d’outil invalides");
+  await expect(status).toContainText("Lignes invalides ignorées : 2 (première à la ligne 1) — JSON invalide dans les arguments de l’outil");
+  await expect(status).toContainText("Lignes de référence ignorées : 2 (première à la ligne 1) — Champs d’événement ou d’outil invalides");
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
 });
 
