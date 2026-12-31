@@ -448,3 +448,13 @@ At 628aeb1, GitHub showed 657 of 1,000 commits on main, 0 of 100 stars and 1 for
 - The standalone help now explains why a whitespace-only command invalidates a batch while `["printf", "%s", ""]` keeps its empty argument. Both translations passed in Chromium, Firefox and WebKit.
 - The deployed viewer matched the extracted ZIP. All 38 downloads and both corrected shell batch exercises passed offline.
 - The published v0.17.0 viewer still accepts blank commands that can hide corrected calls. Next, verify local shell recovery in the extracted viewer and rebuild the portable assets from a clean checkout.
+
+## 2026-12-31 20:28 UTC
+
+At 82c9b9e, GitHub showed 667 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- The baseline selector exposed an empty accessible description. The fix at 94b399f and offline check at d5c2362 keep its reason independent of the session selection through error 20. A clean build reproduced both portable assets.
+- The offline check at e28ff29 traces local shell replays to the corrected call. A malformed shell environment could also hide a correction. The fix at 9dc4a30 passed 12 strict-mode cases, and 4878235 shows the valid object in both languages.
+- Chat lists containing null allowed false repeats across a skipped call. The parser at ddd0cdd now interrupts the sequence. The guides at f0b935b and standalone help at 82c9b9e explain how an empty list preserves it.
+- The ZIP check at 48dd5dd caught the missing warning in 4878235 in both languages. The rebuilt package passed both matching modes and all 38 downloads. The live viewer matched the build. The hourly suite passed 469 browser checks with two skips.
+- The latest release remains v0.17.0. Next, check completed Chat choices that declare tool calls but omit the message, then verify the portable release candidate.
