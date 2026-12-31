@@ -681,6 +681,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Identify the first import error in both languages for sessions and baselines without showing raw parser messages.
 - [x] Announce the reason beside each recovered import warning before users open Import details.
 - [x] Distinguish the first 20 skipped session lines in source lookup and show the first error reason in both languages.
+- [x] Walk through line 2, blank line 3 and retained call 2 in both recovery guides and explain the lookup limit.
 - [x] Verify translated warnings, their removal and the repeat count after repairing the packaged recovery sample offline.
 - [x] Show the first malformed line and reason even when the viewer cannot recover any supported calls.
 - [x] Include the same line and reason in CLI failures for either input while keeping report output empty.
