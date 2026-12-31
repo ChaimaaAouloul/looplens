@@ -675,9 +675,8 @@ function locatePosition(navigate) {
     feedback.textContent = translate(byCall ? "That call is outside this session." : "That line is outside this file.");
     return;
   }
-  if (!byCall && session.diagnostics.malformedLines.includes(position)) {
-    const reason = position === session.firstMalformedLine ? " — " + translate(session.firstMalformedReason) : "";
-    feedback.textContent = translate("Skipped malformed line") + reason;
+  if (!byCall && session.malformedReasons.has(position)) {
+    feedback.textContent = translate("Skipped malformed line") + " — " + translate(session.malformedReasons.get(position));
     return;
   }
   let match = -1;

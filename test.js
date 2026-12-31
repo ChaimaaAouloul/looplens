@@ -1434,6 +1434,19 @@ test("duration diagnostics identify only issues affecting repeat intervals", () 
   }
 });
 
+test("line lookup keeps safe reasons for only the first twenty skipped records", () => {
+  const input = "\n{private row\n".repeat(18) + lines(null,
+    codex({type:"function_call",name:"read",arguments:"private arguments"}),null,claude("a",{}));
+  const session = parseSession(input);
+  assert.equal(session.malformed,21);
+  assert.equal(session.malformedReasons.size,20);
+  assert.equal(session.malformedReasons.get(2),"Invalid JSON line");
+  assert.equal(session.malformedReasons.get(37),"Invalid event or tool fields");
+  assert.equal(session.malformedReasons.get(38),"Invalid JSON in tool arguments");
+  assert.equal(session.malformedReasons.has(39),false);
+  assert.deepEqual([...session.malformedReasons.keys()],session.diagnostics.malformedLines);
+});
+
 test("strict reports retain only the first twenty malformed line numbers", () => {
   const {spawnSync} = require("node:child_process");
   const input = "\n{synthetic-private\n".repeat(10000) + lines(claude("a",{}));

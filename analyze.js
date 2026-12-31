@@ -100,8 +100,7 @@ function createParser() {
   let duplicateCalls = 0;
   let firstDuplicateLine = null;
   let firstDuplicateOriginalCall = null;
-  const malformedLines = [];
-  let firstMalformedReason = null;
+  const malformedReasons = new Map();
   let turn = 0;
   let sessionId = "";
   // A truncated Realtime log may first identify its conversation in response.done.
@@ -399,11 +398,12 @@ function createParser() {
     } catch (error) {
       if (!(error instanceof SyntaxError || error instanceof RangeError || error instanceof TypeError)) throw error;
       // Native parser errors can include excerpts from the log. Keep only fixed labels.
-      if (!malformed) {
-        if (row === undefined) firstMalformedReason = "Invalid JSON line";
-        else if (error instanceof SyntaxError) firstMalformedReason = "Invalid JSON in tool arguments";
-        else if (error instanceof RangeError) firstMalformedReason = "Value exceeds supported limits";
-        else firstMalformedReason = "Invalid event or tool fields";
+      if (malformedReasons.size < 20) {
+        let reason = "Invalid event or tool fields";
+        if (row === undefined) reason = "Invalid JSON line";
+        else if (error instanceof SyntaxError) reason = "Invalid JSON in tool arguments";
+        else if (error instanceof RangeError) reason = "Value exceeds supported limits";
+        malformedReasons.set(lineNumber, reason);
       }
       calls.length = before;
       duplicateCalls = previousDuplicates;
@@ -413,21 +413,22 @@ function createParser() {
       pendingCallIds = previousPendingCallIds;
       pendingCallIds.length = previousPendingCallCount;
       for (const id of lineIds) seen.delete(id);
-      if (malformedLines.length < 20) malformedLines.push(lineNumber);
       malformed++;
       turn++;
     }
   }
 
   function finish() {
+    const malformedLines = [...malformedReasons.keys()];
     const firstMalformedLine = malformedLines[0] ?? null;
+    const firstMalformedReason = malformedReasons.get(firstMalformedLine) ?? null;
     if (!calls.length) throw new NoSupportedCallsError(firstMalformedLine, firstMalformedReason);
     const timestampedCalls = calls.reduce((count,call) => count + Number.isFinite(call.timestamp),0);
     const firstDuplicateOriginalLine = firstDuplicateOriginalCall === null
       ? null : calls[firstDuplicateOriginalCall - 1].lineNumber;
     const diagnostics = {lines:lineNumber, blankLines, duplicateCalls, firstDuplicateLine,
       firstDuplicateOriginalLine, firstDuplicateOriginalCall, timestampedCalls, malformedLines};
-    return { calls, malformed, firstMalformedLine, firstMalformedReason, diagnostics, loops: findLoops(calls) };
+    return { calls, malformed, firstMalformedLine, firstMalformedReason, malformedReasons, diagnostics, loops: findLoops(calls) };
   }
   return {line, finish};
 }

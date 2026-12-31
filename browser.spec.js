@@ -1566,10 +1566,11 @@ test("source lookup separates malformed lines from retained calls and baseline w
   await expect(feedback).toHaveText("No loop spans that line.");
   await input.fill("3");
   await input.press("Enter");
-  await expect(feedback).toHaveText("Skipped malformed line");
+  await expect(feedback).toHaveText("Skipped malformed line — Invalid event or tool fields");
+  await page.locator("#language").click();
+  await expect(feedback).toHaveText("Ligne invalide ignorée — Champs d’événement ou d’outil invalides");
   await input.fill("2");
   await input.press("Enter");
-  await page.locator("#language").click();
   await page.locator("#near").check();
   await expect(feedback).toHaveText("Ligne invalide ignorée — Ligne JSON invalide");
   await page.locator("#lookup-unit").selectOption("call");
