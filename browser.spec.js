@@ -1558,6 +1558,32 @@ test("source lookup distinguishes lines beyond the file from lines outside any l
   await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
 });
 
+test("source lookup explains the error limit only beyond the retained lines when errors overflow", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  await open(page);
+  const sample = await readFile("examples/malformed-recovery.jsonl","utf8");
+  const input = page.locator("#source-line");
+  const feedback = page.locator("#line-feedback");
+  async function lookup(line) {
+    await input.fill(String(line));
+    await input.press("Enter");
+  }
+  await upload(page,"\n" + "null\n".repeat(20) + sample);
+  await lookup(1);
+  await expect(feedback).toHaveText("No loop spans that line.");
+  await lookup(21);
+  await expect(feedback).toContainText("Invalid event or tool fields");
+  await lookup(23);
+  await expect(feedback).toHaveText("No loop spans that line. Only the first 20 errors have saved reasons. Fix earlier errors and reopen the file to check later lines.");
+  await page.locator("#language").click();
+  await expect(feedback).toContainText("20 premières erreurs");
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  await page.locator("#language").click();
+  await upload(page,"null\n".repeat(19) + sample);
+  await lookup(22);
+  await expect(feedback).toHaveText("No loop spans that line.");
+});
+
 test("baseline error lookup translates independently and clears on replacement or reset", async ({page}) => {
   await page.setViewportSize({width:320,height:740});
   await open(page);

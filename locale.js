@@ -81,6 +81,7 @@ const french = {
   "Explain line":"Expliquer la ligne",
   "Skipped malformed line":"Ligne invalide ignorée",
   "No loop spans that line.":"Aucune boucle ne couvre cette ligne.",
+  "Only the first 20 errors have saved reasons. Fix earlier errors and reopen the file to check later lines.":"Seuls les motifs des 20 premières erreurs sont conservés. Corrigez les erreurs précédentes et rouvrez le fichier pour vérifier les lignes suivantes.",
   "Tool category":"Type d’outil",
   "Steps per pass":"Étapes par passage",
   "Any step count":"Toutes les séquences",

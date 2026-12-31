@@ -728,6 +728,10 @@ function locatePosition(navigate) {
         : "A near match spans that line. Turn on Include near matches.");
     } else {
       feedback.textContent = translate(byCall ? "No loop contains that call." : "No loop spans that line.");
+      const {malformedLines} = session.diagnostics;
+      if (!byCall && session.malformed > malformedLines.length && position > malformedLines.at(-1)) {
+        feedback.textContent += " " + translate("Only the first 20 errors have saved reasons. Fix earlier errors and reopen the file to check later lines.");
+      }
     }
     return;
   }
