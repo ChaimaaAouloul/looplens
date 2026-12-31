@@ -382,6 +382,22 @@ test("CLI handles stdin, comparison, malformed input and private argument text",
   assert.match(help.stdout,/UTF-16 code units by four and rounding up/);
 });
 
+test("completed Chat tool choices require assistant messages while partial choices stay ignored", () => {
+  const read = id => ({role:"assistant",tool_calls:[{type:"function",id,function:{name:"read",arguments:"{}"}}]});
+  const completion = (finish_reason,message) => ({object:"chat.completion",choices:[{finish_reason,message}]});
+  for (const finish of ["tool_calls","function_call"]) {
+    for (const message of [undefined,null,{}, {role:"tool"}]) {
+      const result = parseSession(lines(read("a"),completion(finish,message),read("b")));
+      assert.deepEqual(result.diagnostics.malformedLines,[2]);
+      assert.deepEqual(result.loops,[]);
+      assert.deepEqual(findLoops(result.calls,true),[]);
+    }
+  }
+  const partial = parseSession(lines(read("a"),completion("length"),read("b")));
+  assert.equal(partial.malformed,0);
+  assert.equal(partial.loops.length,1);
+});
+
 test("Chat completion envelopes isolate alternative choices and ignore partial events", () => {
   const choice = id => ({
     finish_reason:"tool_calls",message:{role:"assistant",tool_calls:[
