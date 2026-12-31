@@ -63,6 +63,9 @@ async function checkSkippedLineSelectors(page, sample, french) {
   const skipped = page.getByLabel(french ? "Ligne ignorée de la session" : "Skipped session line");
   await expect(skipped.locator("option")).toHaveText(["2", "3"]);
   await skipped.press("ArrowDown");
+  await expect(skipped).toBeFocused();
+  await expect(skipped).toHaveAccessibleDescription(invalidEvent);
+  await expect(position).toHaveValue("");
   await skipped.press("Tab");
   const explain = page.getByRole("button", {name:french ? "Expliquer la ligne" : "Explain line"});
   await expect(explain).toBeFocused();
@@ -81,10 +84,25 @@ async function checkSkippedLineSelectors(page, sample, french) {
   await expect(baseline.locator("option")).toHaveText(["2", "3"]);
   await baseline.press("ArrowDown");
   await expect(page.locator("#baseline-reason")).toHaveText(invalidEvent);
+  await expect(skipped).toHaveAccessibleDescription(invalidJson);
   await expect(position).toHaveValue("2");
   await expect(feedback).toContainText(invalidJson);
   await page.locator("#clear").press("Enter");
   await expect(baseline).toBeHidden();
+
+  // Keep a valid call after the 21 errors so the viewer can recover the file.
+  const overflow = "{\n".repeat(19) + "null\n{\n" + lines[0];
+  await file.setInputFiles({
+    name:"overflow.jsonl", mimeType:"application/json", buffer:Buffer.from(overflow)
+  });
+  await expect(skipped.locator("option")).toHaveCount(20);
+  await skipped.press("End");
+  await expect(skipped).toHaveValue("20");
+  await expect(skipped).toHaveAccessibleDescription(invalidEvent);
+  await skipped.press("Home");
+  await expect(skipped).toHaveValue("1");
+  await expect(skipped).toHaveAccessibleDescription(invalidJson);
+  await expect(skipped).toBeFocused();
 }
 
 async function checkMalformedRecovery(page, sample, language) {
