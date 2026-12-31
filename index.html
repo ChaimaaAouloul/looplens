@@ -197,6 +197,7 @@ input[type=checkbox]{accent-color:var(--lime)}
 </div>
 <details id="session-help"><summary>Where do I find my session?</summary>
 <p>Look under <code>~/.claude/projects/</code> for Claude Code or <code>~/.codex/sessions/</code> for Codex. Select one .jsonl file up to 256 MiB. The details pane can show private commands. The PNG shows totals, matching mode and a labeled timeline for the whole session, even when zoomed.</p>
+<p>For malformed records, open Import details. Choose a skipped session line and select Explain line. If the baseline has several errors, choose a skipped baseline line to see its reason. Each list shows the first 20 errors.</p>
 <p>For the GitHub Copilot SDK, save one session event per line. Include tool execution starts and user messages.</p>
 <p>For Copilot MCP calls, keep mcpConfigServerName (or mcpServerName in older logs) and mcpToolName. Search by server and tool (workspace.view) or by a toolName from any pass (workspace_view).</p>
 <p>For Gemini CLI, export JSONL with <code>--output-format stream-json</code>. Keep tool_id as a nonblank string. If tool_id is missing or null, keep a valid timestamp so each call counts separately.</p>

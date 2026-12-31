@@ -742,6 +742,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Restore the translated search result when focus returns to the sample index after browser history navigation.
 - [x] Find samples from README command paths in both guides, including Windows path separators.
 - [x] Verify Unix and Windows CLI paths for every packaged sample and follow the translated result from a different fragment.
+- [x] Explain session and baseline error selectors and their limits in both languages in the standalone viewer.
 - [x] Connect strict CLI troubleshooting to a downloadable recovery exercise and distinguish physical lines from call positions in the README.
 - [x] Filter both sample indexes by translated name or filename, hide empty groups and keep keyboard return available.
 - [x] Verify each packaged filename finds one link and preserves its filter across a keyboard round trip in both languages.
