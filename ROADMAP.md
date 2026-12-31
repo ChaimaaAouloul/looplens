@@ -290,6 +290,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Demonstrate stream deduplication in English and French guides.
 - [x] Test the streamed sample through the standalone viewer and CLI.
 - [x] Verify offline ZIP contents include every documented synthetic input.
+- [x] Give maintainers a pre-publication check for translated path searches and keyboard error recovery in the local ZIP.
 - [x] Check narrow-screen comparison layout with unavailable timing and malformed records together.
 - [x] Test keyboard navigation after filtering removes the selected loop on a later page.
 - [x] Measure the large-log cost of near matching on changing retry metadata.

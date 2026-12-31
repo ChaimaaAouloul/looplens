@@ -100,7 +100,6 @@ Run `python3 test_package.py` to verify archive contents, entry metadata and byt
 
 - [ ] Confirm the release tag points to the tested commit and GitHub Actions passed for that SHA. Start from a clean checkout of the tag with Node 22, Python 3 and the browser dependencies above.
 - [ ] Run the commands below with the portable site defaults. Stop on any failure.
-- [ ] Download both assets from that exact release into a separate directory. Keep the local builds for comparison.
 
 ```sh
 set -e
@@ -114,6 +113,17 @@ python3 package-site.py
 npm run check:assets
 ```
 
+- [ ] Before publishing, extract the local archive into a fresh directory and run the keyboard walkthroughs with network access blocked by the verifier.
+
+```sh
+preview="$(mktemp -d)/LoopLens 100% hors ligne # démo"
+unzip -q looplens-site.zip -d "$preview"
+node verify-package.js "$preview"
+```
+
+The verifier searches both guides using Unix and Windows sample paths. In the recovery exercise, the Down Arrow key changes the session error while focus stays on the selector. Tab and Enter move focus to source lookup. With 21 malformed records, End reaches error 20 and Home returns to error 1. If any check fails, rerun it against a freshly extracted build after fixing the source.
+
+- [ ] After publishing, download both assets from that exact release into a separate directory. Keep the local builds for comparison.
 - [ ] Set `downloads` to the directory containing the two published files. Check the standalone viewer, ZIP bytes and embedded viewer against the tagged build.
 
 ```sh
