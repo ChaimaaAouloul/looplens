@@ -308,7 +308,9 @@ async function main() {
         await expect(entry).toBeFocused();
         await expect(entry).toBeInViewport();
         const filter = tab.getByRole("searchbox");
-        await filter.fill(name);
+        await tab.keyboard.press("Escape");
+        await expect(filter).toBeFocused();
+        await tab.keyboard.insertText(name);
         await expect(tab.locator(".sample-index a:visible")).toHaveCount(1);
         await filter.press("Tab");
         await expect(entry).toBeFocused();
@@ -319,7 +321,12 @@ async function main() {
           await expect(tab.locator(fragment)).toBeInViewport();
           await tab.keyboard.press("Escape");
           await expect(entry).toBeFocused();
+          await tab.keyboard.press("Escape");
+          await expect(filter).toBeFocused();
+          await expect(filter).toBeInViewport();
           await expect(filter).toHaveValue(name);
+          await expect(filter).toHaveJSProperty("selectionStart", 0);
+          await expect(filter).toHaveJSProperty("selectionEnd", name.length);
         }
         // A pasted CLI path must find the right download even from a different fragment.
         const nextName = names[(names.indexOf(name) + 1) % names.length];

@@ -423,6 +423,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Align the sample columns and keep 44 px touch targets with text wrapping at 320 px in both languages.
 - [x] Return from a focused download to the matching sample index entry with Escape, including direct links.
 - [x] Return from any sample index entry to the filter with Escape and select the query for editing.
+- [x] Check that every offline download returns to an editable, fully selected query from both keyboard navigation paths.
 - [x] Focus the Copilot MCP download directly so Enter works on every sample without an extra Tab.
 - [x] Put the replay counts and original-call lookup beside the OpenAI Responses download in both guides.
 - [x] Verify the Responses replay counts and keyboard jump to calls 1–3 in each offline language.
