@@ -63,6 +63,25 @@ async function checkMalformedRecovery(page, sample, language) {
   await expect(details).toBeVisible();
   await expect(details).toContainText(reason);
 
+  const french = language === "fr";
+  const position = page.locator("#source-line");
+  const feedback = page.locator("#line-feedback");
+  await position.fill("2");
+  await position.press("Enter");
+  await expect(feedback).toHaveText((french ? "Ligne invalide ignorée" : "Skipped malformed line") + " — " + reason);
+  await expect(position).toBeFocused();
+  await position.fill("3");
+  await position.press("Enter");
+  await expect(feedback).toHaveText(french ? "Aucune boucle ne couvre cette ligne." : "No loop spans that line.");
+  await page.locator("#lookup-unit").selectOption("call");
+  await position.fill("2");
+  await position.press("Enter");
+  await expect(feedback).toBeEmpty();
+  const selected = page.locator('#list [aria-pressed="true"]');
+  await expect(selected).toContainText(french ? "Appels 2–3" : "Calls 2–3");
+  await expect(selected).toBeFocused();
+  await expect(selected).toBeInViewport();
+
   // Follow the guide: remove the truncated record but keep the blank line.
   const lines = (await readFile(sample, "utf8")).split("\n");
   lines.splice(1, 1);
@@ -275,7 +294,7 @@ async function main() {
     for (const language of ["en", "fr"]) {
       await page.goto(viewer + "#" + language);
       await checkMalformedRecovery(page, join(root, "examples", "malformed-recovery.jsonl"), language);
-      console.log(language + " verified offline recovery warnings and repaired repeat count");
+      console.log(language + " verified offline recovery warnings, line and call lookup, and repaired repeat count");
       await checkReplayLookup(page, join(root, "examples", "openai-responses.jsonl"), language, {
         calls:3, duplicates:3, replayLine:4, originalCall:1, range:"1–3"
       });
