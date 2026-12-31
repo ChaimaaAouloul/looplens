@@ -394,3 +394,12 @@ At e56779a, GitHub showed 614 commits on main, 0 stars and 1 fork.
 - Import details now distinguish invalid JSON lines, malformed argument JSON, invalid event fields and values outside supported limits. The live viewer identified line 2 of the recovery sample in both languages. The hourly run passed 448 browser checks with two skips and the ZIP passed 38 downloads.
 - A file with no usable calls previously showed only a generic error. With two blank lines followed by broken JSON, the live viewer now identifies line 3 in English and French for both session and baseline imports. All three Codex calls from the previous session stayed visible.
 - Next, check whether the CLI gives the same guidance when no calls survive. The published v0.17.0 viewer predates these import changes.
+
+## 2026-12-31 02:30 UTC
+
+At b1d1e0f, GitHub showed 620 commits on main, 0 stars and 1 fork.
+
+- When no calls survive, the CLI now explains the first malformed line on stderr and exits with code 1. Recovered text reports give the reason separately for each input. At bdfb0a6 both guides demonstrated how deleting the truncated record increases the recovery sample’s repeat count from one to two.
+- Strict JSON users previously saw a line number without a reason. At 2ad94c3, all 76 strict comparisons against bdfb0a6 preserved the report bytes and exit code across 19 samples, both matching modes and both JSON formats. The new guide commands identify the damaged baseline on stderr and save a parseable comparison.
+- The hourly suite passed 451 browser checks with two skips. The rebuilt ZIP passed 38 offline downloads and the CLI comparisons in both modes.
+- Next, check whether the offline verifier catches a mismatch between the recovery sample and the translated first-error messages. The v0.17.0 downloads predate this guidance.
