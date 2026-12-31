@@ -50,6 +50,43 @@ async function checkLanguageLinks(page, root) {
   console.log("Offline language links focus translated demo, FAQ, sample and CLI sections");
 }
 
+async function checkSkippedLineSelectors(page, sample, french) {
+  const lines = (await readFile(sample, "utf8")).split("\n");
+  assert.equal(lines[2].trim(), "", "The recovery exercise needs a blank third line");
+  lines[2] = "null";
+  const copy = {name:"two-errors.jsonl", mimeType:"application/json", buffer:Buffer.from(lines.join("\n"))};
+  const invalidEvent = french ? "Champs d’événement ou d’outil invalides" : "Invalid event or tool fields";
+  const file = page.locator("#file");
+  const position = page.locator("#source-line");
+  const feedback = page.locator("#line-feedback");
+  await file.setInputFiles(copy);
+  const skipped = page.getByLabel(french ? "Ligne ignorée de la session" : "Skipped session line");
+  await expect(skipped.locator("option")).toHaveText(["2", "3"]);
+  await skipped.press("ArrowDown");
+  await skipped.press("Tab");
+  const explain = page.getByRole("button", {name:french ? "Expliquer la ligne" : "Explain line"});
+  await expect(explain).toBeFocused();
+  await explain.press("Enter");
+  await expect(position).toBeFocused();
+  await expect(position).toHaveValue("3");
+  await expect(feedback).toContainText(invalidEvent);
+
+  await file.setInputFiles(sample);
+  await expect(skipped.locator("option")).toHaveText(["2"]);
+  await explain.press("Enter");
+  const invalidJson = french ? "Ligne JSON invalide" : "Invalid JSON line";
+  await expect(feedback).toContainText(invalidJson);
+  await page.locator("#baseline").setInputFiles(copy);
+  const baseline = page.getByLabel(french ? "Ligne ignorée de la référence" : "Skipped baseline line");
+  await expect(baseline.locator("option")).toHaveText(["2", "3"]);
+  await baseline.press("ArrowDown");
+  await expect(page.locator("#baseline-reason")).toHaveText(invalidEvent);
+  await expect(position).toHaveValue("2");
+  await expect(feedback).toContainText(invalidJson);
+  await page.locator("#clear").press("Enter");
+  await expect(baseline).toBeHidden();
+}
+
 async function checkMalformedRecovery(page, sample, language) {
   await page.reload();
   const input = page.locator("#file");
@@ -81,6 +118,8 @@ async function checkMalformedRecovery(page, sample, language) {
   await expect(selected).toContainText(french ? "Appels 2–3" : "Calls 2–3");
   await expect(selected).toBeFocused();
   await expect(selected).toBeInViewport();
+
+  await checkSkippedLineSelectors(page, sample, french);
 
   // Follow the guide: remove the truncated record but keep the blank line.
   const lines = (await readFile(sample, "utf8")).split("\n");
@@ -294,7 +333,7 @@ async function main() {
     for (const language of ["en", "fr"]) {
       await page.goto(viewer + "#" + language);
       await checkMalformedRecovery(page, join(root, "examples", "malformed-recovery.jsonl"), language);
-      console.log(language + " verified offline recovery warnings, line and call lookup, and repaired repeat count");
+      console.log(language + " verified offline recovery, session and baseline selectors, lookup and repair");
       await checkReplayLookup(page, join(root, "examples", "openai-responses.jsonl"), language, {
         calls:3, duplicates:3, replayLine:4, originalCall:1, range:"1–3"
       });
