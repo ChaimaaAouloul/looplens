@@ -72,6 +72,10 @@ Choose a synthetic log in the guide, then press **Enter** on the focused downloa
 
 ### Troubleshoot an import
 
+To reproduce a skipped line, run `node cli.js --strict --loops examples/malformed-recovery.jsonl` from the repository root. Expect exit code 3 and `Invalid JSON line` at line 2. The JSON report still contains three calls and one repeat on lines 4–5.
+
+Paste `examples/malformed-recovery.jsonl` into the live guide’s sample filter and press **Enter** to focus the download. Open the sample in the viewer. Under **Import details**, choose **Explain line** to inspect line 2. Switch to **Call position** and enter 2 to select the loop that begins on line 4. [English walkthrough](https://chaimaaaouloul.github.io/looplens/guide.html#malformed-recovery) · [Guide français](https://chaimaaaouloul.github.io/looplens/guide-fr.html#malformed-recovery)
+
 Use UTF-8 with one JSON object per line. If the viewer or CLI reports invalid UTF-8, re-export the complete file or convert a copy locally from its original encoding. The viewer keeps the previous session visible when decoding fails. LoopLens skips records with tool arguments nested more than 128 levels deep. A malformed JSON line interrupts a loop, and analysis resumes on the next line.
 
 ## What counts as a loop?
