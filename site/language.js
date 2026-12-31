@@ -68,11 +68,22 @@ if (sampleIndex) {
   });
   sampleIndex.querySelector(".sample-filter").hidden = false;
   filterSamples();
+  function onEscape(link, action) {
+    link.setAttribute("aria-keyshortcuts", "Escape");
+    link.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || event.defaultPrevented || event.isComposing ||
+          event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      action();
+    });
+  }
   for (const entry of entries) {
     const target = document.getElementById(entry.hash.slice(1));
-    target.setAttribute("aria-keyshortcuts", "Escape");
-    target.addEventListener("keydown", event => {
-      if (event.key !== "Escape" || event.defaultPrevented) return;
+    onEscape(entry, () => {
+      query.focus();
+      query.select();
+    });
+    onEscape(target, () => {
       if (entry.hidden) resetFilter();
       sampleIndex.open = true;
       entry.focus();

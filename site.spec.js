@@ -325,6 +325,33 @@ test("sample filters match translated labels and filenames while retaining keybo
   }
 });
 
+test("Escape from any sample entry selects the filter for a new search", async ({page}) => {
+  for (const guide of ["guide.html","guide-fr.html"]) {
+    await page.goto(site + guide + "#examples");
+    await page.locator(".sample-index summary").press("Enter");
+    const query = page.getByRole("searchbox");
+    const last = page.locator(".sample-index a").last();
+    await expect(last).toHaveAttribute("aria-keyshortcuts","Escape");
+    await last.press("Escape");
+    await expect(query).toBeFocused();
+    await query.fill("chat-replay.jsonl");
+    await query.press("Enter");
+    await expect(page.locator("#chat-replay")).toBeFocused();
+    await page.keyboard.press("Escape");
+    const entry = page.locator('.sample-index a[href="#chat-replay"]');
+    await expect(entry).toBeFocused();
+    await entry.press("Shift+Escape");
+    await expect(entry).toBeFocused();
+    await entry.press("Escape");
+    await expect(query).toBeFocused();
+    await expect(query).toHaveValue("chat-replay.jsonl");
+    await page.keyboard.type("codex");
+    await expect(query).toHaveValue("codex");
+    await expect(page.locator(".sample-index a:visible")).toHaveAttribute("href","#codex");
+    await expect(page).toHaveURL(/#chat-replay$/);
+  }
+});
+
 test("Enter in the sample filter navigates only for a single match", async ({page}) => {
   await page.setViewportSize({width:320,height:740});
   for (const guide of ["guide.html","guide-fr.html"]) {
