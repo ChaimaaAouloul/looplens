@@ -441,6 +441,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify that repairing the Chat tool list clears the offline warning and restores the loop on lines 1–3 in both languages and matching modes.
 - [x] Document which Chat name fields to preserve and how a malformed call affects neighboring reads in both guides.
 - [x] Break repeats and roll back the line for invalid client and server tool names in Claude Code and Anthropic Messages.
+- [x] Flag tool_use stops missing their tool blocks in Anthropic Messages and Claude Code while retaining valid replay boundaries.
 - [x] Show how removing a tool name changes repeat counts in the Anthropic sample in English and French.
 - [x] Reject blank or non-string replay IDs in OpenAI, Codex, Claude Code and Anthropic calls while retaining anonymous calls.
 - [x] Explain how to replace call IDs while preserving replay counts in both import guides.

@@ -1143,6 +1143,27 @@ test("malformed Anthropic MCP blocks roll back earlier calls on the same line", 
   }
 });
 
+test("Anthropic tool stops require a tool block even when text is present", () => {
+  const text = {type:"text",text:"Reading"};
+  const read = id => ({type:"tool_use",id,name:"read",input:{}});
+  for (const wrap of [message => message, message => ({type:"assistant",message})]) {
+    const event = (content,stop_reason = "tool_use") => wrap({role:"assistant",content,stop_reason});
+    const first = event([text,read("a")]);
+    const last = event([read("b")]);
+    for (const content of [undefined,null,[],[text]]) {
+      const result = parseSession(lines(first,event(content),last));
+      assert.deepEqual(result.diagnostics.malformedLines,[2]);
+      assert.deepEqual(result.calls.map(call => call.lineNumber),[1,3]);
+      assert.deepEqual(result.loops,[]);
+      assert.deepEqual(findLoops(result.calls,true),[]);
+    }
+    const replay = parseSession(lines(first,first,event([text],"end_turn"),last));
+    assert.equal(replay.malformed,0);
+    assert.equal(replay.diagnostics.duplicateCalls,1);
+    assert.equal(replay.loops.length,1);
+  }
+});
+
 test("invalid Anthropic and Claude Code tool names roll back the line and break repeats", () => {
   for (const message of [
     (...content) => ({role:"assistant",content}),

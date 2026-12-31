@@ -240,14 +240,21 @@ function createParser() {
     }
   }
 
-  function addAnthropicTools(source, content) {
-    if (!Array.isArray(content)) return;
-    for (const block of content) {
+  function addAnthropicTools(source, message) {
+    const blocks = Array.isArray(message?.content) ? message.content : [];
+    let hasTool = false;
+    for (const block of blocks) {
       if (block?.type === "mcp_tool_use") {
         addMcpTool(source, block, block.server_name, block.input);
       } else if (block?.type === "tool_use" || block?.type === "server_tool_use") {
         add(source, optionalCallId(block.id), completedToolName(block.name), block.input, block.type);
+      } else {
+        continue;
       }
+      hasTool = true;
+    }
+    if (message?.stop_reason === "tool_use" && !hasTool) {
+      throw new TypeError("Expected a tool block for a tool_use stop");
     }
   }
 
@@ -377,12 +384,12 @@ function createParser() {
       }
       if (alternatives) turn++;
     }
-    if (row.role === "assistant") addAnthropicTools("Anthropic Messages", row.content);
+    if (row.role === "assistant") addAnthropicTools("Anthropic Messages", row);
     const content = row?.message?.content;
     const event = row?.payload;
     if (row?.type === "user" && (typeof content === "string" ||
         (Array.isArray(content) && content.some(item => typeof item === "string" || ["text","image","document"].includes(item?.type))))) turn++;
-    if (row.type === "assistant") addAnthropicTools("Claude Code", content);
+    if (row.type === "assistant") addAnthropicTools("Claude Code", row.message);
     if (row?.type !== "response_item") return;
     if (event?.type === "message" && event.role === "user") turn++;
     addResponseTool(event,"Codex");
