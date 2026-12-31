@@ -622,6 +622,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 
 - [x] Count shell_call command lists once per tool invocation and isolate execution environments in both matching modes.
 - [x] Reject blank commands in completed shell batches before they can suppress corrected calls as replays.
+- [x] Demonstrate how a corrected shell batch reuses its ID and starts a new near match in both guides.
 - [x] Reject shell container references with missing, blank or non-string IDs and retain corrected calls on subsequent lines.
 - [x] Demonstrate the difference between changing and removing a shell container ID in both sample guides.
 - [x] Explain container ID requirements and near matching in the standalone viewer’s bilingual import help.
