@@ -696,6 +696,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify Home and End reach the first and last saved errors in the extracted viewer with 21 malformed records in both languages.
 - [x] Teach inline keyboard review and the optional jump to source lookup in both recovery walkthroughs.
 - [x] Inspect multiple baseline errors in Import details while keeping session lookup and selection independent.
+- [x] Expose the selected baseline error as the selector’s accessible description after keyboard navigation and language changes.
 - [x] Demonstrate independent session and baseline line explanations with the recovery sample in both guides.
 - [x] Check the offline selectors by keyboard in both languages, including different simultaneous session and baseline errors.
 - [x] Teach keyboard users how to inspect a second import error from the skipped-line selector in both guides.

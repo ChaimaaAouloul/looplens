@@ -137,7 +137,7 @@ input[type=checkbox]{accent-color:var(--lime)}
 <div id="baseline-lookup" class="row" hidden>
   <label for="baseline-line">Skipped baseline line</label>
   <select id="baseline-line" aria-describedby="baseline-reason"></select>
-  <output id="baseline-reason" for="baseline-line"></output>
+  <span id="baseline-reason" role="status"></span>
 </div></details>
 <div class="row"><h2>Call timeline</h2><small class="push" id="range"></small><button id="zoom" aria-pressed="false">Zoom to selected loop</button></div>
 <canvas role="img" aria-describedby="legend range" aria-label="Tool calls in order"></canvas>

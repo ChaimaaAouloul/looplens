@@ -1604,10 +1604,14 @@ test("baseline error lookup translates independently and clears on replacement o
   const reason = page.locator("#baseline-reason");
   await expect(line.locator("option")).toHaveText(["1","2","4"]);
   await expect(reason).toHaveText("Invalid JSON line");
-  await line.selectOption("2");
+  await expect(line).toHaveAccessibleDescription("Invalid JSON line");
+  await line.press("ArrowDown");
+  await expect(line).toBeFocused();
+  await expect(line).toHaveAccessibleDescription("Invalid event or tool fields");
   await expect(reason).toHaveText("Invalid event or tool fields");
   await page.locator("#language").click();
   await expect(page.getByLabel("Ligne ignorée de la référence")).toHaveValue("2");
+  await expect(page.getByLabel("Ligne ignorée de la référence")).toHaveAccessibleDescription("Champs d’événement ou d’outil invalides");
   await expect(reason).toHaveText("Champs d’événement ou d’outil invalides");
   await expect(page.locator("#line-feedback")).toContainText("Ligne JSON invalide");
   await expect(page.locator("#diagnostics")).not.toContainText("private text");
