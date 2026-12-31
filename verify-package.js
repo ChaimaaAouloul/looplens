@@ -150,6 +150,27 @@ async function checkMalformedRecovery(page, sample, language) {
   await expect(details).not.toContainText(reason);
 }
 
+async function checkShellRecovery(page, sample, language) {
+  const lines = (await readFile(sample, "utf8")).split("\n");
+  lines.splice(2, 0, lines[1]);
+  lines[1] = lines[1].replace('"git status"', '""');
+  assert.notEqual(lines[1], lines[2], "The second batch needs a git status command");
+  const french = language === "fr";
+  await page.reload();
+  await page.locator("#file").setInputFiles({
+    name:"corrected-shell.jsonl", mimeType:"application/json", buffer:Buffer.from(lines.join("\n"))
+  });
+  await expect(page.locator("#total")).toHaveText("3");
+  await expect(page.locator("#repeats")).toHaveText("0");
+  await page.locator("#diagnostics summary").press("Enter");
+  await expect(page.locator("#skipped-line")).toHaveValue("2");
+  await expect(page.locator("#session-input")).toContainText(french ?
+    "Appels en double ignorés : 0" : "Duplicate calls skipped: 0");
+  await page.locator("#near").press("Space");
+  await expect(page.locator("#repeats")).toHaveText("1");
+  await expect(page.locator("#list button")).toHaveAccessibleDescription(french ? "Lignes 3–4" : "Lines 3–4");
+}
+
 async function checkReplayLookup(page, sample, language, expected) {
   const french = language === "fr";
   const {calls, duplicates, replayLine, originalCall, range} = expected;
@@ -368,6 +389,8 @@ async function main() {
       await page.goto(viewer + "#" + language);
       await checkMalformedRecovery(page, join(root, "examples", "malformed-recovery.jsonl"), language);
       console.log(language + " verified offline recovery, session and baseline selectors, lookup and repair");
+      await checkShellRecovery(page, join(root, "examples", "openai-shell.jsonl"), language);
+      console.log(language + " verified corrected shell batch IDs and near match location");
       await checkReplayLookup(page, join(root, "examples", "openai-responses.jsonl"), language, {
         calls:3, duplicates:3, replayLine:4, originalCall:1, range:"1–3"
       });
