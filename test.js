@@ -398,6 +398,26 @@ test("completed Chat tool choices require assistant messages while partial choic
   assert.equal(partial.loops.length,1);
 });
 
+test("a Chat tool finish without a call interrupts repeats and releases sibling choice IDs", () => {
+  const read = id => ({role:"assistant",tool_calls:[{type:"function",id,function:{name:"read",arguments:"{}"}}]});
+  const choice = (message,index) => ({finish_reason:"tool_calls",message,index});
+  const response = (...choices) => ({object:"chat.completion",id:"chat",choices});
+  const first = choice(read("a"),0);
+  const corrected = response(first,choice(read("b"),1));
+  for (const finish_reason of ["tool_calls","function_call"]) {
+    for (const tool_calls of [undefined,null,[]]) {
+      const empty = {finish_reason,index:1,message:{role:"assistant",tool_calls,function_call:null}};
+      const result = parseSession(lines(read("before"),response(empty),read("after"),
+        response(first,empty),corrected));
+      assert.deepEqual(result.diagnostics.malformedLines,[2,4]);
+      assert.deepEqual(result.calls.map(call => call.lineNumber),[1,3,5,5]);
+      assert.equal(result.diagnostics.duplicateCalls,0);
+      assert.deepEqual(result.loops,[]);
+      assert.deepEqual(findLoops(result.calls,true),[]);
+    }
+  }
+});
+
 test("Chat completion envelopes isolate alternative choices and ignore partial events", () => {
   const choice = id => ({
     finish_reason:"tool_calls",message:{role:"assistant",tool_calls:[

@@ -357,6 +357,9 @@ function createParser() {
           if (choice.message?.role !== "assistant") {
             throw new TypeError("Expected an assistant message for a completed Chat tool choice");
           }
+          if (!choice.message.tool_calls?.length && choice.message.function_call == null) {
+            throw new TypeError("Expected a tool call in a completed Chat tool choice");
+          }
           if (alternatives && choice.index != null) {
             if (!Number.isSafeInteger(choice.index) || choice.index < 0 || indexes.has(choice.index)) {
               throw new TypeError("Expected a unique nonnegative Chat choice index");
