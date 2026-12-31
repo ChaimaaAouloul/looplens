@@ -1212,6 +1212,19 @@ test("user text and images alongside tool results break Claude and Anthropic run
   }
 });
 
+test("local shell requires an executable but preserves empty arguments on corrected calls", () => {
+  const shell = command => ({type:"local_shell_call",call_id:"a",action:{type:"exec",command}});
+  const corrected = shell(["printf","%s",""]);
+  for (const wrap of [codex, item => ({object:"response",output:[item]})]) {
+    const result = parseSession(lines(wrap(shell(["","arg"])),wrap(corrected),wrap(corrected)));
+    assert.deepEqual(result.diagnostics.malformedLines,[1]);
+    assert.deepEqual(result.calls.map(call => call.lineNumber),[2]);
+    assert.deepEqual(JSON.parse(result.calls[0].label).command,corrected.action.command);
+    assert.equal(result.diagnostics.firstDuplicateLine,3);
+    assert.equal(result.diagnostics.firstDuplicateOriginalLine,2);
+  }
+});
+
 test("invalid local shell commands roll back their line and allow corrected calls", () => {
   const read = call_id => ({type:"function_call",call_id,name:"read",arguments:"{}"});
   const response = (...output) => ({object:"response",output});
