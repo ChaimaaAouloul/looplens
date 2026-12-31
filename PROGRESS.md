@@ -403,3 +403,12 @@ At b1d1e0f, GitHub showed 620 commits on main, 0 stars and 1 fork.
 - Strict JSON users previously saw a line number without a reason. At 2ad94c3, all 76 strict comparisons against bdfb0a6 preserved the report bytes and exit code across 19 samples, both matching modes and both JSON formats. The new guide commands identify the damaged baseline on stderr and save a parseable comparison.
 - The hourly suite passed 451 browser checks with two skips. The rebuilt ZIP passed 38 offline downloads and the CLI comparisons in both modes.
 - Next, check whether the offline verifier catches a mismatch between the recovery sample and the translated first-error messages. The v0.17.0 downloads predate this guidance.
+
+## 2026-12-31 04:33 UTC
+
+At ccf7048, GitHub showed 625 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- Recovered imports used to hide the first error inside Import details. Since 08b45ca, the viewer also announces the reason beside each session and baseline warning. The offline check added in 00b4e93 confirms that repairing the sample clears the warning and raises the repeat count from one to two in both languages.
+- Source lookup gave the same answer for truncated and blank records. At 37b177f it identifies the first 20 malformed session lines and explains the first error. In a 21-error test, the last line still received the generic no-loop message because the parser retains only 20 line numbers.
+- Both guides at ccf7048 show how line 2 differs from call 2. The live guides and viewer matched the Pages build. The hourly suite passed 454 browser checks with two skips, and all 38 offline downloads passed.
+- Next, verify the lookup exercise in the extracted ZIP, including keyboard focus on calls 2–3. The published v0.17.0 downloads predate the recovery and lookup changes.
