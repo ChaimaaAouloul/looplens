@@ -694,6 +694,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show the first malformed line and reason even when the viewer cannot recover any supported calls.
 - [x] Include the same line and reason in CLI failures for either input while keeping report output empty.
 - [x] Explain the first skipped line separately for recovered sessions and baselines in CLI text reports.
+- [x] Show additional skipped lines and safe reasons in CLI text reports up to 20 per input, with a count for the rest.
 - [x] Give CI users the first error reason for each input on strict-mode stderr while preserving JSON report bytes.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.

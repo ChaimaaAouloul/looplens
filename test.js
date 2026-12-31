@@ -47,9 +47,23 @@ test("CLI text reports separate first errors for recovered sessions and baseline
       {input,encoding:"utf8"});
     assert.equal(result.status,flags.includes("--strict") ? 3 : 0);
     assert.match(result.stdout,/First error \(session\): Invalid JSON in tool arguments/);
+    assert.match(result.stdout,/Skipped line 2 \(session\): Invalid event or tool fields/);
+    assert.doesNotMatch(result.stdout,/Skipped line 1 |Not shown/);
     assert.match(result.stdout,/First error \(baseline\): Invalid JSON line/);
     assert.doesNotMatch(result.stdout + result.stderr,/private text/);
   }
+});
+
+test("CLI text limits baseline error details to the first 20 skipped records", () => {
+  const {spawnSync} = require("node:child_process");
+  const input = "private text\n" + "\nnull\n".repeat(20) + lines(claude("a",{}));
+  const result = spawnSync(process.execPath,["cli.js","examples/codex.jsonl","-"],{input,encoding:"utf8"});
+  assert.equal(result.status,0);
+  assert.equal(result.stderr,"");
+  assert.equal(result.stdout.match(/Skipped line /g).length,19);
+  assert.match(result.stdout,/Skipped line 39 \(baseline\): Invalid event or tool fields/);
+  assert.match(result.stdout,/Not shown \(baseline\): 1 additional malformed line\n/);
+  assert.doesNotMatch(result.stdout,/private text|Skipped line 41|First error \(session\)/);
 });
 
 test("Claude image and document prompts separate repetitions", () => {

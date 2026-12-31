@@ -26,6 +26,7 @@ async function inspect(path, {near, details, text}, role) {
   if (text) {
     report.widest = loops.reduce((width,loop) => Math.max(width,loop.width),0);
     report.diagnostics = session.diagnostics;
+    report.malformedReasons = session.malformedReasons;
   }
   return {
     report: details ? detailedReport(report,calls,loops,near,session.diagnostics) : report,
@@ -179,6 +180,14 @@ Examples
       (report.malformed ? " (first at line " + report.firstMalformedLine + ")" : ""));
     if (report.malformed) {
       console.log("First error (" + key + "): " + inputs[key].firstMalformedReason);
+      for (const [line,reason] of report.malformedReasons) {
+        if (line === report.firstMalformedLine) continue;
+        console.log("Skipped line " + line + " (" + key + "): " + reason);
+      }
+      const remaining = report.malformed - report.malformedReasons.size;
+      if (remaining) {
+        console.log("Not shown (" + key + "): " + quantity(remaining,"additional malformed line"));
+      }
     }
     const {duplicateCalls,firstDuplicateLine,firstDuplicateOriginalLine} = report.diagnostics;
     if (duplicateCalls) {
