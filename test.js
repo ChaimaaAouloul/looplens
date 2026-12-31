@@ -567,7 +567,7 @@ test("CLI stops parsing flags after the option terminator", () => {
     assert.equal(duplicate.stdout,"");
     const strict = run("--strict","--json",budget,"--","--help",budget);
     assert.equal(strict.status,3);
-    assert.equal(strict.stderr,"baseline: --strict rejected malformed input at line 2\n");
+    assert.equal(strict.stderr,"baseline: --strict rejected malformed input at line 2: Invalid JSON line\n");
     assert.equal(JSON.parse(strict.stdout).baseline.malformed,1);
     const result = JSON.parse(run("--json","--","--near","--help").stdout);
     assert.equal(result.session.repeats,0);
@@ -1615,8 +1615,22 @@ test("strict diagnostics identify each affected input and suppress budget failur
   ]) {
     const result = spawnSync(process.execPath,["cli.js","--strict","--max-repeats=0","--json",...files],{encoding:"utf8"});
     assert.equal(result.status,3);
-    assert.equal(result.stderr,roles.map(role => role + ": --strict rejected malformed input at line 2\n").join(""));
+    assert.equal(result.stderr,roles.map(role => role + ": --strict rejected malformed input at line 2: Invalid JSON line\n").join(""));
     assert.ok(JSON.parse(result.stdout).session.calls);
+  }
+});
+
+test("strict JSON reports retain their bytes while stderr distinguishes different input failures", () => {
+  const {spawnSync} = require("node:child_process");
+  const input = lines(codex({type:"function_call",name:"read",arguments:"private text"}),claude("a",{}));
+  for (const format of ["--json","--loops"]) {
+    const run = (...flags) => spawnSync(process.execPath,["cli.js",format,...flags,"-","examples/malformed-recovery.jsonl"],
+      {input,encoding:"utf8"});
+    const strict = run("--strict");
+    assert.equal(strict.status,3);
+    assert.equal(strict.stdout,run().stdout);
+    assert.equal(strict.stderr,"session: --strict rejected malformed input at line 1: Invalid JSON in tool arguments\n" +
+      "baseline: --strict rejected malformed input at line 2: Invalid JSON line\n");
   }
 });
 

@@ -24,11 +24,13 @@ async function inspect(path, {near, details, text}, role) {
   const loops = near ? findLoops(calls,true) : session.loops;
   const report = {...summarize(calls,loops,text),malformed,firstMalformedLine};
   if (text) {
-    report.firstMalformedReason = session.firstMalformedReason;
     report.widest = loops.reduce((width,loop) => Math.max(width,loop.width),0);
     report.diagnostics = session.diagnostics;
   }
-  return details ? detailedReport(report,calls,loops,near,session.diagnostics) : report;
+  return {
+    report: details ? detailedReport(report,calls,loops,near,session.diagnostics) : report,
+    firstMalformedReason: session.firstMalformedReason
+  };
 }
 
 function quantity(count, noun) {
@@ -125,14 +127,16 @@ Examples
   if (Number.isFinite(rateIncrease) && paths.length !== 2) throw new Error("--max-rate-increase requires a baseline.");
   const details = options.includes("--loops");
   const settings = {near:options.includes("--near"),details,text:!details && !options.includes("--json")};
-  const session = await inspect(paths[0],settings,"session");
-  const result = paths[1] ? compareReports(session,await inspect(paths[1],settings,"baseline")) : {session};
+  const inputs = {session: await inspect(paths[0],settings,"session")};
+  if (paths[1]) inputs.baseline = await inspect(paths[1],settings,"baseline");
+  const session = inputs.session.report;
+  const result = inputs.baseline ? compareReports(session,inputs.baseline.report) : {session};
   if (options.includes("--strict") && (session.malformed || result.baseline?.malformed)) {
     process.exitCode = 3;
-    for (const role of ["session","baseline"]) {
-      const report = result[role];
-      if (report?.malformed) {
-        console.error(role + ": --strict rejected malformed input at line " + report.firstMalformedLine);
+    for (const [role,{report,firstMalformedReason}] of Object.entries(inputs)) {
+      if (report.malformed) {
+        console.error(role + ": --strict rejected malformed input at line " + report.firstMalformedLine +
+          ": " + firstMalformedReason);
       }
     }
   } else {
@@ -174,7 +178,7 @@ Examples
       ", " + quantity(report.malformed,"malformed line") +
       (report.malformed ? " (first at line " + report.firstMalformedLine + ")" : ""));
     if (report.malformed) {
-      console.log("First error (" + key + "): " + report.firstMalformedReason);
+      console.log("First error (" + key + "): " + inputs[key].firstMalformedReason);
     }
     const {duplicateCalls,firstDuplicateLine,firstDuplicateOriginalLine} = report.diagnostics;
     if (duplicateCalls) {
