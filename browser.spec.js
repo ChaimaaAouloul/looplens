@@ -1569,6 +1569,7 @@ test("source lookup explains the error limit only beyond the retained lines when
     await input.press("Enter");
   }
   await upload(page,"\n" + "null\n".repeat(20) + sample);
+  await expect(page.locator("#status")).toContainText("Skipped malformed lines: 21 ");
   await lookup(1);
   await expect(feedback).toHaveText("No loop spans that line.");
   await lookup(21);
@@ -1580,6 +1581,7 @@ test("source lookup explains the error limit only beyond the retained lines when
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
   await page.locator("#language").click();
   await upload(page,"null\n".repeat(19) + sample);
+  await expect(page.locator("#status")).toContainText("Skipped malformed lines: 20 ");
   await lookup(22);
   await expect(feedback).toHaveText("No loop spans that line.");
 });
