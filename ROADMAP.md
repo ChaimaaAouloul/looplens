@@ -622,6 +622,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 ## OpenAI Responses shell batches
 
 - [x] Count shell_call command lists once per tool invocation and isolate execution environments in both matching modes.
+- [x] Reject malformed shell environments before they consume corrected call IDs in Codex and Responses logs.
 - [x] Reject blank commands in completed shell batches before they can suppress corrected calls as replays.
 - [x] Demonstrate how a corrected shell batch reuses its ID and starts a new near match in both guides.
 - [x] Verify the corrected shell sample offline in both languages, including the near match’s accessible line range.

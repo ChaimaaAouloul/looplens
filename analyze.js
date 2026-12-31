@@ -186,6 +186,9 @@ function createParser() {
       }
       // A batch has one call ID. Identical commands in different containers are distinct.
       const environment = item.environment;
+      if (environment != null && (typeof environment.type !== "string" || !environment.type.trim())) {
+        throw new TypeError("Expected a shell environment type");
+      }
       if (environment?.type === "container_reference" &&
           (typeof environment.container_id !== "string" || !environment.container_id.trim())) {
         throw new TypeError("Expected a shell container ID");

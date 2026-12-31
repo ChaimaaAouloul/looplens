@@ -849,6 +849,23 @@ test("Responses shell batches preserve command order, environment and replay IDs
   assert.deepEqual(findLoops(result.calls,true),[{start:0,width:1,count:3,length:3}]);
 });
 
+test("shell environment types are validated before reserving replay IDs", () => {
+  const batch = environment => ({type:"shell_call",call_id:"a",action:{commands:["pwd"]},environment});
+  const corrected = batch({type:"local"});
+  for (const wrap of [codex, item => ({object:"response",output:[item]})]) {
+    for (const environment of [false,42,[],"local",{},{type:null},{type:1},{type:"  "}]) {
+      const result = parseSession(lines(wrap(batch(environment)),wrap(corrected),wrap(corrected)));
+      assert.deepEqual(result.diagnostics.malformedLines,[1]);
+      assert.deepEqual(result.calls.map(call => call.lineNumber),[2]);
+      assert.equal(result.diagnostics.firstDuplicateLine,3);
+      assert.equal(result.diagnostics.firstDuplicateOriginalLine,2);
+    }
+    for (const environment of [undefined,null,{type:"local"},{type:"container_auto"}]) {
+      assert.equal(parseSession(lines(wrap(batch(environment)))).calls.length,1);
+    }
+  }
+});
+
 test("shell container references require a nonblank ID before replay detection", () => {
   const batch = (call_id,container_id) => ({
     type:"shell_call",call_id,status:"completed",action:{commands:["pwd"]},
