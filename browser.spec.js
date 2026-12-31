@@ -89,6 +89,7 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("Each completed shell_call");
   await expect(page.locator("#session-help")).toContainText("every command must contain more than whitespace");
   await expect(page.locator("#session-help")).toContainText('Later arguments can be empty, as in ["printf", "%s", ""]');
+  await expect(page.locator("#session-help")).toContainText('{"type":"local"}. A bare string like "local"');
   await expect(page.locator("#session-help")).toContainText("container_reference, keep container_id as a nonblank string");
   await expect(page.locator("#session-help")).toContainText("keep the response id as a nonblank string");
   await expect(page.locator("#session-help")).toContainText("keep that choice in the same position");
@@ -113,6 +114,7 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("Chaque shell_call terminé");
   await expect(page.locator("#session-help")).toContainText("chaque commande doit contenir au moins un caractère non blanc");
   await expect(page.locator("#session-help")).toContainText('Les arguments suivants peuvent être vides, comme dans ["printf", "%s", ""]');
+  await expect(page.locator("#session-help")).toContainText('{"type":"local"}. Avec une simple chaîne comme "local"');
   await expect(page.locator("#session-help")).toContainText("container_reference, conservez un identifiant container_id");
   await expect(page.locator("#session-help")).toContainText("gardez un index distinct par choix");
   await expect(page.locator("#session-help")).toContainText("gardez ce choix à la même position");
