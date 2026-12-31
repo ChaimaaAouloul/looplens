@@ -303,18 +303,22 @@ async function main() {
           await expect(entry).toBeFocused();
           await expect(filter).toHaveValue(name);
         }
-        // Search for a different download so a stale language link cannot pass.
+        // A pasted CLI path must find the right download even from a different fragment.
         const nextName = names[(names.indexOf(name) + 1) % names.length];
-        await filter.fill(nextName);
         const toggle = tab.locator("header .language");
-        await expect(toggle).toHaveAttribute("href", translated + "#" + basename(nextName, ".jsonl"));
+        const nextFragment = "#" + basename(nextName, ".jsonl");
+        for (const prefix of ["examples/", "./examples/", ".\\examples\\"]) {
+          await filter.fill(prefix + nextName);
+          await expect(tab.locator(".sample-index a:visible")).toHaveAttribute("href", nextFragment);
+          await expect(toggle).toHaveAttribute("href", translated + nextFragment);
+        }
         await toggle.press("Enter");
         await expect(tab.locator(`a[download="${nextName}"]`)).toBeFocused();
         await tab.keyboard.press("Escape");
         await expect(filter).toHaveValue("");
         await tab.close();
       }
-      console.log(guide + " verified " + names.length + " offline downloads, keyboard returns and translated searches");
+      console.log(guide + " verified " + names.length + " offline downloads, keyboard returns and translated path searches");
     }
     await page.goto(viewer);
     for (const name of names) {
