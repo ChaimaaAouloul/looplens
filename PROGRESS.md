@@ -384,3 +384,12 @@ At b724f4f, GitHub showed 603 commits on main, 0 stars and 1 fork.
 - Switching languages after a search could reopen a previous download. Both live guides now link to the single matching sample while the index is open. Only its ID enters the URL. Closing the index restores the current section link.
 - The live guides, stylesheet and viewer matched the Pages build. The extracted ZIP passed all 38 language switches from a different starting download, with an empty search field on arrival.
 - Next, check browser history navigation with an active filter. The published v0.17.0 ZIP predates sample filtering.
+
+## 2026-12-31 00:30 UTC
+
+At fb1561b, GitHub showed 612 commits on main, 0 stars and 1 fork.
+
+- After Back, refocusing the sample index restores the translated search result. Both live guides also accept relative paths from CLI examples. All 114 path searches passed across 19 samples, three path forms and two languages.
+- Malformed tool namespaces and incomplete shell container references could create false repeats or consume a corrected call’s ID. The CLI and viewer now flag those lines. Both guides include reproducible edits to the Codex and shell samples.
+- Import details now distinguish invalid JSON lines, malformed argument JSON, invalid event fields and values outside supported limits. The live viewer identified line 2 of the recovery sample in both languages. The hourly run passed 448 browser checks with two skips and the ZIP passed 38 downloads.
+- Next, check first-error guidance when a file has no usable calls. The published v0.17.0 viewer predates these import changes.
