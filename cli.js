@@ -24,6 +24,7 @@ async function inspect(path, {near, details, text}, role) {
   const loops = near ? findLoops(calls,true) : session.loops;
   const report = {...summarize(calls,loops,text),malformed,firstMalformedLine};
   if (text) {
+    report.firstMalformedReason = session.firstMalformedReason;
     report.widest = loops.reduce((width,loop) => Math.max(width,loop.width),0);
     report.diagnostics = session.diagnostics;
   }
@@ -172,6 +173,9 @@ Examples
       (report.seconds === null ? "time unavailable" : "~" + report.seconds + "s") +
       ", " + quantity(report.malformed,"malformed line") +
       (report.malformed ? " (first at line " + report.firstMalformedLine + ")" : ""));
+    if (report.malformed) {
+      console.log("First error (" + key + "): " + report.firstMalformedReason);
+    }
     const {duplicateCalls,firstDuplicateLine,firstDuplicateOriginalLine} = report.diagnostics;
     if (duplicateCalls) {
       console.log("Duplicate calls skipped (" + key + "): " + duplicateCalls +

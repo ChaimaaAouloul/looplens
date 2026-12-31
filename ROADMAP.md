@@ -681,6 +681,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Identify the first import error in both languages for sessions and baselines without showing raw parser messages.
 - [x] Show the first malformed line and reason even when the viewer cannot recover any supported calls.
 - [x] Include the same line and reason in CLI failures for either input while keeping report output empty.
+- [x] Explain the first skipped line separately for recovered sessions and baselines in CLI text reports.
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
 - [x] Review new reproducible reports in this repository. Keep starter tasks available for contributors.

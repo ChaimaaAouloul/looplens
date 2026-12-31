@@ -38,6 +38,20 @@ test("CLI identifies the first malformed line when no calls survive without echo
   }
 });
 
+test("CLI text reports separate first errors for recovered sessions and baselines", () => {
+  const {spawnSync} = require("node:child_process");
+  const input = lines(codex({type:"function_call",name:"read",arguments:"private text"}),null,
+    claude("a",{}));
+  for (const flags of [[],["--near","--strict"]]) {
+    const result = spawnSync(process.execPath,["cli.js",...flags,"-","examples/malformed-recovery.jsonl"],
+      {input,encoding:"utf8"});
+    assert.equal(result.status,flags.includes("--strict") ? 3 : 0);
+    assert.match(result.stdout,/First error \(session\): Invalid JSON in tool arguments/);
+    assert.match(result.stdout,/First error \(baseline\): Invalid JSON line/);
+    assert.doesNotMatch(result.stdout + result.stderr,/private text/);
+  }
+});
+
 test("Claude image and document prompts separate repetitions", () => {
   for (const type of ["image","document"]) {
     const prompt = {type:"user",message:{content:[{type,source:{type:"url",url:"https://example.invalid/attachment"}}]}};
