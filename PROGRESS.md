@@ -458,3 +458,12 @@ At 82c9b9e, GitHub showed 667 of 1,000 commits on main, 0 of 100 stars and 1 for
 - Chat lists containing null allowed false repeats across a skipped call. The parser at ddd0cdd now interrupts the sequence. The guides at f0b935b and standalone help at 82c9b9e explain how an empty list preserves it.
 - The ZIP check at 48dd5dd caught the missing warning in 4878235 in both languages. The rebuilt package passed both matching modes and all 38 downloads. The live viewer matched the build. The hourly suite passed 469 browser checks with two skips.
 - The latest release remains v0.17.0. Next, check completed Chat choices that declare tool calls but omit the message, then verify the portable release candidate.
+
+## 2026-12-31 20:38 UTC
+
+At beea211, GitHub showed 671 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- A completed Chat response could hide a gap between repeated reads when a tool choice lacked an assistant message or a call. The fixes at c31b405 and 9634c2b reject the whole line and free the other choices’ IDs. Partial responses still pass through without adding calls.
+- In 12 strict-mode checks with the reordered replay sample, line 1 failed validation and the corrected line 2 retained all four calls and both repeats. The CLI exited with code 3 in exact and near modes.
+- The help at beea211 explains the completion rule in both languages. The 320 px check passed in all three browsers, and the extracted ZIP passed 38 downloads and both Chat repair exercises.
+- Next, verify the missing-choice recovery in the extracted viewer before preparing portable assets to replace v0.17.0.
