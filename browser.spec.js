@@ -93,6 +93,7 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("container_reference, keep container_id as a nonblank string");
   await expect(page.locator("#session-help")).toContainText("keep the response id as a nonblank string");
   await expect(page.locator("#session-help")).toContainText("keep that choice in the same position");
+  await expect(page.locator("#session-help")).toContainText("skip the entire completion, including other choices");
   await expect(page.locator("#session-help")).toContainText("An empty list [] adds no calls. The list [null] makes LoopLens skip the whole line");
   await expect(page.locator("#session-help")).toContainText("If tool_id is missing or null, keep a valid timestamp");
   await expect(page.locator("#session-help")).toContainText("keep server_label on OpenAI mcp_call");
@@ -119,6 +120,7 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("container_reference, conservez un identifiant container_id");
   await expect(page.locator("#session-help")).toContainText("gardez un index distinct par choix");
   await expect(page.locator("#session-help")).toContainText("gardez ce choix à la même position");
+  await expect(page.locator("#session-help")).toContainText("ignore toute la réponse, y compris les autres choix");
   await expect(page.locator("#session-help")).toContainText("La liste vide [] n’ajoute aucun appel. Avec [null], LoopLens ignore toute la ligne");
   await expect(page.locator("#session-help")).toContainText("Si tool_id est absent ou vaut null, gardez un horodatage valide");
   await expect(page.locator("#session-help")).toContainText("conservez server_label dans les éléments mcp_call");
