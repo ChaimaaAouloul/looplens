@@ -81,6 +81,14 @@ function rollingKeys() {
   };
 }
 
+class NoSupportedCallsError extends Error {
+  constructor(firstMalformedLine, firstMalformedReason) {
+    super("No supported tool calls found. Choose a supported session JSONL file.");
+    this.firstMalformedLine = firstMalformedLine;
+    this.firstMalformedReason = firstMalformedReason;
+  }
+}
+
 function createParser() {
   const calls = [];
   const seen = new Map();
@@ -412,13 +420,13 @@ function createParser() {
   }
 
   function finish() {
-    if (!calls.length) throw new Error("No supported tool calls found. Choose a supported session JSONL file.");
+    const firstMalformedLine = malformedLines[0] ?? null;
+    if (!calls.length) throw new NoSupportedCallsError(firstMalformedLine, firstMalformedReason);
     const timestampedCalls = calls.reduce((count,call) => count + Number.isFinite(call.timestamp),0);
     const firstDuplicateOriginalLine = firstDuplicateOriginalCall === null
       ? null : calls[firstDuplicateOriginalCall - 1].lineNumber;
     const diagnostics = {lines:lineNumber, blankLines, duplicateCalls, firstDuplicateLine,
       firstDuplicateOriginalLine, firstDuplicateOriginalCall, timestampedCalls, malformedLines};
-    const firstMalformedLine = malformedLines[0] ?? null;
     return { calls, malformed, firstMalformedLine, firstMalformedReason, diagnostics, loops: findLoops(calls) };
   }
   return {line, finish};

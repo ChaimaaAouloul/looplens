@@ -157,6 +157,25 @@ test("bad imports preserve the demo and Codex recovery works", async ({page}) =>
   await expect(page.locator("#repeats")).toHaveText("1");
 });
 
+test("failed imports show only the first malformed line and a safe localized reason", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  await open(page);
+  const status = page.locator("#status");
+  await upload(page,"\n{private text\nnull");
+  await expect(status).toContainText("Line 2 · Invalid JSON line.");
+  await expect(status).not.toContainText("private");
+  await page.locator("#language").click();
+  await expect(status).toContainText("Ligne 2 · Ligne JSON invalide.");
+  await upload(page,"{}\n\nnull","#baseline");
+  await expect(status).toContainText("Échec de l’import de la référence");
+  await expect(status).toContainText("Ligne 3 · Champs d’événement ou d’outil invalides.");
+  await expect(page.locator("#total")).toHaveText("80");
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  await upload(page,"{}");
+  await expect(status).toContainText("Aucun appel reconnu");
+  await expect(status).not.toContainText("Ligne 3");
+});
+
 test("corrupt input preserves the previous session and identifies the encoding problem", async ({page}) => {
   await open(page);
   await upload(page,Buffer.from([0x7b, 0x22, 0xff, 0x22, 0x7d]));

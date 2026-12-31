@@ -1,3 +1,4 @@
+/* global NoSupportedCallsError */
 "use strict";
 const byId = id => document.getElementById(id);
 const canvas = document.querySelector("canvas");
@@ -393,7 +394,11 @@ function updateStatus() {
   if (reading) notices.push(translate(reading.comparing ? "Reading baseline…" : "Reading session…"));
   if (cancellation) notices.push(translate(cancellation));
   if (importError) {
-    const message = translate(importError.message);
+    let message = translate(importError.message);
+    if (importError.firstMalformedLine) {
+      message += " " + translate("Line ") + importError.firstMalformedLine + " · " +
+        translate(importError.firstMalformedReason) + ".";
+    }
     notices.push(importError.comparing ? translate("Baseline import failed. ") + message :
       message + translate(" Previous session still displayed."));
   }
@@ -743,8 +748,7 @@ async function* readFileChunks(file, signal) {
 
 const knownImportErrors = new Set([
   "Choose a file up to 256 MiB.",
-  "Invalid UTF-8. Choose a UTF-8 JSONL file.",
-  "No supported tool calls found. Choose a supported session JSONL file."
+  "Invalid UTF-8. Choose a UTF-8 JSONL file."
 ]);
 
 async function load(file, comparing = false) {
@@ -771,8 +775,13 @@ async function load(file, comparing = false) {
     }
   } catch (error) {
     if (!signal.aborted) {
-      const message = knownImportErrors.has(error?.message) ? error.message : "Could not read the file. Select it again.";
-      importError = {message,comparing};
+      if (error instanceof NoSupportedCallsError) {
+        const {message,firstMalformedLine,firstMalformedReason} = error;
+        importError = {message,comparing,firstMalformedLine,firstMalformedReason};
+      } else {
+        const message = knownImportErrors.has(error?.message) ? error.message : "Could not read the file. Select it again.";
+        importError = {message,comparing};
+      }
     }
   } finally {
     if (!signal.aborted) {
