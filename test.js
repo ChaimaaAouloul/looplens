@@ -28,6 +28,16 @@ test("CLI failures identify the input role and emit no partial JSON", () => {
   assert.equal(missing.stdout,"");
 });
 
+test("CLI identifies the first malformed line when no calls survive without echoing input", () => {
+  const {spawnSync} = require("node:child_process");
+  for (const [role,args] of [["session",["--json","-"]],["baseline",["--loops","examples/codex.jsonl","-"]]]) {
+    const result = spawnSync(process.execPath,["cli.js",...args],{encoding:"utf8",input:"{}\n\n{private text\nnull"});
+    assert.equal(result.status,1);
+    assert.equal(result.stdout,"");
+    assert.equal(result.stderr,role + ": No supported tool calls found. Choose a supported session JSONL file. Line 3: Invalid JSON line.\n");
+  }
+});
+
 test("Claude image and document prompts separate repetitions", () => {
   for (const type of ["image","document"]) {
     const prompt = {type:"user",message:{content:[{type,source:{type:"url",url:"https://example.invalid/attachment"}}]}};

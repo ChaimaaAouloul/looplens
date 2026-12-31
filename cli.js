@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const {createReadStream} = require("node:fs");
-const {parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate,rateDeltaPoints} = require("./analyze");
+const {NoSupportedCallsError,parseChunks,decodeUtf8,findLoops,summarize,detailedReport,compareReports,repeatRate,rateDeltaPoints} = require("./analyze");
 
 const usage = "Usage: node cli.js [options] [--] <session.jsonl | -> [baseline.jsonl | -]";
 function usageError(reason) {
@@ -14,7 +14,11 @@ async function inspect(path, {near, details, text}, role) {
     const input = path === "-" ? process.stdin : createReadStream(path);
     session = await parseChunks(decodeUtf8(input));
   } catch (error) {
-    throw new Error(role + ": " + (error.code || error.message), {cause:error});
+    let message = error.code || error.message;
+    if (error instanceof NoSupportedCallsError && error.firstMalformedLine) {
+      message += " Line " + error.firstMalformedLine + ": " + error.firstMalformedReason + ".";
+    }
+    throw new Error(role + ": " + message, {cause:error});
   }
   const {calls,malformed,firstMalformedLine} = session;
   const loops = near ? findLoops(calls,true) : session.loops;

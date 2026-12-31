@@ -649,4 +649,4 @@ function compareReports(current, baseline) {
   return comparison;
 }
 
-if (typeof module !== "undefined") module.exports = { parseSession, findLoops, parseChunks, decodeUtf8, summarize, toolCategory, categoryBreakdown, sessionSources, loopSources, argumentTokenTotal, detailedReport, repeatRate, rateDeltaPoints, compareReports };
+if (typeof module !== "undefined") module.exports = { NoSupportedCallsError, parseSession, findLoops, parseChunks, decodeUtf8, summarize, toolCategory, categoryBreakdown, sessionSources, loopSources, argumentTokenTotal, detailedReport, repeatRate, rateDeltaPoints, compareReports };
