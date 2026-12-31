@@ -152,7 +152,7 @@ Compare a baseline’s repeat rate with `--max-rate-increase=N`, where N is a wh
 
 Use `--require-timing` when you need a duration for every repeat. A missing or reversed interval in either input triggers exit 2. Sessions with zero repeats pass. Run `node cli.js --require-timing --loops examples/mixed-timing.jsonl` to locate the first gap on line 2.
 
-Use `--strict` to detect incomplete reports. If either log contains malformed lines and both inputs can be analyzed, the CLI still prints the report and exits with status 3. The CLI identifies each affected input and its first malformed line on stderr. This takes priority over a repeat budget violation. Unreadable input, invalid UTF-8 or a log with no supported calls still returns status 1.
+Use `--strict` to detect incomplete reports. If either log contains malformed lines and both inputs can be analyzed, the CLI still prints the report and exits with status 3. For each affected input, stderr gives the first malformed line and a reason such as `Invalid JSON in tool arguments`. This takes priority over a repeat budget violation. Unreadable input, invalid UTF-8 or a log with no supported calls still returns status 1.
 
 The synthetic Claude Code sample repeats two calls. This command prints a report and exits with status 2 because the budget allows one repeat.
 

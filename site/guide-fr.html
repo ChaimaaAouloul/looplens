@@ -186,6 +186,9 @@ node cli.js --loops examples/openai-responses.jsonl examples/openai-shell.jsonl<
     <h3 id="exit-codes" tabindex="-1">Codes de sortie de la CLI</h3>
     <p>Appliquez cette commande à l’exemple de journal invalide. Elle affiche un rapport JSON où <code>diagnostics.malformedLines</code> vaut <code>[2]</code>, puis renvoie le code 3.</p>
     <pre><code>node cli.js --strict --loops examples/malformed-recovery.jsonl</code></pre>
+    <p>Utilisez ensuite le même journal comme référence. Redirigez la sortie standard pour enregistrer le rapport JSON et garder le diagnostic visible dans le terminal.</p>
+    <pre><code>node cli.js --strict --loops examples/codex.jsonl examples/malformed-recovery.jsonl &gt; report.json</code></pre>
+    <p>La commande renvoie le code 3. La sortie d’erreur indique <code>baseline: --strict rejected malformed input at line 2: Invalid JSON line</code>. Dans le rapport, <code>baseline.firstMalformedLine</code> vaut <code>2</code> et <code>session.firstMalformedLine</code> vaut <code>null</code>.</p>
     <p>Les deux exemples comptent deux répétitions. Cette commande en autorise deux au maximum et échoue en cas de hausse par rapport à la référence Codex. Avec <code>--strict</code>, les lignes ignorées ont priorité sur le dépassement du seuil.</p>
     <pre><code>node cli.js --json --strict --max-repeats=2 --max-repeat-increase=0 examples/claude-code.jsonl examples/codex.jsonl</code></pre>
     <p>Avec <code>--max-repeat-percent</code>, choisissez un pourcentage entier de 0 à 100. L’exemple Claude Code respecte le seuil de 40 % avec deux répétitions en cinq appels. L’exemple Codex dépasse ce seuil avec deux répétitions en trois appels et renvoie le code 2.</p>
