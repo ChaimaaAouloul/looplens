@@ -440,3 +440,11 @@ At 1f85cf4, GitHub showed 655 of 1,000 commits on main, 0 of 100 stars and 1 for
 - Blank batch commands and empty local executable names could consume call IDs and hide corrected shell actions. The fixes at fd76d1e and 336409f passed eight strict-mode cases across Codex and Responses. Legitimate empty arguments still load.
 - Both live guides at 80353a1 and the viewer matched the Pages build. The extracted viewer check at 1f85cf4 confirms that the corrected batch on line 3 starts a near match on lines 3–4. All 38 downloads passed. The hourly browser suite passed 469 checks with two skips.
 - The latest release remains v0.17.0. Next, document the difference between a blank batch command and an empty argument in standalone import help and prepare the next portable release.
+
+## 2026-12-31 16:35 UTC
+
+At 628aeb1, GitHub showed 657 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- The standalone help now explains why a whitespace-only command invalidates a batch while `["printf", "%s", ""]` keeps its empty argument. Both translations passed in Chromium, Firefox and WebKit.
+- The deployed viewer matched the extracted ZIP. All 38 downloads and both corrected shell batch exercises passed offline.
+- The published v0.17.0 viewer still accepts blank commands that can hide corrected calls. Next, verify local shell recovery in the extracted viewer and rebuild the portable assets from a clean checkout.
