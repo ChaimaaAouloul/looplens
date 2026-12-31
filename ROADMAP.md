@@ -684,6 +684,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show each retained line’s own error reason during source lookup without exporting the reasons in JSON reports.
 - [x] Select a skipped session line in Import details and focus its explanation without retyping the line number.
 - [x] Inspect multiple baseline errors in Import details while keeping session lookup and selection independent.
+- [x] Demonstrate independent session and baseline line explanations with the recovery sample in both guides.
 - [x] Teach keyboard users how to inspect a second import error from the skipped-line selector in both guides.
 - [x] Demonstrate how to tell truncated JSON from a valid JSON value with an invalid event shape in both guides.
 - [x] Walk through line 2, blank line 3 and retained call 2 in both recovery guides and explain the lookup limit.
