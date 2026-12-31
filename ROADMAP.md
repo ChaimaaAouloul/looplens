@@ -678,6 +678,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Document isolated Playwright output directories for concurrent local browser checks and verify portable imports in parallel.
 
 - [x] Wait for session diagnostics before importing the baseline in the malformed-line regression test.
+- [x] Identify the first import error in both languages for sessions and baselines without showing raw parser messages.
 
 - [x] Verify the release download and CLI continue to agree on generated data after future changes.
 - [x] Review new reproducible reports in this repository. Keep starter tasks available for contributors.

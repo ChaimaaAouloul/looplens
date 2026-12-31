@@ -1646,6 +1646,27 @@ test("French source line labels and retry disclosures fit at 320 pixels", async 
   }
 });
 
+test("first import errors distinguish JSON lines, nested arguments and invalid fields privately", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  await open(page);
+  const valid = await readFile("examples/codex.jsonl","utf8");
+  const call = args => JSON.stringify({type:"response_item",payload:{
+    type:"function_call",name:"read",arguments:args
+  }});
+  await upload(page,[call("private argument"),"private row",valid].join("\n"));
+  const session = page.locator("#session-input");
+  await expect(session).toContainText("First error: Invalid JSON in tool arguments");
+  await upload(page,["null",call("private argument"),valid].join("\n"),"#baseline");
+  const baseline = page.locator("#baseline-input");
+  await expect(baseline).toContainText("First error: Invalid event or tool fields");
+  await page.locator("#diagnostics summary").click();
+  await expect(page.locator("#diagnostics")).not.toContainText("private");
+  await page.locator("#language").click();
+  await expect(session).toContainText("Première erreur : JSON invalide dans les arguments de l’outil");
+  await expect(baseline).toContainText("Champs d’événement ou d’outil invalides");
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+});
+
 test("import details list malformed line numbers without exposing skipped records", async ({page}) => {
   await open(page);
   await page.locator("#file").setInputFiles("examples/malformed-recovery.jsonl");
@@ -1657,6 +1678,7 @@ test("import details list malformed line numbers without exposing skipped record
   const baseline = page.locator("#baseline-input");
   await expect(baseline).toContainText("18, 19, 20 · More malformed lines: 3");
   await expect(baseline).not.toContainText("synthetic skipped content");
+  await expect(baseline).toContainText("First error: Invalid JSON line");
   await page.locator("#language").click();
   await expect(page.locator("#session-input")).toContainText("Numéros des lignes invalides : 2");
   await expect(baseline).toContainText("Autres lignes invalides : 3");

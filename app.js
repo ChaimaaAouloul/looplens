@@ -86,7 +86,8 @@ function inputSummary(data, label) {
   if (!malformedLines.length) return summary;
   const remaining = data.malformed - malformedLines.length;
   return summary + translate(" · Malformed line numbers: ") + malformedLines.join(", ") +
-    (remaining ? translate(" · More malformed lines: ") + remaining : "");
+    (remaining ? translate(" · More malformed lines: ") + remaining : "") +
+    translate(" · First error: ") + translate(data.firstMalformedReason);
 }
 
 function compare() {

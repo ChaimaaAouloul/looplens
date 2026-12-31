@@ -93,6 +93,7 @@ function createParser() {
   let firstDuplicateLine = null;
   let firstDuplicateOriginalCall = null;
   const malformedLines = [];
+  let firstMalformedReason = null;
   let turn = 0;
   let sessionId = "";
   // A truncated Realtime log may first identify its conversation in response.done.
@@ -378,8 +379,10 @@ function createParser() {
     const previousPendingCallIds = pendingCallIds;
     const previousPendingCallCount = pendingCallIds.length;
     lineIds.length = 0;
+    let row;
     try {
-      consume(JSON.parse(trimmed));
+      row = JSON.parse(trimmed);
+      consume(row);
       if (duplicateCalls > previousDuplicates) firstDuplicateLine ??= lineNumber;
       if (sessionId && pendingResponseId) {
         pendingResponseId = undefined;
@@ -387,6 +390,13 @@ function createParser() {
       }
     } catch (error) {
       if (!(error instanceof SyntaxError || error instanceof RangeError || error instanceof TypeError)) throw error;
+      // Native parser errors can include excerpts from the log. Keep only fixed labels.
+      if (!malformed) {
+        if (row === undefined) firstMalformedReason = "Invalid JSON line";
+        else if (error instanceof SyntaxError) firstMalformedReason = "Invalid JSON in tool arguments";
+        else if (error instanceof RangeError) firstMalformedReason = "Value exceeds supported limits";
+        else firstMalformedReason = "Invalid event or tool fields";
+      }
       calls.length = before;
       duplicateCalls = previousDuplicates;
       if (!previousDuplicates) firstDuplicateOriginalCall = null;
@@ -409,7 +419,7 @@ function createParser() {
     const diagnostics = {lines:lineNumber, blankLines, duplicateCalls, firstDuplicateLine,
       firstDuplicateOriginalLine, firstDuplicateOriginalCall, timestampedCalls, malformedLines};
     const firstMalformedLine = malformedLines[0] ?? null;
-    return { calls, malformed, firstMalformedLine, diagnostics, loops: findLoops(calls) };
+    return { calls, malformed, firstMalformedLine, firstMalformedReason, diagnostics, loops: findLoops(calls) };
   }
   return {line, finish};
 }
