@@ -85,6 +85,7 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("conversation.created");
   await expect(page.locator("#session-help")).toContainText("response.done");
   await expect(page.locator("#session-help")).toContainText("Each completed shell_call");
+  await expect(page.locator("#session-help")).toContainText("container_reference, keep container_id as a nonblank string");
   await expect(page.locator("#session-help")).toContainText("keep the response id as a nonblank string");
   await expect(page.locator("#session-help")).toContainText("keep that choice in the same position");
   await expect(page.locator("#session-help")).toContainText("If tool_id is missing or null, keep a valid timestamp");
@@ -104,6 +105,7 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("conversation.created");
   await expect(page.locator("#session-help")).toContainText("response.done");
   await expect(page.locator("#session-help")).toContainText("Chaque shell_call terminé");
+  await expect(page.locator("#session-help")).toContainText("container_reference, conservez un identifiant container_id");
   await expect(page.locator("#session-help")).toContainText("gardez un index distinct par choix");
   await expect(page.locator("#session-help")).toContainText("gardez ce choix à la même position");
   await expect(page.locator("#session-help")).toContainText("Si tool_id est absent ou vaut null, gardez un horodatage valide");
