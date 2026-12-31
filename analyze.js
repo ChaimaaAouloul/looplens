@@ -181,7 +181,7 @@ function createParser() {
     if (item.type === "shell_call") {
       const commands = item.action?.commands;
       if (!Array.isArray(commands) || !commands.length ||
-          !commands.every(command => typeof command === "string")) {
+          !commands.every(command => typeof command === "string" && command.trim())) {
         throw new TypeError("Expected a shell command list");
       }
       // A batch has one call ID. Identical commands in different containers are distinct.

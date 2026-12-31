@@ -871,13 +871,15 @@ test("shell container references require a nonblank ID before replay detection",
 
 test("invalid shell batches roll back sibling calls and allow corrected IDs", () => {
   const call = {type:"shell_call",status:"completed",call_id:"a",action:{commands:["npm test"]}};
-  for (const commands of [undefined,[], "npm test",["npm test",null]]) {
+  for (const commands of [undefined,[], "npm test",["npm test",null],[""],["npm test"," \t\n"]]) {
     const result = parseSession(lines(
       {object:"response",output:[call,{...call,call_id:"b",action:{commands}}]},
       {object:"response",output:[call,{...call,call_id:"b"}]}
     ));
     assert.deepEqual(result.diagnostics.malformedLines,[1]);
     assert.deepEqual(result.calls.map(item => item.lineNumber),[2,2]);
+    assert.equal(result.diagnostics.duplicateCalls,0);
+    assert.deepEqual(findLoops(result.calls,true),result.loops);
     assert.equal(result.loops.length,1);
   }
 });
