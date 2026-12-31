@@ -166,6 +166,38 @@ async function checkMalformedRecovery(page, sample, language) {
   await expect(details).not.toContainText(reason);
 }
 
+async function checkAnthropicRecovery(page, sample, language) {
+  const lines = (await readFile(sample, "utf8")).split("\n");
+  const missingName = JSON.parse(lines[3]);
+  delete missingName.content[0].name;
+  const missingBlock = {role:"assistant",content:[],stop_reason:"tool_use"};
+  const file = page.locator("#file");
+  const status = page.locator("#status");
+  const french = language === "fr";
+  for (const event of [missingName, missingBlock]) {
+    await page.reload();
+    lines[3] = JSON.stringify(event);
+    await file.setInputFiles({
+      name:basename(sample), mimeType:"application/json", buffer:Buffer.from(lines.join("\n"))
+    });
+    await expect(status).toContainText(french ? "première à la ligne 4" : "first at line 4");
+    await expect(page.locator("#total")).toHaveText("3");
+    await expect(page.locator("#skipped-line")).toHaveValue("4");
+    await expect(page.locator("#repeats")).toHaveText("0");
+    await page.locator("#near").check();
+    await expect(page.locator("#repeats")).toHaveText("0");
+
+    await file.setInputFiles(sample);
+    await expect(page.locator("#total")).toHaveText("4");
+    await expect(status).toBeEmpty();
+    await expect(page.locator("#skipped-line option")).toHaveCount(0);
+    await expect(page.locator("#repeats")).toHaveText("2");
+    await page.locator("#near").uncheck();
+    await expect(page.locator("#repeats")).toHaveText("2");
+    await expect(page.locator("#list button")).toHaveAccessibleDescription(french ? "Lignes 2–6" : "Lines 2–6");
+  }
+}
+
 async function checkChatRecovery(page, sample, language) {
   const lines = (await readFile(sample, "utf8")).split("\n");
   async function importList(toolCalls) {
@@ -487,6 +519,8 @@ async function main() {
       await page.goto(viewer + "#" + language);
       await checkMalformedRecovery(page, join(root, "examples", "malformed-recovery.jsonl"), language);
       console.log(language + " verified offline recovery, session and baseline selectors, lookup and repair");
+      await checkAnthropicRecovery(page, join(root, "examples", "anthropic-messages.jsonl"), language);
+      console.log(language + " verified offline Anthropic name and tool block repairs");
       await checkChatRecovery(page, join(root, "examples", "openai-chat.jsonl"), language);
       console.log(language + " verified offline Chat list recovery in both matching modes");
       await checkShellRecovery(page, join(root, "examples", "openai-shell.jsonl"), language);

@@ -444,6 +444,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Flag tool_use stops missing their tool blocks in Anthropic Messages and Claude Code while retaining valid replay boundaries.
 - [x] Show how removing a tool name changes repeat counts in the Anthropic sample in English and French.
 - [x] Demonstrate restoring both repeats after a missing Anthropic tool block in both sample guides.
+- [x] Verify that restoring an Anthropic name or tool block clears the offline error selector and restores the loop on lines 2–6.
 - [x] Reject blank or non-string replay IDs in OpenAI, Codex, Claude Code and Anthropic calls while retaining anonymous calls.
 - [x] Explain how to replace call IDs while preserving replay counts in both import guides.
 - [x] Cache distinct aliases per exact loop step for repeated searches while respecting category filters.
