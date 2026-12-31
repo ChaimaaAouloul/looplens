@@ -412,3 +412,12 @@ At ccf7048, GitHub showed 625 of 1,000 commits on main, 0 of 100 stars and 1 for
 - Source lookup gave the same answer for truncated and blank records. At 37b177f it identifies the first 20 malformed session lines and explains the first error. In a 21-error test, the last line still received the generic no-loop message because the parser retains only 20 line numbers.
 - Both guides at ccf7048 show how line 2 differs from call 2. The live guides and viewer matched the Pages build. The hourly suite passed 454 browser checks with two skips, and all 38 offline downloads passed.
 - Next, verify the lookup exercise in the extracted ZIP, including keyboard focus on calls 2–3. The published v0.17.0 downloads predate the recovery and lookup changes.
+
+## 2026-12-31 08:26 UTC
+
+At dcba11a, GitHub showed 634 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- Lookup used to explain only the first skipped line. At e6e130e it gives each of the first 20 its own reason. All 76 comparisons with the earlier CLI matched stdout, stderr and exit status.
+- Session lookup previously required retyping a line number. The selector at 0ff7152 moves focus to its explanation. Baselines with multiple skipped lines gained a separate selector at d4500df. Both live guides now show how to compare errors in the two files.
+- The extracted ZIP checks focus on calls 2–3 at 795cdbe. At dcba11a the verifier also selects line 3 by keyboard and checks that the baseline explanation leaves the session on line 2. Both languages passed, and both caught the missing selector in a pre-d4500df viewer. The hourly suite passed 460 browser checks with two skips and all 38 offline downloads passed.
+- The latest release is still v0.17.0. Next, review the release checklist and prepare the updated offline viewer and guides for distribution.
