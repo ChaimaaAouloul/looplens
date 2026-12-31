@@ -168,6 +168,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show how repeats within a Chat choice differ from replays of the full response in both guides.
 - [x] Demonstrate how to find the original loop when a replay reverses Chat choices sharing a source line.
 - [x] Show how missing assistant messages and tool lists move both Chat loops to the corrected replay in both guides.
+- [x] Check both recovered loop locations and the hidden duplicate shortcut in the offline Chat replay exercise.
 - [x] Verify keyboard focus on the second Chat loop in both languages in the extracted offline package.
 - [x] Read legacy Chat function_call messages without requiring tool IDs.
 - [x] Treat legacy Chat completion finish reasons consistently with direct messages.

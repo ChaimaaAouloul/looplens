@@ -260,6 +260,39 @@ async function checkReplayLookup(page, sample, language, expected) {
   await expect(selected).toBeInViewport();
 }
 
+async function checkChatChoiceRecovery(page, sample, language) {
+  const [first, replay] = (await readFile(sample, "utf8")).split("\n");
+  const french = language === "fr";
+  for (const key of ["message", "tool_calls"]) {
+    const completion = JSON.parse(first);
+    const choice = completion.choices[1];
+    const parent = key === "message" ? choice : choice.message;
+    assert.ok(Object.hasOwn(parent, key));
+    parent.missing = parent[key];
+    delete parent[key];
+    await page.reload();
+    await page.locator("#file").setInputFiles({
+      name:"recovered-choices.jsonl", mimeType:"application/json",
+      buffer:Buffer.from(JSON.stringify(completion) + "\n" + replay)
+    });
+    await expect(page.locator("#status")).toContainText(french ? "première à la ligne 1" : "first at line 1");
+    await expect(page.locator("#total")).toHaveText("4");
+    await page.locator("#diagnostics summary").press("Enter");
+    await expect(page.locator("#session-input")).toContainText(french ?
+      "Appels en double ignorés : 0" : "Duplicate calls skipped: 0");
+    await expect(page.locator("#find-original")).toBeHidden();
+    const loops = page.locator("#list button");
+    for (const near of [false, true]) {
+      await page.locator("#near").setChecked(near);
+      await expect(page.locator("#repeats")).toHaveText("2");
+      await expect(loops).toHaveCount(2);
+      for (const loop of await loops.all()) {
+        await expect(loop).toHaveAccessibleDescription(french ? "Ligne 2" : "Line 2");
+      }
+    }
+  }
+}
+
 async function checkKeyboardWalkthrough(page, root) {
   await page.setViewportSize({width:320,height:740});
   for (const [guide,home] of [["guide.html","index.html"],["guide-fr.html","fr.html"]]) {
@@ -468,6 +501,8 @@ async function main() {
         calls:4, duplicates:4, replayLine:2, originalCall:3, range:"3–4"
       });
       console.log(language + " verified offline Chat replay lookup on a shared line");
+      await checkChatChoiceRecovery(page, join(root, "examples", "chat-replay.jsonl"), language);
+      console.log(language + " verified both recovered Chat loops on line 2");
       await checkCopilotAliases(page, join(root, "examples", "copilot-mcp.jsonl"));
       console.log(language + " verified offline Copilot aliases in exact and near modes");
     }
