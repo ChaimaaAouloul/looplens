@@ -430,3 +430,13 @@ At b252a0b, GitHub showed 645 of 1,000 commits on main, 0 of 100 stars and 1 for
 - CLI text reports at 801f0f5 explain up to 20 errors per file and count any extras. All 76 strict-mode JSON comparisons matched the previous stdout, stderr and exit status.
 - At 5ee7272 keyboard users can review session errors without leaving the selector. The extracted viewer check at 6791b66 reached errors 1 and 20 in a 21-error file in both languages. Both live walkthroughs at b252a0b matched the build. The hourly suite passed 463 browser checks with two skips and all 38 offline downloads passed.
 - The v0.17.0 downloads still predate the filters and recovery controls. Next, check the release instructions against the new keyboard exercises and verify both assets from a clean build.
+
+## 2026-12-31 16:27 UTC
+
+At 1f85cf4, GitHub showed 655 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- The release checklist at 224e1f6 adds a local ZIP check before publication. A clean Node 22 rebuild of 96a60c4 matched both local assets byte for byte.
+- Escape now returns from any sample entry to the filter and selects the query at c2ce831. Full paths containing spaces previously returned zero matches. The fix at 226431f passed 190 offline path searches across both languages, with directory names kept out of guide URLs.
+- Blank batch commands and empty local executable names could consume call IDs and hide corrected shell actions. The fixes at fd76d1e and 336409f passed eight strict-mode cases across Codex and Responses. Legitimate empty arguments still load.
+- Both live guides at 80353a1 and the viewer matched the Pages build. The extracted viewer check at 1f85cf4 confirms that the corrected batch on line 3 starts a near match on lines 3–4. All 38 downloads passed. The hourly browser suite passed 469 checks with two skips.
+- The latest release remains v0.17.0. Next, document the difference between a blank batch command and an empty argument in standalone import help and prepare the next portable release.
