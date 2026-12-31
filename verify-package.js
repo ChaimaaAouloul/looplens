@@ -171,6 +171,25 @@ async function checkShellRecovery(page, sample, language) {
   await expect(page.locator("#list button")).toHaveAccessibleDescription(french ? "Lignes 3–4" : "Lines 3–4");
 }
 
+async function checkLocalShellRecovery(page, language) {
+  const response = command => JSON.stringify({
+    object:"response",
+    output:[{type:"local_shell_call",call_id:"local",action:{type:"exec",command}}]
+  });
+  const corrected = response(["printf","%s",""]);
+  const lines = [response(["","%s",""]), corrected, corrected];
+  await page.reload();
+  await page.locator("#file").setInputFiles({
+    name:"local-shell.jsonl", mimeType:"application/json", buffer:Buffer.from(lines.join("\n"))
+  });
+  await expect(page.locator("#total")).toHaveText("1");
+  await page.locator("#diagnostics summary").press("Enter");
+  await expect(page.locator("#skipped-line")).toHaveValue("1");
+  await expect(page.locator("#session-input")).toContainText(language === "fr" ?
+    "Premier doublon à la ligne 3 (original à la ligne 2, appel 1)" :
+    "First duplicate at line 3 (original at line 2, call 1)");
+}
+
 async function checkReplayLookup(page, sample, language, expected) {
   const french = language === "fr";
   const {calls, duplicates, replayLine, originalCall, range} = expected;
@@ -391,6 +410,8 @@ async function main() {
       console.log(language + " verified offline recovery, session and baseline selectors, lookup and repair");
       await checkShellRecovery(page, join(root, "examples", "openai-shell.jsonl"), language);
       console.log(language + " verified corrected shell batch IDs and near match location");
+      await checkLocalShellRecovery(page, language);
+      console.log(language + " verified local shell recovery and replay location");
       await checkReplayLookup(page, join(root, "examples", "openai-responses.jsonl"), language, {
         calls:3, duplicates:3, replayLine:4, originalCall:1, range:"1–3"
       });
