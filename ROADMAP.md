@@ -430,6 +430,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Put the replay counts and original-call lookup beside the OpenAI Responses download in both guides.
 - [x] Verify the Responses replay counts and keyboard jump to calls 1–3 in each offline language.
 - [x] Prevent false loops across malformed Chat function, custom and legacy tool names, including completed choices.
+- [x] Break repeats across malformed Chat tool lists and release sibling IDs for corrected messages and completions.
 - [x] Document which Chat name fields to preserve and how a malformed call affects neighboring reads in both guides.
 - [x] Break repeats and roll back the line for invalid client and server tool names in Claude Code and Anthropic Messages.
 - [x] Show how removing a tool name changes repeat counts in the Anthropic sample in English and French.

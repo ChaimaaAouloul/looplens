@@ -217,13 +217,19 @@ function createParser() {
 
   function addChatMessage(message, branch) {
     if (message?.role !== "assistant") return;
-    if (!Array.isArray(message.tool_calls) || !message.tool_calls.length) {
+    if (message.tool_calls != null && !Array.isArray(message.tool_calls)) {
+      throw new TypeError("Expected a Chat tool call list");
+    }
+    if (!message.tool_calls?.length) {
       const legacy = message.function_call;
       if (legacy != null) add("OpenAI Chat", null, completedToolName(legacy.name), decodeArguments(legacy.arguments));
       return;
     }
     for (const tool of message.tool_calls) {
-      if (tool?.type !== "custom" && tool?.type !== "function") continue;
+      if (typeof tool?.type !== "string" || !tool.type.trim()) {
+        throw new TypeError("Expected a Chat tool call type");
+      }
+      if (tool.type !== "custom" && tool.type !== "function") continue;
       const callId = optionalCallId(tool.id);
       const id = branch && callId ? [...branch,callId] : callId;
       if (tool.type === "custom") {
