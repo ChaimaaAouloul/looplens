@@ -83,6 +83,7 @@ async function checkSkippedLineSelectors(page, sample, french) {
   const baseline = page.getByLabel(french ? "Ligne ignorée de la référence" : "Skipped baseline line");
   await expect(baseline.locator("option")).toHaveText(["2", "3"]);
   await baseline.press("ArrowDown");
+  await expect(baseline).toHaveAccessibleDescription(invalidEvent);
   await expect(page.locator("#baseline-reason")).toHaveText(invalidEvent);
   await expect(skipped).toHaveAccessibleDescription(invalidJson);
   await expect(position).toHaveValue("2");
@@ -92,9 +93,10 @@ async function checkSkippedLineSelectors(page, sample, french) {
 
   // Keep a valid call after the 21 errors so the viewer can recover the file.
   const overflow = "{\n".repeat(19) + "null\n{\n" + lines[0];
-  await file.setInputFiles({
+  const overflowFile = {
     name:"overflow.jsonl", mimeType:"application/json", buffer:Buffer.from(overflow)
-  });
+  };
+  await file.setInputFiles(overflowFile);
   await expect(skipped.locator("option")).toHaveCount(20);
   await skipped.press("End");
   await expect(skipped).toHaveValue("20");
@@ -103,6 +105,20 @@ async function checkSkippedLineSelectors(page, sample, french) {
   await expect(skipped).toHaveValue("1");
   await expect(skipped).toHaveAccessibleDescription(invalidJson);
   await expect(skipped).toBeFocused();
+
+  const compare = page.locator("#baseline");
+  await compare.setInputFiles(overflowFile);
+  await expect(baseline.locator("option")).toHaveCount(20);
+  await baseline.press("End");
+  await expect(baseline).toBeFocused();
+  await expect(baseline).toHaveValue("20");
+  await expect(baseline).toHaveAccessibleDescription(invalidEvent);
+  await expect(skipped).toHaveValue("1");
+  await expect(skipped).toHaveAccessibleDescription(invalidJson);
+  await page.locator("#clear").press("Enter");
+  await expect(compare).toBeFocused();
+  await expect(baseline.locator("option")).toHaveCount(0);
+  await expect(page.locator("#baseline-reason")).toBeEmpty();
 }
 
 async function checkMalformedRecovery(page, sample, language) {

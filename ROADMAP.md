@@ -699,6 +699,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Expose the selected baseline error as the selector’s accessible description after keyboard navigation and language changes.
 - [x] Demonstrate independent session and baseline line explanations with the recovery sample in both guides.
 - [x] Check the offline selectors by keyboard in both languages, including different simultaneous session and baseline errors.
+- [x] Verify independent accessible descriptions at the 20-error limit in the offline viewer and restore keyboard focus when clearing a comparison.
 - [x] Teach keyboard users how to inspect a second import error from the skipped-line selector in both guides.
 - [x] Demonstrate how to tell truncated JSON from a valid JSON value with an invalid event shape in both guides.
 - [x] Walk through line 2, blank line 3 and retained call 2 in both recovery guides and explain the lookup limit.
