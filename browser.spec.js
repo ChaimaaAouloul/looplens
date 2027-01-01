@@ -187,6 +187,10 @@ test("failed imports let keyboard users review up to 20 localized errors private
   await expect(summary).toHaveText("Failed session import · errors shown: 2 / 2");
   await summary.press("Enter");
   await expect(errors).toHaveText(["Line 2 · Invalid JSON line","Line 3 · Invalid event or tool fields"]);
+  await summary.press("Escape");
+  await expect(page.locator("#file")).toBeFocused();
+  await expect(errors.first()).toBeHidden();
+  await summary.press("Enter");
   await page.locator("#language").click();
   await expect(status).toContainText("Ligne 2 · Ligne JSON invalide.");
   await expect(errors.last()).toBeVisible();
@@ -197,8 +201,13 @@ test("failed imports let keyboard users review up to 20 localized errors private
   await summary.press("Space");
   await expect(errors).toHaveCount(20);
   await expect(errors.last()).toHaveText("Ligne 20 · Ligne JSON invalide");
+  await expect(page.locator("#failed-import p")).toContainText("Appuyez sur Échap");
   await expect(page.locator("#failed-import")).not.toContainText("private");
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  await summary.press("Escape");
+  await expect(page.locator("#baseline")).toBeFocused();
+  await expect(errors.first()).toBeHidden();
+  await expect(summary).toBeVisible();
   await upload(page,"{}\n\nnull","#baseline");
   await expect(status).toContainText("Échec de l’import de la référence");
   await expect(status).toContainText("Ligne 3 · Champs d’événement ou d’outil invalides.");

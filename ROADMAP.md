@@ -735,6 +735,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Let keyboard users expand up to 20 localized errors for a rejected file while retaining the previous session and baseline.
 - [x] Verify offline that a failed baseline replacement preserves the selected comparison error and session lookup, then clears its error list with the comparison.
 - [x] Show how to inspect a rejected comparison file and distinguish its line numbers from the active baseline in both guides.
+- [x] Return keyboard focus from a failed import summary to the correct session or baseline file selector with Escape.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 

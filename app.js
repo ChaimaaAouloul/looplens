@@ -1008,6 +1008,12 @@ byId("list").onkeydown = event => {
   select(session.visible[index]);
   byId("list").children[index].focus();
 };
+byId("failed-summary").onkeydown = event => {
+  if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
+  event.preventDefault();
+  byId("failed-import").open = false;
+  byId(importError.comparing ? "baseline" : "file").focus();
+};
 byId("detail").onkeydown = event => {
   if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
   event.preventDefault();

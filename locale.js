@@ -163,6 +163,7 @@ const french = {
   "unavailable":"indisponible",
   "Estimated repeat cost · ~":"Coût estimé des répétitions · ~",
   "This loop · ~":"Cette boucle · ~",
+  "Press Escape to return to the file selector.":"Appuyez sur Échap pour revenir au sélecteur de fichier.",
   "Failed session import · errors shown: ":"Échec de l’import de la session · erreurs affichées : ",
   "Failed baseline import · errors shown: ":"Échec de l’import de la référence · erreurs affichées : ",
   "Line ":"Ligne ","Lines ":"Lignes ",
