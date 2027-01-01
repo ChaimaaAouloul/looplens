@@ -185,6 +185,9 @@ test("failed imports let keyboard users review up to 20 localized errors private
   const summary = page.locator("#failed-summary");
   const errors = page.locator("#failed-lines li");
   await expect(summary).toHaveText("Failed session import · errors shown: 2 / 2");
+  const shortcuts = page.locator("#shortcuts");
+  await shortcuts.locator("summary").press("Enter");
+  await expect(shortcuts).toContainText("Escape to return to Open JSONL or Compare file");
   await summary.press("Enter");
   await expect(errors).toHaveText(["Line 2 · Invalid JSON line","Line 3 · Invalid event or tool fields"]);
   await summary.press("Escape");
@@ -193,6 +196,7 @@ test("failed imports let keyboard users review up to 20 localized errors private
   await summary.press("Enter");
   await page.locator("#language").click();
   await expect(status).toContainText("Ligne 2 · Ligne JSON invalide.");
+  await expect(shortcuts).toContainText("Échap pour revenir à Ouvrir un JSONL ou à Comparer un fichier");
   await expect(errors.last()).toBeVisible();
   await expect(errors.last()).toHaveText("Ligne 3 · Champs d’événement ou d’outil invalides");
   await upload(page,"private text\n".repeat(21),"#baseline");

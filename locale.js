@@ -163,6 +163,7 @@ const french = {
   "unavailable":"indisponible",
   "Estimated repeat cost · ~":"Coût estimé des répétitions · ~",
   "This loop · ~":"Cette boucle · ~",
+  "If a file fails to import with several errors, focus the failed import summary. Press Enter to review up to 20 errors or Escape to return to Open JSONL or Compare file.":"Si l’import échoue avec plusieurs erreurs, placez le focus sur le résumé de l’échec. Appuyez sur Entrée pour consulter jusqu’à 20 erreurs ou sur Échap pour revenir à Ouvrir un JSONL ou à Comparer un fichier.",
   "Press Escape to return to the file selector.":"Appuyez sur Échap pour revenir au sélecteur de fichier.",
   "Failed session import · errors shown: ":"Échec de l’import de la session · erreurs affichées : ",
   "Failed baseline import · errors shown: ":"Échec de l’import de la référence · erreurs affichées : ",
