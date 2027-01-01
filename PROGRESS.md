@@ -531,4 +531,5 @@ At daf1e91, GitHub showed 729 of 1,000 commits on main, 0 of 100 stars and 1 for
 - Escape on the active file selector cancels its import. The other selector and Shift+Escape leave it running. The shortcut disappears when the read ends.
 - The extracted viewer paused each replacement after one byte. Escape released the reader and kept focus on the selector. All 16 saved reports matched the original CLI comparison across both selectors, languages, matching modes and JSON formats.
 - The live viewer matched the extracted ZIP. All 38 offline sample downloads passed. Browser checks had 496 passes and two skips.
-- The published v0.17.0 predates these changes. Next, check whether cancelling a large import works after the parser has already processed complete calls.
+- At 3521525 GitHub showed 731 commits, 0 stars and 1 fork. After 10,000 complete calls, Chromium, Firefox and WebKit cancelled both imports midway through the UTF-8 bytes for 雪. Each reader released its lock, the cancellation notice stayed visible and the original Claude Code session and Codex baseline remained active.
+- The published v0.17.0 predates these changes. Next, check whether a subsequent retry can finish the same split character and preserve its text in the selected loop.
