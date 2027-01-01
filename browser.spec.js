@@ -1487,6 +1487,10 @@ test("failed or cancelled baseline replacements preserve the last successful dia
   await expect(page.locator("#session-input")).toBeEmpty();
   await upload(page,"{","#baseline");
   await expect(page.locator("#status")).toContainText("Baseline import failed");
+  await expect(page.locator("#status")).toContainText("Comparison still uses the previous baseline.");
+  await page.locator("#language").click();
+  await expect(page.locator("#status")).toContainText("La comparaison utilise toujours la référence précédente.");
+  await page.locator("#language").click();
   await expect(details).toContainText("Input lines: 4");
   await expect(page.locator("#comparison")).toContainText(/Timed repeats .* 0 \/ 2/);
   await page.evaluate(() => {
@@ -1497,6 +1501,7 @@ test("failed or cancelled baseline replacements preserve the last successful dia
   await expect(page.locator("#comparison")).toContainText(/Timed repeats .* 0 \/ 2/);
   await input.setInputFiles("examples/multi-step.jsonl");
   await expect(details).toContainText("Input lines: 8");
+  await expect(page.locator("#status")).not.toContainText("previous baseline");
   await expect(details).toContainText("Duplicate calls skipped: 0");
   await expect(details).not.toContainText("First duplicate at line");
   await page.locator("#clear").click();

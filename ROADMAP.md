@@ -738,6 +738,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Return keyboard focus from a failed import summary to the correct session or baseline file selector with Escape.
 - [x] Check both failed-import Escape shortcuts in the extracted ZIP, including preservation of the active source lookup.
 - [x] Document keyboard review of failed imports and both return destinations in the bilingual standalone shortcut reference.
+- [x] State when a failed baseline replacement leaves the previous comparison active in both viewer languages.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 

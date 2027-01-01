@@ -445,8 +445,13 @@ function updateStatus() {
       message += " " + translate("Line ") + importError.firstMalformedLine + " · " +
         translate(importError.firstMalformedReason) + ".";
     }
-    notices.push(importError.comparing ? translate("Baseline import failed. ") + message :
-      message + translate(" Previous session still displayed."));
+    if (importError.comparing) {
+      message = translate("Baseline import failed. ") + message;
+      if (baseline) message += translate(" Comparison still uses the previous baseline.");
+    } else {
+      message += translate(" Previous session still displayed.");
+    }
+    notices.push(message);
   }
   byId("status").textContent = notices.join(" · ");
 }

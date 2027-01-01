@@ -91,6 +91,8 @@ async function checkSkippedLineSelectors(page, sample, french) {
   };
   const baselineInput = page.locator("#baseline");
   await baselineInput.setInputFiles(rejected);
+  await expect(page.locator("#status")).toContainText(french ?
+    "La comparaison utilise toujours la référence précédente." : "Comparison still uses the previous baseline.");
   const summary = page.locator("#failed-summary");
   await expect(summary).toHaveText(french ?
     "Échec de l’import de la référence · erreurs affichées : 2 / 2" : "Failed baseline import · errors shown: 2 / 2");
