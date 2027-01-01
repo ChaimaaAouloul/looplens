@@ -1714,6 +1714,8 @@ test("source lookup follows filtered results across pages and keeps the chosen s
   });
   rows[0].push(rows[0][0]);
   await upload(page,rows.flat().join("\n"));
+  // A new session resets the sort when its asynchronous import finishes.
+  await expect(page.locator("#total")).toHaveText("211");
   await page.locator("#sort").selectOption("passes");
   await input.fill("211");
   await input.press("Enter");
