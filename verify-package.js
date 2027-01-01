@@ -86,9 +86,11 @@ async function checkSkippedLineSelectors(page, sample, french) {
   await expect(baseline).toHaveAccessibleDescription(invalidEvent);
   await expect(page.locator("#baseline-reason")).toHaveText(invalidEvent);
   // Try replacing the comparison with only the two malformed records.
-  await page.locator("#baseline").setInputFiles({
+  const rejected = {
     name:"rejected.jsonl", mimeType:"application/json", buffer:Buffer.from(lines.slice(1,3).join("\n"))
-  });
+  };
+  const baselineInput = page.locator("#baseline");
+  await baselineInput.setInputFiles(rejected);
   const summary = page.locator("#failed-summary");
   await expect(summary).toHaveText(french ?
     "Échec de l’import de la référence · erreurs affichées : 2 / 2" : "Failed baseline import · errors shown: 2 / 2");
@@ -98,6 +100,9 @@ async function checkSkippedLineSelectors(page, sample, french) {
   const line = french ? "Ligne " : "Line ";
   await expect(errors.first()).toBeVisible();
   await expect(errors).toHaveText([line + "1 · " + invalidJson, line + "2 · " + invalidEvent]);
+  await summary.press("Escape");
+  await expect(baselineInput).toBeFocused();
+  await expect(errors.first()).toBeHidden();
   await expect(baseline).toHaveValue("3");
   await expect(baseline).toHaveAccessibleDescription(invalidEvent);
   await expect(skipped).toHaveAccessibleDescription(invalidJson);
@@ -107,6 +112,17 @@ async function checkSkippedLineSelectors(page, sample, french) {
   await expect(baseline).toBeHidden();
   await expect(summary).toBeHidden();
   await expect(errors).toHaveCount(0);
+
+  await file.setInputFiles(rejected);
+  await expect(summary).toHaveText(french ?
+    "Échec de l’import de la session · erreurs affichées : 2 / 2" : "Failed session import · errors shown: 2 / 2");
+  await summary.press("Space");
+  await expect(errors.first()).toBeVisible();
+  await summary.press("Escape");
+  await expect(file).toBeFocused();
+  await expect(errors.first()).toBeHidden();
+  await expect(position).toHaveValue("2");
+  await expect(feedback).toContainText(invalidJson);
 
   // Keep a valid call after the 21 errors so the viewer can recover the file.
   const overflow = "{\n".repeat(19) + "null\n{\n" + lines[0];
