@@ -320,7 +320,14 @@ test("stream decoding keeps split UTF-8 and rejects incomplete characters at EOF
   const split = bytes.indexOf("雪") + 1;
   const result = await parseChunks(decodeUtf8([bytes.subarray(0,split),bytes.subarray(split)]));
   assert.equal(result.calls[0].label,"雪.ts");
-  await assert.rejects(parseChunks(decodeUtf8([bytes,Buffer.from([0xe2,0x82])])), /Invalid UTF-8/);
+  for (const character of ["é","雪","📄"]) {
+    const encoded = Buffer.from(character);
+    for (let end = 1; end < encoded.length; end++) {
+      const partial = encoded.subarray(0,end);
+      await assert.rejects(parseChunks(decodeUtf8([bytes,partial])), /file ends mid-character/);
+      await assert.rejects(parseChunks(decodeUtf8([bytes,partial,Buffer.from("\n")])), /Choose a UTF-8 JSONL file/);
+    }
+  }
   const {spawnSync} = require("node:child_process");
   const cli = spawnSync(process.execPath,["cli.js","-"],{input:Buffer.concat([bytes,Buffer.from([0xff])])});
   assert.equal(cli.status,1);
@@ -1443,7 +1450,7 @@ test("UTF-8 stream decoding handles every two-chunk split and rejects truncated 
     const cli = spawnSync(process.execPath,["cli.js","--loops","--strict",...args],{input,encoding:"utf8"});
     assert.equal(cli.status,1);
     assert.equal(cli.stdout,"");
-    assert.ok(cli.stderr.startsWith(role + ": Invalid UTF-8"));
+    assert.equal(cli.stderr.trim(),role + ": Invalid UTF-8. The file ends mid-character. Export the complete log again.");
   }
 });
 

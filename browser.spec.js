@@ -235,6 +235,26 @@ test("corrupt input preserves the previous session and identifies the encoding p
   await expect(page.locator("#status")).toContainText("Encodage UTF-8 invalide");
 });
 
+test("incomplete final UTF-8 characters offer a re-export hint and preserve the comparison", async ({page}) => {
+  await open(page);
+  const baseline = page.locator("#baseline");
+  await baseline.setInputFiles("examples/codex.jsonl");
+  await expect(page.locator("#comparison")).toContainText("Codex");
+  const truncated = Buffer.from('{"path":"private-marker-雪').subarray(0,-1);
+  await upload(page,truncated,"#baseline");
+  await expect(baseline).toHaveAccessibleDescription(/file ends mid-character.*previous baseline.*Codex/);
+  const status = page.locator("#status");
+  await expect(status).not.toContainText("private-marker");
+  await page.locator("#language").click();
+  await expect(status).toContainText("Le dernier caractère est incomplet. Exportez à nouveau le journal complet.");
+  await upload(page,truncated);
+  await expect(page.locator("#file")).toHaveAccessibleDescription(/dernier caractère est incomplet.*Démo/);
+  await expect(page.locator("#comparison")).toContainText("Codex");
+  await page.locator("#file").setInputFiles("examples/claude-code.jsonl");
+  await expect(page.locator("#total")).toHaveText("5");
+  await expect(status).toBeEmpty();
+});
+
 test("relaxed mode updates estimates and returns to exact matching",async ({page}) => {
   await open(page);
   const rows = [1,2].map(timeout => JSON.stringify({

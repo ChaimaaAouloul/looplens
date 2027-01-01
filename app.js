@@ -844,6 +844,7 @@ async function* readFileChunks(file, signal) {
 
 const knownImportErrors = new Set([
   "Choose a file up to 256 MiB.",
+  "Invalid UTF-8. The file ends mid-character. Export the complete log again.",
   "Invalid UTF-8. Choose a UTF-8 JSONL file."
 ]);
 

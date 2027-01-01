@@ -489,6 +489,7 @@ async function* decodeUtf8(chunks) {
       return decoder.decode(bytes, {stream});
     } catch (error) {
       if (!(error instanceof TypeError)) throw error;
+      if (!stream) throw new Error("Invalid UTF-8. The file ends mid-character. Export the complete log again.");
       throw new Error("Invalid UTF-8. Choose a UTF-8 JSONL file.");
     }
   }
