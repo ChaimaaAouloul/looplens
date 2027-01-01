@@ -418,6 +418,13 @@ function stopReading() {
   reading = null;
 }
 
+function cancelPendingImport() {
+  cancellation = "";
+  if (!reading) return;
+  cancellation = reading.comparing ? "Baseline import cancelled." : "Import cancelled.";
+  stopReading();
+}
+
 function updateFailedImport() {
   const details = byId("failed-import");
   const reasons = importError?.malformedReasons;
@@ -1157,9 +1164,8 @@ window.ondrop = event => {
   document.body.classList.remove("drag");
   const files = event.dataTransfer.files;
   if (files.length > 1) {
-    stopReading();
+    cancelPendingImport();
     importError = {message:"Drop one session file at a time. Use Compare file to add a baseline.",comparing:false};
-    cancellation = "";
     updateStatus();
     return;
   }
@@ -1167,8 +1173,7 @@ window.ondrop = event => {
 };
 byId("cancel").onclick = () => {
   const chooser = reading?.comparing ? "baseline" : "file";
-  stopReading();
-  cancellation = chooser === "baseline" ? "Baseline import cancelled." : "Import cancelled.";
+  cancelPendingImport();
   importError = null;
   updateStatus();
   byId(chooser).focus();

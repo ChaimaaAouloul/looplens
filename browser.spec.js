@@ -915,11 +915,18 @@ test("a rejected multi-file drop stops older reads before they can replace the d
     await expect(page.locator("#import-progress")).toBeVisible();
     await dropMultipleLogs(page);
     await expect(page.locator("#status")).toContainText("Drop one session file at a time");
+    await expect(page.locator("#status")).toContainText(comparing ? "Baseline import cancelled." : "Import cancelled.");
+    await page.locator("#language").click();
+    await expect(page.locator("#status")).toContainText(comparing ?
+      "Importation de la référence annulée." : "Importation annulée.");
+    await page.locator("#language").click();
     await expect(page.locator("#import-progress")).toBeHidden();
     await expect.poll(() => page.evaluate(() => window.pendingStream.locked)).toBe(false);
     await expect(page.locator("#comparison")).toContainText("Codex");
     await expect(page.locator("#total")).toHaveText("80");
   }
+  await dropMultipleLogs(page);
+  await expect(page.locator("#status")).not.toContainText("cancelled");
   await page.locator("#file").setInputFiles("examples/claude-code.jsonl");
   await expect(page.locator("#total")).toHaveText("5");
   await expect(page.locator("#status")).toBeEmpty();
