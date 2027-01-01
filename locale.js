@@ -56,6 +56,7 @@ const french = {
   "Tool calls":"Appels d’outils",
   "Loops":"Boucles",
   "Repeated calls":"Appels répétés",
+  "Downloads cover the entire session, including calls hidden by zoom or filters.":"Les téléchargements couvrent toute la session, y compris les appels masqués par le zoom ou les filtres.",
   "Downloads cover the entire session, including calls outside the zoomed timeline.":"Les téléchargements couvrent toute la session, y compris les appels hors de la zone agrandie.",
   "Downloads cover the entire session, including results hidden by filters.":"Les téléchargements couvrent toute la session, y compris les résultats masqués par les filtres.",
   "Include near matches":"Inclure les appels similaires",

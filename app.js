@@ -234,7 +234,9 @@ function updateTimeline() {
   if (!selected) zoomed = false;
   const scope = byId("export-scope");
   scope.hidden = !zoomed && !session.hasFilters;
-  if (zoomed) {
+  if (zoomed && session.hasFilters) {
+    scope.textContent = translate("Downloads cover the entire session, including calls hidden by zoom or filters.");
+  } else if (zoomed) {
     scope.textContent = translate("Downloads cover the entire session, including calls outside the zoomed timeline.");
   } else {
     scope.textContent = session.hasFilters ? translate("Downloads cover the entire session, including results hidden by filters.") : "";

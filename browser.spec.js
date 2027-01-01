@@ -1485,6 +1485,26 @@ test("a baseline replay never supplies a jump target for the current session", a
   await expect(jump).toBeHidden();
 });
 
+test("download scope follows simultaneous zoom and filters across loop changes", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  await open(page);
+  await page.locator("#minimum").selectOption("2");
+  await page.locator("#zoom").press("Space");
+  await page.locator("#list button").first().press("ArrowDown");
+  await expect(page.locator("#range")).toHaveText("Zoomed · calls 49–52");
+  for (const id of ["#save-json","#save-loops","#save"]) {
+    await expect(page.locator(id)).toHaveAccessibleDescription(/hidden by zoom or filters/);
+  }
+  await page.locator("#language").click();
+  const scope = page.locator("#export-scope");
+  await expect(scope).toContainText("masqués par le zoom ou les filtres");
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  await page.locator("#zoom").press("Space");
+  await expect(scope).toContainText("masqués par les filtres");
+  await page.locator("#clear-filters").click();
+  await expect(scope).toBeHidden();
+});
+
 test("filtered exports explain full session coverage on all download buttons", async ({page}) => {
   await page.setViewportSize({width:320,height:740});
   await open(page);
