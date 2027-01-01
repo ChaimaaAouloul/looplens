@@ -510,3 +510,13 @@ At 78e3cb8, GitHub showed 711 of 1,000 commits on main, 0 of 100 stars and 1 for
 - Browser checks had 481 passes and two skips. Intermittent JSON download timeouts recurred even when the intended button received the click. In two rapid 20-click trials Chromium dropped downloads 11–13. Both slower trials delivered all 20.
 - At 28de340 GitHub showed 713 commits, 0 stars and 1 fork. The verifier now spaces successive exports by at least 110 ms and reports the example, mode, format and click target on failure. Three consecutive offline runs passed both languages and all 38 sample downloads without retries.
 - The published v0.17.0 predates the Gemini repair. Next, distinguish invalid Gemini parameters from malformed IDs in skipped-line diagnostics.
+
+## 2027-01-01 16:31 UTC
+
+At 6a5c240, GitHub showed 721 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- Gemini diagnostics now distinguish malformed IDs, non-object parameters and quoted strings without displaying input values. The bilingual viewer shows how to supply an empty object.
+- Compare file and Clear comparison identify the active baseline and call count. Open JSONL identifies the displayed session after a rejected import, retry, language change or demo reset.
+- WebKit saw the default sort during the source lookup test. Import completion resets sorting, so the test now waits for all 211 calls before choosing a sort. Five targeted runs and the full WebKit rerun passed.
+- Browser checks had 487 passes and two skips after the rerun. All 38 offline sample downloads passed. The live viewer matched the extracted ZIP.
+- The published v0.17.0 predates these updates. Next, verify the accessible descriptions on both file inputs when Escape returns focus after an offline import failure.
