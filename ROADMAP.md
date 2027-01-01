@@ -728,6 +728,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Give CI users the first error reason for each input on strict-mode stderr while preserving JSON report bytes.
 - [x] Identify missing Chat assistant messages, missing Chat calls and missing Anthropic tool blocks in CLI and bilingual viewer diagnostics.
 - [x] Distinguish malformed shell batches, environment types, container IDs and local exec commands without exposing command text.
+- [x] Verify offline keyboard review of shell environment and container errors in a baseline while preserving the session’s command warning.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 

@@ -253,6 +253,26 @@ async function checkShellRecovery(page, sample, language) {
   await page.locator("#near").press("Space");
   await expect(page.locator("#repeats")).toHaveText("1");
   await expect(page.locator("#list button")).toHaveAccessibleDescription(french ? "Lignes 3–4" : "Lines 3–4");
+
+  // Reuse the valid batch after two failed attempts with the same call ID.
+  const batch = JSON.parse(lines[0]);
+  function withEnvironment(environment) {
+    batch.output[0].environment = environment;
+    return JSON.stringify(batch);
+  }
+  const comparison = [withEnvironment("local"), withEnvironment({type:"container_reference"}), lines[0]];
+  await page.locator("#baseline").setInputFiles({
+    name:"shell-environments.jsonl", mimeType:"application/json", buffer:Buffer.from(comparison.join("\n"))
+  });
+  const baseline = page.getByLabel(french ? "Ligne ignorée de la référence" : "Skipped baseline line");
+  await expect(baseline.locator("option")).toHaveText(["1", "2"]);
+  await expect(baseline).toHaveAccessibleDescription(french ?
+    "Type d’environnement shell absent ou invalide" : "Missing or invalid shell environment type");
+  await baseline.press("ArrowDown");
+  await expect(baseline).toHaveAccessibleDescription(french ?
+    "Champ container_id du shell absent ou invalide" : "Missing or invalid shell container_id");
+  await expect(page.locator("#skipped-line")).toHaveAccessibleDescription(french ?
+    "Le lot shell exige une liste de commandes non vides" : "Shell batch requires a list of nonblank commands");
 }
 
 async function checkLocalShellRecovery(page, language) {
