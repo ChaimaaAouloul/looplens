@@ -185,16 +185,16 @@ function createParser() {
       const commands = item.action?.commands;
       if (!Array.isArray(commands) || !commands.length ||
           !commands.every(command => typeof command === "string" && command.trim())) {
-        throw new TypeError("Expected a shell command list");
+        throw new ImportDiagnostic("Shell batch requires a list of nonblank commands");
       }
       // A batch has one call ID. Identical commands in different containers are distinct.
       const environment = item.environment;
       if (environment != null && (typeof environment.type !== "string" || !environment.type.trim())) {
-        throw new TypeError("Expected a shell environment type");
+        throw new ImportDiagnostic("Missing or invalid shell environment type");
       }
       if (environment?.type === "container_reference" &&
           (typeof environment.container_id !== "string" || !environment.container_id.trim())) {
-        throw new TypeError("Expected a shell container ID");
+        throw new ImportDiagnostic("Missing or invalid shell container_id");
       }
       add(source, optionalCallId(item.call_id ?? item.id), "shell", item.action,
         [item.type, canonical(environment ?? null)]);
@@ -204,7 +204,7 @@ function createParser() {
       const action = item.action;
       if (action?.type !== "exec" || !Array.isArray(action.command) || !action.command.length ||
           !action.command.every(arg => typeof arg === "string") || action.command[0] === "") {
-        throw new TypeError("Expected a local shell command");
+        throw new ImportDiagnostic("Invalid local shell exec command");
       }
       add(source, optionalCallId(item.call_id ?? item.id), "local_shell", action, item.type);
       return;

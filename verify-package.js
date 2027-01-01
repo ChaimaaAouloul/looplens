@@ -246,6 +246,8 @@ async function checkShellRecovery(page, sample, language) {
   await expect(page.locator("#repeats")).toHaveText("0");
   await page.locator("#diagnostics summary").press("Enter");
   await expect(page.locator("#skipped-line")).toHaveValue("2");
+  await expect(page.locator("#skipped-line")).toHaveAccessibleDescription(french ?
+    "Le lot shell exige une liste de commandes non vides" : "Shell batch requires a list of nonblank commands");
   await expect(page.locator("#session-input")).toContainText(french ?
     "Appels en double ignorés : 0" : "Duplicate calls skipped: 0");
   await page.locator("#near").press("Space");
@@ -267,6 +269,8 @@ async function checkLocalShellRecovery(page, language) {
   await expect(page.locator("#total")).toHaveText("1");
   await page.locator("#diagnostics summary").press("Enter");
   await expect(page.locator("#skipped-line")).toHaveValue("1");
+  await expect(page.locator("#skipped-line")).toHaveAccessibleDescription(language === "fr" ?
+    "Commande exec du shell local invalide" : "Invalid local shell exec command");
   await expect(page.locator("#session-input")).toContainText(language === "fr" ?
     "Premier doublon à la ligne 3 (original à la ligne 2, appel 1)" :
     "First duplicate at line 3 (original at line 2, call 1)");

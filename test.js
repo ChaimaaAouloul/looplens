@@ -915,6 +915,7 @@ test("shell environment types are validated before reserving replay IDs", () => 
   for (const wrap of [codex, item => ({object:"response",output:[item]})]) {
     for (const environment of [false,42,[],"local",{},{type:null},{type:1},{type:"  "}]) {
       const result = parseSession(lines(wrap(batch(environment)),wrap(corrected),wrap(corrected)));
+      assert.equal(result.firstMalformedReason,"Missing or invalid shell environment type");
       assert.deepEqual(result.diagnostics.malformedLines,[1]);
       assert.deepEqual(result.calls.map(call => call.lineNumber),[2]);
       assert.equal(result.diagnostics.firstDuplicateLine,3);
@@ -938,6 +939,7 @@ test("shell container references require a nonblank ID before replay detection",
       response(batch("b","demo"),batch("c",id)),
       response(batch("b","demo"),batch("c","demo"))
     ));
+    assert.equal(parsed.firstMalformedReason,"Missing or invalid shell container_id");
     assert.deepEqual(parsed.diagnostics.malformedLines,[2]);
     assert.equal(parsed.diagnostics.duplicateCalls,0);
     assert.deepEqual(parsed.calls.map(call => call.lineNumber),[1,3,3]);
@@ -953,6 +955,7 @@ test("invalid shell batches roll back sibling calls and allow corrected IDs", ()
       {object:"response",output:[call,{...call,call_id:"b",action:{commands}}]},
       {object:"response",output:[call,{...call,call_id:"b"}]}
     ));
+    assert.equal(result.firstMalformedReason,"Shell batch requires a list of nonblank commands");
     assert.deepEqual(result.diagnostics.malformedLines,[1]);
     assert.deepEqual(result.calls.map(item => item.lineNumber),[2,2]);
     assert.equal(result.diagnostics.duplicateCalls,0);
@@ -1316,6 +1319,7 @@ test("local shell requires an executable but preserves empty arguments on correc
   const corrected = shell(["printf","%s",""]);
   for (const wrap of [codex, item => ({object:"response",output:[item]})]) {
     const result = parseSession(lines(wrap(shell(["","arg"])),wrap(corrected),wrap(corrected)));
+    assert.equal(result.firstMalformedReason,"Invalid local shell exec command");
     assert.deepEqual(result.diagnostics.malformedLines,[1]);
     assert.deepEqual(result.calls.map(call => call.lineNumber),[2]);
     assert.deepEqual(JSON.parse(result.calls[0].label).command,corrected.action.command);
