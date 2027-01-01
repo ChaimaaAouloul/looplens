@@ -791,6 +791,36 @@ test("Escape cancels only the import belonging to the focused file selector", as
   }
 });
 
+test("Escape between UTF-8 chunks discards parsed calls and releases the reader without an encoding error", async ({page}) => {
+  await open(page);
+  const file = page.locator("#file");
+  await file.setInputFiles("examples/claude-code.jsonl");
+  await expect(page.locator("#total")).toHaveText("5");
+  await page.locator("#baseline").setInputFiles("examples/codex.jsonl");
+  await expect(page.locator("#comparison")).toContainText("Codex");
+  for (const comparing of [false,true]) {
+    await page.evaluate(async comparing => {
+      const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{}}]});
+      const bytes = new TextEncoder().encode((row + "\n").repeat(10000) + '{"path":"雪');
+      // With no prefetch, the next pull means the parser consumed the first chunk.
+      await new Promise(resolve => {
+        window.splitStream = new ReadableStream({
+          start(controller) { controller.enqueue(bytes.subarray(0,bytes.length - 1)); },
+          pull() { resolve(); }
+        }, {highWaterMark:0});
+        window.pendingImport = window.load({size:bytes.length,stream:() => window.splitStream},comparing);
+      });
+    },comparing);
+    const chooser = comparing ? page.locator("#baseline") : file;
+    await chooser.press("Escape");
+    await page.evaluate(() => window.pendingImport);
+    expect(await page.evaluate(() => window.splitStream.locked)).toBe(false);
+    await expect(page.locator("#status")).toHaveText(comparing ? "Baseline import cancelled." : "Import cancelled.");
+    await expect(page.locator("#total")).toHaveText("5");
+    await expect(page.locator("#comparison")).toContainText("Codex");
+  }
+});
+
 test("cancelling a comparison focuses the comparison file control", async ({page}) => {
   await open(page);
   await page.locator("#file").setInputFiles("examples/mixed-timing.jsonl");
