@@ -96,6 +96,7 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("skip the entire completion, including other choices");
   await expect(page.locator("#session-help")).toContainText("An empty list [] adds no calls. The list [null] makes LoopLens skip the whole line");
   await expect(page.locator("#session-help")).toContainText("If tool_id is missing or null, keep a valid timestamp");
+  await expect(page.locator("#session-help")).toContainText('use "parameters":{}. An array like [] or a string like "{}" makes LoopLens skip the line');
   await expect(page.locator("#session-help")).toContainText("keep server_label on OpenAI mcp_call");
   await expect(page.locator("#session-help")).toContainText("toolName from any pass (workspace_view)");
   await expect(page.locator("#session-help")).toContainText("when stop_reason is tool_use, keep the tool block");
@@ -125,6 +126,7 @@ test("the file chooser offers an accessible link to supported log formats in bot
   await expect(page.locator("#session-help")).toContainText("ignore toute la réponse, y compris les autres choix");
   await expect(page.locator("#session-help")).toContainText("La liste vide [] n’ajoute aucun appel. Avec [null], LoopLens ignore toute la ligne");
   await expect(page.locator("#session-help")).toContainText("Si tool_id est absent ou vaut null, gardez un horodatage valide");
+  await expect(page.locator("#session-help")).toContainText('utilisez "parameters":{}. Un tableau comme [] ou une chaîne comme "{}" oblige LoopLens à ignorer la ligne');
   await expect(page.locator("#session-help")).toContainText("conservez server_label dans les éléments mcp_call");
   await expect(page.locator("#session-help")).toContainText("toolName de n’importe quel passage (workspace_view)");
   await expect(page.locator("#session-help")).toContainText("si stop_reason vaut tool_use, conservez le bloc d’outil");
