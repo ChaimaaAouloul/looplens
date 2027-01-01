@@ -739,6 +739,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Check both failed-import Escape shortcuts in the extracted ZIP, including preservation of the active source lookup.
 - [x] Document keyboard review of failed imports and both return destinations in the bilingual standalone shortcut reference.
 - [x] State when a failed baseline replacement leaves the previous comparison active in both viewer languages.
+- [x] Compare both offline JSON exports with the CLI after a rejected baseline and a successful retry in both languages and matching modes.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 

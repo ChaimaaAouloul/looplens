@@ -436,26 +436,55 @@ async function checkKeyboardWalkthrough(page, root) {
   }
 }
 
-async function checkReports(page, sample, baseline) {
-  const paths = baseline ? [sample, baseline] : [sample];
+async function checkSavedReports(page, paths, formats) {
   const label = paths.map(path => basename(path)).join(" vs ");
+  for (const near of [false, true]) {
+    await page.locator("#near").setChecked(near);
+    for (const format of formats) {
+      const args = ["cli.js", "--" + format, ...(near ? ["--near"] : []), ...paths];
+      const expected = execFileSync(process.execPath, args);
+      const pending = page.waitForEvent("download");
+      await page.locator("#save-" + format).click();
+      const download = await pending;
+      const actual = await readFile(await download.path());
+      assert.deepEqual(actual, expected, label + (near ? " near " : " exact ") + format);
+    }
+  }
+  console.log(label + " exact and near reports match CLI");
+}
+
+async function checkReports(page, sample, baseline) {
   await page.locator("#file").setInputFiles(sample);
   await expect(page.locator("#reset")).toBeVisible();
   if (baseline) {
     await page.locator("#baseline").setInputFiles(baseline);
     await expect(page.locator("#comparison")).not.toBeEmpty();
   }
-  for (const near of [false, true]) {
-    await page.locator("#near").setChecked(near);
-    const args = ["cli.js", "--loops", ...(near ? ["--near"] : []), ...paths];
-    const expected = execFileSync(process.execPath, args);
-    const pending = page.waitForEvent("download");
-    await page.locator("#save-loops").click();
-    const actual = await readFile(await (await pending).path());
-    assert.deepEqual(actual, expected, label + (near ? " near" : " exact"));
-  }
+  await checkSavedReports(page, baseline ? [sample, baseline] : [sample], ["loops"]);
   await page.locator("#reset").click();
-  console.log(label + " exact and near reports match CLI");
+}
+
+async function checkBaselineRetry(page, examples) {
+  const sample = join(examples, "near-match.jsonl");
+  const original = join(examples, "codex.jsonl");
+  const replacement = join(examples, "claude-code.jsonl");
+  const baseline = page.locator("#baseline");
+  const comparison = page.locator("#comparison");
+  await page.reload();
+  await page.locator("#file").setInputFiles(sample);
+  await expect(page.locator("#reset")).toBeVisible();
+  await baseline.setInputFiles(original);
+  await expect(comparison).toContainText("Codex");
+  await baseline.setInputFiles({
+    name:"rejected.jsonl", mimeType:"application/json", buffer:Buffer.from("{\nnull")
+  });
+  await expect(page.locator("#failed-summary")).toBeVisible();
+  await checkSavedReports(page, [sample, original], ["json", "loops"]);
+  await baseline.setInputFiles(replacement);
+  await expect(comparison).toContainText("Claude Code");
+  await expect(page.locator("#failed-summary")).toBeHidden();
+  await checkSavedReports(page, [sample, replacement], ["json", "loops"]);
+  await page.locator("#reset").click();
 }
 
 async function main() {
@@ -616,6 +645,8 @@ async function main() {
     console.log("Offline MCP replay lookup preserves the import across language changes");
     for (const language of ["en", "fr"]) {
       await page.goto(viewer + "#" + language);
+      await checkBaselineRetry(page, join(root, "examples"));
+      console.log(language + " verified saved comparisons after failed and successful replacements");
       await checkMalformedRecovery(page, join(root, "examples", "malformed-recovery.jsonl"), language);
       console.log(language + " verified offline recovery, session and baseline selectors, lookup and repair");
       await checkMcpRecovery(page, join(root, "examples", "anthropic-mcp.jsonl"), language);
