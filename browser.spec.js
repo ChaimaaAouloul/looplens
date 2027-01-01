@@ -1263,6 +1263,29 @@ test("selecting the same file after a transient read failure retries the import"
   await expect(page.locator("#total")).toHaveText("3");
 });
 
+test("keyboard help stays available with one or zero matching loops", async ({page}) => {
+  await open(page);
+  await page.locator("#file").setInputFiles("examples/codex.jsonl");
+  const results = page.locator("#list button");
+  await expect(results).toHaveCount(1);
+  const summary = page.locator("#shortcuts summary");
+  await expect(summary).toBeVisible();
+  await summary.press("Enter");
+  await summary.press("Control+/");
+  const search = page.locator("#search");
+  await expect(search).toBeFocused();
+  await search.fill("no such command");
+  await expect(results).toHaveCount(0);
+  await expect(page.locator("#shortcuts p").first()).toBeVisible();
+  await page.locator("#language").click();
+  await expect(summary).toHaveText("Raccourcis clavier");
+  await summary.press("Control+/");
+  await search.press("Escape");
+  await expect(results).toHaveCount(1);
+  await search.press("Enter");
+  await expect(results.first()).toBeFocused();
+});
+
 test("search shortcuts preserve active filters and respect focused controls", async ({page}) => {
   await open(page);
   const search = page.locator("#search");

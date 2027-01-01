@@ -749,6 +749,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Announce both active filters and timeline zoom on all download buttons when navigating between loops.
 - [x] Compare both offline JSON downloads with the CLI while search and zoom show just the second Chat loop, across exact and near modes.
 - [x] Walk readers through finding a hidden loop in a saved comparison using the Chat replay and Codex samples in both guides.
+- [x] Keep search and failed-import keyboard help available with one or zero matching loops.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 
