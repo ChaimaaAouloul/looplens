@@ -743,6 +743,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Expose the active baseline source and call count as an accessible description on both JSON download buttons.
 - [x] Announce exact or near matching on all three export buttons and include baseline details only for comparison exports.
 - [x] Show and announce full-session download coverage whenever result filters are active, including searches with no matches.
+- [x] Verify offline that hiding every loop preserves the session PNG and both JSON comparison reports in both languages.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 

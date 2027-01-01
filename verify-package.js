@@ -464,6 +464,37 @@ async function checkReports(page, sample, baseline) {
   await page.locator("#reset").click();
 }
 
+async function checkFilteredDownloads(page, examples, language) {
+  const sample = join(examples, "multi-step.jsonl");
+  const baseline = join(examples, "codex.jsonl");
+  await page.reload();
+  await page.locator("#file").setInputFiles(sample);
+  const results = page.locator("#list button");
+  await expect(page.locator("#reset")).toBeVisible();
+  await expect(results.first()).toBeVisible();
+  await page.locator("#baseline").setInputFiles(baseline);
+  await expect(page.locator("#comparison")).toContainText("Codex");
+
+  async function summaryImage() {
+    const pending = page.waitForEvent("download");
+    await page.locator("#save").click();
+    return readFile(await (await pending).path());
+  }
+
+  const original = await summaryImage();
+  await page.locator("#search").fill("no such command");
+  await expect(results).toHaveCount(0);
+  const scope = page.locator("#export-scope");
+  await expect(scope).toBeVisible();
+  await expect(scope).toContainText(language === "fr" ? "toute la session" : "entire session");
+  assert.deepEqual(await summaryImage(), original, "Filtering changed the session PNG");
+  await checkSavedReports(page, [sample, baseline], ["json","loops"]);
+  await expect(results).toHaveCount(0);
+  await page.locator("#clear-filters").click();
+  await expect(scope).toBeHidden();
+  await expect(results.first()).toBeVisible();
+}
+
 async function checkBaselineRetry(page, examples) {
   const french = await page.locator("html").getAttribute("lang") === "fr";
   async function checkExportDescription(source, count) {
@@ -664,6 +695,8 @@ async function main() {
     console.log("Offline MCP replay lookup preserves the import across language changes");
     for (const language of ["en", "fr"]) {
       await page.goto(viewer + "#" + language);
+      await checkFilteredDownloads(page, join(root, "examples"), language);
+      console.log(language + " verified full-session JSON and PNG downloads with all results hidden");
       await checkBaselineRetry(page, join(root, "examples"));
       console.log(language + " verified saved comparisons after failed and successful replacements");
       await checkMalformedRecovery(page, join(root, "examples", "malformed-recovery.jsonl"), language);
