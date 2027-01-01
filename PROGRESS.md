@@ -467,3 +467,13 @@ At beea211, GitHub showed 671 of 1,000 commits on main, 0 of 100 stars and 1 for
 - In 12 strict-mode checks with the reordered replay sample, line 1 failed validation and the corrected line 2 retained all four calls and both repeats. The CLI exited with code 3 in exact and near modes.
 - The help at beea211 explains the completion rule in both languages. The 320 px check passed in all three browsers, and the extracted ZIP passed 38 downloads and both Chat repair exercises.
 - Next, verify the missing-choice recovery in the extracted viewer before preparing portable assets to replace v0.17.0.
+
+## 2027-01-01 00:31 UTC
+
+At df98449, GitHub showed 680 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- The extracted viewer now checks that correcting a Chat choice restores four calls and both loops on line 2 in each language. Both guides walk through the repair.
+- An Anthropic or Claude Code tool_use stop with no tool block could join unrelated calls into a repeat. The fix at 521d6fa breaks that sequence. The offline check verifies that restoring the block on line 4 recovers both repeats.
+- The CLI and bilingual viewer now identify missing Chat messages, Chat calls and Anthropic blocks. All 24 strict-mode comparisons preserved report output and exit codes and kept synthetic private text out of diagnostics.
+- Shell warnings at df98449 identify invalid command lists, environment types, container IDs and local exec commands. The extracted ZIP passed 38 downloads and both languages exposed the command errors as accessible descriptions.
+- The hourly browser suite passed 469 checks with two skips. Next, verify environment and container warnings in the offline comparison controls and prepare a clean portable build. The published v0.17.0 predates these fixes.
