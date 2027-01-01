@@ -38,6 +38,7 @@ const french = {
   "Value exceeds supported limits":"Valeur hors des limites acceptées",
   "Missing or invalid tool name":"Nom d’outil absent ou invalide",
   "Missing or invalid MCP server name":"Nom du serveur MCP absent ou invalide",
+  "Gemini call requires tool_id or a valid timestamp":"L’appel Gemini nécessite un tool_id ou un horodatage valide",
   "MCP tool input must be a JSON object":"L’entrée de l’outil MCP doit être un objet JSON",
   "Missing or invalid Copilot tool call ID":"Identifiant d’appel d’outil Copilot absent ou invalide",
   "Invalid event or tool fields":"Champs d’événement ou d’outil invalides",

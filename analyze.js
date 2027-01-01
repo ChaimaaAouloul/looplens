@@ -341,7 +341,10 @@ function createParser() {
     if (row.type === "event_msg" && row.payload?.type === "user_message") turn++;
     if (row.role === "user" && (!Array.isArray(row.content) ||
         row.content.some(block => block?.type !== "tool_result"))) turn++;
-    if (row.type === "tool_use" && (row.tool_id != null || Number.isFinite(timestamp))) {
+    if (row.type === "tool_use" && (row.tool_id != null || Number.isFinite(timestamp) || "tool_name" in row)) {
+      if (row.tool_id == null && !Number.isFinite(timestamp)) {
+        throw new ImportDiagnostic("Gemini call requires tool_id or a valid timestamp");
+      }
       const parameters = row.parameters;
       if (!parameters || typeof parameters !== "object" || Array.isArray(parameters)) {
         throw new TypeError("Expected Gemini tool parameters");

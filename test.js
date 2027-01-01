@@ -211,6 +211,22 @@ test("Gemini CLI counts separate timestamped calls without IDs", () => {
   assert.deepEqual(result.loops,[{start:0,width:1,count:3,length:3}]);
 });
 
+test("Gemini calls without an ID or valid timestamp interrupt both matching modes", () => {
+  const tool = {type:"tool_use",tool_name:"read_file",parameters:{}};
+  for (const timestamp of [undefined, null, "invalid"]) {
+    for (const tool_id of [undefined, null]) {
+      const result = parseSession(lines(
+        {...tool,tool_id:"a"}, {...tool,tool_id,timestamp}, {...tool,tool_id:"b"}
+      ));
+      assert.deepEqual(result.diagnostics.malformedLines,[2]);
+      assert.equal(result.firstMalformedReason,"Gemini call requires tool_id or a valid timestamp");
+      assert.deepEqual(result.calls.map(call => call.lineNumber),[1,3]);
+      assert.deepEqual(result.loops,[]);
+      assert.deepEqual(findLoops(result.calls,true),[]);
+    }
+  }
+});
+
 test("malformed Gemini IDs break loops with and without timestamps", () => {
   const tool = (tool_id,timestamp) => ({type:"tool_use",tool_id,timestamp,tool_name:"read",parameters:{}});
   const time = "2026-01-01T00:00:01Z";
