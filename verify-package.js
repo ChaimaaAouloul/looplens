@@ -647,6 +647,46 @@ async function checkCancelledReplacement(page, selector, replacement, french) {
   await expect(page.locator("#status")).toHaveText(selector === "#file" ? sessionNotice : baselineNotice);
 }
 
+async function checkEncodingRecovery(page, examples, language) {
+  const french = language === "fr";
+  const session = page.locator("#file");
+  const baseline = page.locator("#baseline");
+  const link = page.locator("#encoding-link");
+  const help = page.locator("#encoding-help");
+  await page.reload();
+  await session.setInputFiles(join(examples,"claude-code.jsonl"));
+  await expect(page.locator("#total")).toHaveText("5");
+  await baseline.setInputFiles(join(examples,"codex.jsonl"));
+  await expect(page.locator("#comparison")).toContainText("Codex");
+
+  const row = JSON.stringify({role:"assistant",content:[{type:"tool_use",name:"Read",input:{path:"雪.txt"}}]});
+  const complete = Buffer.from(row + "\n" + row);
+  const truncated = complete.subarray(0,complete.lastIndexOf("雪") + 2);
+  const corrupt = Buffer.concat([truncated,Buffer.from("\nprivate-marker")]);
+  for (const chooser of [session, baseline]) {
+    for (const buffer of [truncated, corrupt]) {
+      await chooser.setInputFiles({name:"replacement.jsonl",mimeType:"application/json",buffer});
+      const expected = buffer === truncated
+        ? (french ? "dernier caractère est incomplet" : "ends mid-character")
+        : (french ? "Choisissez un fichier JSONL" : "Choose a UTF-8 JSONL file");
+      await expect(page.locator("#status")).toContainText(expected);
+      await expect(page.locator("body")).not.toContainText("private-marker");
+      await link.press("Enter");
+      await expect(help).toBeFocused();
+      await expect(help).toContainText(french ? "copie en UTF-8" : "copy as UTF-8");
+      await help.press("Escape");
+      await expect(chooser).toBeFocused();
+      await expect(page.locator("#total")).toHaveText("5");
+      await expect(page.locator("#comparison")).toContainText("Codex");
+    }
+  }
+  await session.setInputFiles({name:"replacement.jsonl",mimeType:"application/json",buffer:complete});
+  await expect(page.locator("#detail")).toContainText("雪.txt");
+  await expect(page.locator("#repeats")).toHaveText("1");
+  await expect(link).toBeHidden();
+  await expect(page.locator("#status")).toBeEmpty();
+}
+
 async function checkBaselineRetry(page, examples) {
   const french = await page.locator("html").getAttribute("lang") === "fr";
   async function checkExportDescription(source, count) {
@@ -857,6 +897,8 @@ async function main() {
       console.log(language + " verified full-session JSON and PNG downloads with all results hidden");
       await checkBaselineRetry(page, join(root, "examples"));
       console.log(language + " verified saved comparisons after failed and successful replacements");
+      await checkEncodingRecovery(page, join(root, "examples"), language);
+      console.log(language + " verified offline UTF-8 repair, keyboard return and Unicode retry");
       await checkMalformedRecovery(page, join(root, "examples", "malformed-recovery.jsonl"), language);
       console.log(language + " verified offline recovery, session and baseline selectors, lookup and repair");
       await checkMcpRecovery(page, join(root, "examples", "anthropic-mcp.jsonl"), language);
