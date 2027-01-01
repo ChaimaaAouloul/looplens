@@ -1985,8 +1985,11 @@ test("Import details explains a selected skipped session line without retyping i
   await open(page);
   const sample = await readFile("examples/malformed-recovery.jsonl","utf8");
   await upload(page,sample.replace("\n\n","\nnull\n"));
-  await page.locator("#diagnostics summary").press("Enter");
+  const summary = page.locator("#diagnostics summary");
+  await expect(summary).toBeVisible();
+  await summary.press("Enter");
   const skipped = page.getByLabel("Skipped session line");
+  await expect(skipped).toBeVisible();
   await expect(skipped.locator("option")).toHaveText(["2","3"]);
   await expect(skipped).toHaveAccessibleDescription("Invalid JSON line");
   await skipped.press("ArrowDown");
@@ -2018,6 +2021,7 @@ test("source lookup separates malformed lines from retained calls and baseline w
   await open(page);
   const sample = await readFile("examples/malformed-recovery.jsonl","utf8");
   await upload(page,sample.replace("\n\n","\nnull\n"));
+  await expect(page.locator("#status")).toContainText("Skipped malformed lines: 2");
   await upload(page,"null\n" + sample,"#baseline");
   const input = page.locator("#source-line");
   const feedback = page.locator("#line-feedback");
