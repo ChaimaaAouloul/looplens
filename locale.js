@@ -13,6 +13,8 @@ const french = {
   "Load demo":"Charger la démo",
   "Open JSONL ↑":"Ouvrir un JSONL ↑",
   "Supported formats":"Formats acceptés",
+  "How to fix UTF-8 errors":"Corriger les erreurs UTF-8",
+  "If the last character is incomplete, export the full log again. For other UTF-8 errors, open the original in a local editor using its original encoding and save a copy as UTF-8. Retry with the copy. LoopLens keeps the previous session and comparison until a replacement loads.":"Si le dernier caractère est incomplet, exportez à nouveau le journal complet. Pour les autres erreurs UTF-8, ouvrez le fichier dans un éditeur local avec son encodage d’origine et enregistrez une copie en UTF-8. Réessayez avec la copie. LoopLens conserve la session et la comparaison précédentes jusqu’à ce que le nouveau fichier soit chargé.",
   "Did your agent get stuck?":"Votre agent tourne en rond ?",
   "Drop a Claude Code, Codex, Gemini CLI or GitHub Copilot SDK session here to find repeated tool calls. Everything runs in your browser.":"Déposez une session Claude Code, Codex, Gemini CLI ou du SDK GitHub Copilot pour repérer les appels répétés. Tout se passe dans votre navigateur.",
   "Session overview":"Vue d’ensemble",

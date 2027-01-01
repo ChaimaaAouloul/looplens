@@ -451,6 +451,7 @@ function activeChooser() {
 
 function updateStatus() {
   updateFailedImport();
+  byId("encoding-link").hidden = !encodingErrors.has(importError?.message);
   byId("cancel").hidden = !reading;
   byId("file").removeAttribute("aria-keyshortcuts");
   byId("baseline").removeAttribute("aria-keyshortcuts");
@@ -842,11 +843,11 @@ async function* readFileChunks(file, signal) {
   }
 }
 
-const knownImportErrors = new Set([
-  "Choose a file up to 256 MiB.",
+const encodingErrors = new Set([
   "Invalid UTF-8. The file ends mid-character. Export the complete log again.",
   "Invalid UTF-8. Choose a UTF-8 JSONL file."
 ]);
+const knownImportErrors = new Set(["Choose a file up to 256 MiB.", ...encodingErrors]);
 
 async function load(file, comparing = false) {
   if (!file) return;
@@ -951,13 +952,16 @@ for (const [kind,color] of Object.entries(colors)) {
   item.textContent = kind;
   byId("legend").append(item);
 }
-byId("formats-link").onclick = event => {
+function openImportHelp(event) {
   event.preventDefault();
   const help = byId("session-help");
   help.open = true;
-  help.querySelector("summary").focus();
-  help.scrollIntoView();
-};
+  const target = event.currentTarget.hash === "#encoding-help" ? byId("encoding-help") : help.querySelector("summary");
+  target.focus();
+  target.scrollIntoView();
+}
+byId("formats-link").onclick = openImportHelp;
+byId("encoding-link").onclick = openImportHelp;
 function toggleViewerLanguage() {
   const list = byId("list");
   const detail = byId("detail");

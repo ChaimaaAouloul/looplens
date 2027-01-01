@@ -227,12 +227,26 @@ test("failed imports let keyboard users review up to 20 localized errors private
 });
 
 test("corrupt input preserves the previous session and identifies the encoding problem", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
   await open(page);
+  const link = page.locator("#encoding-link");
+  await expect(link).toBeHidden();
   await upload(page,Buffer.from([0x7b, 0x22, 0xff, 0x22, 0x7d]));
   await expect(page.locator("#status")).toContainText("Invalid UTF-8");
+  await page.getByRole("link",{name:"How to fix UTF-8 errors"}).press("Enter");
+  const help = page.locator("#encoding-help");
+  await expect(help).toBeFocused();
+  await expect(help).toContainText("save a copy as UTF-8");
   await expect(page.locator("#total")).toHaveText("80");
   await page.locator("#language").click();
   await expect(page.locator("#status")).toContainText("Encodage UTF-8 invalide");
+  await page.getByRole("link",{name:"Corriger les erreurs UTF-8"}).press("Enter");
+  await expect(help).toBeFocused();
+  await expect(help).toContainText("enregistrez une copie en UTF-8");
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  await upload(page,"{");
+  await expect(page.locator("#status")).toContainText("Ligne 1");
+  await expect(link).toBeHidden();
 });
 
 test("incomplete final UTF-8 characters offer a re-export hint and preserve the comparison", async ({page}) => {
@@ -243,6 +257,7 @@ test("incomplete final UTF-8 characters offer a re-export hint and preserve the 
   const truncated = Buffer.from('{"path":"private-marker-雪').subarray(0,-1);
   await upload(page,truncated,"#baseline");
   await expect(baseline).toHaveAccessibleDescription(/file ends mid-character.*previous baseline.*Codex/);
+  await expect(page.locator("#encoding-link")).toBeVisible();
   const status = page.locator("#status");
   await expect(status).not.toContainText("private-marker");
   await page.locator("#language").click();
@@ -253,6 +268,7 @@ test("incomplete final UTF-8 characters offer a re-export hint and preserve the 
   await page.locator("#file").setInputFiles("examples/claude-code.jsonl");
   await expect(page.locator("#total")).toHaveText("5");
   await expect(status).toBeEmpty();
+  await expect(page.locator("#encoding-link")).toBeHidden();
 });
 
 test("relaxed mode updates estimates and returns to exact matching",async ({page}) => {

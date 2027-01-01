@@ -68,6 +68,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Run axe against the guide pages and check small-screen code blocks.
 - [x] Document UTF-8 troubleshooting and malformed-line recovery.
 - [x] Distinguish a file ending mid-character from invalid UTF-8 inside the stream and suggest a complete export in the CLI and bilingual viewer.
+- [x] Link UTF-8 import errors directly to keyboard-accessible instructions for re-exporting or converting a local copy in both languages.
 - [x] Show the first malformed line number without exposing its contents.
 - [x] Distinguish multiple input sources in the viewer’s session title.
 - [x] Parse OpenAI Responses output arrays with synthetic function calls.
