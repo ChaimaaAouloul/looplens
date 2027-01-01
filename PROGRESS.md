@@ -521,3 +521,14 @@ At 6a5c240, GitHub showed 721 of 1,000 commits on main, 0 of 100 stars and 1 for
 - Browser checks had 487 passes and two skips after the rerun. All 38 offline sample downloads passed. The live viewer matched the extracted ZIP.
 - At 812bf7a GitHub showed 723 commits, 0 stars and 1 fork. In both languages, the extracted viewer identified the retained one-call baseline and three-call session after Escape returned focus. Clearing the comparison removed the baseline description.
 - The published v0.17.0 predates these updates. Next, check whether the file controls distinguish a rejected replacement from the active session when both files have the same source and call count.
+
+## 2027-01-01 20:29 UTC
+
+At daf1e91, GitHub showed 729 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- With identical Codex inputs, only the affected file selector now describes the failed replacement. Retrying clears the warning.
+- Rejecting a multi-file drop previously left an older read running. The viewer now stops the read, identifies which import it cancelled and preserves the displayed session and baseline.
+- Escape on the active file selector cancels its import. The other selector and Shift+Escape leave it running. The shortcut disappears when the read ends.
+- The extracted viewer paused each replacement after one byte. Escape released the reader and kept focus on the selector. All 16 saved reports matched the original CLI comparison across both selectors, languages, matching modes and JSON formats.
+- The live viewer matched the extracted ZIP. All 38 offline sample downloads passed. Browser checks had 496 passes and two skips.
+- The published v0.17.0 predates these changes. Next, check whether cancelling a large import works after the parser has already processed complete calls.
