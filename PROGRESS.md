@@ -489,3 +489,12 @@ At 5a6cfdc, GitHub showed 693 of 1,000 commits on main, 0 of 100 stars and 1 for
 - The keyboard reference at 7b94634 covers both file selectors. A clean archive reproduced its portable ZIP byte for byte.
 - A rejected baseline replacement left the old comparison visible without saying which file it used. At 5a6cfdc the warning explicitly identifies the previous baseline in both languages. The offline exercise passed, and a first failed import with no baseline kept the shorter warning.
 - The published v0.17.0 predates these controls. Next, check that saved comparison reports retain the previous baseline after a rejected replacement and switch to the new one after a successful retry.
+
+## 2027-01-01 08:30 UTC
+
+At 553e22f, GitHub showed 701 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- After a rejected baseline replacement and a successful retry, all 16 comparison downloads matched the CLI. The JSON buttons now announce the active baseline and call count. All three download buttons announce the matching mode.
+- Filters and timeline zoom could hide calls without explaining that exports still include them. At 0600e3d, GitHub showed 699 commits, 0 stars and 1 fork. The offline check confirmed full-session exports even when a search hid every loop.
+- At 1e92457 the viewer added a zoom notice. The extracted viewer at 553e22f preserved the PNG byte for byte and switched to the filter notice when search cleared zoom in both languages. The live viewer matched the ZIP. All 38 offline downloads passed. Browser checks had 475 passes and two skips.
+- The published v0.17.0 predates these updates. Next, verify export scope when zoom and a filter are active together and the selected loop changes.
