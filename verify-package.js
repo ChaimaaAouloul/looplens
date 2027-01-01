@@ -110,7 +110,9 @@ async function checkSkippedLineSelectors(page, sample, french) {
   await expect(baselineInput).toBeFocused();
   const retainedBaseline = french ? "Référence · Anthropic Messages · Appels d’outils: 1" :
     "Baseline · Anthropic Messages · Tool calls: 1";
-  await expect(baselineInput).toHaveAccessibleDescription(retainedBaseline);
+  await expect(baselineInput).toHaveAccessibleDescription(french ?
+    /référence précédente\. Référence · Anthropic Messages · Appels d’outils: 1$/ :
+    /previous baseline\. Baseline · Anthropic Messages · Tool calls: 1$/);
   await expect(page.locator("#clear")).toHaveAccessibleDescription(retainedBaseline);
   await expect(errors.first()).toBeHidden();
   await expect(baseline).toHaveValue("3");
@@ -132,7 +134,8 @@ async function checkSkippedLineSelectors(page, sample, french) {
   await summary.press("Escape");
   await expect(file).toBeFocused();
   await expect(file).toHaveAccessibleDescription(french ?
-    "Anthropic Messages Appels d’outils 3" : "Anthropic Messages Tool calls 3");
+    /session précédente reste affichée\. Anthropic Messages Appels d’outils 3$/ :
+    /Previous session still displayed\. Anthropic Messages Tool calls 3$/);
   await expect(errors.first()).toBeHidden();
   await expect(position).toHaveValue("2");
   await expect(feedback).toContainText(invalidJson);

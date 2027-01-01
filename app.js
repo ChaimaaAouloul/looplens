@@ -455,6 +455,8 @@ function updateStatus() {
   warn(baseline, "Skipped baseline lines: ");
   if (reading) notices.push(translate(reading.comparing ? "Reading baseline…" : "Reading session…"));
   if (cancellation) notices.push(translate(cancellation));
+  byId("session-error").textContent = "";
+  byId("baseline-error").textContent = "";
   if (importError) {
     let message = translate(importError.message);
     if (importError.firstMalformedLine) {
@@ -467,6 +469,7 @@ function updateStatus() {
     } else {
       message += translate(" Previous session still displayed.");
     }
+    byId(importError.comparing ? "baseline-error" : "session-error").textContent = message;
     notices.push(message);
   }
   byId("status").textContent = notices.join(" · ");

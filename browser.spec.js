@@ -1571,21 +1571,40 @@ test("Open JSONL describes the displayed session after a rejected import and ret
   await expect(page.locator("#failed-summary")).toBeVisible();
   await page.locator("#failed-summary").press("Escape");
   await expect(chooser).toBeFocused();
-  await expect(chooser).toHaveAccessibleDescription("Codex Tool calls 3");
+  await expect(chooser).toHaveAccessibleDescription(/Previous session still displayed\. Codex Tool calls 3$/);
+  await expect(page.locator("#baseline")).toHaveAccessibleDescription("");
   await page.locator("#language").click();
-  await expect(chooser).toHaveAccessibleDescription("Codex Appels d’outils 3");
+  await expect(chooser).toHaveAccessibleDescription(/La session précédente reste affichée\. Codex Appels d’outils 3$/);
   await chooser.setInputFiles("examples/claude-code.jsonl");
   await expect(chooser).toHaveAccessibleDescription("Claude Code Appels d’outils 5");
   await page.locator("#reset").press("Enter");
   await expect(chooser).toHaveAccessibleDescription(/^Démo · .+ Appels d’outils 80$/);
 });
 
+test("a failed comparison describes only the affected chooser even with identical inputs", async ({page}) => {
+  await open(page);
+  const session = page.locator("#file");
+  const baseline = page.locator("#baseline");
+  const sample = "examples/codex.jsonl";
+  await session.setInputFiles(sample);
+  await expect(session).toHaveAccessibleDescription("Codex Tool calls 3");
+  await baseline.setInputFiles(sample);
+  const description = "Baseline · Codex · Tool calls: 3";
+  await expect(baseline).toHaveAccessibleDescription(description);
+  await upload(page,"{","#baseline");
+  await expect(baseline).toHaveAccessibleDescription(/Baseline import failed\..*Line 1 · Invalid JSON line/);
+  await expect(session).toHaveAccessibleDescription("Codex Tool calls 3");
+  await baseline.setInputFiles(sample);
+  await expect(page.locator("#status")).toBeEmpty();
+  await expect(baseline).toHaveAccessibleDescription(description);
+});
+
 test("comparison controls describe the active baseline until keyboard clearing", async ({page}) => {
   await open(page);
   const chooser = page.locator("#baseline");
   const clear = page.locator("#clear");
-  async function checkBaseline(description) {
-    await expect(chooser).toHaveAccessibleDescription(description);
+  async function checkBaseline(description, chooserDescription = description) {
+    await expect(chooser).toHaveAccessibleDescription(chooserDescription);
     await expect(clear).toHaveAccessibleDescription(description);
   }
   await expect(chooser).toHaveAccessibleDescription("");
@@ -1594,9 +1613,9 @@ test("comparison controls describe the active baseline until keyboard clearing",
   await checkBaseline("Baseline · Codex · Tool calls: 3");
   await upload(page,"{\nnull","#baseline");
   await expect(page.locator("#failed-summary")).toBeVisible();
-  await checkBaseline("Baseline · Codex · Tool calls: 3");
+  await checkBaseline("Baseline · Codex · Tool calls: 3", /previous baseline\. Baseline · Codex · Tool calls: 3$/);
   await page.locator("#language").click();
-  await checkBaseline("Référence · Codex · Appels d’outils: 3");
+  await checkBaseline("Référence · Codex · Appels d’outils: 3", /référence précédente\. Référence · Codex · Appels d’outils: 3$/);
   await chooser.setInputFiles("examples/claude-code.jsonl");
   await checkBaseline("Référence · Claude Code · Appels d’outils: 5");
   await clear.press("Enter");
