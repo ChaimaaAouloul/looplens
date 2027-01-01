@@ -17,6 +17,7 @@ async function inspect(path, {near, details, text}, role) {
     let message = error.code || error.message;
     if (error instanceof NoSupportedCallsError && error.firstMalformedLine) {
       message += " Line " + error.firstMalformedLine + ": " + error.firstMalformedReason + ".";
+      for (const detail of additionalErrors(error, role)) message += "\n" + detail;
     }
     throw new Error(role + ": " + message, {cause:error});
   }
@@ -32,6 +33,15 @@ async function inspect(path, {near, details, text}, role) {
     report: details ? detailedReport(report,calls,loops,near,session.diagnostics) : report,
     firstMalformedReason: session.firstMalformedReason
   };
+}
+
+function* additionalErrors(report, role) {
+  for (const [line,reason] of report.malformedReasons) {
+    if (line === report.firstMalformedLine) continue;
+    yield "Skipped line " + line + " (" + role + "): " + reason;
+  }
+  const remaining = report.malformed - report.malformedReasons.size;
+  if (remaining) yield "Not shown (" + role + "): " + quantity(remaining,"additional malformed line");
 }
 
 function quantity(count, noun) {
@@ -180,14 +190,7 @@ Examples
       (report.malformed ? " (first at line " + report.firstMalformedLine + ")" : ""));
     if (report.malformed) {
       console.log("First error (" + key + "): " + inputs[key].firstMalformedReason);
-      for (const [line,reason] of report.malformedReasons) {
-        if (line === report.firstMalformedLine) continue;
-        console.log("Skipped line " + line + " (" + key + "): " + reason);
-      }
-      const remaining = report.malformed - report.malformedReasons.size;
-      if (remaining) {
-        console.log("Not shown (" + key + "): " + quantity(remaining,"additional malformed line"));
-      }
+      for (const detail of additionalErrors(report, key)) console.log(detail);
     }
     const {duplicateCalls,firstDuplicateLine,firstDuplicateOriginalLine} = report.diagnostics;
     if (duplicateCalls) {

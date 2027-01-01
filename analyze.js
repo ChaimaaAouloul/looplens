@@ -85,10 +85,12 @@ function rollingKeys() {
 class ImportDiagnostic extends TypeError {}
 
 class NoSupportedCallsError extends Error {
-  constructor(firstMalformedLine, firstMalformedReason) {
+  constructor(firstMalformedLine, firstMalformedReason, malformed, malformedReasons) {
     super("No supported tool calls found. Choose a supported session JSONL file.");
     this.firstMalformedLine = firstMalformedLine;
     this.firstMalformedReason = firstMalformedReason;
+    this.malformed = malformed;
+    this.malformedReasons = malformedReasons;
   }
 }
 
@@ -453,7 +455,7 @@ function createParser() {
     const malformedLines = [...malformedReasons.keys()];
     const firstMalformedLine = malformedLines[0] ?? null;
     const firstMalformedReason = malformedReasons.get(firstMalformedLine) ?? null;
-    if (!calls.length) throw new NoSupportedCallsError(firstMalformedLine, firstMalformedReason);
+    if (!calls.length) throw new NoSupportedCallsError(firstMalformedLine, firstMalformedReason, malformed, malformedReasons);
     const timestampedCalls = calls.reduce((count,call) => count + Number.isFinite(call.timestamp),0);
     const firstDuplicateOriginalLine = firstDuplicateOriginalCall === null
       ? null : calls[firstDuplicateOriginalCall - 1].lineNumber;

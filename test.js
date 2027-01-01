@@ -28,13 +28,20 @@ test("CLI failures identify the input role and emit no partial JSON", () => {
   assert.equal(missing.stdout,"");
 });
 
-test("CLI identifies the first malformed line when no calls survive without echoing input", () => {
+test("CLI identifies up to 20 malformed lines when no calls survive without echoing input", () => {
   const {spawnSync} = require("node:child_process");
   for (const [role,args] of [["session",["--json","-"]],["baseline",["--loops","examples/codex.jsonl","-"]]]) {
     const result = spawnSync(process.execPath,["cli.js",...args],{encoding:"utf8",input:"{}\n\n{private text\nnull"});
     assert.equal(result.status,1);
     assert.equal(result.stdout,"");
-    assert.equal(result.stderr,role + ": No supported tool calls found. Choose a supported session JSONL file. Line 3: Invalid JSON line.\n");
+    assert.equal(result.stderr,role + ": No supported tool calls found. Choose a supported session JSONL file. Line 3: Invalid JSON line.\n" +
+      "Skipped line 4 (" + role + "): Invalid event or tool fields\n");
+    const many = spawnSync(process.execPath,["cli.js",...args],{encoding:"utf8",input:"private text\n".repeat(21)});
+    assert.equal(many.status,1);
+    assert.equal(many.stdout,"");
+    assert.equal(many.stderr.match(/Skipped line /g).length,19);
+    assert.ok(many.stderr.endsWith("Not shown (" + role + "): 1 additional malformed line\n"));
+    assert.doesNotMatch(many.stderr,/private text|Skipped line 21/);
   }
 });
 
