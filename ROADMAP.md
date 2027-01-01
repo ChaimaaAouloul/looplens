@@ -753,6 +753,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Expose the selected call range on the timeline zoom button as selection, language and search results change.
 - [x] Stop false repeats across Gemini calls with a tool name but neither an ID nor a valid timestamp.
 - [x] Demonstrate both ways to restore the missing Gemini read on line 5 in the English and French guides.
+- [x] Verify the extracted viewer flags the missing Gemini identifiers and links the repaired loop to lines 3–7 after either repair.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 

@@ -232,6 +232,41 @@ async function checkMcpRecovery(page, sample, language) {
   await expect(skipped).toBeFocused();
 }
 
+async function checkGeminiRecovery(page, sample, language) {
+  const lines = (await readFile(sample, "utf8")).split("\n");
+  const {tool_id, timestamp, ...incomplete} = JSON.parse(lines[4]);
+  const status = page.locator("#status");
+  const reason = language === "fr"
+    ? "L’appel Gemini nécessite un tool_id ou un horodatage valide"
+    : "Gemini call requires tool_id or a valid timestamp";
+
+  async function importRead(read) {
+    lines[4] = JSON.stringify(read);
+    await page.locator("#file").setInputFiles({
+      name:basename(sample), mimeType:"application/json", buffer:Buffer.from(lines.join("\n"))
+    });
+  }
+
+  await page.reload();
+  for (const repair of [{tool_id}, {timestamp}]) {
+    await importRead(incomplete);
+    await expect(status).toContainText(reason);
+    await expect(page.locator("#skipped-line")).toHaveValue("5");
+    await expect(page.locator("#total")).toHaveText("3");
+    await expect(page.locator("#repeats")).toHaveText("0");
+    await page.locator("#near").check();
+    await expect(page.locator("#repeats")).toHaveText("0");
+
+    await importRead({...incomplete, ...repair});
+    await expect(page.locator("#total")).toHaveText("4");
+    await expect(status).toBeEmpty();
+    await expect(page.locator("#repeats")).toHaveText("2");
+    await page.locator("#near").uncheck();
+    await expect(page.locator("#repeats")).toHaveText("2");
+    await expect(page.locator("#list button")).toHaveAccessibleDescription(language === "fr" ? "Lignes 3–7" : "Lines 3–7");
+  }
+}
+
 async function checkAnthropicRecovery(page, sample, language) {
   const lines = (await readFile(sample, "utf8")).split("\n");
   const missingName = JSON.parse(lines[3]);
@@ -734,6 +769,8 @@ async function main() {
       console.log(language + " verified offline recovery, session and baseline selectors, lookup and repair");
       await checkMcpRecovery(page, join(root, "examples", "anthropic-mcp.jsonl"), language);
       console.log(language + " verified offline MCP field errors and recovery");
+      await checkGeminiRecovery(page, join(root, "examples", "gemini-cli.jsonl"), language);
+      console.log(language + " verified Gemini ID and timestamp repairs in both matching modes");
       await checkAnthropicRecovery(page, join(root, "examples", "anthropic-messages.jsonl"), language);
       console.log(language + " verified offline Anthropic name and tool block repairs");
       await checkChatRecovery(page, join(root, "examples", "openai-chat.jsonl"), language);
