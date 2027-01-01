@@ -499,3 +499,13 @@ At 553e22f, GitHub showed 701 of 1,000 commits on main, 0 of 100 stars and 1 for
 - At 1e92457 the viewer added a zoom notice. The extracted viewer at 553e22f preserved the PNG byte for byte and switched to the filter notice when search cleared zoom in both languages. The live viewer matched the ZIP. All 38 offline downloads passed. Browser checks had 475 passes and two skips.
 - At 8e2b1b7 GitHub showed 703 commits, 0 stars and 1 fork. Zoom previously replaced the filter warning even when both controls were active. All three download buttons now describe both controls after a keyboard loop change. Chromium, Firefox and WebKit passed the 320 px test, and the live viewer matched the rebuilt ZIP.
 - The published v0.17.0 predates these updates. Next, check the exported comparison against the CLI while zoom and filters are active together, including a change of matching mode.
+
+## 2027-01-01 12:30 UTC
+
+At 78e3cb8, GitHub showed 711 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- With only calls 3–4 visible, all eight saved Chat comparisons matched the CLI in exact and near modes. Both guides show how to find calls 1–2 in the report.
+- Keyboard help previously disappeared below two results. It now stays available with one or zero matches. The zoom button announces the current call range in English and French.
+- A Gemini read missing both its ID and timestamp caused a false repeat across lines 3 and 7. The parser at 34d1065 flags line 5. Both guides and the extracted viewer check at 78e3cb8 cover restoring either field to recover four calls and two repeats.
+- Browser checks had 481 passes and two skips. Two offline runs timed out waiting for a JSON download in different comparison tests. A traced run and an unchanged rerun passed both languages and all 38 sample downloads. The cause remains open.
+- The published v0.17.0 predates these changes. Next, capture the requested format, active mode and click target on download failures to identify where the export stops.
