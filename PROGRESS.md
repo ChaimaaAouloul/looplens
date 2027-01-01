@@ -519,4 +519,5 @@ At 6a5c240, GitHub showed 721 of 1,000 commits on main, 0 of 100 stars and 1 for
 - Compare file and Clear comparison identify the active baseline and call count. Open JSONL identifies the displayed session after a rejected import, retry, language change or demo reset.
 - WebKit saw the default sort during the source lookup test. Import completion resets sorting, so the test now waits for all 211 calls before choosing a sort. Five targeted runs and the full WebKit rerun passed.
 - Browser checks had 487 passes and two skips after the rerun. All 38 offline sample downloads passed. The live viewer matched the extracted ZIP.
-- The published v0.17.0 predates these updates. Next, verify the accessible descriptions on both file inputs when Escape returns focus after an offline import failure.
+- At 812bf7a GitHub showed 723 commits, 0 stars and 1 fork. In both languages, the extracted viewer identified the retained one-call baseline and three-call session after Escape returned focus. Clearing the comparison removed the baseline description.
+- The published v0.17.0 predates these updates. Next, check whether the file controls distinguish a rejected replacement from the active session when both files have the same source and call count.
