@@ -744,6 +744,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Announce exact or near matching on all three export buttons and include baseline details only for comparison exports.
 - [x] Show and announce full-session download coverage whenever result filters are active, including searches with no matches.
 - [x] Verify offline that hiding every loop preserves the session PNG and both JSON comparison reports in both languages.
+- [x] Clarify full-session download coverage while the timeline is zoomed and restore the filter notice when zoom ends.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 

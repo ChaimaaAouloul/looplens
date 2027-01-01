@@ -232,6 +232,13 @@ function loopCategories(loop) {
 function updateTimeline() {
   const button = byId("zoom");
   if (!selected) zoomed = false;
+  const scope = byId("export-scope");
+  scope.hidden = !zoomed && !session.hasFilters;
+  if (zoomed) {
+    scope.textContent = translate("Downloads cover the entire session, including calls outside the zoomed timeline.");
+  } else {
+    scope.textContent = session.hasFilters ? translate("Downloads cover the entire session, including results hidden by filters.") : "";
+  }
   button.disabled = !selected;
   button.setAttribute("aria-pressed", String(zoomed));
   byId("range").textContent = selected
@@ -573,9 +580,7 @@ function filterLoops(previous = null) {
   const changesOnly = byId("changes-only").checked;
   const allLoops = !changesOnly && minimum === 1 && !steps && !tokenMinimum && !timing && !category && !query;
   byId("clear-filters").disabled = allLoops && !byId("search").value;
-  const scope = byId("export-scope");
-  scope.hidden = allLoops;
-  scope.textContent = allLoops ? "" : translate("Downloads cover the entire session, including results hidden by filters.");
+  session.hasFilters = !allLoops;
   const sort = byId("sort").value;
   // Sorted views need their own array so they never reorder the parsed session.
   const unfiltered = allLoops && sort === "position";
