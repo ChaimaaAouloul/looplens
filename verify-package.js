@@ -482,11 +482,18 @@ async function checkFilteredDownloads(page, examples, language) {
   }
 
   const original = await summaryImage();
+  const scope = page.locator("#export-scope");
+  const zoom = page.locator("#zoom");
+  await zoom.press("Space");
+  await expect(zoom).toHaveAttribute("aria-pressed", "true");
+  await expect(scope).toBeVisible();
+  await expect(scope).toContainText(language === "fr" ? "zone agrandie" : "zoomed timeline");
+  assert.deepEqual(await summaryImage(), original, "Zoom changed the session PNG");
   await page.locator("#search").fill("no such command");
   await expect(results).toHaveCount(0);
-  const scope = page.locator("#export-scope");
+  await expect(zoom).toHaveAttribute("aria-pressed", "false");
   await expect(scope).toBeVisible();
-  await expect(scope).toContainText(language === "fr" ? "toute la session" : "entire session");
+  await expect(scope).toContainText(language === "fr" ? "masqués par les filtres" : "hidden by filters");
   assert.deepEqual(await summaryImage(), original, "Filtering changed the session PNG");
   await checkSavedReports(page, [sample, baseline], ["json","loops"]);
   await expect(results).toHaveCount(0);
