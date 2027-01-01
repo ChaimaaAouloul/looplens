@@ -251,9 +251,10 @@ test("incomplete Gemini tool invocations break loops and empty parameter objects
   ));
   assert.equal(result.firstMalformedLine,2);
   assert.equal(result.malformed,4);
-  for (const line of [2,3,4,5]) {
+  for (const line of [2,3,4]) {
     assert.equal(result.malformedReasons.get(line),"Gemini parameters must be a JSON object");
   }
+  assert.equal(result.malformedReasons.get(5),"The Gemini parameters field contains a string. Supply a JSON object without surrounding quotes");
   assert.deepEqual(result.calls.map(call => call.lineNumber),[1,6,7]);
   assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
   assert.deepEqual(findLoops(result.calls,true),result.loops);

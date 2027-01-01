@@ -346,6 +346,9 @@ function createParser() {
         throw new ImportDiagnostic("Gemini call requires tool_id or a valid timestamp");
       }
       const parameters = row.parameters;
+      if (typeof parameters === "string") {
+        throw new ImportDiagnostic("The Gemini parameters field contains a string. Supply a JSON object without surrounding quotes");
+      }
       if (!parameters || typeof parameters !== "object" || Array.isArray(parameters)) {
         throw new ImportDiagnostic("Gemini parameters must be a JSON object");
       }
