@@ -762,6 +762,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Describe the active baseline on Compare file and Clear comparison through failed replacements, retries and keyboard clearing.
 - [x] Identify the displayed session and call count on Open JSONL after failed imports, language changes, retries and reset.
 - [x] Wait for all 211 calls before testing whether source lookup preserves the sort across pages in WebKit.
+- [x] Check that Escape identifies the retained one-call baseline and three-call session after rejected offline replacements in both languages.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 

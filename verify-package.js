@@ -80,7 +80,10 @@ async function checkSkippedLineSelectors(page, sample, french) {
   await explain.press("Enter");
   const invalidJson = french ? "Ligne JSON invalide" : "Invalid JSON line";
   await expect(feedback).toContainText(invalidJson);
-  await page.locator("#baseline").setInputFiles(copy);
+  // Keep one baseline call so a swapped session count is detectable after Escape.
+  await page.locator("#baseline").setInputFiles({
+    ...copy, buffer:Buffer.from(lines.slice(0,3).join("\n"))
+  });
   const baseline = page.getByLabel(french ? "Ligne ignorée de la référence" : "Skipped baseline line");
   await expect(baseline.locator("option")).toHaveText(["2", "3"]);
   await baseline.press("ArrowDown");
@@ -105,6 +108,10 @@ async function checkSkippedLineSelectors(page, sample, french) {
   await expect(errors).toHaveText([line + "1 · " + invalidJson, line + "2 · " + invalidEvent]);
   await summary.press("Escape");
   await expect(baselineInput).toBeFocused();
+  const retainedBaseline = french ? "Référence · Anthropic Messages · Appels d’outils: 1" :
+    "Baseline · Anthropic Messages · Tool calls: 1";
+  await expect(baselineInput).toHaveAccessibleDescription(retainedBaseline);
+  await expect(page.locator("#clear")).toHaveAccessibleDescription(retainedBaseline);
   await expect(errors.first()).toBeHidden();
   await expect(baseline).toHaveValue("3");
   await expect(baseline).toHaveAccessibleDescription(invalidEvent);
@@ -112,6 +119,7 @@ async function checkSkippedLineSelectors(page, sample, french) {
   await expect(position).toHaveValue("2");
   await expect(feedback).toContainText(invalidJson);
   await page.locator("#clear").press("Enter");
+  await expect(baselineInput).toHaveAccessibleDescription("");
   await expect(baseline).toBeHidden();
   await expect(summary).toBeHidden();
   await expect(errors).toHaveCount(0);
@@ -123,6 +131,8 @@ async function checkSkippedLineSelectors(page, sample, french) {
   await expect(errors.first()).toBeVisible();
   await summary.press("Escape");
   await expect(file).toBeFocused();
+  await expect(file).toHaveAccessibleDescription(french ?
+    "Anthropic Messages Appels d’outils 3" : "Anthropic Messages Tool calls 3");
   await expect(errors.first()).toBeHidden();
   await expect(position).toHaveValue("2");
   await expect(feedback).toContainText(invalidJson);
