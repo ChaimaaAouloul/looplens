@@ -156,9 +156,9 @@ function createParser() {
     return value;
   }
 
-  function optionalCallId(id) {
+  function optionalCallId(id, reason = "Invalid event or tool fields") {
     if (id != null && (typeof id !== "string" || !id.trim())) {
-      throw new TypeError("Expected a nonblank replay ID");
+      throw new ImportDiagnostic(reason);
     }
     return id;
   }
@@ -347,9 +347,10 @@ function createParser() {
       }
       const parameters = row.parameters;
       if (!parameters || typeof parameters !== "object" || Array.isArray(parameters)) {
-        throw new TypeError("Expected Gemini tool parameters");
+        throw new ImportDiagnostic("Gemini parameters must be a JSON object");
       }
-      add("Gemini CLI", optionalCallId(row.tool_id), completedToolName(row.tool_name), parameters);
+      const id = optionalCallId(row.tool_id, "Invalid Gemini tool_id: expected a nonblank string");
+      add("Gemini CLI", id, completedToolName(row.tool_name), parameters);
     }
     if (row.type === "tool.execution_start") addCopilotTool(row);
     if (row.type === "response.output_item.done") {

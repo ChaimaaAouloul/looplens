@@ -233,6 +233,9 @@ test("malformed Gemini IDs break loops with and without timestamps", () => {
   for (const id of [""," ",0,[],{}]) {
     const result = parseSession(lines(tool("a"),tool(id),tool(id,time),tool(null,time),tool(undefined,time)));
     assert.deepEqual(result.diagnostics.malformedLines,[2,3]);
+    for (const line of [2,3]) {
+      assert.equal(result.malformedReasons.get(line),"Invalid Gemini tool_id: expected a nonblank string");
+    }
     assert.equal(result.diagnostics.duplicateCalls,0);
     assert.deepEqual(result.calls.map(call => call.lineNumber),[1,4,5]);
     assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
@@ -248,6 +251,9 @@ test("incomplete Gemini tool invocations break loops and empty parameter objects
   ));
   assert.equal(result.firstMalformedLine,2);
   assert.equal(result.malformed,4);
+  for (const line of [2,3,4,5]) {
+    assert.equal(result.malformedReasons.get(line),"Gemini parameters must be a JSON object");
+  }
   assert.deepEqual(result.calls.map(call => call.lineNumber),[1,6,7]);
   assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
   assert.deepEqual(findLoops(result.calls,true),result.loops);

@@ -755,6 +755,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Demonstrate both ways to restore the missing Gemini read on line 5 in the English and French guides.
 - [x] Verify the extracted viewer flags the missing Gemini identifiers and links the repaired loop to lines 3–7 after either repair.
 - [x] Pace offline comparison exports below Chromium’s download limit and report the example, mode, format and click target on failure.
+- [x] Distinguish malformed Gemini tool_id and parameters fields with localized, value-free import diagnostics.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 
