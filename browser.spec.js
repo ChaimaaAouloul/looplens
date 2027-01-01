@@ -1561,6 +1561,25 @@ test("filtered exports explain full session coverage on all download buttons", a
   await expect(scope).toBeVisible();
 });
 
+test("Open JSONL describes the displayed session after a rejected import and retry", async ({page}) => {
+  await open(page);
+  const chooser = page.locator("#file");
+  await expect(chooser).toHaveAccessibleDescription(/^Demo · .+ Tool calls 80$/);
+  await chooser.setInputFiles("examples/codex.jsonl");
+  await expect(chooser).toHaveAccessibleDescription("Codex Tool calls 3");
+  await upload(page,"{\nnull");
+  await expect(page.locator("#failed-summary")).toBeVisible();
+  await page.locator("#failed-summary").press("Escape");
+  await expect(chooser).toBeFocused();
+  await expect(chooser).toHaveAccessibleDescription("Codex Tool calls 3");
+  await page.locator("#language").click();
+  await expect(chooser).toHaveAccessibleDescription("Codex Appels d’outils 3");
+  await chooser.setInputFiles("examples/claude-code.jsonl");
+  await expect(chooser).toHaveAccessibleDescription("Claude Code Appels d’outils 5");
+  await page.locator("#reset").press("Enter");
+  await expect(chooser).toHaveAccessibleDescription(/^Démo · .+ Appels d’outils 80$/);
+});
+
 test("comparison controls describe the active baseline until keyboard clearing", async ({page}) => {
   await open(page);
   const chooser = page.locator("#baseline");

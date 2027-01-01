@@ -760,6 +760,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show how to encode Gemini calls with no arguments in bilingual standalone import help.
 - [x] Give string-valued Gemini parameters a specific repair hint without printing the supplied text.
 - [x] Describe the active baseline on Compare file and Clear comparison through failed replacements, retries and keyboard clearing.
+- [x] Identify the displayed session and call count on Open JSONL after failed imports, language changes, retries and reset.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 
