@@ -741,6 +741,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] State when a failed baseline replacement leaves the previous comparison active in both viewer languages.
 - [x] Compare both offline JSON exports with the CLI after a rejected baseline and a successful retry in both languages and matching modes.
 - [x] Expose the active baseline source and call count as an accessible description on both JSON download buttons.
+- [x] Announce exact or near matching on all three export buttons and include baseline details only for comparison exports.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 

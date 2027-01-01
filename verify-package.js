@@ -467,8 +467,15 @@ async function checkReports(page, sample, baseline) {
 async function checkBaselineRetry(page, examples) {
   const french = await page.locator("html").getAttribute("lang") === "fr";
   async function checkExportDescription(source, count) {
-    const description = french ? "Référence · " + source + " · Appels d’outils: " + count :
-      "Baseline · " + source + " · Tool calls: " + count;
+    const exact = french ? "Correspondances exactes uniquement" : "Exact matches only";
+    const near = french ? "Correspondances approximatives incluses" : "Includes near matches";
+    const mode = await page.locator("#near").isChecked() ? near : exact;
+    await expect(page.locator("#save")).toHaveAccessibleDescription(mode);
+    let description = mode;
+    if (source) {
+      description += french ? " Référence · " + source + " · Appels d’outils: " + count :
+        " Baseline · " + source + " · Tool calls: " + count;
+    }
     for (const id of ["#save-json", "#save-loops"]) {
       await expect(page.locator(id)).toHaveAccessibleDescription(description);
     }
@@ -495,8 +502,7 @@ async function checkBaselineRetry(page, examples) {
   await checkExportDescription("Claude Code", 5);
   await checkSavedReports(page, [sample, replacement], ["json", "loops"]);
   await page.locator("#clear").click();
-  await expect(page.locator("#save-json")).toHaveAccessibleDescription("");
-  await expect(page.locator("#save-loops")).toHaveAccessibleDescription("");
+  await checkExportDescription();
   await page.locator("#reset").click();
 }
 

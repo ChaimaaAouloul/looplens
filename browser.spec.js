@@ -1476,6 +1476,27 @@ test("a baseline replay never supplies a jump target for the current session", a
   await expect(jump).toBeHidden();
 });
 
+test("export descriptions follow mode, language and comparison scope", async ({page}) => {
+  await open(page);
+  async function checkDescriptions(mode, baseline = "") {
+    await expect(page.locator("#save")).toHaveAccessibleDescription(mode);
+    for (const id of ["#save-json","#save-loops"]) {
+      await expect(page.locator(id)).toHaveAccessibleDescription(mode + baseline);
+    }
+  }
+  await checkDescriptions("Exact matches only");
+  await page.locator("#baseline").setInputFiles("examples/codex.jsonl");
+  await checkDescriptions("Exact matches only", " Baseline · Codex · Tool calls: 3");
+  await page.locator("#near").check();
+  await checkDescriptions("Includes near matches", " Baseline · Codex · Tool calls: 3");
+  await page.locator("#language").click();
+  await checkDescriptions("Correspondances approximatives incluses", " Référence · Codex · Appels d’outils: 3");
+  await page.locator("#clear").click();
+  await checkDescriptions("Correspondances approximatives incluses");
+  await page.locator("#near").uncheck();
+  await checkDescriptions("Correspondances exactes uniquement");
+});
+
 test("failed or cancelled baseline replacements preserve the last successful diagnostics", async ({page}) => {
   await open(page);
   const input = page.locator("#baseline");

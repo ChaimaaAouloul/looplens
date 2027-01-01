@@ -116,6 +116,10 @@ function setBaseline(data) {
   showSkippedReasons();
 }
 
+function matchingModeLabel() {
+  return translate(byId("near").checked ? "Includes near matches" : "Exact matches only");
+}
+
 function compare() {
   const details = byId("diagnostics");
   details.hidden = session.demo && !baseline;
@@ -124,6 +128,7 @@ function compare() {
   byId("find-original").hidden = session.demo || session.diagnostics.firstDuplicateOriginalCall == null;
   byId("baseline-input").textContent = inputSummary(baseline,"Baseline · ");
   byId("clear").hidden = !baseline;
+  byId("export-mode").textContent = matchingModeLabel();
   byId("export-baseline").textContent = baseline ?
     translate("Baseline · ") + sourceLabel(baseline) + " · " + translate("Tool calls") + ": " + baseline.calls.length : "";
   if (!baseline) {
@@ -886,8 +891,7 @@ byId("save").onclick = () => {
   ctx.fillText(translate("LoopLens   /   Agent session"),60,85);
   ctx.font = "24px sans-serif";
   ctx.textAlign = "right";
-  const mode = byId("near").checked ? "Includes near matches" : "Exact matches only";
-  ctx.fillText(translate(mode),1140,85,440);
+  ctx.fillText(matchingModeLabel(),1140,85,440);
   ctx.textAlign = "left";
   ["total","count","repeats"].forEach((id,i) => {
     ctx.fillStyle = "#ffffff";
