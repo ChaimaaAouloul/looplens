@@ -166,6 +166,37 @@ async function checkMalformedRecovery(page, sample, language) {
   await expect(details).not.toContainText(reason);
 }
 
+async function checkMcpRecovery(page, sample, language) {
+  const original = (await readFile(sample, "utf8")).split("\n")[1];
+  const french = language === "fr";
+  const errors = [
+    ["server_name", "", french ? "Nom du serveur MCP absent ou invalide" : "Missing or invalid MCP server name"],
+    ["name", "", french ? "Nom d’outil absent ou invalide" : "Missing or invalid tool name"],
+    ["input", [], french ? "L’entrée de l’outil MCP doit être un objet JSON" : "MCP tool input must be a JSON object"]
+  ];
+  const lines = errors.map(([field, value]) => {
+    const event = JSON.parse(original);
+    const tools = event.content.filter(block => block.type === "mcp_tool_use");
+    tools[1][field] = value;
+    return JSON.stringify(event);
+  });
+  lines.push(original);
+  await page.reload();
+  await page.locator("#file").setInputFiles({
+    name:"mcp-repair.jsonl", mimeType:"application/json", buffer:Buffer.from(lines.join("\n"))
+  });
+  await expect(page.locator("#total")).toHaveText("3");
+  await expect(page.locator("#repeats")).toHaveText("1");
+  await page.locator("#diagnostics summary").press("Enter");
+  const skipped = page.getByLabel(french ? "Ligne ignorée de la session" : "Skipped session line");
+  await expect(skipped.locator("option")).toHaveText(["1","2","3"]);
+  for (const [index, error] of errors.entries()) {
+    if (index) await skipped.press("ArrowDown");
+    await expect(skipped).toHaveAccessibleDescription(error[2]);
+  }
+  await expect(skipped).toBeFocused();
+}
+
 async function checkAnthropicRecovery(page, sample, language) {
   const lines = (await readFile(sample, "utf8")).split("\n");
   const missingName = JSON.parse(lines[3]);
@@ -552,6 +583,8 @@ async function main() {
       await page.goto(viewer + "#" + language);
       await checkMalformedRecovery(page, join(root, "examples", "malformed-recovery.jsonl"), language);
       console.log(language + " verified offline recovery, session and baseline selectors, lookup and repair");
+      await checkMcpRecovery(page, join(root, "examples", "anthropic-mcp.jsonl"), language);
+      console.log(language + " verified offline MCP field errors and recovery");
       await checkAnthropicRecovery(page, join(root, "examples", "anthropic-messages.jsonl"), language);
       console.log(language + " verified offline Anthropic name and tool block repairs");
       await checkChatRecovery(page, join(root, "examples", "openai-chat.jsonl"), language);
