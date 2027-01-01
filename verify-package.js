@@ -266,6 +266,31 @@ async function checkGeminiRecovery(page, sample, language) {
     await expect(page.locator("#repeats")).toHaveText("2");
     await expect(page.locator("#list button")).toHaveAccessibleDescription(language === "fr" ? "Lignes 3–7" : "Lines 3–7");
   }
+
+  const original = {...incomplete, tool_id, timestamp};
+  lines.splice(4, 1,
+    JSON.stringify({...original, tool_id:["private-id"]}),
+    JSON.stringify({...original, parameters:["private-parameters"]}),
+    JSON.stringify(original)
+  );
+  await page.locator("#file").setInputFiles({
+    name:basename(sample), mimeType:"application/json", buffer:Buffer.from(lines.join("\n"))
+  });
+  await expect(status).toContainText("tool_id");
+  await page.locator("#diagnostics summary").press("Enter");
+  const skipped = page.locator("#skipped-line");
+  await expect(skipped).toHaveValue("5");
+  await expect(skipped).toHaveAccessibleDescription(language === "fr" ?
+    /^Identifiant tool_id de Gemini invalide/ : /^Invalid Gemini tool_id/);
+  await skipped.press("ArrowDown");
+  await expect(skipped).toHaveValue("6");
+  await expect(skipped).toHaveAccessibleDescription(language === "fr" ?
+    "Le champ parameters de Gemini doit contenir un objet JSON" : "Gemini parameters must be a JSON object");
+  await expect(skipped).toBeFocused();
+  await expect(page.locator("body")).not.toContainText(/private-id|private-parameters/);
+  await expect(page.locator("#total")).toHaveText("4");
+  await expect(page.locator("#repeats")).toHaveText("1");
+  await expect(page.locator("#list button")).toHaveAccessibleDescription(language === "fr" ? "Lignes 7–9" : "Lines 7–9");
 }
 
 async function checkAnthropicRecovery(page, sample, language) {

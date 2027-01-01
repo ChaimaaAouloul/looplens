@@ -756,6 +756,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify the extracted viewer flags the missing Gemini identifiers and links the repaired loop to lines 3–7 after either repair.
 - [x] Pace offline comparison exports below Chromium’s download limit and report the example, mode, format and click target on failure.
 - [x] Distinguish malformed Gemini tool_id and parameters fields with localized, value-free import diagnostics.
+- [x] Check offline keyboard review of both Gemini field errors and confirm a corrected read can reuse the skipped ID.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 
