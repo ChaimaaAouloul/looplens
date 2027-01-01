@@ -6,6 +6,7 @@ const { execFileSync } = require("node:child_process");
 const { readdir, readFile } = require("node:fs/promises");
 const { basename, join, resolve } = require("node:path");
 const { pathToFileURL } = require("node:url");
+const { setTimeout: delay } = require("node:timers/promises");
 
 async function checkFragments(page, root, viewer) {
   const targets = new Map();
@@ -471,6 +472,31 @@ async function checkKeyboardWalkthrough(page, root) {
   }
 }
 
+async function downloadReport(page, format, label, near) {
+  const button = page.locator(format === "png" ? "#save" : "#save-" + format);
+  await page.evaluate(() => {
+    globalThis.reportClick = "no click";
+    globalThis.document.addEventListener("click", event => {
+      globalThis.reportClick = event.target.id || event.target.tagName;
+    }, {capture:true, once:true});
+  });
+  try {
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      button.click()
+    ]);
+    // Chromium can drop downloads after ten in a second. Pace consecutive
+    // exports from this viewer, including PNGs, without retrying a missed click.
+    const bytes = await readFile(await download.path());
+    await delay(110);
+    return bytes;
+  } catch (error) {
+    const target = await page.evaluate(() => globalThis.reportClick).catch(() => "page unavailable");
+    const mode = near ? "near" : "exact";
+    throw new Error(`Failed to download ${label} --${format} (${mode}), click target ${target}`, {cause:error});
+  }
+}
+
 async function checkSavedReports(page, paths, formats) {
   const label = paths.map(path => basename(path)).join(" vs ");
   for (const near of [false, true]) {
@@ -478,10 +504,7 @@ async function checkSavedReports(page, paths, formats) {
     for (const format of formats) {
       const args = ["cli.js", "--" + format, ...(near ? ["--near"] : []), ...paths];
       const expected = execFileSync(process.execPath, args);
-      const pending = page.waitForEvent("download");
-      await page.locator("#save-" + format).click();
-      const download = await pending;
-      const actual = await readFile(await download.path());
+      const actual = await downloadReport(page, format, label, near);
       assert.deepEqual(actual, expected, label + (near ? " near " : " exact ") + format);
     }
   }
@@ -534,9 +557,7 @@ async function checkFilteredDownloads(page, examples, language) {
   await expect(page.locator("#comparison")).toContainText("Codex");
 
   async function summaryImage() {
-    const pending = page.waitForEvent("download");
-    await page.locator("#save").click();
-    return readFile(await (await pending).path());
+    return downloadReport(page, "png", basename(sample), await page.locator("#near").isChecked());
   }
 
   const original = await summaryImage();
