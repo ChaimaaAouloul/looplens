@@ -619,6 +619,34 @@ async function checkFilteredDownloads(page, examples, language) {
   await expect(results.first()).toBeVisible();
 }
 
+async function checkCancelledReplacement(page, selector, replacement, french) {
+  const chooser = page.locator(selector);
+  // Pause just this file after one byte so Escape cannot race a fast local read.
+  await chooser.evaluate(input => {
+    input.addEventListener("change", () => {
+      const file = input.files[0];
+      file.stream = () => {
+        input.pendingRead = new globalThis.ReadableStream({
+          async start(controller) {
+            controller.enqueue(new Uint8Array(await file.slice(0,1).arrayBuffer()));
+          }
+        });
+        return input.pendingRead;
+      };
+    }, {capture:true, once:true});
+  });
+  await chooser.setInputFiles(replacement);
+  await expect(page.locator("#import-progress")).toHaveJSProperty("value",1);
+  await expect(chooser).toHaveAttribute("aria-keyshortcuts","Escape");
+  await chooser.press("Escape");
+  await expect(chooser).toBeFocused();
+  await expect(chooser).not.toHaveAttribute("aria-keyshortcuts","Escape");
+  await expect.poll(() => chooser.evaluate(input => input.pendingRead.locked)).toBe(false);
+  const sessionNotice = french ? "Importation annulée." : "Import cancelled.";
+  const baselineNotice = french ? "Importation de la référence annulée." : "Baseline import cancelled.";
+  await expect(page.locator("#status")).toHaveText(selector === "#file" ? sessionNotice : baselineNotice);
+}
+
 async function checkBaselineRetry(page, examples) {
   const french = await page.locator("html").getAttribute("lang") === "fr";
   async function checkExportDescription(source, count) {
@@ -645,6 +673,11 @@ async function checkBaselineRetry(page, examples) {
   await expect(page.locator("#reset")).toBeVisible();
   await baseline.setInputFiles(original);
   await expect(comparison).toContainText("Codex");
+  for (const selector of ["#file","#baseline"]) {
+    await checkCancelledReplacement(page, selector, replacement, french);
+    await checkSavedReports(page, [sample, original], ["json", "loops"]);
+  }
+  console.log(french ? "fr" : "en", "verified saved comparisons after both Escape cancellations");
   await baseline.setInputFiles({
     name:"rejected.jsonl", mimeType:"application/json", buffer:Buffer.from("{\nnull")
   });
