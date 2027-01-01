@@ -175,18 +175,35 @@ test("bad imports preserve the demo and Codex recovery works", async ({page}) =>
   await expect(page.locator("#repeats")).toHaveText("1");
 });
 
-test("failed imports show only the first malformed line and a safe localized reason", async ({page}) => {
+test("failed imports let keyboard users review up to 20 localized errors privately", async ({page}) => {
   await page.setViewportSize({width:320,height:740});
   await open(page);
   const status = page.locator("#status");
   await upload(page,"\n{private text\nnull");
   await expect(status).toContainText("Line 2 · Invalid JSON line.");
   await expect(status).not.toContainText("private");
+  const summary = page.locator("#failed-summary");
+  const errors = page.locator("#failed-lines li");
+  await expect(summary).toHaveText("Failed session import · errors shown: 2 / 2");
+  await summary.press("Enter");
+  await expect(errors).toHaveText(["Line 2 · Invalid JSON line","Line 3 · Invalid event or tool fields"]);
   await page.locator("#language").click();
   await expect(status).toContainText("Ligne 2 · Ligne JSON invalide.");
+  await expect(errors.last()).toBeVisible();
+  await expect(errors.last()).toHaveText("Ligne 3 · Champs d’événement ou d’outil invalides");
+  await upload(page,"private text\n".repeat(21),"#baseline");
+  await expect(summary).toHaveText("Échec de l’import de la référence · erreurs affichées : 20 / 21");
+  await expect(errors.first()).toBeHidden();
+  await summary.press("Space");
+  await expect(errors).toHaveCount(20);
+  await expect(errors.last()).toHaveText("Ligne 20 · Ligne JSON invalide");
+  await expect(page.locator("#failed-import")).not.toContainText("private");
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
   await upload(page,"{}\n\nnull","#baseline");
   await expect(status).toContainText("Échec de l’import de la référence");
   await expect(status).toContainText("Ligne 3 · Champs d’événement ou d’outil invalides.");
+  await expect(summary).toBeHidden();
+  await expect(errors).toHaveCount(0);
   await expect(page.locator("#total")).toHaveText("80");
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
   await upload(page,"{}");

@@ -402,7 +402,28 @@ function stopReading() {
   reading = null;
 }
 
+function updateFailedImport() {
+  const details = byId("failed-import");
+  const reasons = importError?.malformedReasons;
+  const list = byId("failed-lines");
+  list.replaceChildren();
+  details.hidden = !reasons || reasons.size < 2;
+  if (details.hidden) {
+    details.open = false;
+    byId("failed-summary").textContent = "";
+    return;
+  }
+  const label = importError.comparing ? "Failed baseline import · errors shown: " : "Failed session import · errors shown: ";
+  byId("failed-summary").textContent = translate(label) + reasons.size + " / " + importError.malformed;
+  for (const [line,reason] of reasons) {
+    const item = document.createElement("li");
+    item.textContent = translate("Line ") + line + " · " + translate(reason);
+    list.append(item);
+  }
+}
+
 function updateStatus() {
+  updateFailedImport();
   byId("cancel").hidden = !reading;
   byId("import-progress").hidden = !reading;
   byId("import-progress").setAttribute("aria-label",
@@ -813,8 +834,8 @@ async function load(file, comparing = false) {
   } catch (error) {
     if (!signal.aborted) {
       if (error instanceof NoSupportedCallsError) {
-        const {message,firstMalformedLine,firstMalformedReason} = error;
-        importError = {message,comparing,firstMalformedLine,firstMalformedReason};
+        const {message,firstMalformedLine,firstMalformedReason,malformed,malformedReasons} = error;
+        importError = {message,comparing,firstMalformedLine,firstMalformedReason,malformed,malformedReasons};
       } else {
         const message = knownImportErrors.has(error?.message) ? error.message : "Could not read the file. Select it again.";
         importError = {message,comparing};

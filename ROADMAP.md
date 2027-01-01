@@ -732,6 +732,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Identify invalid tool names, MCP server names, MCP input objects and missing Copilot call IDs in CLI and translated viewer warnings.
 - [x] Walk through three MCP field errors and a corrected replay in both guides and verify the keyboard exercise offline.
 - [x] Report up to 20 safe line reasons on CLI import failure when a session or baseline has no usable calls.
+- [x] Let keyboard users expand up to 20 localized errors for a rejected file while retaining the previous session and baseline.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 

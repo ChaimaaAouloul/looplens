@@ -111,6 +111,10 @@ input[type=checkbox]{accent-color:var(--lime)}
   <button id="cancel" hidden>Cancel import</button>
   <button id="reset" class="push" hidden>Clear private data</button>
 </div>
+<details id="failed-import" hidden>
+  <summary id="failed-summary"></summary>
+  <ul id="failed-lines" class="mono"></ul>
+</details>
 <section>
 <div class="row"><h2>Session overview</h2><small id="name"></small><button class="push" id="save-json">Save JSON ↓</button><button id="save-loops">Save loops JSON ↓</button><button id="save">Save summary PNG ↓</button></div>
 <div class="stats">

@@ -163,6 +163,8 @@ const french = {
   "unavailable":"indisponible",
   "Estimated repeat cost · ~":"Coût estimé des répétitions · ~",
   "This loop · ~":"Cette boucle · ~",
+  "Failed session import · errors shown: ":"Échec de l’import de la session · erreurs affichées : ",
+  "Failed baseline import · errors shown: ":"Échec de l’import de la référence · erreurs affichées : ",
   "Line ":"Ligne ","Lines ":"Lignes ",
   "Matching alias at line ":"Alias trouvé à la ligne ",
   " · Pass ":" · Passage ",
