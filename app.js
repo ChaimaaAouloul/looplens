@@ -451,7 +451,11 @@ function activeChooser() {
 
 function updateStatus() {
   updateFailedImport();
-  byId("encoding-link").hidden = !encodingErrors.has(importError?.message);
+  const encodingFailed = encodingErrors.has(importError?.message);
+  byId("encoding-link").hidden = !encodingFailed;
+  byId("encoding-return").hidden = !encodingFailed;
+  if (encodingFailed) byId("encoding-help").setAttribute("aria-keyshortcuts","Escape");
+  else byId("encoding-help").removeAttribute("aria-keyshortcuts");
   byId("cancel").hidden = !reading;
   byId("file").removeAttribute("aria-keyshortcuts");
   byId("baseline").removeAttribute("aria-keyshortcuts");
@@ -1050,12 +1054,16 @@ byId("list").onkeydown = event => {
   select(session.visible[index]);
   byId("list").children[index].focus();
 };
-byId("failed-summary").onkeydown = event => {
+function returnToImport(event) {
   if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
+  if (!importError) return;
+  if (event.currentTarget.id === "encoding-help" && byId("encoding-link").hidden) return;
   event.preventDefault();
   byId("failed-import").open = false;
   byId(importError.comparing ? "baseline" : "file").focus();
-};
+}
+byId("failed-summary").onkeydown = returnToImport;
+byId("encoding-help").onkeydown = returnToImport;
 byId("detail").onkeydown = event => {
   if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
   event.preventDefault();

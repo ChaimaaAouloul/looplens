@@ -243,10 +243,15 @@ test("corrupt input preserves the previous session and identifies the encoding p
   await page.getByRole("link",{name:"Corriger les erreurs UTF-8"}).press("Enter");
   await expect(help).toBeFocused();
   await expect(help).toContainText("enregistrez une copie en UTF-8");
+  await expect(page.locator("#encoding-return")).toContainText("Échap");
+  await help.press("Escape");
+  await expect(page.locator("#file")).toBeFocused();
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
   await upload(page,"{");
   await expect(page.locator("#status")).toContainText("Ligne 1");
   await expect(link).toBeHidden();
+  await expect(page.locator("#encoding-return")).toBeHidden();
+  await expect(help).not.toHaveAttribute("aria-keyshortcuts","Escape");
 });
 
 test("incomplete final UTF-8 characters offer a re-export hint and preserve the comparison", async ({page}) => {
@@ -258,6 +263,10 @@ test("incomplete final UTF-8 characters offer a re-export hint and preserve the 
   await upload(page,truncated,"#baseline");
   await expect(baseline).toHaveAccessibleDescription(/file ends mid-character.*previous baseline.*Codex/);
   await expect(page.locator("#encoding-link")).toBeVisible();
+  await page.locator("#encoding-link").press("Enter");
+  await expect(page.locator("#encoding-help")).toHaveAttribute("aria-keyshortcuts","Escape");
+  await page.keyboard.press("Escape");
+  await expect(baseline).toBeFocused();
   const status = page.locator("#status");
   await expect(status).not.toContainText("private-marker");
   await page.locator("#language").click();
