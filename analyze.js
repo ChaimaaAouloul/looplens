@@ -81,6 +81,9 @@ function rollingKeys() {
   };
 }
 
+// Only use fixed, translatable labels here. The CLI and viewer display them verbatim.
+class ImportDiagnostic extends TypeError {}
+
 class NoSupportedCallsError extends Error {
   constructor(firstMalformedLine, firstMalformedReason) {
     super("No supported tool calls found. Choose a supported session JSONL file.");
@@ -254,7 +257,7 @@ function createParser() {
       hasTool = true;
     }
     if (message?.stop_reason === "tool_use" && !hasTool) {
-      throw new TypeError("Expected a tool block for a tool_use stop");
+      throw new ImportDiagnostic("Missing tool block for stop_reason tool_use");
     }
   }
 
@@ -362,10 +365,10 @@ function createParser() {
         if (alternatives) turn++;
         if (choice?.finish_reason === "tool_calls" || choice?.finish_reason === "function_call") {
           if (choice.message?.role !== "assistant") {
-            throw new TypeError("Expected an assistant message for a completed Chat tool choice");
+            throw new ImportDiagnostic("Missing assistant message in Chat tool choice");
           }
           if (!choice.message.tool_calls?.length && choice.message.function_call == null) {
-            throw new TypeError("Expected a tool call in a completed Chat tool choice");
+            throw new ImportDiagnostic("Missing tool call in Chat assistant message");
           }
           if (alternatives && choice.index != null) {
             if (!Number.isSafeInteger(choice.index) || choice.index < 0 || indexes.has(choice.index)) {
@@ -423,6 +426,7 @@ function createParser() {
       if (malformedReasons.size < 20) {
         let reason = "Invalid event or tool fields";
         if (row === undefined) reason = "Invalid JSON line";
+        else if (error instanceof ImportDiagnostic) reason = error.message;
         else if (error instanceof SyntaxError) reason = "Invalid JSON in tool arguments";
         else if (error instanceof RangeError) reason = "Value exceeds supported limits";
         malformedReasons.set(lineNumber, reason);

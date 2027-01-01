@@ -726,6 +726,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Show additional skipped lines and safe reasons in CLI text reports up to 20 per input, with a count for the rest.
 - [x] Walk through a second baseline error in both guides using the CLI and the same edited sample as the viewer.
 - [x] Give CI users the first error reason for each input on strict-mode stderr while preserving JSON report bytes.
+- [x] Identify missing Chat assistant messages, missing Chat calls and missing Anthropic tool blocks in CLI and bilingual viewer diagnostics.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 

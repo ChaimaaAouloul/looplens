@@ -181,6 +181,10 @@ async function checkAnthropicRecovery(page, sample, language) {
       name:basename(sample), mimeType:"application/json", buffer:Buffer.from(lines.join("\n"))
     });
     await expect(status).toContainText(french ? "première à la ligne 4" : "first at line 4");
+    if (event === missingBlock) {
+      await expect(status).toContainText(french ?
+        "Bloc d’outil manquant pour stop_reason tool_use" : "Missing tool block for stop_reason tool_use");
+    }
     await expect(page.locator("#total")).toHaveText("3");
     await expect(page.locator("#skipped-line")).toHaveValue("4");
     await expect(page.locator("#repeats")).toHaveText("0");
@@ -308,6 +312,9 @@ async function checkChatChoiceRecovery(page, sample, language) {
       buffer:Buffer.from(JSON.stringify(completion) + "\n" + replay)
     });
     await expect(page.locator("#status")).toContainText(french ? "première à la ligne 1" : "first at line 1");
+    const missingMessage = french ? "Message de l’assistant manquant" : "Missing assistant message";
+    const missingCall = french ? "Appel d’outil manquant" : "Missing tool call";
+    await expect(page.locator("#status")).toContainText(key === "message" ? missingMessage : missingCall);
     await expect(page.locator("#total")).toHaveText("4");
     await page.locator("#diagnostics summary").press("Enter");
     await expect(page.locator("#session-input")).toContainText(french ?

@@ -388,6 +388,7 @@ test("completed Chat tool choices require assistant messages while partial choic
   for (const finish of ["tool_calls","function_call"]) {
     for (const message of [undefined,null,{}, {role:"tool"}]) {
       const result = parseSession(lines(read("a"),completion(finish,message),read("b")));
+      assert.equal(result.firstMalformedReason,"Missing assistant message in Chat tool choice");
       assert.deepEqual(result.diagnostics.malformedLines,[2]);
       assert.deepEqual(result.loops,[]);
       assert.deepEqual(findLoops(result.calls,true),[]);
@@ -409,6 +410,7 @@ test("a Chat tool finish without a call interrupts repeats and releases sibling 
       const empty = {finish_reason,index:1,message:{role:"assistant",tool_calls,function_call:null}};
       const result = parseSession(lines(read("before"),response(empty),read("after"),
         response(first,empty),corrected));
+      assert.equal(result.malformedReasons.get(4),"Missing tool call in Chat assistant message");
       assert.deepEqual(result.diagnostics.malformedLines,[2,4]);
       assert.deepEqual(result.calls.map(call => call.lineNumber),[1,3,5,5]);
       assert.equal(result.diagnostics.duplicateCalls,0);
@@ -1152,6 +1154,7 @@ test("Anthropic tool stops require a tool block even when text is present", () =
     const last = event([read("b")]);
     for (const content of [undefined,null,[],[text]]) {
       const result = parseSession(lines(first,event(content),last));
+      assert.equal(result.firstMalformedReason,"Missing tool block for stop_reason tool_use");
       assert.deepEqual(result.diagnostics.malformedLines,[2]);
       assert.deepEqual(result.calls.map(call => call.lineNumber),[1,3]);
       assert.deepEqual(result.loops,[]);
