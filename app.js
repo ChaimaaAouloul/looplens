@@ -445,9 +445,16 @@ function updateFailedImport() {
   }
 }
 
+function activeChooser() {
+  return reading && byId(reading.comparing ? "baseline" : "file");
+}
+
 function updateStatus() {
   updateFailedImport();
   byId("cancel").hidden = !reading;
+  byId("file").removeAttribute("aria-keyshortcuts");
+  byId("baseline").removeAttribute("aria-keyshortcuts");
+  activeChooser()?.setAttribute("aria-keyshortcuts","Escape");
   byId("import-progress").hidden = !reading;
   byId("import-progress").setAttribute("aria-label",
     translate(reading?.comparing ? "Baseline bytes read" : "Session bytes read"));
@@ -1171,12 +1178,22 @@ window.ondrop = event => {
   }
   load(files[0]);
 };
+function cancelFromChooser(event) {
+  if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.currentTarget !== activeChooser()) return;
+  event.preventDefault();
+  byId("cancel").click();
+}
+byId("file").onkeydown = cancelFromChooser;
+byId("baseline").onkeydown = cancelFromChooser;
 byId("cancel").onclick = () => {
-  const chooser = reading?.comparing ? "baseline" : "file";
+  const chooser = activeChooser();
+  if (!chooser) return;
   cancelPendingImport();
   importError = null;
   updateStatus();
-  byId(chooser).focus();
+  chooser.focus();
 };
 
 byId("reset").onclick = () => {

@@ -763,6 +763,34 @@ test("clearing a baseline leaves the current import running", async ({page}) => 
   await expect(page.locator("#import-progress")).toBeHidden();
 });
 
+test("Escape cancels only the import belonging to the focused file selector", async ({page}) => {
+  await open(page);
+  const help = page.locator("#shortcuts");
+  await help.locator("summary").press("Enter");
+  await expect(help).toContainText("press Escape on the file selector");
+  for (const comparing of [false,true]) {
+    const active = page.locator(comparing ? "#baseline" : "#file");
+    const other = page.locator(comparing ? "#file" : "#baseline");
+    await page.evaluate(comparing => {
+      window.load({size:123,stream:() => new ReadableStream()},comparing);
+    },comparing);
+    await expect(active).toHaveAttribute("aria-keyshortcuts","Escape");
+    if (comparing) await expect(help).toContainText("appuyez sur Échap dans le sélecteur");
+    await expect(other).not.toHaveAttribute("aria-keyshortcuts","Escape");
+    await other.press("Escape");
+    await active.press("Shift+Escape");
+    await expect(page.locator("#cancel")).toBeVisible();
+    await active.press("Escape");
+    await expect(active).toBeFocused();
+    await expect(active).not.toHaveAttribute("aria-keyshortcuts","Escape");
+    await expect(page.locator("#cancel")).toBeHidden();
+    await expect(page.locator("#status")).toHaveText(comparing ?
+      "Importation de la référence annulée." : "Import cancelled.");
+    await expect(page.locator("#total")).toHaveText("80");
+    await page.locator("#language").click();
+  }
+});
+
 test("cancelling a comparison focuses the comparison file control", async ({page}) => {
   await open(page);
   await page.locator("#file").setInputFiles("examples/mixed-timing.jsonl");

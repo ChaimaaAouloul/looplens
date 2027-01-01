@@ -124,6 +124,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Keep the current-file import running when clearing an unrelated comparison.
 - [x] Restore keyboard focus to the comparison chooser when clearing the baseline.
 - [x] Return keyboard focus to the relevant chooser when a comparison import is cancelled.
+- [x] Allow Escape on the active file selector to cancel a pending import and advertise the shortcut only during that read.
 - [x] Keep expanded argument changes visible when switching the theme.
 - [x] Skip rescanning repeated passes for exact-match searches with identical arguments.
 - [x] Reuse session summaries when changing language or downloading JSON.
