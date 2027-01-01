@@ -124,6 +124,8 @@ function compare() {
   byId("find-original").hidden = session.demo || session.diagnostics.firstDuplicateOriginalCall == null;
   byId("baseline-input").textContent = inputSummary(baseline,"Baseline · ");
   byId("clear").hidden = !baseline;
+  byId("export-baseline").textContent = baseline ?
+    translate("Baseline · ") + sourceLabel(baseline) + " · " + translate("Tool calls") + ": " + baseline.calls.length : "";
   if (!baseline) {
     byId("comparison").textContent = "";
     return;

@@ -465,6 +465,14 @@ async function checkReports(page, sample, baseline) {
 }
 
 async function checkBaselineRetry(page, examples) {
+  const french = await page.locator("html").getAttribute("lang") === "fr";
+  async function checkExportDescription(source, count) {
+    const description = french ? "Référence · " + source + " · Appels d’outils: " + count :
+      "Baseline · " + source + " · Tool calls: " + count;
+    for (const id of ["#save-json", "#save-loops"]) {
+      await expect(page.locator(id)).toHaveAccessibleDescription(description);
+    }
+  }
   const sample = join(examples, "near-match.jsonl");
   const original = join(examples, "codex.jsonl");
   const replacement = join(examples, "claude-code.jsonl");
@@ -479,11 +487,16 @@ async function checkBaselineRetry(page, examples) {
     name:"rejected.jsonl", mimeType:"application/json", buffer:Buffer.from("{\nnull")
   });
   await expect(page.locator("#failed-summary")).toBeVisible();
+  await checkExportDescription("Codex", 3);
   await checkSavedReports(page, [sample, original], ["json", "loops"]);
   await baseline.setInputFiles(replacement);
   await expect(comparison).toContainText("Claude Code");
   await expect(page.locator("#failed-summary")).toBeHidden();
+  await checkExportDescription("Claude Code", 5);
   await checkSavedReports(page, [sample, replacement], ["json", "loops"]);
+  await page.locator("#clear").click();
+  await expect(page.locator("#save-json")).toHaveAccessibleDescription("");
+  await expect(page.locator("#save-loops")).toHaveAccessibleDescription("");
   await page.locator("#reset").click();
 }
 
