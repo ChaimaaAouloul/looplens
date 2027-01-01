@@ -184,6 +184,8 @@ async function checkAnthropicRecovery(page, sample, language) {
     if (event === missingBlock) {
       await expect(status).toContainText(french ?
         "Bloc d’outil manquant pour stop_reason tool_use" : "Missing tool block for stop_reason tool_use");
+    } else {
+      await expect(status).toContainText(french ? "Nom d’outil absent ou invalide" : "Missing or invalid tool name");
     }
     await expect(page.locator("#total")).toHaveText("3");
     await expect(page.locator("#skipped-line")).toHaveValue("4");

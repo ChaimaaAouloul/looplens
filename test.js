@@ -1140,8 +1140,14 @@ test("Anthropic MCP invocations respect server, client tool and prompt boundarie
 test("malformed Anthropic MCP blocks roll back earlier calls on the same line", () => {
   const call = {type:"mcp_tool_use",id:"a",server_name:"files",name:"read",input:{}};
   const message = (...content) => ({role:"assistant",content});
-  for (const invalid of [{server_name:" "},{name:null},{input:[]},{id:{}}]) {
+  for (const [invalid,reason] of [
+    [{server_name:" "},"Missing or invalid MCP server name"],
+    [{name:null},"Missing or invalid tool name"],
+    [{input:[]},"MCP tool input must be a JSON object"],
+    [{id:{}},"Invalid event or tool fields"]
+  ]) {
     const parsed = parseSession(lines(message(call,{...call,id:"b",...invalid}),message(call)));
+    assert.equal(parsed.firstMalformedReason,reason);
     assert.deepEqual(parsed.diagnostics.malformedLines,[1]);
     assert.equal(parsed.diagnostics.duplicateCalls,0);
     assert.deepEqual(parsed.calls.map(item => item.lineNumber),[2]);
@@ -1182,6 +1188,7 @@ test("invalid Anthropic and Claude Code tool names roll back the line and break 
         const result = parseSession(lines(
           message(read("a")),message(read("b"),invalid),message(read("b")),message(read("c"))
         ));
+        assert.equal(result.firstMalformedReason,"Missing or invalid tool name");
         assert.deepEqual(result.diagnostics.malformedLines,[2]);
         assert.equal(result.diagnostics.duplicateCalls,0);
         assert.deepEqual(result.calls.map(call => call.lineNumber),[1,3,4]);
@@ -2084,13 +2091,18 @@ test("invalid Copilot identities cannot merge tools or suppress corrected replay
     {mcpServerName:"files",mcpToolName:[]},{mcpServerName:"files",mcpToolName:""}]) {
     const invalid = copilot("b");
     Object.assign(invalid.data,fields);
-    checkRecovery(invalid);
+    checkRecovery(invalid,fields.mcpToolName == null ?
+      "Missing or invalid MCP server name" : "Missing or invalid tool name");
   }
+  const missingId = copilot("b");
+  delete missingId.data.toolCallId;
+  checkRecovery(missingId,"Missing or invalid Copilot tool call ID");
   checkRecovery({...copilot("b"),agentId:42});
   checkRecovery({...copilot("b"),agentId:" "});
 
-  function checkRecovery(invalid) {
+  function checkRecovery(invalid,reason = "Invalid event or tool fields") {
     const result = parseSession(lines(copilot("a"),invalid,copilot("b"),copilot("c")));
+    assert.equal(result.firstMalformedReason,reason);
     assert.deepEqual(result.diagnostics.malformedLines,[2]);
     assert.equal(result.diagnostics.duplicateCalls,0);
     assert.deepEqual(result.calls.map(call => call.lineNumber),[1,3,4]);

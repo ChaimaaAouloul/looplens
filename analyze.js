@@ -161,17 +161,23 @@ function createParser() {
     return id;
   }
 
-  function addMcpTool(source, item, server, input) {
-    const {id, name} = item;
-    if (typeof server !== "string" || !server.trim() || typeof name !== "string" || !name.trim() ||
-        !input || typeof input !== "object" || Array.isArray(input)) {
-      throw new TypeError("Expected an MCP server, tool name and input object");
+  function validateMcpServer(server) {
+    if (typeof server !== "string" || !server.trim()) {
+      throw new ImportDiagnostic("Missing or invalid MCP server name");
     }
-    add(source, optionalCallId(id), server + "." + name, input, [item.type, server]);
+  }
+
+  function addMcpTool(source, item, server, input) {
+    const name = completedToolName(item.name);
+    validateMcpServer(server);
+    if (!input || typeof input !== "object" || Array.isArray(input)) {
+      throw new ImportDiagnostic("MCP tool input must be a JSON object");
+    }
+    add(source, optionalCallId(item.id), server + "." + name, input, [item.type, server]);
   }
 
   function completedToolName(name) {
-    if (typeof name !== "string" || !name.trim()) throw new TypeError("Expected a completed tool name");
+    if (typeof name !== "string" || !name.trim()) throw new ImportDiagnostic("Missing or invalid tool name");
     return name;
   }
 
@@ -263,21 +269,20 @@ function createParser() {
 
   function addCopilotTool(row) {
     const data = row.data;
-    if (typeof data?.toolName !== "string" || !data.toolName.trim() ||
-        typeof data.toolCallId !== "string" || !data.toolCallId.trim()) {
-      throw new TypeError("Expected a Copilot tool name and call ID");
+    const loggedName = completedToolName(data?.toolName);
+    if (typeof data.toolCallId !== "string" || !data.toolCallId.trim()) {
+      throw new ImportDiagnostic("Missing or invalid Copilot tool call ID");
     }
     const occurredAt = parseTimestamp(row.occurredAt);
     if (Number.isFinite(occurredAt)) timestamp = occurredAt;
     const agent = row.agentId ?? null;
     const server = data.mcpConfigServerName ?? data.mcpServerName;
-    const tool = data.mcpToolName ?? data.toolName;
-    for (const value of [agent,server,tool]) {
-      if (value != null && (typeof value !== "string" || !value.trim())) {
-        throw new TypeError("Expected a non-empty Copilot agent, server or tool name");
-      }
+    const tool = data.mcpToolName == null ? loggedName : completedToolName(data.mcpToolName);
+    if (server != null) validateMcpServer(server);
+    if (agent != null && (typeof agent !== "string" || !agent.trim())) {
+      throw new TypeError("Expected a non-empty Copilot agent name");
     }
-    const name = server ? server + "." + tool : data.toolName;
+    const name = server ? server + "." + tool : loggedName;
     const call = add("GitHub Copilot",[agent,data.toolCallId],name,data.arguments,[agent,server ?? null]);
     if (call && name !== data.toolName) {
       call.loggedName = data.toolName;
