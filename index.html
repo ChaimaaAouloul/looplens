@@ -131,9 +131,9 @@ input[type=checkbox]{accent-color:var(--lime)}
 </div>
 <p class="row"><small id="estimate"></small><label class="push"><input type="checkbox" id="near"> Include near matches</label></p>
 <div class="row compare">
-<label class="open">Compare file<input id="baseline" type="file" accept=".jsonl,.ndjson"></label>
+<label class="open">Compare file<input id="baseline" type="file" accept=".jsonl,.ndjson" aria-describedby="export-baseline"></label>
 <small id="comparison" role="status"></small>
-<button id="clear" hidden>Clear comparison</button>
+<button id="clear" aria-describedby="export-baseline" hidden>Clear comparison</button>
 </div>
 <details id="diagnostics" hidden><summary>Import details</summary>
 <p id="session-input"></p>

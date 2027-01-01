@@ -1561,6 +1561,31 @@ test("filtered exports explain full session coverage on all download buttons", a
   await expect(scope).toBeVisible();
 });
 
+test("comparison controls describe the active baseline until keyboard clearing", async ({page}) => {
+  await open(page);
+  const chooser = page.locator("#baseline");
+  const clear = page.locator("#clear");
+  async function checkBaseline(description) {
+    await expect(chooser).toHaveAccessibleDescription(description);
+    await expect(clear).toHaveAccessibleDescription(description);
+  }
+  await expect(chooser).toHaveAccessibleDescription("");
+  await chooser.setInputFiles("examples/codex.jsonl");
+  await expect(clear).toBeVisible();
+  await checkBaseline("Baseline · Codex · Tool calls: 3");
+  await upload(page,"{\nnull","#baseline");
+  await expect(page.locator("#failed-summary")).toBeVisible();
+  await checkBaseline("Baseline · Codex · Tool calls: 3");
+  await page.locator("#language").click();
+  await checkBaseline("Référence · Codex · Appels d’outils: 3");
+  await chooser.setInputFiles("examples/claude-code.jsonl");
+  await checkBaseline("Référence · Claude Code · Appels d’outils: 5");
+  await clear.press("Enter");
+  await expect(chooser).toBeFocused();
+  await expect(chooser).toHaveAccessibleDescription("");
+  await expect(clear).toBeHidden();
+});
+
 test("export descriptions follow mode, language and comparison scope", async ({page}) => {
   await open(page);
   async function checkDescriptions(mode, baseline = "") {
