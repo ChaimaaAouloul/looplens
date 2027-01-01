@@ -507,5 +507,6 @@ At 78e3cb8, GitHub showed 711 of 1,000 commits on main, 0 of 100 stars and 1 for
 - With only calls 3–4 visible, all eight saved Chat comparisons matched the CLI in exact and near modes. Both guides show how to find calls 1–2 in the report.
 - Keyboard help previously disappeared below two results. It now stays available with one or zero matches. The zoom button announces the current call range in English and French.
 - A Gemini read missing both its ID and timestamp caused a false repeat across lines 3 and 7. The parser at 34d1065 flags line 5. Both guides and the extracted viewer check at 78e3cb8 cover restoring either field to recover four calls and two repeats.
-- Browser checks had 481 passes and two skips. Two offline runs timed out waiting for a JSON download in different comparison tests. A traced run and an unchanged rerun passed both languages and all 38 sample downloads. The cause remains open.
-- The published v0.17.0 predates these changes. Next, capture the requested format, active mode and click target on download failures to identify where the export stops.
+- Browser checks had 481 passes and two skips. Intermittent JSON download timeouts recurred even when the intended button received the click. In two rapid 20-click trials Chromium dropped downloads 11–13. Both slower trials delivered all 20.
+- At 28de340 GitHub showed 713 commits, 0 stars and 1 fork. The verifier now spaces successive exports by at least 110 ms and reports the example, mode, format and click target on failure. Three consecutive offline runs passed both languages and all 38 sample downloads without retries.
+- The published v0.17.0 predates the Gemini repair. Next, distinguish invalid Gemini parameters from malformed IDs in skipped-line diagnostics.
