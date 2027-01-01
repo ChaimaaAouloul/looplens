@@ -444,6 +444,7 @@ test("keyboard zoom follows loop selection and leaves the summary PNG unchanged"
   await open(page);
   const original = await exportImage(page);
   const zoom = page.getByRole("button", {name:"Zoom to selected loop"});
+  await expect(zoom).toHaveAccessibleDescription("Selected · calls 19–33");
   const chart = page.getByRole("img");
   await zoom.press("Space");
   await expect(zoom).toHaveAttribute("aria-pressed", "true");
@@ -455,6 +456,7 @@ test("keyboard zoom follows loop selection and leaves the summary PNG unchanged"
   const loops = page.getByRole("toolbar").getByRole("button");
   await loops.first().press("ArrowDown");
   await expect(chart).toHaveAccessibleDescription(/^Read 0 Search 0 Edit 0 Run 4 Other 0 Zoomed · calls 49–52$/);
+  await expect(zoom).toHaveAccessibleDescription("Zoomed · calls 49–52");
   expect((await exportImage(page)).equals(original)).toBe(true);
   await zoom.press("Space");
   await expect(chart).toHaveAccessibleDescription(/Selected · calls 49–52/);
@@ -462,9 +464,11 @@ test("keyboard zoom follows loop selection and leaves the summary PNG unchanged"
   await zoom.press("Space");
   await page.locator("#language").click();
   await expect(scope).toContainText("hors de la zone agrandie");
+  await expect(page.locator("#zoom")).toHaveAccessibleDescription("Agrandissement · appels 49–52");
   await page.locator("#language").click();
   await page.locator("#search").fill("absent");
   await expect(zoom).toBeDisabled();
+  await expect(zoom).toHaveAccessibleDescription("All calls");
   await expect(scope).toContainText("results hidden by filters");
   await expect(chart).toHaveAccessibleDescription(/All calls/);
 });
