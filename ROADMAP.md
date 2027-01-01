@@ -92,6 +92,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Bound argument nesting consistently across browser engines.
 - [x] Distinguish missing tool input from an explicit JSON null.
 - [x] Reject ambiguous multi-file drops with localized recovery instructions.
+- [x] Stop pending session or comparison reads on a multi-file drop so late results cannot replace the displayed data after rejection.
 - [x] Show how to import API log formats in the offline viewer.
 - [x] Add an OpenAI Responses example with final-event deduplication.
 - [x] Include OpenAI Responses in both website guides.

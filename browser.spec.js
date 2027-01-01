@@ -893,8 +893,7 @@ test("near-match search includes retry descriptions on subsequent passes", async
   await expect(page.locator("#list button")).toHaveCount(0);
 });
 
-test("dropping multiple logs keeps the session and explains comparison", async ({page}) => {
-  await open(page);
+async function dropMultipleLogs(page) {
   await page.evaluate(() => {
     const dataTransfer = new DataTransfer();
     for (const name of ["one","two"]) {
@@ -902,6 +901,33 @@ test("dropping multiple logs keeps the session and explains comparison", async (
     }
     window.dispatchEvent(new DragEvent("drop",{dataTransfer}));
   });
+}
+
+test("a rejected multi-file drop stops older reads before they can replace the displayed data", async ({page}) => {
+  await open(page);
+  await page.locator("#baseline").setInputFiles("examples/codex.jsonl");
+  await expect(page.locator("#comparison")).toContainText("Codex");
+  for (const comparing of [false,true]) {
+    await page.evaluate(comparing => {
+      window.pendingStream = new ReadableStream();
+      window.load({size:123,stream:() => window.pendingStream},comparing);
+    },comparing);
+    await expect(page.locator("#import-progress")).toBeVisible();
+    await dropMultipleLogs(page);
+    await expect(page.locator("#status")).toContainText("Drop one session file at a time");
+    await expect(page.locator("#import-progress")).toBeHidden();
+    await expect.poll(() => page.evaluate(() => window.pendingStream.locked)).toBe(false);
+    await expect(page.locator("#comparison")).toContainText("Codex");
+    await expect(page.locator("#total")).toHaveText("80");
+  }
+  await page.locator("#file").setInputFiles("examples/claude-code.jsonl");
+  await expect(page.locator("#total")).toHaveText("5");
+  await expect(page.locator("#status")).toBeEmpty();
+});
+
+test("dropping multiple logs keeps the session and explains comparison", async ({page}) => {
+  await open(page);
+  await dropMultipleLogs(page);
   await expect(page.locator("#status")).toContainText("Drop one session file at a time");
   await expect(page.locator("#total")).toHaveText("80");
   await page.locator("#language").click();

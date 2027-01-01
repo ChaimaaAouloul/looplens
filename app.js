@@ -1157,6 +1157,7 @@ window.ondrop = event => {
   document.body.classList.remove("drag");
   const files = event.dataTransfer.files;
   if (files.length > 1) {
+    stopReading();
     importError = {message:"Drop one session file at a time. Use Compare file to add a baseline.",comparing:false};
     cancellation = "";
     updateStatus();
