@@ -464,6 +464,29 @@ async function checkReports(page, sample, baseline) {
   await page.locator("#reset").click();
 }
 
+async function checkZoomedComparison(page, examples, language) {
+  const sample = join(examples, "chat-replay.jsonl");
+  const baseline = join(examples, "codex.jsonl");
+  await page.reload();
+  await page.locator("#file").setInputFiles(sample);
+  const results = page.locator("#list button");
+  await expect(results).toHaveCount(2);
+  await page.locator("#baseline").setInputFiles(baseline);
+  await expect(page.locator("#comparison")).toContainText("Codex");
+  await page.locator("#search").fill("settings.json");
+  await expect(results).toHaveCount(1);
+  await page.locator("#zoom").press("Space");
+  const range = page.locator("#range");
+  await expect(range).toContainText("3–4");
+  const scope = language === "fr" ? "zoom ou les filtres" : "zoom or filters";
+  await expect(page.locator("#export-scope")).toContainText(scope);
+  await checkSavedReports(page, [sample, baseline], ["json","loops"]);
+  await expect(results).toHaveCount(1);
+  await expect(range).toContainText("3–4");
+  await expect(page.locator("#zoom")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#export-scope")).toContainText(scope);
+}
+
 async function checkFilteredDownloads(page, examples, language) {
   const sample = join(examples, "multi-step.jsonl");
   const baseline = join(examples, "codex.jsonl");
@@ -703,6 +726,7 @@ async function main() {
     for (const language of ["en", "fr"]) {
       await page.goto(viewer + "#" + language);
       await checkFilteredDownloads(page, join(root, "examples"), language);
+      await checkZoomedComparison(page, join(root, "examples"), language);
       console.log(language + " verified full-session JSON and PNG downloads with all results hidden");
       await checkBaselineRetry(page, join(root, "examples"));
       console.log(language + " verified saved comparisons after failed and successful replacements");

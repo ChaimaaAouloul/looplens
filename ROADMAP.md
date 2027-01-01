@@ -747,6 +747,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Clarify full-session download coverage while the timeline is zoomed and restore the filter notice when zoom ends.
 - [x] Check the extracted viewer’s PNG and bilingual download notice as a search clears timeline zoom.
 - [x] Announce both active filters and timeline zoom on all download buttons when navigating between loops.
+- [x] Compare both offline JSON downloads with the CLI while search and zoom show just the second Chat loop, across exact and near modes.
 - [x] Show how to save a comparison report and identify a damaged baseline in both CLI guides.
 - [x] Demonstrate why a truncated record interrupts a loop while a blank line preserves it in both guides.
 
