@@ -1476,6 +1476,33 @@ test("a baseline replay never supplies a jump target for the current session", a
   await expect(jump).toBeHidden();
 });
 
+test("filtered exports explain full session coverage on all download buttons", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  await open(page);
+  const scope = page.locator("#export-scope");
+  const english = "Downloads cover the entire session, including results hidden by filters.";
+  const french = "Les téléchargements couvrent toute la session, y compris les résultats masqués par les filtres.";
+  await expect(scope).toBeHidden();
+  await page.locator("#search").fill("no such command");
+  await expect(scope).toBeVisible();
+  await expect(scope).toHaveText(english);
+  for (const id of ["#save-json","#save-loops","#save"]) {
+    await expect(page.locator(id)).toHaveAccessibleDescription("Exact matches only " + english);
+  }
+  await page.locator("#language").click();
+  await expect(scope).toHaveText(french);
+  await page.locator("#baseline").setInputFiles("examples/codex.jsonl");
+  await expect(page.locator("#save-json")).toHaveAccessibleDescription(
+    "Correspondances exactes uniquement Référence · Codex · Appels d’outils: 3 " + french);
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  await page.locator("#clear-filters").click();
+  await expect(scope).toBeHidden();
+  await expect(page.locator("#save-json")).toHaveAccessibleDescription(
+    "Correspondances exactes uniquement Référence · Codex · Appels d’outils: 3");
+  await page.locator("#minimum").selectOption("2");
+  await expect(scope).toBeVisible();
+});
+
 test("export descriptions follow mode, language and comparison scope", async ({page}) => {
   await open(page);
   async function checkDescriptions(mode, baseline = "") {

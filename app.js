@@ -573,6 +573,9 @@ function filterLoops(previous = null) {
   const changesOnly = byId("changes-only").checked;
   const allLoops = !changesOnly && minimum === 1 && !steps && !tokenMinimum && !timing && !category && !query;
   byId("clear-filters").disabled = allLoops && !byId("search").value;
+  const scope = byId("export-scope");
+  scope.hidden = allLoops;
+  scope.textContent = allLoops ? "" : translate("Downloads cover the entire session, including results hidden by filters.");
   const sort = byId("sort").value;
   // Sorted views need their own array so they never reorder the parsed session.
   const unfiltered = allLoops && sort === "position";

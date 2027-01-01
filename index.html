@@ -120,9 +120,10 @@ input[type=checkbox]{accent-color:var(--lime)}
 <div class="row"><h2>Session overview</h2><small id="name"></small>
 <span id="export-mode" hidden></span>
 <span id="export-baseline" hidden></span>
-<button class="push" id="save-json" aria-describedby="export-mode export-baseline">Save JSON ↓</button>
-<button id="save-loops" aria-describedby="export-mode export-baseline">Save loops JSON ↓</button>
-<button id="save" aria-describedby="export-mode">Save summary PNG ↓</button></div>
+<button class="push" id="save-json" aria-describedby="export-mode export-baseline export-scope">Save JSON ↓</button>
+<button id="save-loops" aria-describedby="export-mode export-baseline export-scope">Save loops JSON ↓</button>
+<button id="save" aria-describedby="export-mode export-scope">Save summary PNG ↓</button></div>
+<small id="export-scope" hidden></small>
 <div class="stats">
 <div><small>Tool calls</small><strong id="total"></strong></div>
 <div><small>Loops</small><strong id="count"></strong></div>
