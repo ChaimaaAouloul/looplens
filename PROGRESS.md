@@ -478,12 +478,14 @@ At df98449, GitHub showed 680 of 1,000 commits on main, 0 of 100 stars and 1 for
 - Shell warnings at df98449 identify invalid command lists, environment types, container IDs and local exec commands. The extracted ZIP passed 38 downloads and both languages exposed the command errors as accessible descriptions.
 - The hourly browser suite passed 469 checks with two skips. Next, verify environment and container warnings in the offline comparison controls and prepare a clean portable build. The published v0.17.0 predates these fixes.
 
-## 2027-01-01 04:27 UTC
+## 2027-01-01 04:35 UTC
 
-At ff2ad60, GitHub showed 690 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+At 5a6cfdc, GitHub showed 693 of 1,000 commits on main, 0 of 100 stars and 1 fork.
 
 - The offline comparison check at 20e876a confirmed that changing the selected shell environment or container error preserves the session warning. A clean build reproduced the ZIP byte for byte.
 - The parser at 50d679a distinguishes missing tool names, MCP server and input errors, and invalid Copilot call IDs. Both guides show how to recover three calls and one repeat from a corrected MCP record.
 - Files with no usable calls previously exposed only the first error. The CLI at a0c0a45 and viewer at 2607fc0 explain up to 20 errors. The CLI exits with code 1 and empty stdout for rejected imports.
 - Escape now returns from the failed import summary to the correct file selector. In both languages, the extracted viewer preserved the prior lookup and baseline selection. The live viewer matched the ZIP. All 38 downloads and 469 browser checks passed, with two browser checks skipped.
-- The published v0.17.0 predates these controls. Next, add the Escape shortcut to the standalone keyboard reference and check the portable release candidate against a clean build.
+- The keyboard reference at 7b94634 covers both file selectors. A clean archive reproduced its portable ZIP byte for byte.
+- A rejected baseline replacement left the old comparison visible without saying which file it used. At 5a6cfdc the warning explicitly identifies the previous baseline in both languages. The offline exercise passed, and a first failed import with no baseline kept the shorter warning.
+- The published v0.17.0 predates these controls. Next, check that saved comparison reports retain the previous baseline after a rejected replacement and switch to the new one after a successful retry.
