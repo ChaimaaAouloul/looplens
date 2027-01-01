@@ -85,11 +85,28 @@ async function checkSkippedLineSelectors(page, sample, french) {
   await baseline.press("ArrowDown");
   await expect(baseline).toHaveAccessibleDescription(invalidEvent);
   await expect(page.locator("#baseline-reason")).toHaveText(invalidEvent);
+  // Try replacing the comparison with only the two malformed records.
+  await page.locator("#baseline").setInputFiles({
+    name:"rejected.jsonl", mimeType:"application/json", buffer:Buffer.from(lines.slice(1,3).join("\n"))
+  });
+  const summary = page.locator("#failed-summary");
+  await expect(summary).toHaveText(french ?
+    "Échec de l’import de la référence · erreurs affichées : 2 / 2" : "Failed baseline import · errors shown: 2 / 2");
+  await summary.press("Enter");
+  await expect(summary).toBeFocused();
+  const errors = page.locator("#failed-lines li");
+  const line = french ? "Ligne " : "Line ";
+  await expect(errors.first()).toBeVisible();
+  await expect(errors).toHaveText([line + "1 · " + invalidJson, line + "2 · " + invalidEvent]);
+  await expect(baseline).toHaveValue("3");
+  await expect(baseline).toHaveAccessibleDescription(invalidEvent);
   await expect(skipped).toHaveAccessibleDescription(invalidJson);
   await expect(position).toHaveValue("2");
   await expect(feedback).toContainText(invalidJson);
   await page.locator("#clear").press("Enter");
   await expect(baseline).toBeHidden();
+  await expect(summary).toBeHidden();
+  await expect(errors).toHaveCount(0);
 
   // Keep a valid call after the 21 errors so the viewer can recover the file.
   const overflow = "{\n".repeat(19) + "null\n{\n" + lines[0];
