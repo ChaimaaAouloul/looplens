@@ -585,4 +585,6 @@ At 86c16d7, GitHub showed 752 of 1,000 commits on main, 0 of 100 stars and 1 for
 - Recovery buttons previously referred to “that call” or “that line”. At 5ef91b6 their descriptions identify the requested number in both languages.
 - At cb71264 the viewer explains why a replay alone produces no repeat. Eight CLI checks covered shared and separate lines in exact and near modes. Reusing one ID produced one call and zero repeats. Distinct IDs produced two calls and one repeat.
 - The hourly suite passed 541 browser checks with two skips and all 38 offline downloads.
-- Next, verify that reopening the same file with a distinct second call ID clears the replay explanation and makes the loop reachable offline.
+- At 16:37 UTC GitHub confirmed 777 of 1,000 commits, 0 of 100 stars and 1 fork at 7b21321. The new offline check covers a logging mistake where two separate reads share a call ID. LoopLens treats the second read as a replay, leaving no repeat to select.
+- Reopening the same filename with distinct IDs cleared the stale lookup text and duplicate location. In English and French, on shared and separate lines, the count rose from one call to two and keyboard lookup of call 2 focused the loop. All 38 packaged sample downloads passed.
+- Next, show how to distinguish a genuine replay from two reads with accidentally reused IDs in the Responses guide exercise.
