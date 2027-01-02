@@ -663,6 +663,12 @@ async function checkEncodingRecovery(page, examples, language) {
   const complete = Buffer.from(row + "\n" + row);
   const truncated = complete.subarray(0,complete.lastIndexOf("雪") + 2);
   const corrupt = Buffer.concat([truncated,Buffer.from("\nprivate-marker")]);
+  const archive = Buffer.concat([Buffer.from([80,75,3,4]), Buffer.from("private-marker")]);
+  await baseline.setInputFiles({name:"samples.zip",mimeType:"application/zip",buffer:archive});
+  await expect(page.locator("#status")).toContainText(french ? "Archive ZIP détectée" : "ZIP archive detected");
+  await expect(page.locator("body")).not.toContainText("private-marker");
+  await expect(link).toBeHidden();
+  await expect(page.locator("#comparison")).toContainText("Codex");
   const marked = "\ufeffprivate-marker";
   const utf16 = Buffer.from(marked,"utf16le");
   const utf32 = Buffer.alloc(marked.length * 4);

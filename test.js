@@ -334,6 +334,17 @@ test("stream decoding keeps split UTF-8 and rejects incomplete characters at EOF
   assert.match(cli.stderr.toString(),/Invalid UTF-8/);
 });
 
+test("split ZIP signatures identify regular and empty archives while preserving plain PK text", async () => {
+  const {decodeUtf8,parseChunks} = require("./analyze");
+  for (const signature of [[80,75,3,4],[80,75,5,6]]) {
+    const chunks = signature.map(byte => Buffer.from([byte]));
+    await assert.rejects(parseChunks(decodeUtf8(chunks)),/ZIP archive detected/);
+  }
+  let text = "";
+  for await (const chunk of decodeUtf8([Buffer.from("PK"),Buffer.from("雪")])) text += chunk;
+  assert.equal(text,"PK雪");
+});
+
 test("a split gzip header suggests local decompression only at the start of a file", async () => {
   const {decodeUtf8,parseChunks} = require("./analyze");
   const compressed = require("node:zlib").gzipSync("private-marker");

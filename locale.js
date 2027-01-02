@@ -202,6 +202,7 @@ const french = {
   "Skipped baseline lines: ":"Lignes de référence ignorées : ",
   "Choose a file up to 256 MiB.":"Choisissez un fichier de 256 Mio maximum.",
   "Drop one session file at a time. Use Compare file to add a baseline.":"Déposez un seul fichier à la fois. Utilisez Comparer un fichier pour ajouter une référence.",
+  "ZIP archive detected. Extract the archive locally and select one JSONL file.":"Archive ZIP détectée. Décompressez l’archive localement et sélectionnez un seul fichier JSONL.",
   "Gzip header detected. Decompress the file locally and choose the extracted JSONL file.":"En-tête gzip détecté. Décompressez le fichier localement et sélectionnez le fichier JSONL extrait.",
   "Invalid UTF-8. Choose a UTF-8 JSONL file.":"Encodage UTF-8 invalide. Choisissez un fichier JSONL en UTF-8.",
   "Invalid UTF-8. UTF-16 byte order mark detected. Save a copy as UTF-8.":"Encodage UTF-8 invalide. Marque d’ordre des octets UTF-16 détectée. Enregistrez une copie en UTF-8.",

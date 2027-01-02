@@ -71,6 +71,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify both byte orders in the extracted viewer for session and baseline replacements, including keyboard recovery in English and French.
 - [x] Walk through converting a marked Codex sample and verifying three calls after a keyboard retry in both guides.
 - [x] Recognize gzip headers across chunks and direct users to extract JSONL locally in the CLI and bilingual viewer.
+- [x] Explain how to select a single JSONL file when opening a ZIP archive and verify that rejected archives preserve comparisons offline.
 - [x] Distinguish a file ending mid-character from invalid UTF-8 inside the stream and suggest a complete export in the CLI and bilingual viewer.
 - [x] Link UTF-8 import errors directly to keyboard-accessible instructions for re-exporting or converting a local copy in both languages.
 - [x] Return from UTF-8 recovery instructions to the affected file selector with Escape and hide the shortcut when the error clears.

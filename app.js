@@ -855,6 +855,7 @@ const encodingErrors = new Set([
 ]);
 const knownImportErrors = new Set([
   "Choose a file up to 256 MiB.",
+  "ZIP archive detected. Extract the archive locally and select one JSONL file.",
   "Gzip header detected. Decompress the file locally and choose the extracted JSONL file.",
   ...encodingErrors
 ]);

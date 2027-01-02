@@ -494,9 +494,12 @@ async function* decodeUtf8(chunks) {
     }
   }
   // UTF-32LE and UTF-16LE share their first two bytes. Inspect up to four
-  // bytes across chunk boundaries before handing a possible BOM to the decoder.
+  // bytes across chunk boundaries to recognize BOMs and archive headers.
   function decodePrefix(prefix) {
     const [a,b,c,d] = prefix;
+    if (a === 0x50 && b === 0x4b && ((c === 3 && d === 4) || (c === 5 && d === 6))) {
+      throw new Error("ZIP archive detected. Extract the archive locally and select one JSONL file.");
+    }
     if (a === 0x1f && b === 0x8b && c === 8) {
       throw new Error("Gzip header detected. Decompress the file locally and choose the extracted JSONL file.");
     }
@@ -512,7 +515,7 @@ async function* decodeUtf8(chunks) {
   let prefix = [];
   for await (let bytes of chunks) {
     if (!bytes.length) continue;
-    if (prefix && (prefix.length || [0,0x1f,0xfe,0xff].includes(bytes[0]))) {
+    if (prefix && (prefix.length || [0,0x1f,0x50,0xfe,0xff].includes(bytes[0]))) {
       const take = Math.min(4 - prefix.length,bytes.length);
       prefix.push(...bytes.subarray(0,take));
       if (prefix.length < 4) continue;
