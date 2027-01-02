@@ -2204,6 +2204,35 @@ test("source lookup separates malformed lines from retained calls and baseline w
   await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
 });
 
+test("near lookup targets the requested call and respects filters", async ({page}) => {
+  await page.setViewportSize({width:320,height:720});
+  await open(page,"looplens.html");
+  await page.locator("#file").setInputFiles("examples/openai-shell.jsonl");
+  await expect(page.locator("#total")).toHaveText("3");
+  const input = page.locator("#source-line");
+  const action = page.locator("#lookup-near");
+  await input.fill("3");
+  await input.press("Enter");
+  await expect(action).toHaveAccessibleName("Enable near matches and find loop");
+  await input.press("Escape");
+  await expect(action).toBeHidden();
+  await page.locator("#lookup-unit").selectOption("call");
+  await page.locator("#search").fill("absent-command");
+  await input.fill("3");
+  await input.press("Enter");
+  await page.locator("#language").click();
+  await expect(action).toHaveAccessibleName("Inclure les appels similaires et trouver la boucle");
+  await expect(action).toHaveAccessibleDescription(/contient cet appel/);
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  await action.press("Enter");
+  await expect(page.locator("#near")).toBeChecked();
+  await expect(action).toBeHidden();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("3");
+  await expect(page.locator("#search")).toHaveValue("absent-command");
+  await expect(page.locator("#line-feedback")).toContainText("Modifiez les filtres");
+});
+
 test("pending source line feedback updates across language and matching mode changes", async ({page}) => {
   await open(page);
   await page.locator("#file").setInputFiles("examples/near-match.jsonl");
@@ -3157,9 +3186,9 @@ test("a replay lookup can reveal a near match alongside an unrelated exact loop"
   await expect(page.locator("#source-line")).toHaveValue("4");
   await page.locator("#language").click();
   await expect(feedback).toContainText("Activez « Inclure les appels similaires »");
-  await page.locator("#near").check();
-  await expect(feedback).toContainText("Une boucle contient cet appel.");
-  await page.locator("#source-line").press("Enter");
+  await page.locator("#lookup-near").press("Enter");
+  await expect(page.locator("#near")).toBeChecked();
+  await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
   await expect(page.locator("#list button[aria-pressed=true]")).toContainText("Appels 3–4");
   await expect(feedback).toBeEmpty();
 });

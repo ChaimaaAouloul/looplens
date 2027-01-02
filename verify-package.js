@@ -491,7 +491,9 @@ async function checkFilteredShellReplay(page, sample, language) {
   await page.locator("#find-original").press("Enter");
   await expect(page.locator("#source-line")).toHaveValue("3");
   await expect(feedback).toContainText(french ? "Activez « Inclure les appels similaires »" : "Turn on Include near matches");
-  await page.locator("#near").press("Space");
+  await page.locator("#lookup-near").press("Enter");
+  await expect(page.locator("#near")).toBeChecked();
+  await expect(page.locator("#source-line")).toBeFocused();
   await expect(feedback).toContainText(french ? "Modifiez les filtres" : "Change the filters");
   await expect(search).toHaveValue("absent-command");
   await search.press("Escape");

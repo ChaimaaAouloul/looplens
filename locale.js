@@ -75,6 +75,7 @@ const french = {
   "Downloads cover the entire session, including results hidden by filters.":"Les téléchargements couvrent toute la session, y compris les résultats masqués par les filtres.",
   "Include near matches":"Inclure les appels similaires",
   "Show near matches":"Afficher les appels similaires",
+  "Enable near matches and find loop":"Inclure les appels similaires et trouver la boucle",
   "No exact repeats. Some consecutive calls differ only in retry details.":"Aucune répétition exacte. Certains appels consécutifs diffèrent uniquement par les paramètres de nouvelle tentative.",
   " · Timed repeats (current, baseline): ":" · Répétitions chronométrées (session, référence) : ",
   " · Timed intervals: ":" · Intervalles mesurés : ",

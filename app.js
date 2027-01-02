@@ -523,7 +523,7 @@ function show(result, demo) {
     byId("lookup-unit").value = "line";
     lookupReturnTarget = null;
     byId("source-line").value = "";
-    byId("line-feedback").textContent = "";
+    clearLookupFeedback();
     const skipped = result.diagnostics.malformedLines;
     byId("skipped-lookup").hidden = demo || !skipped.length;
     setSkippedLines(byId("skipped-line"), skipped);
@@ -764,7 +764,13 @@ function positionIndex(loops,position,byCall = false) {
   return low < loops.length && spansPosition(loops[low],position,byCall) ? low : -1;
 }
 
+function clearLookupFeedback() {
+  byId("line-feedback").textContent = "";
+  byId("lookup-near").hidden = true;
+}
+
 function locatePosition(navigate) {
+  byId("lookup-near").hidden = true;
   const byCall = byId("lookup-unit").value === "call";
   const feedback = byId("line-feedback");
   const digits = byId("source-line").value.trim();
@@ -803,6 +809,7 @@ function locatePosition(navigate) {
         ? "A loop contains that call. Change the filters to see it."
         : "A loop spans that line. Change the filters to see it.");
     } else if (!byId("near").checked && positionIndex(nearLoops(session),position,byCall) !== -1) {
+      byId("lookup-near").hidden = false;
       feedback.textContent = translate(byCall
         ? "A near match contains that call. Turn on Include near matches."
         : "A near match spans that line. Turn on Include near matches.");
@@ -1117,7 +1124,12 @@ byId("find-original").onclick = () => lookupFromDetails("call", session.diagnost
 byId("explain-line").onclick = () => lookupFromDetails("line", byId("skipped-line").value);
 byId("lookup-unit").onchange = () => {
   updateLookupLabel();
-  byId("line-feedback").textContent = "";
+  clearLookupFeedback();
+};
+byId("lookup-near").onclick = () => {
+  byId("near").click();
+  locatePosition(true);
+  if (byId("line-feedback").textContent) byId("source-line").focus();
 };
 byId("line-lookup").onsubmit = event => {
   event.preventDefault();
@@ -1126,14 +1138,14 @@ byId("line-lookup").onsubmit = event => {
 byId("source-line").onblur = () => { lookupReturnTarget = null; };
 byId("source-line").oninput = () => {
   lookupReturnTarget = null;
-  byId("line-feedback").textContent = "";
+  clearLookupFeedback();
 };
 byId("source-line").onkeydown = event => {
   if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
   event.target.value = "";
-  byId("line-feedback").textContent = "";
+  clearLookupFeedback();
   if (byId("diagnostics").open) lookupReturnTarget?.focus();
 };
 byId("skip-results").onclick = () => {
