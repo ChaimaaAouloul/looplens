@@ -383,8 +383,11 @@ function createParser() {
         if (pendingResponseId && id) pendingCallIds.push({id, originalCall:calls.length});
       }
     }
-    if (row.type !== "response.created" && (response?.object === "response" || realtime) &&
-        Array.isArray(response?.output)) {
+    if (row.type !== "response.created" &&
+        (row.type === "response.completed" || response?.object === "response" || realtime)) {
+      if (!Array.isArray(response?.output)) {
+        throw new ImportDiagnostic("Invalid response snapshot: expected an output array");
+      }
       for (const item of response.output) addResponseTool(item);
     }
     addChatMessage(row);

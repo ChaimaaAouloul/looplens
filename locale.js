@@ -42,6 +42,7 @@ const french = {
   "Invalid JSON line":"Ligne JSON invalide",
   "Invalid JSON in tool arguments":"JSON invalide dans les arguments de l’outil",
   "Value exceeds supported limits":"Valeur hors des limites acceptées",
+  "Invalid response snapshot: expected an output array":"Instantané de réponse invalide : tableau output attendu",
   "Invalid response output item: expected an object with a nonblank type":"Élément de sortie invalide : objet avec un champ type non vide attendu",
   "Invalid tool status: expected a nonblank string":"Statut d’outil invalide : chaîne de caractères non vide attendue",
   "Missing or invalid tool name":"Nom d’outil absent ou invalide",

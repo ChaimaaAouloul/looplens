@@ -177,6 +177,21 @@ test("bad imports preserve the demo and Codex recovery works", async ({page}) =>
   await expect(page.locator("#repeats")).toHaveText("1");
 });
 
+test("broken response snapshots interrupt repeats and explain the required array", async ({page}) => {
+  await open(page);
+  const rows = (await readFile("examples/openai-responses.jsonl","utf8")).split("\n");
+  const load = output => upload(page,[rows[0],JSON.stringify({type:"response.done",response:{output}}),rows[2]].join("\n"));
+  await load("private-marker");
+  await expect(page.locator("#status")).toContainText("expected an output array");
+  await expect(page.locator("#repeats")).toHaveText("0");
+  await page.locator("#language").click();
+  await expect(page.locator("#status")).toContainText("tableau output attendu");
+  await expect(page.locator("body")).not.toContainText("private-marker");
+  await load([JSON.parse(rows[1]).item]);
+  await expect(page.locator("#repeats")).toHaveText("2");
+  await expect(page.locator("#status")).toBeEmpty();
+});
+
 test("missing Responses items interrupt repeats until the stream is repaired", async ({page}) => {
   await open(page);
   const rows = (await readFile("examples/openai-responses.jsonl","utf8")).split("\n");

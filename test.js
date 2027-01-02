@@ -697,6 +697,26 @@ test("OpenAI Responses arrays keep completed calls, scopes and conversation boun
   assert.deepEqual(result.loops.map(loop => loop.start),[0,4]);
 });
 
+test("Responses and Realtime snapshots require an output array even when empty", () => {
+  const done = call_id => ({type:"response.output_item.done",item:{type:"function_call",name:"read",arguments:"{}",call_id}});
+  const parse = middle => parseSession(lines(done("a"),middle,done("b")));
+  for (const wrap of [
+    output => ({object:"response",output}),
+    output => ({object:"realtime.response",output}),
+    output => ({type:"response.completed",response:{output}}),
+    output => ({type:"response.done",response:{output}})
+  ]) {
+    for (const invalid of [undefined,null,false,0,{},"private-marker"]) {
+      const result = parse(wrap(invalid));
+      assert.equal(result.malformedReasons.get(2),"Invalid response snapshot: expected an output array");
+      assert.deepEqual(result.loops,[]);
+    }
+    assert.equal(parse(wrap([])).loops.length,1);
+    assert.equal(parse(wrap([done("c").item])).calls.length,3);
+  }
+  assert.equal(parse({type:"response.created",response:{object:"response"}}).malformed,0);
+});
+
 test("untyped Responses items break streams and roll back earlier calls in a snapshot", () => {
   const done = item => ({type:"response.output_item.done",item});
   const call = call_id => ({type:"function_call",name:"read",arguments:"{}",call_id});
