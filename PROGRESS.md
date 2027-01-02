@@ -568,3 +568,12 @@ At 86c16d7, GitHub showed 752 of 1,000 commits on main, 0 of 100 stars and 1 for
 - The offline test at 825cdf0 and guides at 6664213 trace a replay to its corrected source. The lookup button previously lacked that context for screen readers. At bf39968 it identifies both lines and the call position in English and French, even when a repair leaves the call count unchanged.
 - The hourly suite passed 532 browser checks with two skips and all 38 offline sample downloads. The published v0.17.0 predates these changes.
 - Next, verify the extracted viewer updates the lookup description and keyboard target after reopening the repaired file without reloading the page.
+
+## 2027-01-02 12:33 UTC
+
+- GitHub confirmed 768 of 1,000 commits, 0 of 100 stars and 1 fork at 0a6626d. The deployed guides and viewer matched the Pages build.
+- At 2e56e8d, reopening a repaired snapshot under the same filename updated the offline lookup description and keyboard target. The session still showed three calls and two repeats.
+- Explain line had an empty accessible description. At 15b5229 it identifies the selected line and error. Escape now returns to that selection after an explanation (df45b62) or to the replay button after an unsuccessful lookup (1b7478c). Editing the number keeps focus in the input.
+- The offline check at 043ab90 and both guides at 0a6626d cover filtered Chat replays. At 320 px, both languages also recovered from a search hiding every loop. Escape preserved the search, then clearing it and retrying reached settings.json on calls 3–4.
+- The hourly suite passed 532 browser checks with two skips and all 38 offline downloads. The published v0.17.0 predates the keyboard changes.
+- Next, verify offline recovery when a replay points to a near match hidden by both matching mode and search.
