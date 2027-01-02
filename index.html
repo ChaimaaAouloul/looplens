@@ -146,7 +146,8 @@ input[type=checkbox]{accent-color:var(--lime)}
   <span id="session-reason" role="status"></span>
   <button id="explain-line">Explain line</button>
 </div>
-<button id="find-original" hidden>Find the first duplicate’s original call</button>
+<span id="replay-location" hidden></span>
+<button id="find-original" aria-describedby="replay-location" hidden>Find the first duplicate’s original call</button>
 <p id="baseline-input"></p>
 <div id="baseline-lookup" class="row" hidden>
   <label for="baseline-line">Skipped baseline line</label>

@@ -32,7 +32,7 @@ const french = {
   " · Duplicate calls skipped: ":" · Appels en double ignorés : ",
   ", call ":", appel ",
   " (original at line ":" (original à la ligne ",
-  " · First duplicate at line ":" · Premier doublon à la ligne ",
+  "First duplicate at line ":"Premier doublon à la ligne ",
   " · Calls with timestamps: ":" · Appels horodatés : ",
   " · First error: ":" · Première erreur : ",
   "JSON string detected. Write the event object directly on the line without surrounding quotes":"Chaîne JSON détectée. Écrivez directement l’objet sur la ligne sans guillemets autour de l’ensemble",

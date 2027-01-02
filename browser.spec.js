@@ -3146,6 +3146,25 @@ test("a replay lookup can reveal a near match alongside an unrelated exact loop"
   await expect(feedback).toBeEmpty();
 });
 
+test("replay lookup describes the current original after a same-size session repair", async ({page}) => {
+  await open(page,"looplens.html");
+  const row = (await readFile("examples/openai-responses.jsonl","utf8")).trim().split("\n").at(-1);
+  const broken = JSON.parse(row);
+  broken.response.output[1].type = "";
+  await upload(page,[JSON.stringify(broken),row,row].join("\n"));
+  await expect(page.locator("#total")).toHaveText("3");
+  await page.locator("#diagnostics summary").press("Enter");
+  const jump = page.locator("#find-original");
+  await expect(jump).toHaveAccessibleDescription("First duplicate at line 3 (original at line 2, call 1)");
+  await page.locator("#language").click();
+  await expect(jump).toHaveAccessibleDescription("Premier doublon à la ligne 3 (original à la ligne 2, appel 1)");
+  await upload(page,[row,row,row].join("\n"));
+  await expect(jump).toHaveAccessibleDescription("Premier doublon à la ligne 2 (original à la ligne 1, appel 1)");
+  await upload(page,row);
+  await expect(jump).toBeHidden();
+  await expect(page.locator("#replay-location")).toBeEmpty();
+});
+
 test("the original replay position selects the right loop on a shared line", async ({page}) => {
   await open(page,"looplens.html");
   const output = ["read","read","list","list"].map((name,index) => ({
@@ -3156,6 +3175,7 @@ test("the original replay position selects the right loop on a shared line", asy
   await expect(page.locator("#session-input")).toContainText("First duplicate at line 2 (original at line 1, call 3)");
   await page.locator("#diagnostics summary").click();
   const jump = page.getByRole("button",{name:"Find the first duplicate’s original call"});
+  await expect(jump).toHaveAccessibleDescription("First duplicate at line 2 (original at line 1, call 3)");
   await page.locator("#search").fill("read");
   await jump.press("Enter");
   const input = page.getByLabel("Call position");

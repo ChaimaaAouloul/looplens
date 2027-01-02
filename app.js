@@ -66,16 +66,20 @@ function timingCoverage({timedIntervals,summary}) {
   return timedIntervals + " / " + summary.repeats;
 }
 
+function replayLocation({firstDuplicateLine,firstDuplicateOriginalLine,firstDuplicateOriginalCall}) {
+  if (firstDuplicateLine == null) return "";
+  return translate("First duplicate at line ") + firstDuplicateLine +
+    translate(" (original at line ") + firstDuplicateOriginalLine +
+    translate(", call ") + firstDuplicateOriginalCall + ")";
+}
+
 function inputSummary(data, label) {
   if (!data || data.demo) return "";
-  const {lines,blankLines,duplicateCalls,firstDuplicateLine,timestampedCalls,malformedLines} = data.diagnostics;
-  const replay = firstDuplicateLine == null ? "" :
-    translate(" · First duplicate at line ") + firstDuplicateLine +
-    translate(" (original at line ") + data.diagnostics.firstDuplicateOriginalLine +
-    translate(", call ") + data.diagnostics.firstDuplicateOriginalCall + ")";
+  const {lines,blankLines,duplicateCalls,timestampedCalls,malformedLines} = data.diagnostics;
+  const replay = replayLocation(data.diagnostics);
   let summary = translate(label) + translate("Input lines: ") + lines +
     translate(" · Blank lines: ") + blankLines +
-    translate(" · Duplicate calls skipped: ") + duplicateCalls + replay +
+    translate(" · Duplicate calls skipped: ") + duplicateCalls + (replay ? " · " + replay : "") +
     translate(" · Calls with timestamps: ") + timestampedCalls + " / " + data.calls.length;
   const report = aggregateReport(data);
   summary += translate(" · Timed intervals: ") + timingCoverage(report);
@@ -126,6 +130,7 @@ function compare() {
   if (details.hidden) details.open = false;
   byId("session-input").textContent = inputSummary(session,"Session · ");
   byId("find-original").hidden = session.demo || session.diagnostics.firstDuplicateOriginalCall == null;
+  byId("replay-location").textContent = session.demo ? "" : replayLocation(session.diagnostics);
   byId("baseline-input").textContent = inputSummary(baseline,"Baseline · ");
   byId("clear").hidden = !baseline;
   byId("export-mode").textContent = matchingModeLabel();
