@@ -96,6 +96,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify bilingual offline guidance as a shell replay moves from exact matching to a filtered near match and finally to a visible loop.
 - [x] Enable near matching and retry a line or call lookup in one step, focusing the requested loop or preserving filters and explaining the remaining obstacle.
 - [x] Clear filters and retry a hidden line or call lookup in one step while keeping the sort order and matching mode.
+- [x] Walk through a shell replay hidden by both the timeout difference and an active search in English and French.
 - [x] Distinguish a file ending mid-character from invalid UTF-8 inside the stream and suggest a complete export in the CLI and bilingual viewer.
 - [x] Link UTF-8 import errors directly to keyboard-accessible instructions for re-exporting or converting a local copy in both languages.
 - [x] Return from UTF-8 recovery instructions to the affected file selector with Escape and hide the shortcut when the error clears.
