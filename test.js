@@ -697,6 +697,24 @@ test("OpenAI Responses arrays keep completed calls, scopes and conversation boun
   assert.deepEqual(result.loops.map(loop => loop.start),[0,4]);
 });
 
+test("untyped Responses items break streams and roll back earlier calls in a snapshot", () => {
+  const done = item => ({type:"response.output_item.done",item});
+  const call = call_id => ({type:"function_call",name:"read",arguments:"{}",call_id});
+  const snapshot = (...output) => ({object:"response",output});
+  for (const invalid of [undefined,null,false,[],{}, {type:0},{type:"  "}]) {
+    const stream = parseSession(lines(done(call("a")),done(invalid),done(call("b"))));
+    assert.match(stream.malformedReasons.get(2),/Invalid response output item/);
+    assert.deepEqual(stream.loops,[]);
+    const result = parseSession(lines(snapshot(call("a"),invalid),snapshot(call("a"),call("b"))));
+    assert.deepEqual(result.calls.map(c => c.lineNumber),[2,2]);
+    assert.equal(result.diagnostics.duplicateCalls,0);
+    assert.equal(result.loops.length,1);
+  }
+  const valid = parseSession(lines(done(call("a")),done({type:"reasoning"}),done(call("b"))));
+  assert.equal(valid.malformed,0);
+  assert.equal(valid.loops.length,1);
+});
+
 test("invalid tool statuses cannot consume a corrected Responses or Codex call ID", () => {
   const done = item => ({type:"response.output_item.done",item});
   const call = (call_id,status) => ({type:"function_call",name:"read",arguments:"{}",call_id,status});

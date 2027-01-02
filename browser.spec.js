@@ -177,6 +177,23 @@ test("bad imports preserve the demo and Codex recovery works", async ({page}) =>
   await expect(page.locator("#repeats")).toHaveText("1");
 });
 
+test("missing Responses items interrupt repeats until the stream is repaired", async ({page}) => {
+  await open(page);
+  const rows = (await readFile("examples/openai-responses.jsonl","utf8")).split("\n");
+  const broken = JSON.parse(rows[1]);
+  broken.item = {text:"private-marker"};
+  await upload(page,[rows[0],JSON.stringify(broken),rows[2]].join("\n"));
+  await expect(page.locator("#status")).toContainText("Invalid response output item");
+  await expect(page.locator("#total")).toHaveText("2");
+  await expect(page.locator("#repeats")).toHaveText("0");
+  await page.locator("#language").click();
+  await expect(page.locator("#status")).toContainText("Élément de sortie invalide");
+  await expect(page.locator("body")).not.toContainText("private-marker");
+  await upload(page,rows.slice(0,3).join("\n"));
+  await expect(page.locator("#repeats")).toHaveText("2");
+  await expect(page.locator("#status")).toBeEmpty();
+});
+
 test("invalid Responses status warns before the corrected call is counted", async ({page}) => {
   await open(page);
   const sample = await readFile("examples/openai-responses.jsonl","utf8");

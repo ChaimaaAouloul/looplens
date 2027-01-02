@@ -82,6 +82,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Document multiline SSE data assembly, completion markers and call ID preservation beside both Responses samples.
 - [x] Verify baseline retention after an SSE error and compare both saved reports with the CLI after retrying with Responses JSONL.
 - [x] Reject blank and non-string Responses and Codex tool statuses before they can suppress a completed call with the same ID.
+- [x] Break repeat sequences at missing or untyped Responses output items and roll back earlier calls from the malformed snapshot.
 - [x] Distinguish a file ending mid-character from invalid UTF-8 inside the stream and suggest a complete export in the CLI and bilingual viewer.
 - [x] Link UTF-8 import errors directly to keyboard-accessible instructions for re-exporting or converting a local copy in both languages.
 - [x] Return from UTF-8 recovery instructions to the affected file selector with Escape and hide the shortcut when the error clears.

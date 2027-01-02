@@ -186,6 +186,9 @@ function createParser() {
   }
 
   function addResponseTool(item, source = "OpenAI Responses") {
+    if (source === "OpenAI Responses" && (typeof item?.type !== "string" || !item.type.trim())) {
+      throw new ImportDiagnostic("Invalid response output item: expected an object with a nonblank type");
+    }
     if (!responseToolTypes.has(item?.type)) return;
     if (item.type === "mcp_call" && source !== "OpenAI Responses") return;
     if (item.status !== undefined && item.status !== "completed") {
