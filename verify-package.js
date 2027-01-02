@@ -440,7 +440,7 @@ async function checkLocalShellRecovery(page, language) {
 
 async function checkReplayLookup(page, sample, language, expected) {
   const french = language === "fr";
-  const {calls, duplicates, replayLine, originalCall, range} = expected;
+  const {calls, duplicates, replayLine, originalLine = 1, originalCall, range} = expected;
   // Fragment navigation preserves the previous import and expanded diagnostics.
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", language);
@@ -451,8 +451,8 @@ async function checkReplayLookup(page, sample, language, expected) {
   await expect(diagnostics).toContainText(french ?
     `Appels en double ignorés : ${duplicates}` : `Duplicate calls skipped: ${duplicates}`);
   await expect(diagnostics).toContainText(french ?
-    `Premier doublon à la ligne ${replayLine} (original à la ligne 1, appel ${originalCall})` :
-    `First duplicate at line ${replayLine} (original at line 1, call ${originalCall})`);
+    `Premier doublon à la ligne ${replayLine} (original à la ligne ${originalLine}, appel ${originalCall})` :
+    `First duplicate at line ${replayLine} (original at line ${originalLine}, call ${originalCall})`);
   const name = french ? "Retrouver l’appel initial du premier doublon" :
     "Find the first duplicate’s original call";
   await page.getByRole("button", {name, exact:true}).press("Enter");
@@ -460,6 +460,19 @@ async function checkReplayLookup(page, sample, language, expected) {
   await expect(selected).toContainText(french ? `Appels ${range}` : `Calls ${range}`);
   await expect(selected).toBeFocused();
   await expect(selected).toBeInViewport();
+}
+
+async function checkSnapshotRecovery(page, sample, language) {
+  const completed = (await readFile(sample, "utf8")).trim().split("\n").at(-1);
+  const broken = JSON.parse(completed);
+  broken.response.output[1] = {text:"private-marker"};
+  await checkReplayLookup(page, {
+    name:"snapshot-retry.jsonl", mimeType:"application/json",
+    buffer:Buffer.from([JSON.stringify(broken),completed,completed].join("\n"))
+  }, language, {calls:3, duplicates:3, replayLine:3, originalLine:2, originalCall:1, range:"1–3"});
+  await expect(page.locator("#status")).toContainText(language === "fr" ?
+    "Élément de sortie invalide" : "Invalid response output item");
+  await expect(page.locator("body")).not.toContainText("private-marker");
 }
 
 async function checkChatChoiceRecovery(page, sample, language) {
@@ -983,6 +996,8 @@ async function main() {
         calls:3, duplicates:3, replayLine:4, originalCall:1, range:"1–3"
       });
       console.log(language + " verified offline Responses replay lookup by keyboard");
+      await checkSnapshotRecovery(page, join(root, "examples", "openai-responses.jsonl"), language);
+      console.log(language + " verified replay lookup after a corrected Responses snapshot");
       await checkReplayLookup(page, join(root, "examples", "chat-replay.jsonl"), language, {
         calls:4, duplicates:4, replayLine:2, originalCall:3, range:"3–4"
       });

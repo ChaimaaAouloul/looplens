@@ -84,6 +84,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Reject blank and non-string Responses and Codex tool statuses before they can suppress a completed call with the same ID.
 - [x] Break repeat sequences at missing or untyped Responses output items and roll back earlier calls from the malformed snapshot.
 - [x] Require an output array in Responses and Realtime snapshots so malformed completions interrupt repeats while empty arrays remain valid.
+- [x] Verify offline keyboard lookup traces a replay to the corrected Responses snapshot after an earlier partially valid snapshot was discarded.
 - [x] Distinguish a file ending mid-character from invalid UTF-8 inside the stream and suggest a complete export in the CLI and bilingual viewer.
 - [x] Link UTF-8 import errors directly to keyboard-accessible instructions for re-exporting or converting a local copy in both languages.
 - [x] Return from UTF-8 recovery instructions to the affected file selector with Escape and hide the shortcut when the error clears.
