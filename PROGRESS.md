@@ -555,4 +555,5 @@ At 86c16d7, GitHub showed 752 of 1,000 commits on main, 0 of 100 stars and 1 for
 - Raw server-sent events previously produced generic JSON errors. The CLI and viewer now identify event and data fields. Twelve strict CLI checks kept event names private and reproduced the original reports after conversion.
 - Both guides explain how to combine data fields within each event. Reassembling multiline Responses records reproduced the exact and near loop reports byte for byte.
 - The hourly suite passed 520 browser checks with two skips and all 38 offline sample downloads. The published v0.17.0 predates these changes.
-- Next, verify how the extracted viewer handles an event stream submitted as a replacement baseline and confirm that retrying restores the expected replay locations.
+- At a44d556, GitHub showed 754 commits, 0 stars and 1 fork. After a rejected event stream, Escape returned to Compare file and both export buttons still identified the five-call Claude Code baseline. Retrying with Responses JSONL located the first replay on line 4 and its original on line 1. All eight offline comparisons matched the CLI across both languages, modes and JSON formats.
+- The deployed guides and viewer matched the Pages build. Next, check how the parser handles incomplete Responses tool calls followed by a completed call with the same ID.
