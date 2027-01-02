@@ -108,6 +108,8 @@ function showSkippedReasons() {
     if (output.textContent !== text) output.textContent = text;
   }
   describe(session, "skipped-line", "session-reason");
+  const selectedLine = byId("skipped-line").value;
+  byId("explain-position").textContent = selectedLine ? translate("Line ") + selectedLine : "";
   describe(baseline, "baseline-line", "baseline-reason");
 }
 

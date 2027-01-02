@@ -2135,9 +2135,12 @@ test("Import details explains a selected skipped session line without retyping i
   await expect(skipped).toBeVisible();
   await expect(skipped.locator("option")).toHaveText(["2","3"]);
   await expect(skipped).toHaveAccessibleDescription("Invalid JSON line");
+  const action = page.locator("#explain-line");
+  await expect(action).toHaveAccessibleDescription("Line 2 Invalid JSON line");
   await skipped.press("ArrowDown");
   await expect(skipped).toBeFocused();
   await expect(skipped).toHaveAccessibleDescription("Invalid event or tool fields");
+  await expect(action).toHaveAccessibleDescription("Line 3 Invalid event or tool fields");
   await expect(page.locator("#source-line")).toHaveValue("");
   await page.locator("#lookup-unit").selectOption("call");
   await page.locator("#language").click();
@@ -2148,6 +2151,7 @@ test("Import details explains a selected skipped session line without retyping i
   await translated.press("Tab");
   const explain = page.getByRole("button",{name:"Expliquer la ligne"});
   await expect(explain).toBeFocused();
+  await expect(explain).toHaveAccessibleDescription("Ligne 3 Champs d’événement ou d’outil invalides");
   await explain.press("Enter");
   const input = page.getByLabel("Ligne du fichier",{exact:true});
   await expect(input).toBeFocused();
@@ -2157,6 +2161,7 @@ test("Import details explains a selected skipped session line without retyping i
   await upload(page,await readFile("examples/codex.jsonl","utf8"));
   await expect(page.locator("#skipped-line option")).toHaveCount(0);
   await expect(page.locator("#session-reason")).toBeEmpty();
+  await expect(page.locator("#explain-position")).toBeEmpty();
   await expect(explain).toBeHidden();
 });
 

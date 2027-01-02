@@ -144,7 +144,8 @@ input[type=checkbox]{accent-color:var(--lime)}
   <label for="skipped-line">Skipped session line</label>
   <select id="skipped-line" aria-describedby="session-reason"></select>
   <span id="session-reason" role="status"></span>
-  <button id="explain-line">Explain line</button>
+  <span id="explain-position" hidden></span>
+  <button id="explain-line" aria-describedby="explain-position session-reason">Explain line</button>
 </div>
 <span id="replay-location" hidden></span>
 <button id="find-original" aria-describedby="replay-location" hidden>Find the first duplicate’s original call</button>
