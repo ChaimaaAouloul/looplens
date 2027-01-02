@@ -474,6 +474,30 @@ async function checkReplayTarget(page, language, expected) {
   await expect(selected).toBeInViewport();
 }
 
+async function checkFilteredChatReplay(page, sample, language) {
+  const target = {calls:4, duplicates:4, replayLine:2, originalCall:3, range:"3–4"};
+  await checkReplayLookup(page, sample, language, target);
+  const search = page.locator("#search");
+  const jump = page.locator("#find-original");
+  const position = page.locator("#source-line");
+  const feedback = page.locator("#line-feedback");
+  await search.fill("config.json");
+  await expect(page.locator("#list button")).toHaveCount(1);
+  await jump.press("Enter");
+  await expect(position).toBeFocused();
+  await expect(position).toHaveValue("3");
+  await expect(feedback).toContainText(language === "fr" ? "Modifiez les filtres" : "Change the filters");
+  await position.press("Escape");
+  await expect(jump).toBeFocused();
+  await expect(position).toHaveValue("");
+  await expect(feedback).toBeEmpty();
+  await expect(search).toHaveValue("config.json");
+  await search.press("Escape");
+  await expect(search).toHaveValue("");
+  await checkReplayTarget(page, language, target);
+  await expect(page.locator("#detail")).toContainText("settings.json");
+}
+
 async function checkSnapshotRecovery(page, sample, language) {
   const completed = (await readFile(sample, "utf8")).trim().split("\n").at(-1);
   const broken = JSON.parse(completed);
@@ -1019,9 +1043,7 @@ async function main() {
       console.log(language + " verified offline Responses replay lookup by keyboard");
       await checkSnapshotRecovery(page, join(root, "examples", "openai-responses.jsonl"), language);
       console.log(language + " verified replay lookup after a corrected Responses snapshot");
-      await checkReplayLookup(page, join(root, "examples", "chat-replay.jsonl"), language, {
-        calls:4, duplicates:4, replayLine:2, originalCall:3, range:"3–4"
-      });
+      await checkFilteredChatReplay(page, join(root, "examples", "chat-replay.jsonl"), language);
       console.log(language + " verified offline Chat replay lookup on a shared line");
       await checkChatChoiceRecovery(page, join(root, "examples", "chat-replay.jsonl"), language);
       console.log(language + " verified both recovered Chat loops on line 2");
