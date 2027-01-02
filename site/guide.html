@@ -51,6 +51,7 @@
     </ol>
     <p>To use this guide, the viewer and all sample logs offline, extract the <a href="https://github.com/ChaimaaAouloul/looplens/releases/latest/download/looplens-site.zip">website ZIP</a> and open <code>index.html</code>.</p>
     <p>If you see <strong>Invalid UTF-8</strong>, open the original file locally with its original encoding and save a copy as UTF-8. If the last record was cut short, export the log again. LoopLens stops on invalid bytes and keeps the previous session visible. It skips malformed JSON lines and starts a new sequence after each one.</p>
+    <p>Try a conversion with the Codex sample. Save a local copy as UTF-16 with a byte order mark and open it in the viewer. The warning identifies UTF-16 (or UTF-32 for a UTF-32 mark). Follow <strong>How to fix UTF-8 errors</strong> and press <kbd>Escape</kbd> to return to <strong>Open JSONL</strong> or <strong>Compare file</strong>. Save the copy as UTF-8, choose it again and check that the warning clears and Codex shows three calls.</p>
     <p>In the standalone viewer, use the language button to switch languages while keeping your file open. Bookmark the address ending in <code>#fr</code> or <code>#en</code> to save your language choice. Reopening the bookmark starts the demo. Choose <strong>Open JSONL</strong> again to resume with your file.</p>
     <h3 id="formats" tabindex="-1">Supported log formats</h3>
     <ul>
