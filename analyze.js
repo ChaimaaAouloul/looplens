@@ -497,6 +497,9 @@ async function* decodeUtf8(chunks) {
   // bytes across chunk boundaries before handing a possible BOM to the decoder.
   function decodePrefix(prefix) {
     const [a,b,c,d] = prefix;
+    if (a === 0x1f && b === 0x8b && c === 8) {
+      throw new Error("Gzip header detected. Decompress the file locally and choose the extracted JSONL file.");
+    }
     if ((a === 0xff && b === 0xfe && c === 0 && d === 0) ||
         (a === 0 && b === 0 && c === 0xfe && d === 0xff)) {
       throw new Error("Invalid UTF-8. UTF-32 byte order mark detected. Save a copy as UTF-8.");
@@ -509,7 +512,7 @@ async function* decodeUtf8(chunks) {
   let prefix = [];
   for await (let bytes of chunks) {
     if (!bytes.length) continue;
-    if (prefix && (prefix.length || [0,0xfe,0xff].includes(bytes[0]))) {
+    if (prefix && (prefix.length || [0,0x1f,0xfe,0xff].includes(bytes[0]))) {
       const take = Math.min(4 - prefix.length,bytes.length);
       prefix.push(...bytes.subarray(0,take));
       if (prefix.length < 4) continue;

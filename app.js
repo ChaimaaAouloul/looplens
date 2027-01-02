@@ -853,7 +853,11 @@ const encodingErrors = new Set([
   "Invalid UTF-8. The file ends mid-character. Export the complete log again.",
   "Invalid UTF-8. Choose a UTF-8 JSONL file."
 ]);
-const knownImportErrors = new Set(["Choose a file up to 256 MiB.", ...encodingErrors]);
+const knownImportErrors = new Set([
+  "Choose a file up to 256 MiB.",
+  "Gzip header detected. Decompress the file locally and choose the extracted JSONL file.",
+  ...encodingErrors
+]);
 
 async function load(file, comparing = false) {
   if (!file) return;

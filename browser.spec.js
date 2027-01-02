@@ -254,6 +254,20 @@ test("corrupt input preserves the previous session and identifies the encoding p
   await expect(help).not.toHaveAttribute("aria-keyshortcuts","Escape");
 });
 
+test("gzip replacements explain extraction and keep the active session", async ({page}) => {
+  await open(page);
+  const sample = await readFile("examples/codex.jsonl");
+  await upload(page,require("node:zlib").gzipSync(sample));
+  await expect(page.locator("#status")).toContainText("Decompress the file locally");
+  await expect(page.locator("#encoding-link")).toBeHidden();
+  await expect(page.locator("#total")).toHaveText("80");
+  await page.locator("#language").click();
+  await expect(page.locator("#file")).toHaveAccessibleDescription(/Décompressez le fichier localement/);
+  await upload(page,sample);
+  await expect(page.locator("#total")).toHaveText("3");
+  await expect(page.locator("#status")).toBeEmpty();
+});
+
 test("encoding help identifies UTF-16 and UTF-32 exports before retry", async ({page}) => {
   await open(page);
   await upload(page,Buffer.from("\ufeff{}","utf16le"));

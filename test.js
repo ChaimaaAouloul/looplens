@@ -334,6 +334,14 @@ test("stream decoding keeps split UTF-8 and rejects incomplete characters at EOF
   assert.match(cli.stderr.toString(),/Invalid UTF-8/);
 });
 
+test("a split gzip header suggests local decompression only at the start of a file", async () => {
+  const {decodeUtf8,parseChunks} = require("./analyze");
+  const compressed = require("node:zlib").gzipSync("private-marker");
+  const chunks = Array.from(compressed,b => Buffer.from([b]));
+  await assert.rejects(parseChunks(decodeUtf8(chunks)),/^Error: Gzip header detected\. Decompress the file locally and choose the extracted JSONL file\.$/);
+  await assert.rejects(parseChunks(decodeUtf8([Buffer.from("{}\n"),compressed])),/Invalid UTF-8/);
+});
+
 test("UTF-16 and UTF-32 byte order marks survive stream boundaries in either byte order", async () => {
   const {decodeUtf8,parseChunks} = require("./analyze");
   for (const [encoding,mark] of [
