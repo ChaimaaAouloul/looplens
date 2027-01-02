@@ -577,3 +577,12 @@ At 86c16d7, GitHub showed 752 of 1,000 commits on main, 0 of 100 stars and 1 for
 - The offline check at 043ab90 and both guides at 0a6626d cover filtered Chat replays. At 320 px, both languages also recovered from a search hiding every loop. Escape preserved the search, then clearing it and retrying reached settings.json on calls 3–4.
 - The hourly suite passed 532 browser checks with two skips and all 38 offline downloads. The published v0.17.0 predates the keyboard changes.
 - Next, verify offline recovery when a replay points to a near match hidden by both matching mode and search.
+
+## 2027-01-02 16:28 UTC
+
+- GitHub confirmed 775 of 1,000 commits, 0 of 100 stars and 1 fork at cb71264. The live viewer matched the extracted ZIP. The latest release, v0.17.0, predates these lookup changes.
+- A timeout difference and a search could both hide the original shell call. The offline check at 3c980c6 verified both obstacles. Users can now enable near matching (4f0cf56), then clear filters (b13919d) to reach calls 1–3. Both guides include this exercise at 2dd5382.
+- Recovery buttons previously referred to “that call” or “that line”. At 5ef91b6 their descriptions identify the requested number in both languages.
+- At cb71264 the viewer explains why a replay alone produces no repeat. Eight CLI checks covered shared and separate lines in exact and near modes. Reusing one ID produced one call and zero repeats. Distinct IDs produced two calls and one repeat.
+- The hourly suite passed 541 browser checks with two skips and all 38 offline downloads.
+- Next, verify that reopening the same file with a distinct second call ID clears the replay explanation and makes the loop reachable offline.
