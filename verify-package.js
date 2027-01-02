@@ -530,21 +530,27 @@ async function checkFilteredChatReplay(page, sample, language) {
 
 async function checkReplayIdRepair(page, sample, language) {
   const [first, second] = (await readFile(sample, "utf8")).split("\n").slice(0,2)
-    .map(line => JSON.parse(line).item);
+    .map(line => JSON.parse(line));
+  assert.equal(first.item.call_id, "call_0");
+  assert.equal(second.item.call_id, "call_1");
   const file = page.locator("#file");
   const position = page.locator("#source-line");
   const jump = page.locator("#find-original");
-  for (const sharedLine of [true,false]) {
+  const snapshot = output => JSON.stringify({object:"response",output});
+  const layouts = [
+    last => [JSON.stringify(first),JSON.stringify({...second,item:last})],
+    last => [snapshot([first.item,last])],
+    last => [snapshot([first.item]),snapshot([last])]
+  ];
+  for (const layout of layouts) {
     const upload = callId => {
-      const last = {...second,call_id:callId};
-      const batches = sharedLine ? [[first,last]] : [[first],[last]];
-      const rows = batches.map(output => JSON.stringify({object:"response",output}));
+      const rows = layout({...second.item,call_id:callId});
       return file.setInputFiles({
         name:"retry.jsonl", mimeType:"application/json", buffer:Buffer.from(rows.join("\n"))
       });
     };
     await page.reload();
-    await upload(first.call_id);
+    await upload(first.item.call_id);
     await expect(page.locator("#total")).toHaveText("1");
     await expect(page.locator("#repeats")).toHaveText("0");
     await page.locator("#diagnostics summary").press("Enter");
@@ -553,9 +559,11 @@ async function checkReplayIdRepair(page, sample, language) {
     await expect(position).toHaveAccessibleDescription(language === "fr" ?
       /aucune boucle.*doublons/ : /outside any loop.*duplicate IDs/);
 
-    await upload(second.call_id);
+    await upload(second.item.call_id);
     await expect(page.locator("#total")).toHaveText("2");
     await expect(page.locator("#repeats")).toHaveText("1");
+    await expect(page.locator("#session-input")).toContainText(language === "fr" ?
+      "Appels en double ignorés : 0" : "Duplicate calls skipped: 0");
     await expect(page.locator("#replay-location")).toBeEmpty();
     await expect(jump).toBeHidden();
     await expect(position).toHaveValue("");

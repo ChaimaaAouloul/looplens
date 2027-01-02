@@ -99,6 +99,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Identify the requested line or call number in lookup feedback and both recovery buttons’ accessible descriptions as filters and language change.
 - [x] Explain why the first replay’s original call can fall outside every loop, including when other calls share its source line.
 - [x] Verify offline that reopening the same filename after correcting a reused ID removes the replay explanation and makes call 2 reachable in both languages.
+- [x] Teach readers to distinguish a reused call ID from a genuine stream replay using the first two Responses events in both guides.
 - [x] Walk through a shell replay hidden by both the timeout difference and an active search in English and French.
 - [x] Distinguish a file ending mid-character from invalid UTF-8 inside the stream and suggest a complete export in the CLI and bilingual viewer.
 - [x] Link UTF-8 import errors directly to keyboard-accessible instructions for re-exporting or converting a local copy in both languages.
