@@ -96,6 +96,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Verify bilingual offline guidance as a shell replay moves from exact matching to a filtered near match and finally to a visible loop.
 - [x] Enable near matching and retry a line or call lookup in one step, focusing the requested loop or preserving filters and explaining the remaining obstacle.
 - [x] Clear filters and retry a hidden line or call lookup in one step while keeping the sort order and matching mode.
+- [x] Follow a source lookup on the first duplicate line to its original call when no loop spans that line, preserving search and matching mode.
 - [x] Identify the requested line or call number in lookup feedback and both recovery buttons’ accessible descriptions as filters and language change.
 - [x] Explain why the first replay’s original call can fall outside every loop, including when other calls share its source line.
 - [x] Verify offline that reopening the same filename after correcting a reused ID removes the replay explanation and makes call 2 reachable in both languages.

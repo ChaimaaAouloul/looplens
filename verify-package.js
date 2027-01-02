@@ -558,6 +558,18 @@ async function checkReplayIdRepair(page, sample, language) {
     await expect(position).toBeFocused();
     await expect(position).toHaveAccessibleDescription(language === "fr" ?
       /aucune boucle.*doublons/ : /outside any loop.*duplicate IDs/);
+    await page.locator("#lookup-unit").selectOption("line");
+    const replayLine = String(layout(second.item).length);
+    await position.fill(replayLine);
+    await position.press("Enter");
+    const original = page.locator("#lookup-original");
+    await expect(original).toHaveAccessibleDescription(language === "fr" ?
+      /original à la ligne 1, appel 1/ : /original at line 1, call 1/);
+    await original.press("Enter");
+    await expect(position).toHaveValue("1");
+    await expect(page.locator("#lookup-unit")).toHaveValue("call");
+    await expect(original).toBeHidden();
+    await expect(position).toBeFocused();
 
     await upload(second.item.call_id);
     await expect(page.locator("#total")).toHaveText("2");

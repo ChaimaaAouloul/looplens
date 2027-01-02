@@ -3256,6 +3256,37 @@ test("replay lookup describes the current original after a same-size session rep
   await expect(page.locator("#replay-location")).toBeEmpty();
 });
 
+test("source lookup follows the first replay to its original call on a shared line", async ({page}) => {
+  await page.setViewportSize({width:320,height:720});
+  await open(page,"looplens.html");
+  await page.locator("#file").setInputFiles("examples/chat-replay.jsonl");
+  await expect(page.locator("#total")).toHaveText("4");
+  const input = page.locator("#source-line");
+  const original = page.locator("#lookup-original");
+  await input.fill("2");
+  await input.press("Enter");
+  await expect(original).toHaveAccessibleName("Look up the original call");
+  await expect(original).toHaveAccessibleDescription(/line 2 .*original at line 1, call 3/);
+  await input.fill("1");
+  await expect(original).toBeHidden();
+  await page.locator("#search").fill("config.json");
+  await input.fill("2");
+  await input.press("Enter");
+  await page.locator("#language").click();
+  await expect(original).toHaveAccessibleName("Rechercher l’appel initial");
+  await expect(original).toHaveAccessibleDescription(/ligne 2 .*original à la ligne 1, appel 3/);
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  await original.press("Enter");
+  await expect(original).toBeHidden();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("3");
+  await expect(page.locator("#lookup-unit")).toHaveValue("call");
+  await expect(page.locator("#search")).toHaveValue("config.json");
+  await page.locator("#lookup-clear").press("Enter");
+  await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
+  await expect(page.locator("#detail")).toContainText("settings.json");
+});
+
 test("the original replay position selects the right loop on a shared line", async ({page}) => {
   await open(page,"looplens.html");
   const output = ["read","read","list","list"].map((name,index) => ({

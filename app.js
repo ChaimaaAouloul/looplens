@@ -765,6 +765,7 @@ function positionIndex(loops,position,byCall = false) {
 }
 
 function hideLookupActions() {
+  byId("lookup-original").hidden = true;
   byId("lookup-near").hidden = true;
   byId("lookup-clear").hidden = true;
 }
@@ -823,6 +824,9 @@ function locatePosition(navigate) {
       describeMatch(byCall
         ? "A near match contains call {position}. Turn on Include near matches."
         : "A near match spans line {position}. Turn on Include near matches.");
+    } else if (!byCall && position === session.diagnostics.firstDuplicateLine) {
+      feedback.textContent = translate("No loop spans that line.") + " " + replayLocation(session.diagnostics);
+      byId("lookup-original").hidden = false;
     } else if (byCall && position === session.diagnostics.firstDuplicateOriginalCall) {
       feedback.textContent = replayLocation(session.diagnostics) + ". " +
         translate("The original call is outside any loop. LoopLens skips duplicate IDs when counting repeats.");
@@ -1133,7 +1137,11 @@ function lookupFromDetails(unit, position) {
     input.focus();
   }
 }
-byId("find-original").onclick = () => lookupFromDetails("call", session.diagnostics.firstDuplicateOriginalCall);
+function findOriginalCall() {
+  lookupFromDetails("call", session.diagnostics.firstDuplicateOriginalCall);
+}
+byId("find-original").onclick = findOriginalCall;
+byId("lookup-original").onclick = findOriginalCall;
 byId("explain-line").onclick = () => lookupFromDetails("line", byId("skipped-line").value);
 byId("lookup-unit").onchange = () => {
   updateLookupLabel();

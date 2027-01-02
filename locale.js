@@ -27,6 +27,7 @@ const french = {
   "Import details":"Détails de l’importation",
   "If the original call has no visible loop, press Escape in Call position before editing the number to return to the duplicate lookup button.":"Si aucune boucle visible ne contient l’appel initial, appuyez sur Échap dans le champ de position de l’appel avant de modifier le numéro pour revenir au bouton de recherche du doublon.",
   "Find the first duplicate’s original call":"Retrouver l’appel initial du premier doublon",
+  "Look up the original call":"Rechercher l’appel initial",
   "Session · ":"Session · ",
   "Input lines: ":"Lignes du fichier : ",
   " · Blank lines: ":" · Lignes vides : ",
