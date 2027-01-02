@@ -8,6 +8,7 @@ let palette = colors;
 const lime = "#c1fa72";
 const forcedColors = window.matchMedia("(forced-colors: active)");
 let session;
+let explainingSkippedLine = false;
 let selected;
 let zoomed = false;
 let baseline;
@@ -520,6 +521,7 @@ function show(result, demo) {
     resetFilters();
     byId("sort").value = "position";
     byId("lookup-unit").value = "line";
+    explainingSkippedLine = false;
     byId("source-line").value = "";
     byId("line-feedback").textContent = "";
     const skipped = result.diagnostics.malformedLines;
@@ -1101,6 +1103,7 @@ byId("first-gap").onclick = () => {
   }
 };
 function lookupFromDetails(unit, position) {
+  explainingSkippedLine = unit === "line";
   byId("lookup-unit").value = unit;
   updateLookupLabel();
   const input = byId("source-line");
@@ -1118,12 +1121,20 @@ byId("line-lookup").onsubmit = event => {
   event.preventDefault();
   locatePosition(true);
 };
-byId("source-line").oninput = () => { byId("line-feedback").textContent = ""; };
+byId("source-line").onblur = () => { explainingSkippedLine = false; };
+byId("source-line").oninput = () => {
+  explainingSkippedLine = false;
+  byId("line-feedback").textContent = "";
+};
 byId("source-line").onkeydown = event => {
-  if (event.key !== "Escape" || event.isComposing) return;
+  if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
   event.target.value = "";
   byId("line-feedback").textContent = "";
+  if (explainingSkippedLine && byId("diagnostics").open && !byId("skipped-lookup").hidden) {
+    byId("skipped-line").focus();
+  }
 };
 byId("skip-results").onclick = () => {
   byId("loop-title").scrollIntoView();

@@ -89,6 +89,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Give the replay lookup button a localized screen reader description with the duplicate line, original line and call position that updates after repairs.
 - [x] Verify the offline lookup description, keyboard focus and repeat count after reopening the repaired snapshot under the same filename in both languages.
 - [x] Announce the selected session line and error on Explain line as users move between skipped lines, switch languages or load a baseline.
+- [x] Return keyboard focus to the selected skipped line with Escape after Explain line, keeping manual lookups in the input after editing.
 - [x] Distinguish a file ending mid-character from invalid UTF-8 inside the stream and suggest a complete export in the CLI and bilingual viewer.
 - [x] Link UTF-8 import errors directly to keyboard-accessible instructions for re-exporting or converting a local copy in both languages.
 - [x] Return from UTF-8 recovery instructions to the affected file selector with Escape and hide the shortcut when the error clears.

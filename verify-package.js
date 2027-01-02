@@ -74,6 +74,11 @@ async function checkSkippedLineSelectors(page, sample, french) {
   await expect(position).toBeFocused();
   await expect(position).toHaveValue("3");
   await expect(feedback).toContainText(invalidEvent);
+  await position.press("Escape");
+  await expect(skipped).toBeFocused();
+  await expect(skipped).toHaveValue("3");
+  await expect(position).toHaveValue("");
+  await expect(feedback).toBeEmpty();
 
   await file.setInputFiles(sample);
   await expect(skipped.locator("option")).toHaveText(["2"]);
