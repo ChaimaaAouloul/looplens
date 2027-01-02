@@ -474,6 +474,32 @@ async function checkReplayTarget(page, language, expected) {
   await expect(selected).toBeInViewport();
 }
 
+async function checkFilteredShellReplay(page, sample, language) {
+  const french = language === "fr";
+  const rows = (await readFile(sample, "utf8")).trim().split("\n");
+  // Replay the longer timeout. Only near matching puts call 3 in a loop.
+  await page.reload();
+  await page.locator("#file").setInputFiles({
+    name:"shell-replay.jsonl", mimeType:"application/json",
+    buffer:Buffer.from([...rows, rows[2]].join("\n"))
+  });
+  await expect(page.locator("#total")).toHaveText("3");
+  await page.locator("#diagnostics summary").press("Enter");
+  const search = page.locator("#search");
+  const feedback = page.locator("#line-feedback");
+  await search.fill("absent-command");
+  await page.locator("#find-original").press("Enter");
+  await expect(page.locator("#source-line")).toHaveValue("3");
+  await expect(feedback).toContainText(french ? "Activez « Inclure les appels similaires »" : "Turn on Include near matches");
+  await page.locator("#near").press("Space");
+  await expect(feedback).toContainText(french ? "Modifiez les filtres" : "Change the filters");
+  await expect(search).toHaveValue("absent-command");
+  await search.press("Escape");
+  await expect(feedback).toContainText(french ? "Choisissez Trouver la boucle" : "Choose Find loop");
+  await checkReplayTarget(page, language, {duplicates:1, replayLine:4, originalLine:3, originalCall:3, range:"1–3"});
+  await expect(feedback).toBeEmpty();
+}
+
 async function checkFilteredChatReplay(page, sample, language) {
   const target = {calls:4, duplicates:4, replayLine:2, originalCall:3, range:"3–4"};
   await checkReplayLookup(page, sample, language, target);
@@ -1035,6 +1061,8 @@ async function main() {
       console.log(language + " verified offline Chat list recovery in both matching modes");
       await checkShellRecovery(page, join(root, "examples", "openai-shell.jsonl"), language);
       console.log(language + " verified corrected shell batch IDs and near match location");
+      await checkFilteredShellReplay(page, join(root, "examples", "openai-shell.jsonl"), language);
+      console.log(language + " verified shell replay guidance through matching mode and search changes");
       await checkLocalShellRecovery(page, language);
       console.log(language + " verified local shell recovery and replay location");
       await checkReplayLookup(page, join(root, "examples", "openai-responses.jsonl"), language, {
