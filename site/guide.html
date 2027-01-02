@@ -54,6 +54,9 @@
     <p>Try a conversion with the Codex sample. Save a local copy as UTF-16 with a byte order mark and open it in the viewer. The warning identifies UTF-16 (or UTF-32 for a UTF-32 mark). Follow <strong>How to fix UTF-8 errors</strong> and press <kbd>Escape</kbd> to return to <strong>Open JSONL</strong> or <strong>Compare file</strong>. Save the copy as UTF-8, choose it again and check that the warning clears and Codex shows three calls.</p>
     <p>In the standalone viewer, use the language button to switch languages while keeping your file open. Bookmark the address ending in <code>#fr</code> or <code>#en</code> to save your language choice. Reopening the bookmark starts the demo. Choose <strong>Open JSONL</strong> again to resume with your file.</p>
     <h3 id="formats" tabindex="-1">Supported log formats</h3>
+    <p>If your export groups events in a JSON array, write each event on its own line. Remove the outer brackets and the commas between events. Keep arrays inside each event, such as <code>content</code>. Save these two lines as <code>demo.jsonl</code> and open the file to see two calls and one repeat.</p>
+    <pre><code>{"role":"assistant","content":[{"type":"tool_use","id":"a","name":"Read","input":{"path":"demo.txt"}}]}
+{"role":"assistant","content":[{"type":"tool_use","id":"b","name":"Read","input":{"path":"demo.txt"}}]}</code></pre>
     <ul>
       <li>For Claude Code and Codex, use the original session JSONL. Keep the first session metadata record when joining excerpts from different sessions. Add a newline between files so each JSON record stays on its own line.</li>
       <li>For Gemini CLI, save <code>--output-format stream-json</code>. For the GitHub Copilot SDK, write each session event on its own line. Keep <code>session.start</code>, <code>user.message</code> and <code>tool.execution_start</code> events.</li>

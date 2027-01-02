@@ -75,6 +75,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Recognize an empty ZIP and suggest recovering the original JSONL or exporting again in the CLI and bilingual viewer.
 - [x] Show how to stream gzip logs into the CLI in Bash and surface decompression failures even when the parser produces a report.
 - [x] Explain the JSONL layout for top-level JSON arrays and isolated array brackets in the CLI and bilingual viewer.
+- [x] Give both guides a two-line JSONL example that keeps nested tool arrays intact and produces one repeat.
 - [x] Distinguish a file ending mid-character from invalid UTF-8 inside the stream and suggest a complete export in the CLI and bilingual viewer.
 - [x] Link UTF-8 import errors directly to keyboard-accessible instructions for re-exporting or converting a local copy in both languages.
 - [x] Return from UTF-8 recovery instructions to the affected file selector with Escape and hide the shortcut when the error clears.
