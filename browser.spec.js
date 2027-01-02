@@ -2231,6 +2231,46 @@ test("near lookup targets the requested call and respects filters", async ({page
   await expect(input).toHaveValue("3");
   await expect(page.locator("#search")).toHaveValue("absent-command");
   await expect(page.locator("#line-feedback")).toContainText("Modifiez les filtres");
+  const clear = page.locator("#lookup-clear");
+  await expect(clear).toHaveAccessibleName("Effacer les filtres et trouver la boucle");
+  await expect(clear).toHaveAccessibleDescription(/Modifiez les filtres/);
+  await clear.press("Enter");
+  await expect(page.locator("#near")).toBeChecked();
+  await expect(page.locator("#search")).toHaveValue("");
+  await expect(page.locator("#list button[aria-pressed=true]")).toBeFocused();
+  await expect(clear).toBeHidden();
+});
+
+test("clear filters and find loop selects the requested source line after sorting", async ({page}) => {
+  await open(page);
+  const rows = ["read","read","list","list","list"].map((name,index) =>
+    JSON.stringify({object:"response",output:[
+      {type:"function_call",call_id:String(index),name,arguments:"{}"}
+    ]}));
+  await upload(page,rows.join("\n"));
+  await expect(page.locator("#total")).toHaveText("5");
+  await page.locator("#sort").selectOption("repeats");
+  await page.locator("#search").fill("absent");
+  await page.locator("#token-minimum").selectOption("100");
+  const input = page.locator("#source-line");
+  const clear = page.locator("#lookup-clear");
+  await input.fill("1");
+  await input.press("Enter");
+  await expect(clear).toHaveAccessibleName("Clear filters and find loop");
+  await input.fill("999");
+  await expect(clear).toBeHidden();
+  await input.press("Enter");
+  await expect(clear).toBeHidden();
+  await input.fill("1");
+  await input.press("Enter");
+  await clear.press("Space");
+  await expect(page.locator("#token-minimum")).toHaveValue("0");
+  await expect(page.locator("#sort")).toHaveValue("repeats");
+  await expect(page.locator("#line-feedback")).toBeEmpty();
+  const result = page.locator("#list button[aria-pressed=true]");
+  await expect(result).toBeFocused();
+  await expect(result).toHaveAccessibleDescription("Lines 1–2");
+  await expect(page.locator("#list button").nth(1)).toBeFocused();
 });
 
 test("pending source line feedback updates across language and matching mode changes", async ({page}) => {

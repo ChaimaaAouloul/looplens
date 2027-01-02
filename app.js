@@ -764,13 +764,18 @@ function positionIndex(loops,position,byCall = false) {
   return low < loops.length && spansPosition(loops[low],position,byCall) ? low : -1;
 }
 
+function hideLookupActions() {
+  byId("lookup-near").hidden = true;
+  byId("lookup-clear").hidden = true;
+}
+
 function clearLookupFeedback() {
   byId("line-feedback").textContent = "";
-  byId("lookup-near").hidden = true;
+  hideLookupActions();
 }
 
 function locatePosition(navigate) {
-  byId("lookup-near").hidden = true;
+  hideLookupActions();
   const byCall = byId("lookup-unit").value === "call";
   const feedback = byId("line-feedback");
   const digits = byId("source-line").value.trim();
@@ -805,6 +810,7 @@ function locatePosition(navigate) {
     const hidden = session.filtered.length < session.active.length &&
       positionIndex(session.active,position,byCall) !== -1;
     if (hidden) {
+      byId("lookup-clear").hidden = false;
       feedback.textContent = translate(byCall
         ? "A loop contains that call. Change the filters to see it."
         : "A loop spans that line. Change the filters to see it.");
@@ -1152,9 +1158,16 @@ byId("skip-results").onclick = () => {
   byId("loop-title").scrollIntoView();
   byId("search").focus({preventScroll:true});
 };
-byId("clear-filters").onclick = () => {
+function clearFilters() {
   resetFilters();
   filterLoops(selected);
+}
+byId("lookup-clear").onclick = () => {
+  clearFilters();
+  locatePosition(true);
+};
+byId("clear-filters").onclick = () => {
+  clearFilters();
   byId("search").focus();
 };
 document.addEventListener("keydown", event => {
