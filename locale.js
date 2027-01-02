@@ -35,6 +35,8 @@ const french = {
   " · First duplicate at line ":" · Premier doublon à la ligne ",
   " · Calls with timestamps: ":" · Appels horodatés : ",
   " · First error: ":" · Première erreur : ",
+  "JSON array detected. Write one event object per line without the outer array":"Tableau JSON détecté. Écrivez un objet par ligne sans le tableau englobant",
+  "Array bracket on its own line. Export one event object per line as JSONL":"Crochet de tableau isolé. Exportez un objet par ligne au format JSONL",
   "Invalid JSON line":"Ligne JSON invalide",
   "Invalid JSON in tool arguments":"JSON invalide dans les arguments de l’outil",
   "Value exceeds supported limits":"Valeur hors des limites acceptées",

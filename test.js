@@ -14,6 +14,19 @@ test("Claude normalizes key order, ignores duplicate ids and respects prompts", 
   assert.deepEqual(result.loops, [{ start:0, width:1, count:2, length:2 }]);
 });
 
+test("top-level arrays explain JSONL layout and break sequences without consuming nested IDs", () => {
+  const first = claude("a",{});
+  const second = claude("b",{});
+  const result = parseSession(lines(first,[second],second));
+  assert.equal(result.calls.length,2);
+  assert.deepEqual(result.loops,[]);
+  assert.match(result.malformedReasons.get(2),/one event object per line/);
+  assert.throws(() => parseSession(JSON.stringify([first],null,2)), {
+    firstMalformedLine:1, firstMalformedReason:/Array bracket/
+  });
+  assert.equal(parseSession(lines(first,second)).loops.length,1);
+});
+
 test("CLI failures identify the input role and emit no partial JSON", () => {
   const {spawnSync} = require("node:child_process");
   const options = {encoding:"utf8"};

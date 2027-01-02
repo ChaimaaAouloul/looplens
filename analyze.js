@@ -293,7 +293,10 @@ function createParser() {
   }
 
   function consume(row) {
-    if (!row || typeof row !== "object" || Array.isArray(row)) {
+    if (Array.isArray(row)) {
+      throw new ImportDiagnostic("JSON array detected. Write one event object per line without the outer array");
+    }
+    if (!row || typeof row !== "object") {
       throw new TypeError("Expected a session event");
     }
     timestamp = parseTimestamp(row.timestamp);
@@ -439,7 +442,8 @@ function createParser() {
       // Native parser errors can include excerpts from the log. Keep only fixed labels.
       if (malformedReasons.size < 20) {
         let reason = "Invalid event or tool fields";
-        if (row === undefined) reason = "Invalid JSON line";
+        if (trimmed === "[" || trimmed === "]") reason = "Array bracket on its own line. Export one event object per line as JSONL";
+        else if (row === undefined) reason = "Invalid JSON line";
         else if (error instanceof ImportDiagnostic) reason = error.message;
         else if (error instanceof SyntaxError) reason = "Invalid JSON in tool arguments";
         else if (error instanceof RangeError) reason = "Value exceeds supported limits";

@@ -177,6 +177,22 @@ test("bad imports preserve the demo and Codex recovery works", async ({page}) =>
   await expect(page.locator("#repeats")).toHaveText("1");
 });
 
+test("array imports explain JSONL layout privately and recover on retry", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  await open(page);
+  await upload(page,'[{"private-marker":true}]');
+  await expect(page.locator("#status")).toContainText("one event object per line");
+  await expect(page.locator("body")).not.toContainText("private-marker");
+  await page.locator("#language").click();
+  await expect(page.locator("#status")).toContainText("Tableau JSON détecté");
+  await upload(page,'[\n{"private-marker":true}\n]');
+  await expect(page.locator("#status")).toContainText("Crochet de tableau isolé");
+  await expect(page.locator("#total")).toHaveText("80");
+  await page.locator("#file").setInputFiles("examples/codex.jsonl");
+  await expect(page.locator("#total")).toHaveText("3");
+  await expect(page.locator("#status")).toBeEmpty();
+});
+
 test("failed imports let keyboard users review up to 20 localized errors privately", async ({page}) => {
   await page.setViewportSize({width:320,height:740});
   await open(page);
