@@ -497,8 +497,13 @@ async function* decodeUtf8(chunks) {
   // bytes across chunk boundaries to recognize BOMs and archive headers.
   function decodePrefix(prefix) {
     const [a,b,c,d] = prefix;
-    if (a === 0x50 && b === 0x4b && ((c === 3 && d === 4) || (c === 5 && d === 6))) {
-      throw new Error("ZIP archive detected. Extract the archive locally and select one JSONL file.");
+    if (a === 0x50 && b === 0x4b) {
+      if (c === 5 && d === 6) {
+        throw new Error("This ZIP archive appears empty. Choose the original JSONL file or export the session again.");
+      }
+      if (c === 3 && d === 4) {
+        throw new Error("ZIP archive detected. Extract the archive locally and select one JSONL file.");
+      }
     }
     if (a === 0x1f && b === 0x8b && c === 8) {
       throw new Error("Gzip header detected. Decompress the file locally and choose the extracted JSONL file.");

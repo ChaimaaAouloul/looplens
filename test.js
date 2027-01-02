@@ -336,9 +336,12 @@ test("stream decoding keeps split UTF-8 and rejects incomplete characters at EOF
 
 test("split ZIP signatures identify regular and empty archives while preserving plain PK text", async () => {
   const {decodeUtf8,parseChunks} = require("./analyze");
-  for (const signature of [[80,75,3,4],[80,75,5,6]]) {
+  for (const [signature,expected] of [
+    [[80,75,3,4], /ZIP archive detected/],
+    [[80,75,5,6], /ZIP archive appears empty/]
+  ]) {
     const chunks = signature.map(byte => Buffer.from([byte]));
-    await assert.rejects(parseChunks(decodeUtf8(chunks)),/ZIP archive detected/);
+    await assert.rejects(parseChunks(decodeUtf8(chunks)),expected);
   }
   let text = "";
   for await (const chunk of decodeUtf8([Buffer.from("PK"),Buffer.from("雪")])) text += chunk;

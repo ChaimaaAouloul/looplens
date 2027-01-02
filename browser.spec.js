@@ -254,6 +254,23 @@ test("corrupt input preserves the previous session and identifies the encoding p
   await expect(help).not.toHaveAttribute("aria-keyshortcuts","Escape");
 });
 
+test("an empty ZIP suggests a fresh export and preserves the baseline until retry", async ({page}) => {
+  await open(page);
+  const baseline = page.locator("#baseline");
+  await baseline.setInputFiles("examples/codex.jsonl");
+  await expect(page.locator("#comparison")).toContainText("Codex");
+  const buffer = Buffer.alloc(22);
+  buffer.set([80,75,5,6]);
+  await baseline.setInputFiles({name:"empty.zip",mimeType:"application/zip",buffer});
+  await expect(baseline).toHaveAccessibleDescription(/ZIP archive appears empty.*Codex/);
+  await page.locator("#language").click();
+  await expect(baseline).toHaveAccessibleDescription(/archive ZIP semble vide.*Codex/);
+  await expect(page.locator("#encoding-link")).toBeHidden();
+  await baseline.setInputFiles("examples/claude-code.jsonl");
+  await expect(page.locator("#comparison")).toContainText("Claude Code");
+  await expect(page.locator("#status")).toBeEmpty();
+});
+
 test("gzip replacements explain extraction and keep the active session", async ({page}) => {
   await open(page);
   const sample = await readFile("examples/codex.jsonl");
