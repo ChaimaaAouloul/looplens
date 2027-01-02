@@ -775,6 +775,24 @@ async function checkBaselineRetry(page, examples) {
   await expect(page.locator("#failed-summary")).toBeHidden();
   await checkExportDescription("Claude Code", 5);
   await checkSavedReports(page, [sample, replacement], ["json", "loops"]);
+  const responses = join(examples, "openai-responses.jsonl");
+  const rows = (await readFile(responses,"utf8")).trim().split(/\r?\n/);
+  const stream = rows.map(row => "event: private-marker\r\ndata: " + row + "\r\n\r\n").join("");
+  await baseline.setInputFiles({
+    name:"stream.jsonl", mimeType:"text/event-stream", buffer:Buffer.from(stream)
+  });
+  await expect(baseline).toHaveAccessibleDescription(/SSE.*Claude Code/);
+  await expect(page.locator("body")).not.toContainText("private-marker");
+  await page.locator("#failed-summary").press("Escape");
+  await expect(baseline).toBeFocused();
+  await checkExportDescription("Claude Code", 5);
+  await baseline.setInputFiles(responses);
+  await expect(page.locator("#baseline-input")).toContainText(french ?
+    "Premier doublon à la ligne 4 (original à la ligne 1, appel 1)" :
+    "First duplicate at line 4 (original at line 1, call 1)");
+  await expect(page.locator("#find-original")).toBeHidden();
+  await expect(page.locator("#failed-summary")).toBeHidden();
+  await checkSavedReports(page, [sample, responses], ["json", "loops"]);
   await page.locator("#clear").click();
   await checkExportDescription();
   await page.locator("#reset").click();
