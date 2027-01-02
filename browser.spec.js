@@ -177,6 +177,21 @@ test("bad imports preserve the demo and Codex recovery works", async ({page}) =>
   await expect(page.locator("#repeats")).toHaveText("1");
 });
 
+test("quoted event warnings stay private and clear after a JSONL retry", async ({page}) => {
+  await open(page);
+  const sample = await readFile("examples/codex.jsonl","utf8");
+  const quoted = JSON.stringify('{"private-marker":true}');
+  await upload(page,quoted,"#baseline");
+  const baseline = page.locator("#baseline");
+  await expect(baseline).toHaveAccessibleDescription(/JSON string detected/);
+  await page.locator("#language").click();
+  await expect(baseline).toHaveAccessibleDescription(/Chaîne JSON détectée/);
+  await expect(page.locator("body")).not.toContainText("private-marker");
+  await upload(page,sample,"#baseline");
+  await expect(baseline).toHaveAccessibleDescription(/Codex.*3/);
+  await expect(page.locator("#status")).toBeEmpty();
+});
+
 test("array imports explain JSONL layout privately and recover on retry", async ({page}) => {
   await page.setViewportSize({width:320,height:740});
   await open(page);

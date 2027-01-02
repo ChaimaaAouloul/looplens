@@ -14,6 +14,14 @@ test("Claude normalizes key order, ignores duplicate ids and respects prompts", 
   assert.deepEqual(result.loops, [{ start:0, width:1, count:2, length:2 }]);
 });
 
+test("quoted events break sequences and leave nested tool argument strings intact on retry", () => {
+  const call = id => codex({type:"function_call",call_id:id,name:"read",arguments:'{"path":"file"}'});
+  const result = parseSession(lines(call("a"), JSON.stringify(call("b")), call("b"), call("c")));
+  assert.match(result.malformedReasons.get(2),/JSON string detected/);
+  assert.equal(result.calls.length,3);
+  assert.deepEqual(result.loops,[{start:1,width:1,count:2,length:2}]);
+});
+
 test("top-level arrays explain JSONL layout and break sequences without consuming nested IDs", () => {
   const first = claude("a",{});
   const second = claude("b",{});

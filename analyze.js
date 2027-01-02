@@ -293,6 +293,9 @@ function createParser() {
   }
 
   function consume(row) {
+    if (typeof row === "string") {
+      throw new ImportDiagnostic("JSON string detected. Write the event object directly on the line without surrounding quotes");
+    }
     if (Array.isArray(row)) {
       throw new ImportDiagnostic("JSON array detected. Write one event object per line without the outer array");
     }

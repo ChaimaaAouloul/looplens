@@ -35,6 +35,7 @@ const french = {
   " · First duplicate at line ":" · Premier doublon à la ligne ",
   " · Calls with timestamps: ":" · Appels horodatés : ",
   " · First error: ":" · Première erreur : ",
+  "JSON string detected. Write the event object directly on the line without surrounding quotes":"Chaîne JSON détectée. Écrivez directement l’objet sur la ligne sans guillemets autour de l’ensemble",
   "JSON array detected. Write one event object per line without the outer array":"Tableau JSON détecté. Écrivez un objet par ligne sans le tableau englobant",
   "Array bracket on its own line. Export one event object per line as JSONL":"Crochet de tableau isolé. Exportez un objet par ligne au format JSONL",
   "Invalid JSON line":"Ligne JSON invalide",
