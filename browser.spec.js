@@ -3286,7 +3286,7 @@ test("the original replay position selects the right loop on a shared line", asy
   await expect(page.locator("#total")).toHaveText("1");
   await jump.click();
   await expect(input).toBeFocused();
-  await expect(page.locator("#line-feedback")).toHaveText("No loop contains that call.");
+  await expect(input).toHaveAccessibleDescription("First duplicate at line 2 (original at line 1, call 1). The original call is outside any loop. LoopLens skips duplicate IDs when counting repeats.");
   await input.press("Escape");
   await expect(jump).toBeFocused();
   await jump.press("Enter");
@@ -3296,6 +3296,29 @@ test("the original replay position selects the right loop on a shared line", asy
   await upload(page,snapshot(output));
   await expect(page.locator("#total")).toHaveText("4");
   await expect(page.locator("#find-original")).toBeHidden();
+});
+
+test("replay guidance follows only the original call on a shared line", async ({page}) => {
+  await page.setViewportSize({width:320,height:720});
+  await open(page,"looplens.html");
+  const output = ["read","list"].map((name,index) => ({
+    type:"function_call",name,call_id:String(index),arguments:"{}"
+  }));
+  await upload(page,JSON.stringify({object:"response",output:[...output,output[1]]}));
+  await expect(page.locator("#total")).toHaveText("2");
+  await page.locator("#lookup-unit").selectOption("call");
+  const input = page.locator("#source-line");
+  await input.fill("2");
+  await input.press("Enter");
+  await expect(input).toHaveAccessibleDescription(/original at line 1, call 2.*duplicate IDs/);
+  await page.locator("#language").click();
+  await expect(input).toHaveAccessibleDescription(/original à la ligne 1, appel 2.*aucune boucle.*doublons/);
+  await expect(page.locator("#lookup-near")).toBeHidden();
+  await expect(page.locator("#lookup-clear")).toBeHidden();
+  expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
+  await input.fill("1");
+  await input.press("Enter");
+  await expect(input).toHaveAccessibleDescription("Aucune boucle ne contient cet appel.");
 });
 
 test("call position reaches a specific loop on a shared line across sorted pages", async ({page}) => {

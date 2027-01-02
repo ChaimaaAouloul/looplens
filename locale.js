@@ -103,6 +103,7 @@ const french = {
   "A loop contains call {position}. Change the filters to see it.":"Une boucle contient l’appel {position}. Modifiez les filtres pour l’afficher.",
   "A loop contains call {position}. Choose Find loop to select it.":"Une boucle contient l’appel {position}. Choisissez Trouver la boucle pour la sélectionner.",
   "No loop contains that call.":"Aucune boucle ne contient cet appel.",
+  "The original call is outside any loop. LoopLens skips duplicate IDs when counting repeats.":"L’appel initial ne fait partie d’aucune boucle. LoopLens ignore les doublons d’identifiants lors du calcul des répétitions.",
   "A near match contains call {position}. Turn on Include near matches.":"Une boucle d’appels similaires contient l’appel {position}. Activez « Inclure les appels similaires ».",
   "A near match spans line {position}. Turn on Include near matches.":"Une boucle d’appels similaires couvre la ligne {position}. Activez « Inclure les appels similaires ».",
   "Find loop":"Trouver la boucle",

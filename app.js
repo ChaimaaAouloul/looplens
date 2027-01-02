@@ -823,6 +823,9 @@ function locatePosition(navigate) {
       describeMatch(byCall
         ? "A near match contains call {position}. Turn on Include near matches."
         : "A near match spans line {position}. Turn on Include near matches.");
+    } else if (byCall && position === session.diagnostics.firstDuplicateOriginalCall) {
+      feedback.textContent = replayLocation(session.diagnostics) + ". " +
+        translate("The original call is outside any loop. LoopLens skips duplicate IDs when counting repeats.");
     } else {
       feedback.textContent = translate(byCall ? "No loop contains that call." : "No loop spans that line.");
       const {malformedLines} = session.diagnostics;
