@@ -663,12 +663,21 @@ async function checkEncodingRecovery(page, examples, language) {
   const complete = Buffer.from(row + "\n" + row);
   const truncated = complete.subarray(0,complete.lastIndexOf("雪") + 2);
   const corrupt = Buffer.concat([truncated,Buffer.from("\nprivate-marker")]);
+  const marked = "\ufeffprivate-marker";
+  const utf16 = Buffer.from(marked,"utf16le");
+  const utf32 = Buffer.alloc(marked.length * 4);
+  for (let i = 0; i < marked.length; i++) utf32.writeUInt32LE(marked.charCodeAt(i),i * 4);
+  const failures = [
+    [truncated, french ? "dernier caractère est incomplet" : "ends mid-character"],
+    [corrupt, french ? "Choisissez un fichier JSONL" : "Choose a UTF-8 JSONL file"],
+    [utf16, french ? "UTF-16 détectée" : "UTF-16 byte order mark detected"],
+    [utf32, french ? "UTF-32 détectée" : "UTF-32 byte order mark detected"],
+    [Buffer.from(utf16).swap16(), french ? "UTF-16 détectée" : "UTF-16 byte order mark detected"],
+    [Buffer.from(utf32).swap32(), french ? "UTF-32 détectée" : "UTF-32 byte order mark detected"]
+  ];
   for (const chooser of [session, baseline]) {
-    for (const buffer of [truncated, corrupt]) {
+    for (const [buffer,expected] of failures) {
       await chooser.setInputFiles({name:"replacement.jsonl",mimeType:"application/json",buffer});
-      const expected = buffer === truncated
-        ? (french ? "dernier caractère est incomplet" : "ends mid-character")
-        : (french ? "Choisissez un fichier JSONL" : "Choose a UTF-8 JSONL file");
       await expect(page.locator("#status")).toContainText(expected);
       await expect(page.locator("body")).not.toContainText("private-marker");
       await link.press("Enter");
