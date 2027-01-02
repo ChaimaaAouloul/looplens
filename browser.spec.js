@@ -2026,7 +2026,7 @@ test("source lookup follows filtered results across pages and keeps the chosen s
   await page.locator("#language").click();
   await input.press("Enter");
   await expect(input).toBeFocused();
-  await expect(page.locator("#line-feedback")).toHaveText("Une boucle couvre cette ligne. Modifiez les filtres pour l’afficher.");
+  await expect(page.locator("#line-feedback")).toHaveText("Une boucle couvre la ligne 211. Modifiez les filtres pour l’afficher.");
   await input.fill("2.5");
   await input.press("Enter");
   await expect(page.locator("#line-feedback")).toHaveText("Saisissez un numéro de ligne entier positif.");
@@ -2222,7 +2222,7 @@ test("near lookup targets the requested call and respects filters", async ({page
   await input.press("Enter");
   await page.locator("#language").click();
   await expect(action).toHaveAccessibleName("Inclure les appels similaires et trouver la boucle");
-  await expect(action).toHaveAccessibleDescription(/contient cet appel/);
+  await expect(action).toHaveAccessibleDescription(/contient l’appel 3/);
   expect(await page.locator("html").evaluate(root => root.scrollWidth)).toBe(320);
   await action.press("Enter");
   await expect(page.locator("#near")).toBeChecked();
@@ -2233,7 +2233,7 @@ test("near lookup targets the requested call and respects filters", async ({page
   await expect(page.locator("#line-feedback")).toContainText("Modifiez les filtres");
   const clear = page.locator("#lookup-clear");
   await expect(clear).toHaveAccessibleName("Effacer les filtres et trouver la boucle");
-  await expect(clear).toHaveAccessibleDescription(/Modifiez les filtres/);
+  await expect(clear).toHaveAccessibleDescription(/contient l’appel 3. Modifiez les filtres/);
   await clear.press("Enter");
   await expect(page.locator("#near")).toBeChecked();
   await expect(page.locator("#search")).toHaveValue("");
@@ -2257,6 +2257,10 @@ test("clear filters and find loop selects the requested source line after sortin
   await input.fill("1");
   await input.press("Enter");
   await expect(clear).toHaveAccessibleName("Clear filters and find loop");
+  await expect(clear).toHaveAccessibleDescription(/spans line 1/);
+  await input.fill("2");
+  await input.press("Enter");
+  await expect(clear).toHaveAccessibleDescription(/spans line 2/);
   await input.fill("999");
   await expect(clear).toBeHidden();
   await input.press("Enter");
@@ -2280,12 +2284,12 @@ test("pending source line feedback updates across language and matching mode cha
   const feedback = page.locator("#line-feedback");
   await input.fill("3");
   await input.press("Enter");
-  await expect(feedback).toHaveText("A near match spans that line. Turn on Include near matches.");
+  await expect(feedback).toHaveText("A near match spans line 3. Turn on Include near matches.");
   await page.locator("#language").click();
-  await expect(feedback).toHaveText("Une boucle d’appels similaires couvre cette ligne. Activez « Inclure les appels similaires ».");
+  await expect(feedback).toHaveText("Une boucle d’appels similaires couvre la ligne 3. Activez « Inclure les appels similaires ».");
   await page.locator("#near").focus();
   await page.locator("#near").press("Space");
-  await expect(feedback).toContainText("Une boucle couvre cette ligne.");
+  await expect(feedback).toContainText("Une boucle couvre la ligne 3.");
   await expect(page.locator("#near")).toBeFocused();
   await expect(input).toHaveValue("3");
   await input.press("Enter");
@@ -3221,7 +3225,7 @@ test("a replay lookup can reveal a near match alongside an unrelated exact loop"
   await page.locator("#diagnostics summary").click();
   await page.locator("#find-original").click();
   const feedback = page.locator("#line-feedback");
-  await expect(feedback).toHaveText("A near match contains that call. Turn on Include near matches.");
+  await expect(feedback).toHaveText("A near match contains call 4. Turn on Include near matches.");
   await expect(page.locator("#near")).not.toBeChecked();
   await expect(page.locator("#source-line")).toHaveValue("4");
   await page.locator("#language").click();

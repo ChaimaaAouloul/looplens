@@ -792,6 +792,10 @@ function locatePosition(navigate) {
     feedback.textContent = translate("Skipped malformed line") + " — " + translate(session.malformedReasons.get(position));
     return;
   }
+  function describeMatch(message) {
+    feedback.textContent = translate(message).replace("{position}",position);
+  }
+
   let match = -1;
   if (byId("sort").value === "position") {
     match = positionIndex(session.filtered,position,byCall);
@@ -811,14 +815,14 @@ function locatePosition(navigate) {
       positionIndex(session.active,position,byCall) !== -1;
     if (hidden) {
       byId("lookup-clear").hidden = false;
-      feedback.textContent = translate(byCall
-        ? "A loop contains that call. Change the filters to see it."
-        : "A loop spans that line. Change the filters to see it.");
+      describeMatch(byCall
+        ? "A loop contains call {position}. Change the filters to see it."
+        : "A loop spans line {position}. Change the filters to see it.");
     } else if (!byId("near").checked && positionIndex(nearLoops(session),position,byCall) !== -1) {
       byId("lookup-near").hidden = false;
-      feedback.textContent = translate(byCall
-        ? "A near match contains that call. Turn on Include near matches."
-        : "A near match spans that line. Turn on Include near matches.");
+      describeMatch(byCall
+        ? "A near match contains call {position}. Turn on Include near matches."
+        : "A near match spans line {position}. Turn on Include near matches.");
     } else {
       feedback.textContent = translate(byCall ? "No loop contains that call." : "No loop spans that line.");
       const {malformedLines} = session.diagnostics;
@@ -829,9 +833,9 @@ function locatePosition(navigate) {
     return;
   }
   if (!navigate) {
-    feedback.textContent = translate(byCall
-      ? "A loop contains that call. Choose Find loop to select it."
-      : "A loop spans that line. Choose Find loop to select it.");
+    describeMatch(byCall
+      ? "A loop contains call {position}. Choose Find loop to select it."
+      : "A loop spans line {position}. Choose Find loop to select it.");
     return;
   }
   feedback.textContent = "";
