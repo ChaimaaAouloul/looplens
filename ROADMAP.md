@@ -92,6 +92,7 @@ Work from the first open item. Track partial milestones and blockers in PROGRESS
 - [x] Return keyboard focus to the selected skipped line with Escape after Explain line, keeping manual lookups in the input after editing.
 - [x] Return to the duplicate lookup button with Escape when the original call has no loop or filters hide its loop, preserving the search.
 - [x] Verify both offline languages preserve a search after a blocked Chat replay lookup and reach the right file on the shared line after clearing it.
+- [x] Show how Escape preserves or clears a search depending on keyboard focus in both guides’ reordered Chat example.
 - [x] Distinguish a file ending mid-character from invalid UTF-8 inside the stream and suggest a complete export in the CLI and bilingual viewer.
 - [x] Link UTF-8 import errors directly to keyboard-accessible instructions for re-exporting or converting a local copy in both languages.
 - [x] Return from UTF-8 recovery instructions to the affected file selector with Escape and hide the shortcut when the error clears.
