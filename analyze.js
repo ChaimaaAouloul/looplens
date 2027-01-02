@@ -446,7 +446,9 @@ function createParser() {
       if (malformedReasons.size < 20) {
         let reason = "Invalid event or tool fields";
         if (trimmed === "[" || trimmed === "]") reason = "Array bracket on its own line. Export one event object per line as JSONL";
-        else if (row === undefined) reason = "Invalid JSON line";
+        else if (row === undefined && /^(?:event|data):/.test(trimmed)) {
+          reason = "Event stream field detected. Export each complete JSON data object on its own line without SSE framing";
+        } else if (row === undefined) reason = "Invalid JSON line";
         else if (error instanceof ImportDiagnostic) reason = error.message;
         else if (error instanceof SyntaxError) reason = "Invalid JSON in tool arguments";
         else if (error instanceof RangeError) reason = "Value exceeds supported limits";

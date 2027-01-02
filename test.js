@@ -14,6 +14,20 @@ test("Claude normalizes key order, ignores duplicate ids and respects prompts", 
   assert.deepEqual(result.loops, [{ start:0, width:1, count:2, length:2 }]);
 });
 
+test("SSE framing explains how to recover JSONL without exposing fields or joining calls", () => {
+  const before = claude("a",{path:"data: example"});
+  const after = claude("b",{path:"data: example"});
+  const input = [lines(before),"event: private-marker","data:"+lines(after),"","data: [DONE]",lines(after)];
+  const result = parseSession(input.join("\r\n"));
+  assert.equal(result.calls.length,2);
+  assert.deepEqual(result.loops,[]);
+  assert.deepEqual([...result.malformedReasons.keys()],[2,3,5]);
+  for (const reason of result.malformedReasons.values()) {
+    assert.match(reason,/without SSE framing/);
+    assert.doesNotMatch(reason,/private-marker|example|DONE/);
+  }
+});
+
 test("quoted events break sequences and leave nested tool argument strings intact on retry", () => {
   const call = id => codex({type:"function_call",call_id:id,name:"read",arguments:'{"path":"file"}'});
   const result = parseSession(lines(call("a"), JSON.stringify(call("b")), call("b"), call("c")));

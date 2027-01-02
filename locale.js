@@ -38,6 +38,7 @@ const french = {
   "JSON string detected. Write the event object directly on the line without surrounding quotes":"Chaîne JSON détectée. Écrivez directement l’objet sur la ligne sans guillemets autour de l’ensemble",
   "JSON array detected. Write one event object per line without the outer array":"Tableau JSON détecté. Écrivez un objet par ligne sans le tableau englobant",
   "Array bracket on its own line. Export one event object per line as JSONL":"Crochet de tableau isolé. Exportez un objet par ligne au format JSONL",
+  "Event stream field detected. Export each complete JSON data object on its own line without SSE framing":"Champ de flux d’événements détecté. Exportez chaque objet JSON complet sur une ligne distincte sans les préfixes SSE",
   "Invalid JSON line":"Ligne JSON invalide",
   "Invalid JSON in tool arguments":"JSON invalide dans les arguments de l’outil",
   "Value exceeds supported limits":"Valeur hors des limites acceptées",

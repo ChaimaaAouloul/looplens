@@ -177,6 +177,23 @@ test("bad imports preserve the demo and Codex recovery works", async ({page}) =>
   await expect(page.locator("#repeats")).toHaveText("1");
 });
 
+test("event stream warnings guide a private retry with completed Responses objects", async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  await open(page);
+  const sample = await readFile("examples/openai-responses.jsonl","utf8");
+  await upload(page,'event: private-marker\ndata: '+sample.split("\n")[0]+"\n\ndata: [DONE]");
+  await expect(page.locator("#status")).toContainText("without SSE framing");
+  await page.locator("#failed-summary").press("Enter");
+  await expect(page.locator("#failed-lines li")).toHaveCount(3);
+  await page.locator("#language").click();
+  await expect(page.locator("#failed-lines li").last()).toContainText("sans les préfixes SSE");
+  await expect(page.locator("body")).not.toContainText("private-marker");
+  await upload(page,sample);
+  await expect(page.locator("#total")).toHaveText("3");
+  await expect(page.locator("#repeats")).toHaveText("2");
+  await expect(page.locator("#failed-summary")).toBeHidden();
+});
+
 test("quoted event warnings stay private and clear after a JSONL retry", async ({page}) => {
   await open(page);
   const sample = await readFile("examples/codex.jsonl","utf8");
