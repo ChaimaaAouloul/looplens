@@ -533,3 +533,13 @@ At daf1e91, GitHub showed 729 of 1,000 commits on main, 0 of 100 stars and 1 for
 - The live viewer matched the extracted ZIP. All 38 offline sample downloads passed. Browser checks had 496 passes and two skips.
 - At 3521525 GitHub showed 731 commits, 0 stars and 1 fork. After 10,000 complete calls, Chromium, Firefox and WebKit cancelled both imports midway through the UTF-8 bytes for 雪. Each reader released its lock, the cancellation notice stayed visible and the original Claude Code session and Codex baseline remained active.
 - The published v0.17.0 predates these changes. Next, check whether a subsequent retry can finish the same split character and preserve its text in the selected loop.
+
+## 2027-01-02 00:28 UTC
+
+At d17485a, GitHub showed 739 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- UTF-16 and UTF-32 exports used to trigger a generic UTF-8 error. The CLI and viewer now identify either byte order from the opening mark, even across chunks. All 24 strict CLI cases returned exit code 1 with empty stdout and identified the affected input.
+- A file ending mid-character prompts a fresh export. For conversion, the bilingual viewer links to local repair instructions. Escape returns to the affected selector.
+- The extracted viewer retained the five-call Claude Code session and Codex baseline through 24 failed replacements across both languages. Retrying with complete UTF-8 recovered 雪.txt and one repeat.
+- Two source lookup tests could reach Import details before the session loaded. They now wait for the skipped lines. The hourly suite passed 505 browser checks with two skips and all 38 offline sample downloads. The live viewer matched the ZIP.
+- The published v0.17.0 predates these changes. Next, check whether the guides explain how to retry a converted file and verify its call count.
