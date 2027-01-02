@@ -647,6 +647,37 @@ async function checkCancelledReplacement(page, selector, replacement, french) {
   await expect(page.locator("#status")).toHaveText(selector === "#file" ? sessionNotice : baselineNotice);
 }
 
+async function checkGuideJsonl(page, guideUrl, language) {
+  await page.goto(guideUrl + "#formats");
+  const example = await page.locator("#formats + p + pre code").innerText();
+  const rows = example.trim().split("\n");
+  assert.equal(rows.length,2);
+  const array = JSON.stringify(rows.map(row => JSON.parse(row)));
+  const quoted = rows.map(row => JSON.stringify(row)).join("\n");
+  await page.locator("header a.button").click();
+  const input = page.locator("#file");
+  const load = text => input.setInputFiles({name:"demo.jsonl",mimeType:"application/json",buffer:Buffer.from(text)});
+  const french = language === "fr";
+  for (const [text,reason] of [
+    [array, french ? "Tableau JSON détecté" : "JSON array detected"],
+    [quoted, french ? "Chaîne JSON détectée" : "JSON string detected"]
+  ]) {
+    await load(text);
+    await expect(page.locator("#status")).toContainText(reason);
+    await expect(page.locator("#total")).toHaveText("80");
+  }
+  const summary = page.locator("#failed-summary");
+  await summary.press("Enter");
+  await expect(page.locator("#failed-lines li")).toHaveCount(2);
+  await summary.press("Escape");
+  await expect(input).toBeFocused();
+  await load(example);
+  await expect(page.locator("#total")).toHaveText("2");
+  await expect(page.locator("#repeats")).toHaveText("1");
+  await expect(page.locator("#detail")).toContainText("demo.txt");
+  await expect(page.locator("#status")).toBeEmpty();
+}
+
 async function checkEncodingRecovery(page, examples, language) {
   const french = language === "fr";
   const session = page.locator("#file");
@@ -825,6 +856,8 @@ async function main() {
         await expect(page.locator("html")).toHaveAttribute("lang", language);
         await expect(page.locator("#total")).toHaveText("80");
       }
+      await checkGuideJsonl(page, pathToFileURL(join(root,guide)).href, language);
+      console.log(guide + " verified array and quoted event recovery using the displayed JSONL example");
       console.log(home + " verified embedded import, report download and localized demo links offline");
     }
     for (const guide of ["guide.html", "guide-fr.html"]) {
