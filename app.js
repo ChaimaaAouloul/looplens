@@ -848,6 +848,8 @@ async function* readFileChunks(file, signal) {
 }
 
 const encodingErrors = new Set([
+  "Invalid UTF-8. UTF-16 byte order mark detected. Save a copy as UTF-8.",
+  "Invalid UTF-8. UTF-32 byte order mark detected. Save a copy as UTF-8.",
   "Invalid UTF-8. The file ends mid-character. Export the complete log again.",
   "Invalid UTF-8. Choose a UTF-8 JSONL file."
 ]);

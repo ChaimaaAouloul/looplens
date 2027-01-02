@@ -203,6 +203,8 @@ const french = {
   "Choose a file up to 256 MiB.":"Choisissez un fichier de 256 Mio maximum.",
   "Drop one session file at a time. Use Compare file to add a baseline.":"Déposez un seul fichier à la fois. Utilisez Comparer un fichier pour ajouter une référence.",
   "Invalid UTF-8. Choose a UTF-8 JSONL file.":"Encodage UTF-8 invalide. Choisissez un fichier JSONL en UTF-8.",
+  "Invalid UTF-8. UTF-16 byte order mark detected. Save a copy as UTF-8.":"Encodage UTF-8 invalide. Marque d’ordre des octets UTF-16 détectée. Enregistrez une copie en UTF-8.",
+  "Invalid UTF-8. UTF-32 byte order mark detected. Save a copy as UTF-8.":"Encodage UTF-8 invalide. Marque d’ordre des octets UTF-32 détectée. Enregistrez une copie en UTF-8.",
   "Invalid UTF-8. The file ends mid-character. Export the complete log again.":"Encodage UTF-8 invalide. Le dernier caractère est incomplet. Exportez à nouveau le journal complet.",
   "No supported tool calls found. Choose a supported session JSONL file.":"Aucun appel reconnu. Choisissez un fichier JSONL compatible.",
   "Could not read the file. Select it again.":"Impossible de lire le fichier. Sélectionnez-le à nouveau.",

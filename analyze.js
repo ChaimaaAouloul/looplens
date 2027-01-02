@@ -493,7 +493,33 @@ async function* decodeUtf8(chunks) {
       throw new Error("Invalid UTF-8. Choose a UTF-8 JSONL file.");
     }
   }
-  for await (const bytes of chunks) yield decode(bytes, true);
+  // UTF-32LE and UTF-16LE share their first two bytes. Inspect up to four
+  // bytes across chunk boundaries before handing a possible BOM to the decoder.
+  function decodePrefix(prefix) {
+    const [a,b,c,d] = prefix;
+    if ((a === 0xff && b === 0xfe && c === 0 && d === 0) ||
+        (a === 0 && b === 0 && c === 0xfe && d === 0xff)) {
+      throw new Error("Invalid UTF-8. UTF-32 byte order mark detected. Save a copy as UTF-8.");
+    }
+    if ((a === 0xff && b === 0xfe) || (a === 0xfe && b === 0xff)) {
+      throw new Error("Invalid UTF-8. UTF-16 byte order mark detected. Save a copy as UTF-8.");
+    }
+    return decode(Uint8Array.from(prefix), true);
+  }
+  let prefix = [];
+  for await (let bytes of chunks) {
+    if (!bytes.length) continue;
+    if (prefix && (prefix.length || [0,0xfe,0xff].includes(bytes[0]))) {
+      const take = Math.min(4 - prefix.length,bytes.length);
+      prefix.push(...bytes.subarray(0,take));
+      if (prefix.length < 4) continue;
+      yield decodePrefix(prefix);
+      bytes = bytes.subarray(take);
+    }
+    prefix = null;
+    if (bytes.length) yield decode(bytes, true);
+  }
+  if (prefix?.length) yield decodePrefix(prefix);
   const final = decode(undefined, false);
   if (final) yield final;
 }

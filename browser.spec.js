@@ -254,6 +254,23 @@ test("corrupt input preserves the previous session and identifies the encoding p
   await expect(help).not.toHaveAttribute("aria-keyshortcuts","Escape");
 });
 
+test("encoding help identifies UTF-16 and UTF-32 exports before retry", async ({page}) => {
+  await open(page);
+  await upload(page,Buffer.from("\ufeff{}","utf16le"));
+  await expect(page.locator("#file")).toHaveAccessibleDescription(/UTF-16 byte order mark detected/);
+  await page.locator("#language").click();
+  await expect(page.locator("#status")).toContainText("UTF-16 détectée");
+  await upload(page,Buffer.from([0,0,254,255,0,0,0,123]),"#baseline");
+  await expect(page.locator("#baseline")).toHaveAccessibleDescription(/UTF-32 détectée/);
+  await page.locator("#encoding-link").press("Enter");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#baseline")).toBeFocused();
+  await expect(page.locator("#total")).toHaveText("80");
+  await page.locator("#baseline").setInputFiles("examples/codex.jsonl");
+  await expect(page.locator("#comparison")).toContainText("Codex");
+  await expect(page.locator("#encoding-link")).toBeHidden();
+});
+
 test("incomplete final UTF-8 characters offer a re-export hint and preserve the comparison", async ({page}) => {
   await open(page);
   const baseline = page.locator("#baseline");

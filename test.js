@@ -334,6 +334,24 @@ test("stream decoding keeps split UTF-8 and rejects incomplete characters at EOF
   assert.match(cli.stderr.toString(),/Invalid UTF-8/);
 });
 
+test("UTF-16 and UTF-32 byte order marks survive stream boundaries in either byte order", async () => {
+  const {decodeUtf8,parseChunks} = require("./analyze");
+  for (const [encoding,mark] of [
+    ["UTF-16",[255,254]], ["UTF-16",[254,255]],
+    ["UTF-32",[255,254,0,0]], ["UTF-32",[0,0,254,255]]
+  ]) {
+    const expected = new RegExp(encoding + " byte order mark detected");
+    const bytes = Buffer.from([...mark,123,0,125,0]);
+    await assert.rejects(parseChunks(decodeUtf8([Buffer.from(mark)])),expected);
+    await assert.rejects(parseChunks(decodeUtf8(Array.from(bytes,b => Buffer.from([b])))),expected);
+    for (let split = 0; split <= 4; split++) {
+      await assert.rejects(parseChunks(decodeUtf8([bytes.subarray(0,split),bytes.subarray(split)])),expected);
+    }
+  }
+  const embedded = [Buffer.from("{}\n"),Buffer.from([255,254,0,0])];
+  await assert.rejects(parseChunks(decodeUtf8(embedded)), /Choose a UTF-8 JSONL file/);
+});
+
 test("a cancelled final read discards even a complete unterminated event", async () => {
   const {parseChunks} = require("./analyze");
   let active = true;
