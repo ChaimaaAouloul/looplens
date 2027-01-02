@@ -3200,6 +3200,11 @@ test("the original replay position selects the right loop on a shared line", asy
   await expect(input).toBeFocused();
   await expect(input).toHaveValue("3");
   await expect(page.locator("#line-feedback")).toContainText("Change the filters");
+  await input.press("Escape");
+  await expect(jump).toBeFocused();
+  await expect(input).toHaveValue("");
+  await expect(page.locator("#line-feedback")).toBeEmpty();
+  await expect(page.locator("#search")).toHaveValue("read");
   await page.locator("#clear-filters").click();
   await jump.press("Enter");
   await expect(page.locator("#list button[aria-pressed=true]")).toContainText("Calls 3–4");
@@ -3209,6 +3214,12 @@ test("the original replay position selects the right loop on a shared line", asy
   await jump.click();
   await expect(input).toBeFocused();
   await expect(page.locator("#line-feedback")).toHaveText("No loop contains that call.");
+  await input.press("Escape");
+  await expect(jump).toBeFocused();
+  await jump.press("Enter");
+  await input.fill("2");
+  await input.press("Escape");
+  await expect(input).toBeFocused();
   await upload(page,snapshot(output));
   await expect(page.locator("#total")).toHaveText("4");
   await expect(page.locator("#find-original")).toBeHidden();

@@ -8,7 +8,7 @@ let palette = colors;
 const lime = "#c1fa72";
 const forcedColors = window.matchMedia("(forced-colors: active)");
 let session;
-let explainingSkippedLine = false;
+let lookupReturnTarget = null;
 let selected;
 let zoomed = false;
 let baseline;
@@ -521,7 +521,7 @@ function show(result, demo) {
     resetFilters();
     byId("sort").value = "position";
     byId("lookup-unit").value = "line";
-    explainingSkippedLine = false;
+    lookupReturnTarget = null;
     byId("source-line").value = "";
     byId("line-feedback").textContent = "";
     const skipped = result.diagnostics.malformedLines;
@@ -1103,13 +1103,15 @@ byId("first-gap").onclick = () => {
   }
 };
 function lookupFromDetails(unit, position) {
-  explainingSkippedLine = unit === "line";
   byId("lookup-unit").value = unit;
   updateLookupLabel();
   const input = byId("source-line");
   input.value = position;
   locatePosition(true);
-  if (byId("line-feedback").textContent) input.focus();
+  if (byId("line-feedback").textContent) {
+    lookupReturnTarget = byId(unit === "line" ? "skipped-line" : "find-original");
+    input.focus();
+  }
 }
 byId("find-original").onclick = () => lookupFromDetails("call", session.diagnostics.firstDuplicateOriginalCall);
 byId("explain-line").onclick = () => lookupFromDetails("line", byId("skipped-line").value);
@@ -1121,9 +1123,9 @@ byId("line-lookup").onsubmit = event => {
   event.preventDefault();
   locatePosition(true);
 };
-byId("source-line").onblur = () => { explainingSkippedLine = false; };
+byId("source-line").onblur = () => { lookupReturnTarget = null; };
 byId("source-line").oninput = () => {
-  explainingSkippedLine = false;
+  lookupReturnTarget = null;
   byId("line-feedback").textContent = "";
 };
 byId("source-line").onkeydown = event => {
@@ -1132,9 +1134,7 @@ byId("source-line").onkeydown = event => {
   event.preventDefault();
   event.target.value = "";
   byId("line-feedback").textContent = "";
-  if (explainingSkippedLine && byId("diagnostics").open && !byId("skipped-lookup").hidden) {
-    byId("skipped-line").focus();
-  }
+  if (byId("diagnostics").open) lookupReturnTarget?.focus();
 };
 byId("skip-results").onclick = () => {
   byId("loop-title").scrollIntoView();

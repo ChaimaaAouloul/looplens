@@ -25,6 +25,7 @@ const french = {
   "When finish_reason is tool_calls or function_call, keep the assistant message and at least one tool call. An empty list alone makes LoopLens skip the entire completion, including other choices.":"Si finish_reason vaut tool_calls ou function_call, conservez le message de l’assistant et au moins un appel d’outil. Avec une liste vide seule, LoopLens ignore toute la réponse, y compris les autres choix.",
   "For Anthropic Messages and Claude Code, when stop_reason is tool_use, keep the tool block in the assistant message’s content. Each tool block needs a nonblank name. If the block or name is missing, LoopLens skips the line and breaks the sequence.":"Pour Anthropic Messages et Claude Code, si stop_reason vaut tool_use, conservez le bloc d’outil dans le champ content du message de l’assistant. Chaque bloc d’outil doit avoir un champ name non vide. Si le bloc ou le nom manque, LoopLens ignore la ligne et interrompt la séquence.",
   "Import details":"Détails de l’importation",
+  "If the original call has no visible loop, press Escape in Call position before editing the number to return to the duplicate lookup button.":"Si aucune boucle visible ne contient l’appel initial, appuyez sur Échap dans le champ de position de l’appel avant de modifier le numéro pour revenir au bouton de recherche du doublon.",
   "Find the first duplicate’s original call":"Retrouver l’appel initial du premier doublon",
   "Session · ":"Session · ",
   "Input lines: ":"Lignes du fichier : ",
