@@ -177,6 +177,21 @@ test("bad imports preserve the demo and Codex recovery works", async ({page}) =>
   await expect(page.locator("#repeats")).toHaveText("1");
 });
 
+test("invalid Responses status warns before the corrected call is counted", async ({page}) => {
+  await open(page);
+  const sample = await readFile("examples/openai-responses.jsonl","utf8");
+  const first = JSON.parse(sample.split("\n")[0]);
+  first.item.status = false;
+  first.item.arguments = '{"path":"private-marker"}';
+  await upload(page,JSON.stringify(first) + "\n" + sample);
+  await expect(page.locator("#status")).toContainText("Invalid tool status");
+  await expect(page.locator("#total")).toHaveText("3");
+  await expect(page.locator("#repeats")).toHaveText("2");
+  await expect(page.locator("body")).not.toContainText("private-marker");
+  await page.locator("#language").click();
+  await expect(page.locator("#status")).toContainText("Statut d’outil invalide");
+});
+
 test("event stream warnings guide a private retry with completed Responses objects", async ({page}) => {
   await page.setViewportSize({width:320,height:740});
   await open(page);

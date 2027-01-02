@@ -697,6 +697,23 @@ test("OpenAI Responses arrays keep completed calls, scopes and conversation boun
   assert.deepEqual(result.loops.map(loop => loop.start),[0,4]);
 });
 
+test("invalid tool statuses cannot consume a corrected Responses or Codex call ID", () => {
+  const done = item => ({type:"response.output_item.done",item});
+  const call = (call_id,status) => ({type:"function_call",name:"read",arguments:"{}",call_id,status});
+  for (const wrap of [done,codex]) {
+    for (const status of [false,true,0,null,"","  ",[],{}]) {
+      const result = parseSession(lines(wrap(call("a")),wrap(call("b",status)),wrap(call("b","completed"))));
+      assert.deepEqual(result.calls.map(c => c.lineNumber),[1,3]);
+      assert.deepEqual(result.loops,[]);
+      assert.match(result.malformedReasons.get(2),/Invalid tool status/);
+    }
+    const result = parseSession(lines(wrap(call("a","in_progress")),wrap(call("a","incomplete")),
+      wrap({type:"message",status:false}),wrap(call("a","completed"))));
+    assert.equal(result.malformed,0);
+    assert.deepEqual(result.calls.map(c => c.lineNumber),[4]);
+  }
+});
+
 test("Responses streams ignore argument deltas and deduplicate final output", () => {
   const tool = call_id => ({type:"function_call",call_id,name:"read",arguments:'{"path":"a"}'});
   const response = (id,output) => ({object:"response",conversation:{id},output});

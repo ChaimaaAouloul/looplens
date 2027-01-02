@@ -42,6 +42,7 @@ const french = {
   "Invalid JSON line":"Ligne JSON invalide",
   "Invalid JSON in tool arguments":"JSON invalide dans les arguments de l’outil",
   "Value exceeds supported limits":"Valeur hors des limites acceptées",
+  "Invalid tool status: expected a nonblank string":"Statut d’outil invalide : chaîne de caractères non vide attendue",
   "Missing or invalid tool name":"Nom d’outil absent ou invalide",
   "Missing or invalid MCP server name":"Nom du serveur MCP absent ou invalide",
   "Gemini call requires tool_id or a valid timestamp":"L’appel Gemini nécessite un tool_id ou un horodatage valide",

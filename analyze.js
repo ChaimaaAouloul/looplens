@@ -57,6 +57,8 @@ function relaxedArgs(args) {
   return copy;
 }
 
+const responseToolTypes = new Set(["function_call","custom_tool_call","local_shell_call","shell_call","mcp_call"]);
+
 const conversationItems = new Set([
   "conversation.item.create", "conversation.item.created", "conversation.item.added", "conversation.item.done"
 ]);
@@ -184,8 +186,15 @@ function createParser() {
   }
 
   function addResponseTool(item, source = "OpenAI Responses") {
-    if (!item || (item.status && item.status !== "completed")) return;
-    if (source === "OpenAI Responses" && item.type === "mcp_call") {
+    if (!responseToolTypes.has(item?.type)) return;
+    if (item.type === "mcp_call" && source !== "OpenAI Responses") return;
+    if (item.status !== undefined && item.status !== "completed") {
+      if (typeof item.status !== "string" || !item.status.trim()) {
+        throw new ImportDiagnostic("Invalid tool status: expected a nonblank string");
+      }
+      return;
+    }
+    if (item.type === "mcp_call") {
       if (item.error == null) addMcpTool(source, item, item.server_label, decodeArguments(item.arguments));
       return;
     }
@@ -217,7 +226,6 @@ function createParser() {
       add(source, optionalCallId(item.call_id ?? item.id), "local_shell", action, item.type);
       return;
     }
-    if (item.type !== "function_call" && item.type !== "custom_tool_call") return;
     const toolName = completedToolName(item.name);
     const namespace = item.namespace ?? "";
     if (typeof namespace !== "string") throw new TypeError("Expected a tool namespace string");
