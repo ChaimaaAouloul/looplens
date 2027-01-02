@@ -181,6 +181,10 @@
     <pre><code>node cli.js session.jsonl
 node cli.js --near --json session.jsonl baseline.jsonl
 node cli.js --json - &lt; session.jsonl</code></pre>
+    <h3>Lire un journal compressé</h3>
+    <p>Décompressez une archive ZIP localement et choisissez un seul fichier JSONL. Si l’archive est vide, récupérez le journal d’origine ou exportez-le à nouveau. Pour un fichier gzip, Bash peut transmettre le journal directement à LoopLens. Le tiret indique l’entrée standard. Avec <code>pipefail</code>, une erreur de décompression fait échouer la commande même si LoopLens parvient à lire une partie du journal.</p>
+    <pre><code>set -o pipefail
+gzip -dc session.jsonl.gz | node cli.js --strict -</code></pre>
     <h3>Retrouver une boucle dans le journal</h3>
     <p>Utilisez <code>--loops</code> pour ajouter un tableau <code>loopDetails</code> à chaque rapport JSON. Ouvrez le fichier d’origine à la ligne <code>firstLine</code> et lisez jusqu’à <code>lastLine</code> incluse. La numérotation commence à un et tient compte des lignes vides. Le rapport fournit les estimations des répétitions et exclut les noms et les arguments des outils.</p>
     <p>Choisissez <strong>Enregistrer les boucles JSON</strong> pour inclure toutes les boucles des deux fichiers. Consultez <code>session.loopDetails</code> pour le fichier actuel et <code>baseline.loopDetails</code> pour le fichier de référence. Une boucle située aux lignes 8 à 12 du premier fichier peut commencer ailleurs dans le second. Comparez les étapes répétées dans les journaux d’origine avec le même mode de détection (<code>matchingMode</code>).</p>
