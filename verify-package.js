@@ -439,23 +439,30 @@ async function checkLocalShellRecovery(page, language) {
 }
 
 async function checkReplayLookup(page, sample, language, expected) {
-  const french = language === "fr";
-  const {calls, duplicates, replayLine, originalLine = 1, originalCall, range} = expected;
   // Fragment navigation preserves the previous import and expanded diagnostics.
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", language);
   await page.locator("#file").setInputFiles(sample);
-  await expect(page.locator("#total")).toHaveText(String(calls));
+  await expect(page.locator("#total")).toHaveText(String(expected.calls));
   await page.locator("#diagnostics summary").press("Enter");
+  await checkReplayTarget(page, language, expected);
+}
+
+async function checkReplayTarget(page, language, expected) {
+  const french = language === "fr";
+  const {duplicates, replayLine, originalLine = 1, originalCall, range} = expected;
   const diagnostics = page.locator("#session-input");
   await expect(diagnostics).toContainText(french ?
     `Appels en double ignorés : ${duplicates}` : `Duplicate calls skipped: ${duplicates}`);
-  await expect(diagnostics).toContainText(french ?
+  const location = french ?
     `Premier doublon à la ligne ${replayLine} (original à la ligne ${originalLine}, appel ${originalCall})` :
-    `First duplicate at line ${replayLine} (original at line ${originalLine}, call ${originalCall})`);
+    `First duplicate at line ${replayLine} (original at line ${originalLine}, call ${originalCall})`;
+  await expect(diagnostics).toContainText(location);
   const name = french ? "Retrouver l’appel initial du premier doublon" :
     "Find the first duplicate’s original call";
-  await page.getByRole("button", {name, exact:true}).press("Enter");
+  const jump = page.getByRole("button", {name, exact:true});
+  await expect(jump).toHaveAccessibleDescription(location);
+  await jump.press("Enter");
   const selected = page.locator('#list [aria-pressed="true"]');
   await expect(selected).toContainText(french ? `Appels ${range}` : `Calls ${range}`);
   await expect(selected).toBeFocused();
@@ -465,14 +472,23 @@ async function checkReplayLookup(page, sample, language, expected) {
 async function checkSnapshotRecovery(page, sample, language) {
   const completed = (await readFile(sample, "utf8")).trim().split("\n").at(-1);
   const broken = JSON.parse(completed);
-  broken.response.output[1] = {text:"private-marker"};
-  await checkReplayLookup(page, {
+  broken.response.output[1] = {type:"",text:"private-marker"};
+  const snapshotFile = first => ({
     name:"snapshot-retry.jsonl", mimeType:"application/json",
-    buffer:Buffer.from([JSON.stringify(broken),completed,completed].join("\n"))
-  }, language, {calls:3, duplicates:3, replayLine:3, originalLine:2, originalCall:1, range:"1–3"});
+    buffer:Buffer.from([first,completed,completed].join("\n"))
+  });
+  const target = {originalCall:1, range:"1–3"};
+  await checkReplayLookup(page, snapshotFile(JSON.stringify(broken)), language,
+    {...target, calls:3, duplicates:3, replayLine:3, originalLine:2});
+  await expect(page.locator("#repeats")).toHaveText("2");
   await expect(page.locator("#status")).toContainText(language === "fr" ?
     "Élément de sortie invalide" : "Invalid response output item");
   await expect(page.locator("body")).not.toContainText("private-marker");
+  await page.locator("#file").setInputFiles(snapshotFile(completed));
+  await checkReplayTarget(page, language, {...target, duplicates:6, replayLine:2});
+  await expect(page.locator("#status")).toBeEmpty();
+  await expect(page.locator("#total")).toHaveText("3");
+  await expect(page.locator("#repeats")).toHaveText("2");
 }
 
 async function checkChatChoiceRecovery(page, sample, language) {
