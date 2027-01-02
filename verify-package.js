@@ -528,6 +528,45 @@ async function checkFilteredChatReplay(page, sample, language) {
   await expect(page.locator("#detail")).toContainText("settings.json");
 }
 
+async function checkReplayIdRepair(page, sample, language) {
+  const [first, second] = (await readFile(sample, "utf8")).split("\n").slice(0,2)
+    .map(line => JSON.parse(line).item);
+  const file = page.locator("#file");
+  const position = page.locator("#source-line");
+  const jump = page.locator("#find-original");
+  for (const sharedLine of [true,false]) {
+    const upload = callId => {
+      const last = {...second,call_id:callId};
+      const batches = sharedLine ? [[first,last]] : [[first],[last]];
+      const rows = batches.map(output => JSON.stringify({object:"response",output}));
+      return file.setInputFiles({
+        name:"retry.jsonl", mimeType:"application/json", buffer:Buffer.from(rows.join("\n"))
+      });
+    };
+    await page.reload();
+    await upload(first.call_id);
+    await expect(page.locator("#total")).toHaveText("1");
+    await expect(page.locator("#repeats")).toHaveText("0");
+    await page.locator("#diagnostics summary").press("Enter");
+    await jump.press("Enter");
+    await expect(position).toBeFocused();
+    await expect(position).toHaveAccessibleDescription(language === "fr" ?
+      /aucune boucle.*doublons/ : /outside any loop.*duplicate IDs/);
+
+    await upload(second.call_id);
+    await expect(page.locator("#total")).toHaveText("2");
+    await expect(page.locator("#repeats")).toHaveText("1");
+    await expect(page.locator("#replay-location")).toBeEmpty();
+    await expect(jump).toBeHidden();
+    await expect(position).toHaveValue("");
+    await expect(position).toHaveAccessibleDescription("");
+    await page.locator("#lookup-unit").selectOption("call");
+    await position.fill("2");
+    await position.press("Enter");
+    await expect(page.locator('#list [aria-pressed="true"]')).toBeFocused();
+  }
+}
+
 async function checkSnapshotRecovery(page, sample, language) {
   const completed = (await readFile(sample, "utf8")).trim().split("\n").at(-1);
   const broken = JSON.parse(completed);
@@ -1073,6 +1112,8 @@ async function main() {
         calls:3, duplicates:3, replayLine:4, originalCall:1, range:"1–3"
       });
       console.log(language + " verified offline Responses replay lookup by keyboard");
+      await checkReplayIdRepair(page, join(root, "examples", "openai-responses.jsonl"), language);
+      console.log(language + " verified replay ID repair on shared and separate lines");
       await checkSnapshotRecovery(page, join(root, "examples", "openai-responses.jsonl"), language);
       console.log(language + " verified replay lookup after a corrected Responses snapshot");
       await checkFilteredChatReplay(page, join(root, "examples", "chat-replay.jsonl"), language);
