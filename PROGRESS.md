@@ -560,3 +560,11 @@ At 86c16d7, GitHub showed 752 of 1,000 commits on main, 0 of 100 stars and 1 for
 - At 5a500fa, GitHub showed 757 commits, 0 stars and 1 fork. Blank and non-string statuses could hide corrected calls. Untyped output items could join calls across broken events. The fixes passed 32 status and 24 output-item strict CLI cases. The live viewer matched the ZIP, with 526 browser checks passing, two skipped and 38 offline downloads verified.
 - A malformed output array also allowed a false repeat across a completed Responses or Realtime event. All 24 strict CLI checks now report zero loops across the break. All three browsers recovered two repeats after repair. Next, check how the offline viewer traces a replay after a malformed snapshot.
 - At 6664213, GitHub showed 760 commits, 0 stars and 1 fork. The offline check at 825cdf0 traced the first replay to the corrected snapshot on line 2. Both guides now show how repairing line 1 moves the original there, raising the duplicate count from three to six while preserving two repeats. Both CLI modes and both viewer languages confirmed the counts. The hourly suite passed 529 browser checks with two skips and 38 offline downloads.
+
+## 2027-01-02 08:32 UTC
+
+- GitHub confirmed 761 of 1,000 commits, 0 of 100 stars and 1 fork at bf39968. CI, Pages and attribution checks passed. The live viewer matched the extracted ZIP.
+- Malformed statuses could hide a corrected call, and missing output items or arrays could create false repeats. Commits 52066cf, 5a500fa and ac0d68f fixed those cases. The strict CLI checks covered 32 status cases, 24 item cases and 24 snapshot cases.
+- The offline test at 825cdf0 and guides at 6664213 trace a replay to its corrected source. The lookup button previously lacked that context for screen readers. At bf39968 it identifies both lines and the call position in English and French, even when a repair leaves the call count unchanged.
+- The hourly suite passed 532 browser checks with two skips and all 38 offline sample downloads. The published v0.17.0 predates these changes.
+- Next, verify the extracted viewer updates the lookup description and keyboard target after reopening the repaired file without reloading the page.
