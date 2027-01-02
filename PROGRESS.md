@@ -545,3 +545,14 @@ At d17485a, GitHub showed 739 of 1,000 commits on main, 0 of 100 stars and 1 for
 - Both guides now walk through converting a UTF-16 copy of the Codex sample. At 320 px, the extracted viewer returned focus to the right selector and showed three calls after retry in all four combinations of language and selector. Both live guides matched the Pages build.
 - At 6bcf988, GitHub showed 742 commits, 0 stars and 1 fork. A gzip stream had triggered a misleading UTF-8 warning. The CLI and viewer now recognize the header and suggest extracting JSONL locally. Six strict CLI cases passed. Chromium, Firefox and WebKit kept the active session and loaded three calls on retry. All 38 offline sample downloads passed again.
 - The published v0.17.0 predates these changes. Next, check what happens when someone opens the entire sample ZIP in the viewer.
+
+## 2027-01-02 04:29 UTC
+
+At 86c16d7, GitHub showed 752 of 1,000 commits on main, 0 of 100 stars and 1 fork.
+
+- ZIP imports used to trigger a UTF-8 error. The CLI and viewer now suggest extracting one JSONL file or exporting again if the archive appears empty. Both guides show how Bash can surface a truncated gzip stream even when LoopLens prints a report.
+- Arrays and quoted events now get specific JSONL instructions. The extracted viewer loaded the example from each guide after both failures and recovered two calls, one repeat and demo.txt.
+- Raw server-sent events previously produced generic JSON errors. The CLI and viewer now identify event and data fields. Twelve strict CLI checks kept event names private and reproduced the original reports after conversion.
+- Both guides explain how to combine data fields within each event. Reassembling multiline Responses records reproduced the exact and near loop reports byte for byte.
+- The hourly suite passed 520 browser checks with two skips and all 38 offline sample downloads. The published v0.17.0 predates these changes.
+- Next, verify how the extracted viewer handles an event stream submitted as a replacement baseline and confirm that retrying restores the expected replay locations.
